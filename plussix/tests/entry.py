@@ -42,3 +42,5 @@ line=b'factor(expand((X+1)\x12))'
 for i in [13,18]:
     assert s[i].text.replace(b' ',b'').rstrip(b'\xe0').endswith(line)
 print('Wrapped nested entry, recall, editing and chain rule passed')
+example('partial-y',deriv+'28 2d 30 22 a 28 30 22 2d 25 30 22 15 9',b'X^2+2XY')
+example('integral-y',integ+'28 30 22 d 1a 25 30 22 15 9',b'XY^2/4+C')

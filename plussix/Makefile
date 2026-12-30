@@ -63,6 +63,7 @@ build/desk.rel: src/glyphs.h src/graph.h src/typeset.h src/viewport.h src/scroll
 build/poly.rel build/surds.rel: src/checked.h
 build/language.rel: src/prepare.h src/journal.h src/glyphs.h src/export.h src/calls.h
 build/language.rel: ZFLAGS += --max-allocs-per-node 1500
+build/surds.rel: src/partials.h
 build/surds.rel: ZFLAGS += --max-allocs-per-node 2000
 build/desk.bin build/poly.bin build/surds.bin build/language.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<

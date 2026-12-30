@@ -212,7 +212,8 @@ static void inputMath(Record *r,U y) {
         rule(2,y+13,2); rule(0,y+14,3);
         x=isCall(r)?2:0;
         x=9+span(r->t+x,i-x,9,y+9);
-        label(x+3,y+9,"dX");
+        at(x+3,y+9); put('d');
+        put(i+1<r->in && letter(r->t[i+1])?r->t[i+1]:'X');
     } else if(r->kind==TAYLOR) {
         label(0,y+1,"taylor(");
         x=COL; x+=span(r->t,r->in,x,y+1);

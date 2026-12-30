@@ -345,11 +345,13 @@ static U roots(Work *w,Sum *p,U factor) {
     }
     return 1;
 }
+#include "partials.h"
 static U command(Work *w) {
     U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command,replace=0;
     Sum *p=&w->q;
     if(!n || n>CAP) return 0;
     while(k<n && s[k]!=0x2b) ++k;
+    if(op==7 || op==8 || op==12) return partials(w,s,n,k,op);
     if(op==6) {
         if(!desk->book.fn.n || !parse(w,&w->arg,s,n,0)) return 0;
         s=desk->book.fn.t; k=desk->book.fn.n; replace='X';

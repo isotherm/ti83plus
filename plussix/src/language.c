@@ -87,7 +87,7 @@ static U numeric(void) {
     }
     if(!ok) ok=symbolic(w);
     release(size);
-    if(!ok && desk->command<=6) {
+    if(!ok && (desk->command<=8 || desk->command==12)) {
         w=reserve(1692);
         if(!w) return 0;
         ok=extended(w);
