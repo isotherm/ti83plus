@@ -135,8 +135,20 @@ static U calculus(Arena *w,U *s,U n,U op) {
             }
             ratio(value(p,x),y); return 1;
         }
-        if(op!=8 || deg(p) || deg(&w->q)!=1) return 0;
-        ratio(p->c[0],w->q.c[1]); text("ln|"); printPoly(&w->q); text("|+C");
+        if(op!=8) return 0;
+        if(deg(&w->q)==2 && w->q.c[2]==1 && !w->q.c[1] && w->q.c[0]==1 && deg(p)<=1) {
+            if(p->c[1]) { ratio(p->c[1],2); text("ln(1+X^2)"); }
+            if(p->c[0]) {
+                if(p->c[1] && p->c[0]>0) out('+');
+                if(p->c[0]!=1) num(p->c[0]);
+                text("atan(X)");
+            }
+            if(!p->c[0] && !p->c[1]) out('0');
+            text("+C"); return 1;
+        }
+        if(deg(p) || deg(&w->q)!=1) return 0;
+        if(p->c[0]!=w->q.c[1]) ratio(p->c[0],w->q.c[1]);
+        text("ln|"); printPoly(&w->q); text("|+C");
         return 1;
     }
     if(!parse(w,p,s,k)) return k==n && (op==7 || op==8) && elementary(w,s,n,op);

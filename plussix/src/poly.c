@@ -165,13 +165,15 @@ static U divide(Arena *w) {
 }
 static void radical(Z x) {
     Z a=1,i=2;
-    if(x<0) { out('i'); x=-x; }
+    U imag=x<0;
+    if(imag) x=-x;
     if(!x) { out('0'); return; }
     while(i<=x/i) {
         if(x%(i*i)==0) { x/=i*i; a*=i; }
         else ++i;
     }
-    if(a!=1 || x==1) num(a);
+    if(a!=1 || (x==1 && !imag)) num(a);
+    if(imag) out('i');
     if(x!=1) { out(0x10); out('('); num(x); out(')'); }
 }
 static U solve(Poly *p) {
@@ -180,7 +182,15 @@ static U solve(Poly *p) {
     text("X=");
     if(!a) { ratio(-c,b); return 1; }
     d=plus(times(b,b),-times(times(4,a),c));
-    while(s*s<d) ++s;
+    while(s*s<absz(d)) ++s;
+    if(d<0 && s*s==-d) {
+        Z q=times(2,a);
+        if(!q) return 0;
+        if(b) ratio(-b,q);
+        text("+/-");
+        if(s!=absz(q)) ratio(s,absz(q));
+        out('i'); return 1;
+    }
     if(s*s==d) {
         ratio(plus(-b,s),times(2,a));
         if(s) { out(','); ratio(plus(-b,-s),times(2,a)); }
@@ -189,8 +199,10 @@ static U solve(Poly *p) {
     }
     return 1;
 }
+#include "calculus.h"
+#include "advanced.h"
 /* Extract content and bounded integer roots by synthetic division. */
-static U factor(Poly *p) {
+static U factor(Arena *w,Poly *p) {
     Z g=0,x;
     U i,d=deg(p);
     if(!d) return 0;
@@ -200,27 +212,32 @@ static U factor(Poly *p) {
         num(g);
         for(i=0;i<=d;i++) p->c[i]/=g;
     }
-    for(x=-24;x<=24 && d;x++) {
-        if(x && p->c[0]%x) continue;
-        if(value(p,x)) { desk->status=0; continue; }
-        if(desk->status) { desk->status=0; continue; }
-        text("(X");
-        if(x) { if(x<0) out('+'); num(-x); }
-        out(')');
-        for(i=d;i;i--) p->c[i-1]=plus(p->c[i-1],times(p->c[i],x));
-        for(i=0;i<d;i++) p->c[i]=p->c[i+1];
-        p->c[d--]=0;
-        --x;
+    for(i=1;i<=12 && d;i++) {
+        if(p->c[d]%i) continue;
+        for(x=-24;x<=24 && d;x++) {
+            if((x && p->c[0]%x) || gcd(x,i)!=1) continue;
+            if(!linearFactor(p,&w->tmp,i,x)) { desk->status=0; continue; }
+            out('('); if(i!=1) num(i); out('X');
+            if(x) { if(x<0) out('+'); num(-x); }
+            out(')');
+            *p=w->tmp; --d; --x;
+        }
     }
     if(d) { out('('); printPoly(p); out(')'); }
     else if(p->c[0]!=1) num(p->c[0]);
     return 1;
 }
-#include "calculus.h"
 static U command(Arena *w) {
     U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command;
     Poly *p=&w->p;
     if(!n || n>CAP) return 0;
+    if(op>=18 && op<=23) return advanced(w,s,n,op);
+    if(op==24 || op==25) {
+        U j;
+        if(!parse(w,p,s,n)) return 0;
+        for(j=1;j<=DEG;j+=2) p->c[j]=op==24?-p->c[j]:0;
+        printPoly(p); return 1;
+    }
     if(op>=13 && op<=17) {
         Z a,b;
         k=find(s,n,0x2b);
@@ -262,7 +279,7 @@ static U command(Arena *w) {
     if(k<n) return 0;
     switch(op) {
     case 0: printPoly(p); return 1;
-    case 1: return factor(p);
+    case 1: return factor(w,p);
     case 2: return solve(p);
     case 5: desk->book.fn=desk->edit; text("F(X)="); printPoly(p); return 1;
     case 6:

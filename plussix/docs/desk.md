@@ -96,3 +96,23 @@ enters X^2 and 2X by hand.
 the graph, Y=, WINDOW and application change hooks. PlusSix leaves
 these available by writing ordinary Y tokens. Edits or shifts generate
 independent equations. They do not update earlier exports automatically.
+
+## Advanced menu
+
+Use ZOOM after entering comma-separated integers. Negative operands
+use the negation key. Standard coefficient and intermediate limits apply.
+
+| Key | Argument order | Operation |
+|---|---|---|
+| 1 | Four or nine entries, row by row | Determinant |
+| 2 | a,b,c,d | Inverse of a 2×2 matrix |
+| 3 | a,b,c,d,e,f | Solve aX+bY=c and dX+eY=f |
+| 4 or 5 | a,b,c,d | Multiply or divide a+bi and c+di |
+| 6 | a,b,c | Solve Y′=aY+b with Y(0)=c |
+
+Singular inverses, nonunique systems and zero divisors decline. Factor
+now tests coprime rational roots with numerator magnitude through 24
+and denominator through 12. Solve includes complex conjugate roots.
+The integral command also handles a linear numerator over 1+X².
+Graph options 7 and 8 export P(−X) and the even part of P respectively.
+These are transformations in native Function mode.

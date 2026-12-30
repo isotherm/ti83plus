@@ -101,8 +101,9 @@ static U graphMenu(void) {
     label(0,32,"4 Shift P(X+a),a");
     label(0,40,"5 Slope P,x");
     label(0,48,"6 Roots");
-    label(0,56,"CLEAR cancel");
+    label(0,56,"7 Mirror   8 Even part");
     k=key();
+    if(k==0x95 || k==0x96) return k-0x95+24;
     if(k==0x94) return 2;
     return k>=0x8f && k<=0x93 ? k-0x8f+13 : 255;
 }

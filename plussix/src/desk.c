@@ -170,7 +170,7 @@ static U numeric(void) {
     }
     if(!ok) ok=algebra(w);
     release();
-    if(ok && desk->command>=13 && desk->command<=16) ok=exportGraph();
+    if(ok && ((desk->command>=13 && desk->command<=16) || desk->command>=24)) ok=exportGraph();
     return ok;
 }
 static U token(U k) {
@@ -259,6 +259,20 @@ static void remember(void) {
     desk->book.history[0]=desk->edit;
     desk->age=1;
 }
+static U advancedMenu(void) {
+    U k;
+    wipe();
+    label(0,0,"Advanced");
+    label(0,8,"1 Det 2x2 or 3x3");
+    label(0,16,"2 Inverse 2x2");
+    label(0,24,"3 Solve 2x3");
+    label(0,32,"4 Complex product");
+    label(0,40,"5 Complex quotient");
+    label(0,48,"6 Y'=aY+b, Y(0)=c");
+    label(0,56,"CLEAR cancel");
+    k=key();
+    return k>=0x8f && k<=0x94 ? k-0x8f+18 : 255;
+}
 static U calcMenu(void) {
     U k;
     wipe();
@@ -314,8 +328,8 @@ void entry(void) {
         else if(k==4 && desk->age) recall(desk->age-1);
         else if(k==1 && desk->cursor<desk->edit.n) ++desk->cursor;
         else if(k==2 && desk->cursor) --desk->cursor;
-        else if((k==5 || k==0x49 || k==0x32 || k==0x35) && desk->edit.n) {
-            desk->command=k==5?0:k==0x49?graphMenu():k==0x35?calcMenu():choose();
+        else if((k==5 || k==0x2e || k==0x49 || k==0x32 || k==0x35) && desk->edit.n) {
+            desk->command=k==5?0:k==0x2e?advancedMenu():k==0x49?graphMenu():k==0x35?calcMenu():choose();
             if(desk->command==255) continue;
             desk->split=desk->length=desk->pan=0;
             desk->status=!numeric();
