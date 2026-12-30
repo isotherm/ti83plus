@@ -12,6 +12,8 @@ row     equ $844b
         cp $1b
         jp nz,beforeScan
         ld a,b
+        cp $32
+        jr z,consider
         cp $31
         jr z,consider
         cp $35
@@ -81,6 +83,8 @@ handle: ld a,($85de)
 pass:   ld a,b
         ret
 graph:  ld a,b
+        cp $32
+        jp z,traceTools
         cp $31
         jr nz,pass
 tools:  ld a,($859a)
@@ -681,3 +685,73 @@ pinRestore:
         ret
         include "src/field.inc"
         endif
+
+; Native function TRACE has a current equation and X. Never intercept
+; the initial TRACE, numeric entry, the free cursor or a stat plot.
+traceTools:
+        ld a,(iy+2)
+        and 5
+        cp 5
+        jp nz,pass
+        bit 2,(iy+1)
+        jp nz,pass
+        ld a,($8d1b)
+        dec a
+        cp 10
+        jp nc,pass
+        push af
+        ld hl,$9872
+        ld bc,$4000
+        bcall $4c7b
+        ld hl,0
+        ld (row),hl
+        ld hl,traceLabel
+        call header
+        call readKey
+        pop bc
+        cp $8f
+        jr z,traceTangent
+        cp $90
+        jr z,traceSlope
+traceCancel:
+        ld hl,$9872
+        ld bc,$4000
+        bcall $4870
+        xor a
+        ret
+; Free action codes 01..0F and 1A..1E, curve index 0..9.
+traceSlope:
+        ld a,b
+        add a,11
+        cp 16
+        jr c,traceCommit
+        add a,10
+        jr traceCommit
+traceTangent:
+        ld a,b
+        inc a
+traceCommit:
+        ; Decimal evaluation supports exponents -12..4. Bound the
+        ; generated token count before abandoning the current trace.
+        push af
+        bcall $4ae0
+        ld a,($847a)
+        or a
+        jr z,traceReady
+        ld a,($8479)
+        sub $74
+        cp 17
+        jr c,traceReady
+        pop af
+        ld hl,0
+        ld (row),hl
+        ld hl,traceRange
+        call header
+        call readKey
+        jr traceCancel
+traceReady:
+        pop af
+        ld (state),a
+        jp quit
+traceRange: db "X OUT OF RANGE  ",0
+traceLabel: db "1:Tang.  2:Slope",0

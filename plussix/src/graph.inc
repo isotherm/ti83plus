@@ -4,6 +4,29 @@ graphHome:
         call ownKeys
         jp nz,ignoreAction
         ld a,($9b8b)
+        or a
+        jr z,notTrace
+        cp 16
+        jr c,traceAction
+        cp $1a
+        jr c,notTrace
+        cp $1f
+        jr nc,notTrace
+        sub 10
+traceAction:
+        ld c,$d0
+        cp 11
+        jr c,traceIndex
+        ld c,$f0
+        sub 10
+traceIndex:
+        dec a
+        push af
+        xor a
+        ld ($9b8b),a
+        pop af
+        jr graphIndex
+notTrace:
         if not defined NATIVE_MP
         cp $50
         ld a,$40
@@ -65,6 +88,11 @@ graphIndex:
         cp 106
         jp nc,ignoreAction
         inc a
+        bit 7,c
+        jr z,yLengthOK
+        cp 81                  ; leave room for a signed decimal point
+        jp nc,ignoreAction
+yLengthOK:
         ld b,a
         inc hl
         ld a,(hl)
@@ -78,13 +106,13 @@ graphIndex:
 checkY:
         ld a,(hl)
         call validY
-        jr nc,invalidY
+        jp nc,invalidY
         inc hl
         djnz checkY
         pop bc
         pop hl
         ld a,c
-        and $f0
+        and $70
         push af
         push hl
         push bc
@@ -128,9 +156,122 @@ closeY:
         call refreshCall
         ld a,5
         jp finishAction
-pointY: ld de,$2b
+pointY: push bc
+        ld de,$2b
         call insertCall
-        jp named
+        pop bc
+        bit 7,c
+        jp z,named
+        call insertTraceX
+        jp closeY
+
+; Copy all significant BCD digits before insertion can disturb OP1.
+; The native numeric TRACE prompt leaves X in the same real as arrows.
+insertTraceX:
+        bcall $4ae0
+        ld hl,-16
+        add hl,sp
+        ld sp,hl
+        push hl
+        ex de,hl
+        ld hl,op1+2
+        ld b,7
+traceDigits:
+        ld a,(hl)
+        rrca
+        rrca
+        rrca
+        rrca
+        and 15
+        add a,'0'
+        ld (de),a
+        inc de
+        ld a,(hl)
+        and 15
+        add a,'0'
+        ld (de),a
+        inc de
+        inc hl
+        djnz traceDigits
+        pop hl
+        ld b,14
+traceTrim:
+        dec de
+        ld a,(de)
+        cp '0'
+        jr nz,traceSign
+        djnz traceTrim
+        ld e,'0'
+        call traceChar
+        jr traceDone
+traceSign:
+        ld a,(op1+1)
+        sub $7f
+        ld c,a
+        ld a,(op1)
+        or a
+        jr z,tracePoint
+        ld e,$b0
+        call traceChar
+tracePoint:
+        bit 7,c
+        jr nz,traceFraction
+        ld a,c
+        or a
+        jr nz,traceLoop
+traceFraction:
+        ld e,'0'
+        call traceChar
+        ld e,$3a
+        call traceChar
+tracePad:
+        ld a,c
+        or a
+        jr z,traceLoop
+        ld e,'0'
+        call traceChar
+        inc c
+        jr tracePad
+traceLoop:
+        ld e,(hl)
+        inc hl
+        call traceChar
+        dec b
+        ld a,c
+        or a
+        jr z,traceNext
+        dec c
+        jr nz,traceNext
+        ld a,b
+        or a
+        jr z,traceDone
+        ld e,$3a
+        call traceChar
+traceNext:
+        ld a,b
+        or a
+        jr nz,traceLoop
+traceZeros:
+        ld a,c
+        or a
+        jr z,traceDone
+        ld e,'0'
+        call traceChar
+        dec c
+        jr traceZeros
+traceDone:
+        ld hl,16
+        add hl,sp
+        ld sp,hl
+        ret
+traceChar:
+        push hl
+        push bc
+        ld d,0
+        call insertCall
+        pop bc
+        pop hl
+        ret
 invalidY:
         pop bc
         pop hl

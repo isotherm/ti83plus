@@ -174,7 +174,9 @@ static U scalar(void) {
     if(!w) return 0;
     w[0]=1; w[1]=desk->edit.n; *(U **)(w+2)=desk->edit.t;
     if(compute(w) && w[4]) {
-        desk->split=w[15];
+        /* A decimal slope is already formatted. The scalar evaluator
+         * reduces decimals to fractions internally for native Ans. */
+        desk->split=desk->command==17?0:w[15];
         for(i=0;i<9;i++) desk->equation[i]=w[i+5];
         release(1692);
         for(i=0;i<9;i++) OP[i]=desk->equation[i];

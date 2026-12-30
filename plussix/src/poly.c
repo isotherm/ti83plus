@@ -111,6 +111,7 @@ static U factor(Arena *w,Poly *p) {
 }
 #ifdef __SDCC
 #include "graph_expr.h"
+#include "trace.h"
 #endif
 static U command(Arena *w) {
     U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command;
@@ -156,6 +157,10 @@ static U command(Arena *w) {
             if(k<n) return 0;
             if(op==14) diff(p);
         } else {
+#ifdef __SDCC
+            if(op!=16 && k<n && find(s+k+1,n-k-1,0x3a)<n-k-1)
+                return decimalPoint(w,s+k+1,n-k-1,scale,op==15);
+#endif
             if(k==n || !constant(w,s+k+1,n-k-1,&a)) return 0;
             if(op==16) {
                 U i,j;
