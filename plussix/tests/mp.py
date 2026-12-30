@@ -58,6 +58,12 @@ def suite():
     value=('02:' if mp else '04:')+wide
     frames,_=check('wide','1d 28 a 22 15 e 13 '+right+'9 0 4 3 3 3 9 9 0',value+' '+value)
     assert frames[-8][-1]!=frames[-7][-1] and frames[-3][3].split('|')[1].endswith('587031')
+    if not mp:
+        # Both wrapped rows must survive the next key at the bottom.
+        bottom,_=check('bottom','22 9 '*3+'1d 28 a 22 15 e 13 9 0 22',
+                       '18:31 '*3+value)
+        rows=bytes.fromhex(frames[7][-1])[96:288]
+        assert all(bytes.fromhex(f[-1])[480:672]==rows for f in bottom[-3:])
     check('menu','2f 3 1a 28 2d b 14 15 9 2f 3 3 1a 28 2d 25 28 15 9 '
           '2f 3 3 22 28 26 28 15 25 28 15 9',
           '18:10587033111058713311 18:58f033'+div+'337043 18:c258117058c45811')
@@ -105,18 +111,17 @@ def suite():
         answer='02:'+'70'.join(t+'ef2e3239393839' for t in terms)
         check('large',large+'9 0 4 9 0 9 0',answer+' '+answer)
 
-for model in sys.argv[1:] or '4z':
+models=sys.argv[1:] or '4z'
+for model in models:
     fixture=image(model,'253')
     for mp in (True,False):
         suite()
-if '4' not in (sys.argv[1:] or '4z'):
-    pass
-elif Path('build/243.8xu').exists():
+if '4' in models and Path('build/243.8xu').exists():
     sys.path.insert(0,'research/mathprint')
     from run import image as legacy
     model,mp,fixture='4',False,legacy(True)
     _,rows=check('wrong',third,'',old=True)
     assert not any(r[0]=='event' for r in rows)
-else:
+elif '4' in models:
     print('SKIP optional 2.43 rejection fixture')
 print('Native Home tests passed')

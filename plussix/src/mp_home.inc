@@ -68,7 +68,7 @@ mpText: ld de,$848e
         xor a
         ld (de),a
         pop bc
-        jr mpShort
+        jp mpShort
 mpUnknown: db "Unevaluated"
 mpTokens:
         ld a,c
@@ -76,6 +76,76 @@ mpTokens:
         jp z,mpNoRam
         cp 106
         jp nc,mpNoRam
+        bit 5,(iy+$44)
+        jr nz,mpStructured
+        ; Classic prints wrapped text but advances by only one row.
+        ; Measure before OP3 becomes the short writer's input.
+        push ix
+        push hl
+        push bc
+        ld b,c
+        ld d,c
+        ld a,(ix+15)
+        cp $ff
+        jr nz,mpRows
+mpWidth:ld a,(hl)
+        cp $b2
+        jr c,mpCell
+        cp $f0
+        jr z,mpCell
+        push bc
+        push de
+        push hl
+        bcall $4594
+        pop hl
+        pop de
+        ld a,c
+        pop bc
+        dec a
+        add a,d
+        ld d,a
+mpCell: inc hl
+        djnz mpWidth
+mpRows: ld a,d
+        dec a
+        rrca
+        rrca
+        rrca
+        rrca
+        and 15
+        ld d,a
+        jr z,mpReady
+mpRoom: ld a,(curRow)
+        add a,d
+        cp 7
+        jr c,mpReady
+        ld a,(curRow)
+        or a
+        jr z,mpReady
+        dec a
+        push af
+        push de
+        ld a,7
+        ld (curRow),a
+        bcall $452e
+        pop de
+        pop af
+        ld (curRow),a
+        jr mpRoom
+mpReady:pop bc
+        pop hl
+        pop ix
+        push de
+        call mpStructured
+        pop de
+        ld a,(curRow)
+        add a,d
+        cp 8
+        ret nc
+        ld (curRow),a
+        ret
+mpStructured:
+        ld a,c
         cp 29
         jp nc,mpLong
         ; TI expands each fraction in place. Count the extra bytes
