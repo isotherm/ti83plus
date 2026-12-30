@@ -37,6 +37,9 @@ static void observe_math(unsigned pc) {
     for(unsigned j=es-9-18*n;j<es;++j)printf("%02x",RAM(j));
     puts("");
 }
+#ifdef GATE_LENGTH
+#include "measure.h"
+#endif
 static void run(unsigned ticks) {
     unsigned begin=calc->z80.clock;
     while ((unsigned)(calc->z80.clock-begin)<ticks) {
@@ -193,7 +196,13 @@ static void run(unsigned ticks) {
                 puts("");
             }
         }
+#ifdef GATE_LENGTH
+        unsigned t=calc->z80.clock,pg=calc->mempagemap[1],stack=R(sp),a=R(af)>>8;
+#endif
         if(tilem_z80_run(calc,calc->z80.halted?100:1,NULL))exit(11);
+#ifdef GATE_LENGTH
+        observe(pc,pg,calc->z80.clock-t,stack,a);
+#endif
     }
 }
 static void press(int k) {
@@ -277,6 +286,9 @@ int main(int argc,char **argv) {
         if(!strcmp(argv[i],"reset"))reset_image();
         else press(strtol(argv[i],NULL,16));
     }
+#ifdef GATE_LENGTH
+    printf("timing %u %u %u %u\n",callbacks,gate_calls,gate_clocks,vat_ops);
+#endif
     if(peer)printf("peer %u %02x %02x %02x\n",peer_calls,RAM(0x8a24),RAM(0x8a25),RAM(0x8a26));
     if(getenv("PLUS_STATE")) {
         FILE *state=fopen(getenv("PLUS_STATE"),"wb");

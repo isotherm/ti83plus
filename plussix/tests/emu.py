@@ -17,7 +17,7 @@ if os.getenv('PLUS_OS')=='119':
     from os_image import os119
     base=os119(base,cache)
 sym={}
-def prepare(name):
+def prepare(name,measure=False):
     global rom, sym
     rom = bytearray(base)
     app = Path(f'build/{name}.8xk').read_bytes()
@@ -51,6 +51,8 @@ def prepare(name):
               ('HOOK', 'hook'), ('RENDER', 'render'), ('START', 'start'), ('DONE', 'done'),
               ('FINISH_ACTION','finishAction'),
               ('MEM_RESULT','memResult'), ('CHECK', 'checkEntry'), ('PROBE_END', 'probeEnd')]]
+    if measure:
+        flags.append("-DGATE_LENGTH="+str(sym['gateEnd']-sym['gate']))
     subprocess.run(['cc', '-O2', '-I'+str(emu), *flags, 'tests/runner.c',
                     emu/'libtilemcore.a', '-lm', '-o', 'build/runner'], check=True)
 

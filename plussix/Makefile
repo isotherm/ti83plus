@@ -109,3 +109,7 @@ build/language.rel: src/journal.c
 .PHONY: run
 run: all
 	python3 tools/launch.py
+
+.PHONY: benchmark
+benchmark: all
+	python3 tests/benchmark.py
