@@ -1,4 +1,4 @@
-# Exact · TI-83 Plus
+# PlusSix · TI-83 Plus
 
 Milestone 0 is a one-page Z80 Flash app. It displays the literal
 `1÷3` as a stacked fraction on the native full-screen Home display.
@@ -9,15 +9,15 @@ presentation only. It does not implement rational arithmetic.
 
 ## Try it
 
-1. Build or transfer `build/Exact.8xk`. Select **APPS → Exact**.
-2. Check for **Exact enabled**. Press ENTER or CLEAR to return to Home.
+1. Build or transfer `build/PlusSix.8xk`. Select **APPS → PlusSix**.
+2. Check for **PlusSix enabled**. Press ENTER or CLEAR to return to Home.
 3. Press **1 ÷ 3 ENTER**. The cursor should appear below the denominator.
 4. Try **2nd (−) × 3 ENTER**. TI-OS displays 1. Try **2nd ENTER**
    to recall an entry, or store Ans to X and use X normally.
-5. Launch Exact again to disable it. Disable before removing or
+5. Launch PlusSix again to disable it. Disable before removing or
    replacing the application. Launching it once more enables it again.
 
-**Home hook busy** means the slot already has another owner. Exact
+**Home hook busy** means the slot already has another owner. PlusSix
 leaves it alone. There is no hook chaining. Horizontal split mode uses
 the ordinary decimal display. The hook deliberately leaves equivalent
 inputs such as `2/6`, `(1/3)` and `1/3+0` alone.
@@ -47,7 +47,7 @@ reference's TilEm shims. Logs and the raw LCD capture `home.pbm` are
 in `build/`. The PNG above is the scanout enlarged fivefold.
 
 **Keep Probe.8xk in the emulator.** This separate instrumented build
-has the same internal name as Exact and deliberately requests a large
+has the same internal name as PlusSix and deliberately requests a large
 temporary object without a free-memory check on a clean test image.
 
 ## What the OS actually does
@@ -56,20 +56,20 @@ These observations are specific to TI-83 Plus OS 1.16, boot 1.00,
 in TilEm 2.0. See the [hook traces](../bcall-reference/applications.md)
 and the earlier [cancellation experiment](../check-cas-home.py).
 
-- The 407-byte unsigned image includes its header. The installed app
-  occupies one 16 KiB page. In this fixture the entry is `15:406D`.
+- The 408-byte unsigned image includes its header. The installed app
+  occupies one 16 KiB page. In this fixture the entry is `15:406F`.
   The installer reads the mapped page from port 6 and registers the
-  marker at `$410A` with [EnableHomescreenHook](../bcall-reference/calls/4F.md#s4FAB).
+  marker at `$410B` with [EnableHomescreenHook](../bcall-reference/calls/4F.md#s4FAB).
   The OS enters one byte later. Disable checks the active bit and
   both address and page. The OS can leave a stale pointer when disabled.
 - A normal ENTER gave Home events 1 (key), 2 (submit), 0 (display).
   Returning NZ on submission would cancel evaluation and leave the
-  previous Ans. Exact always passes submission through. Only the display
+  previous Ans. PlusSix always passes submission through. Only the display
   callback for a verified match returns NZ to suppress the decimal.
 - On display, OP1 was `00 7F 33 33 33 33 33 33 33`. A value check alone
   also matches 2/6. Conversely, [GetLastEntryPtr](../bcall-reference/calls/42.md#s42A9)
   still saw the **previous** entry. In a prototype this put the fraction
-  on the following answer. Instead, Exact saves four OP1 bytes on the CPU
+  on the following answer. Instead, PlusSix saves four OP1 bytes on the CPU
   stack, looks up the OS temporary program `#` (type 05, name 23) with
   [ChkFindSym](../bcall-reference/calls/42.md#s42F1), then restores OP1.
   It checks carry, the RAM page indicator and all five bytes
@@ -123,7 +123,7 @@ boots the calculator and selects the app through APPS.
   lists, and horizontal split behavior with hook-disabled runs. Compare
   divide-by-zero and syntax error LCDs, quit the error and retry.
 - Visit MODE, Y= and GRAPH, turn off and wake with ON, and disable and
-  re-enable Exact. Two synthetic busy-slot tests change the page or
+  re-enable PlusSix. Two synthetic busy-slot tests change the page or
   address at app entry and verify that the existing slot is preserved.
 
 The harness checks an already installed page. It does not exercise

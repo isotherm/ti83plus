@@ -1,9 +1,9 @@
-; Exact for the TI-83 Plus. Pasmo, single Flash page.
+; PlusSix for the TI-83 Plus. Pasmo, single Flash page.
         org $4000
         db $80,$0f,0,0,0,0
         db $80,$12,1,4
         db $80,$21,1,$80,$31,0
-        db $80,$45,"Exact"
+        db $80,$47,"PlusSix"
         db $80,$81,1,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
         db 2,$0d,$40
@@ -68,8 +68,8 @@ print:  ld a,(hl)
         bcall $4504
         pop hl
         jr print
-onMsg:  db "Exact enabled",0
-offMsg: db "Exact disabled",0
+onMsg:  db "PlusSix enabled",0
+offMsg: db "PlusSix off",0
 busyMsg: db "Home hook busy",0
 exitMsg: db "ENTER for Home",0
 

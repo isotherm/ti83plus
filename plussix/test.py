@@ -17,7 +17,7 @@ def prepare(name):
     global rom, sym
     rom = bytearray(base)
     app = Path(f'build/{name}.8xk').read_bytes()
-    assert app[:8] == b'**TIFL**' and app[16:22] == b'\x05Exact'
+    assert app[:8] == b'**TIFL**' and app[16:24] == b'\x07PlusSix'
     assert len(app) == 78 + int.from_bytes(app[74:78], 'little')
     rows = app[78:].splitlines()
     assert rows[0] == b':020000020000FC' and rows[-1] == b':00000001FF'
@@ -89,10 +89,10 @@ def fraction(s, row=1):
     assert s.text[16*(row+3)] == 0xe0
 
 
-prepare('Exact')
+prepare('PlusSix')
 screens, events, _ = run('first', home + third)
 first = screens[-1]
-assert screens[-6].text.startswith(b'Exact enabled')
+assert screens[-6].text.startswith(b'PlusSix enabled')
 assert first.text.startswith(b'1/3') and b'.333' not in first.text
 fraction(first)
 assert [e[2] for e in events if int(e[1],16)==sym['hook']+1][-3:] == ['01','02','00']
@@ -135,7 +135,7 @@ for case, keys in [('dividezero','22 d 21 9 '), ('syntax','22 d 9 ')]:
     fraction(screens[-1])
 
 screens, _, _ = run('toggle', home+third+launch+'f f '+third+home+clear+third)
-disabled = next(s for s in screens if s.text.startswith(b'Exact disabled'))
+disabled = next(s for s in screens if s.text.startswith(b'PlusSix off'))
 assert not disabled.enabled
 assert any(not s.enabled and b'.3333333333' in s.text for s in screens)
 fraction(screens[-1])
@@ -156,4 +156,4 @@ screens, events, probes = run('temporary', home+third+'9 '*15+ans3)
 assert probes == [['9df8','b5fa','b5fa','b5fa']]*16
 assert screens[-1].text.rstrip().endswith(b'1\xe0')
 assert screens[-1].stacks == first.stacks
-print('PASS: signed Exact and temporary-storage probe on TI-83 Plus OS 1.16')
+print('PASS: signed PlusSix and temporary-storage probe on TI-83 Plus OS 1.16')
