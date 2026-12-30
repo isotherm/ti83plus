@@ -52,6 +52,7 @@ explicit multiplication sign for `Ans × (2)`.
 | **CLEAR** | Leave recall or close the native menu without submitting. |
 
 ![Native MATH tabs](images/preview-home.png)
+
 ### Superscripts and automatic scrolling
 
 ![Aligned powers in a partial derivative](images/home-power.png)
@@ -63,11 +64,12 @@ scanlines 16–20 and both Xs occupy 18–22. This raises the original
 digit two pixels and leaves scanline 23 clear. A simple power fits
 in one Home row, including in a fraction numerator.
 
-TI-OS scrolls automatically when output reaches the bottom of Home.
-A formula can span several rows, but the eighth scanline of each row
-stays in place. In TilEm a four-pixel rise crossed that boundary and
-left part of the digit behind. Up and Down browse history under
-PlusSix control, where the app can move the whole bitmap.
+Live entry still wraps vertically at 16 display cells. In history the
+left and right arrows pan a wide selection horizontally. At the bottom
+of Home, PlusSix moves all eight scanlines for submitted results and
+finishes native editor wraps. The eighth scanline now carries the
+derivative bar and the lower hook of the integral sign. See
+[Milestone 4.8](milestone-4.8.md) for timing and memory measurements.
 
 ![Scrolling powers on Home](images/scroll-home.png)
 ![Token history](images/history-home.png)
@@ -165,8 +167,8 @@ and re-enable the hook to retry installation after freeing space.
   Wrapped or partial pairs can still revert to plain text. At 2,560
   bytes a second temporary frame supports pixel scrolling.
 * The [TI scroll routine](../../bcall-reference/calls/4A.md#s4A5F)
-  moves only the first seven scanlines of each eight-line band. Typeset
-  math now keeps raised digits and fraction strokes inside those bands.
+  moves only the first seven scanlines of each eight-line band.
+  [PlusSix](../src/scroll.asm) moves the eighth after native scrolls.
   Up highlights the existing LCD rows and preserves the native editor.
   [Older pairs](../src/scroll.h) are laid out again from their tokens
   as they enter the screen. No per-entry bitmap is stored. Entries too

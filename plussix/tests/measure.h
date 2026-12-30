@@ -42,8 +42,10 @@ static void scroll_meter(unsigned pc,unsigned page) {
     }
     if(!start)return;
     if(page==7 && pc==target(0x4a5f)) ++os;
-    if(page>=19 && page<=21 && ((pc==0x7f00 && RAM(0x844b)==7) || (pc==0x7f30 && (RAM(0x89f5)&4)))) {
-        if((pc==0x7f00 && RAM(0x844b)==7))++full;
+    int advance=pc==0x7f00 && RAM(0x844b)==7;
+    int repair=pc==0x7f30 && (RAM(0x89f5)&4);
+    if(page>=19 && page<=21 && (advance || repair)) {
+        if(advance) ++full;
         else ++extra;
         low=entry=R(sp);
     }
