@@ -12,23 +12,24 @@ use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
 vertical scrolling. See [Milestone 3.5](docs/milestone-3.5.md).
 
 ![Fraction on the native LCD](docs/images/bar-home.png)
-![Series on the native LCD](docs/images/series-home.png)
+![Series on the native LCD](docs/images/home45-series.png)
 
 Choose a function **first**. **MATH → ALG 2** inserts `factor(`.
 Type `X²−9)` and press ENTER. For an integral, press **MATH**, **Right**
 twice, then **2**. Finish `∫(X²,X)` or `∫(X²,X,0,2)` and press ENTER.
 The results are X³/3+C and 8/3. You can also enter `∫(X²,X,0,3)+5`.
-See [calculus, BASIC and token limits](docs/milestone-4.md).
+See [calculus, BASIC and token limits](docs/milestone-4.md) and
+[Milestone 4.5 display and timing results](docs/milestone-4.5.md).
 
 Try `d(Xsin(X),X)` with **CALC 1**, or enter `real(61,"X²,X")`
 in a TI-BASIC program. **CALC 2** accepts definite and indefinite
 integrals. Explicitly close function arguments before pressing ENTER.
 
-![Product rule](docs/images/calc-product.png)
-![Integral with pi as upper bound](docs/images/calc-circle.png)
+![Product rule](docs/images/home45-product.png)
+![Integral with pi as upper bound](docs/images/home45-circle.png)
 
 ![Integral entry](docs/images/call-entry.png)
-![Evaluated integral](docs/images/call-integral.png)
+![Evaluated integral](docs/images/home45-integral.png)
 
 **MATH 9** still inserts the native numerical fnInt token.
 Use the GRAPH tab for graph operations and ADV for advanced operations. Ordinary ENTER uses native X when assigned.
@@ -92,7 +93,9 @@ Like terms involving π and Euler's e combine. The native e token and
 `e^(1)` are accepted. A sum such as π+1 needs a more general symbolic
 representation and currently uses the native decimal result.
 
-The [symbolic renderer](src/typeset.h) uses the OS proportional font.
+The [symbolic renderer](src/typeset.h) merges the OS proportional
+font directly into LCD columns. Browsing history can temporarily borrow
+screen snapshots for cancellation and panning.
 Home keeps the large font for numeric fractions. Sides up to
 15 characters fit in three rows. Longer results wrap at 15 characters and
 use a slash for division. Read continued rows consecutively. At 100
@@ -140,7 +143,7 @@ signed application. See [arithmetic timings and tradeoffs](docs/arithmetic.md).
 The six pages need no C startup, heap or recursion. A versioned
 P6HIST AppVar holds variable-length history, mode, symbolic bindings and F(X).
 [The Home hook](src/home.h) temporarily borrows appBackUpScreen
-and restores it on exit. The third bank holds symbolic commands. The fourth bank handles
+and restores it on exit. The third bank holds symbolic commands and the shared polynomial parser. The fourth bank handles
 sparse polynomials and exact radical arithmetic. The fifth prepares
 submissions, evaluates nested calls and records their results. The sixth
 holds the calculus kernel.
@@ -227,6 +230,7 @@ Additional targets use the local research assets.
 |---|---|
 | `make compatibility` | Graph3, Symbolic and Omnicalc ROM fixtures from the reference cache, TI-BASIC, real list pressure, RAM loss and archive round trips |
 | `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, commands, history and compatibility on OS 1.19. |
+| `make benchmark` | Measure seven signed-app Home examples and check LCD output with longer controller delays. |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
 | `make verify` | All groups in sequence. Logs and PBMs in `build/` are reused between OS versions. |
 

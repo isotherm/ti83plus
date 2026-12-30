@@ -1,5 +1,7 @@
 # Milestone 4 · Calculus on Home and in TI-BASIC
 
+See [Milestone 4.5](milestone-4.5.md) for current LCD captures, bank sizes and timings.
+
 Press **MATH**, **Right**, **Right**. Choose **1** for a derivative
 or **2** for an integral. Enter the arguments, close the parenthesis
 and press **ENTER**. The edit line stays flat. Short first derivatives

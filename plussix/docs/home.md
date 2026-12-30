@@ -178,8 +178,9 @@ and re-enable the hook to retry installation after freeing space.
 
 ## TilEm measurements
 
-The [six-page build](milestone-4.md) uses 96,168 bytes before
-signing. The following kernel timings and pressure readings are baseline
+The [Milestone 4.5 build](milestone-4.5.md) uses 94,225 bytes before
+signing. See its [callback timings](milestone-4.5.md#measured-cost)
+for costs including history and drawing. The following kernel timings and pressure readings are baseline
 measurements from the earlier four-page release.
 
 On the clean fixture, MemChk reported 24,276 bytes at 1/3. Its packed

@@ -1,8 +1,9 @@
 # Z80 arithmetic measurements
 
-The comparison uses 3dc091f as the baseline, SDCC 4.2 with IY reserved,
-Pasmo and TilEm 2.0. The two numeric paths keep their existing FPS
-reservations. The signed app still occupies four Flash pages.
+This report records the arithmetic branch experiments against 3dc091f
+with SDCC 4.2, IY reserved, Pasmo and TilEm 2.0. That branch used
+four Flash pages. See [Milestone 4.5](milestone-4.5.md) for the
+integrated six-page application, current timings and bank layout.
 
 ## Home evaluator clocks
 
