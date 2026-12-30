@@ -9,8 +9,14 @@ import re,sys
 work=Path('build/bcd')
 work.mkdir(parents=True,exist_ok=True)
 emu=Path('../bcall-reference/.cache/tilem-2.0/emu')
-run(['cc','-O2','-I'+str(emu),'research/bcd/runner.c',emu/'libtilemcore.a',
-     '-lm','-o',work/'runner'],check=True)
+fp7='--fp7' in sys.argv
+runner=work/('fp-runner' if fp7 else 'runner')
+if fp7:
+    sys.path.insert(0,'tests')
+    import emu as os_image
+    (work/'fp.rom').write_bytes(os_image.base)
+run(['cc','-O2',*(['-DFP7'] if fp7 else []),'-I'+str(emu),'research/bcd/runner.c',emu/'libtilemcore.a',
+     '-lm','-o',runner],check=True)
 rng=Random(83100)
 cases=[]
 def sample(label,a,b):
@@ -60,6 +66,7 @@ for engine,label,n,a,b in cases:
 
 controls={'planes':'short','linear':'dense','shadowb':'mainb','shadowc':'mainc'}
 results={}
+rom_times=defaultdict(list)
 variants=(0,10,100,256,'moved','short','dense') if '--gaps' in sys.argv else (0,10,100,256)
 if '--aligned' in sys.argv:
     variants=('short','dense','planes','linear')
@@ -67,6 +74,8 @@ if "--fast" in sys.argv:
     variants=("planes","linear","mainb","mainc","shadowb","shadowc")
 if '--release' in sys.argv:
     variants=('release',)
+if fp7:
+    variants=('release','bcall7','cached7')
 for variant in variants:
     d=Path('build') if variant=='release' else work/str(variant)/'build'
     listing=(d/'arithmetic.lst').read_text()
@@ -76,14 +85,24 @@ for variant in variants:
     def address(name):
         offset=int(re.search(r'^\s*([0-9A-F]{6})\s+\d+ _'+name+':',listing,re.M)[1],16)
         return str(origin+offset)
-    args=[work/'runner',d/'core.bin',address('mul'),address('multiplyCells')]
+    args=[runner,d/'core.bin',address('mul'),address('multiplyCells')]
+    if fp7:
+        ret=re.search(r'^\s*([0-9A-F]+)\s+_fpdone\b',(d/'core.map').read_text(),re.M)
+        args.extend([work/'fp.rom',emu.parent.parent/'closed.ram',str(int(ret[1],16) if ret else 0)])
     rows=check_output(args,input=data).decode().splitlines()
     assert len(rows)==len(cases)
     groups=defaultdict(list)
     stack=defaultdict(int)
     for case,row in zip(cases,rows):
         engine,label,n,a,b=case
-        cycles,depth,product=row.split()
+        cycles,depth,product,*extra=row.split()
+        if variant=='cached7':
+            calls,ticks=map(int,extra)
+            # One FlashToRam lookup per active product, one indirect
+            # call per nonzero pair. Check the measured break-even point.
+            old=results['bcall7'][engine,label][len(groups[engine,label])]
+            assert old-int(cycles)==(845*calls-2712 if calls else 0),(case,calls,old,cycles)
+            rom_times[engine,label].append(ticks)
         actual=str(a*b) if a*b else ''
         if n: want=actual.zfill(14*n)
         elif len(actual)>100: want='overflow'
@@ -105,8 +124,9 @@ for variant in variants:
     if variant=='moved': assert groups==results[256]
     results[variant]=groups
     print(variant,len(rows),'passed, core', (d/'core.bin').stat().st_size,'stack',dict(stack),flush=True)
-print('engine group count',*variants)
+print('engine group count',*variants,*(['cached-ROM-only'] if fp7 else []))
 for key,items in results[variants[0]].items():
     if key==('big','63'): continue  # overflow rejection, no multiplication
     if key[1] in ('mixed','edges','exhaustive'): continue
-    print(*key,len(items),*(round(mean(g[key])) for g in results.values()))
+    print(*key,len(items),*(round(mean(g[key])) for g in results.values()),
+          *([round(mean(rom_times[key]))] if fp7 else []))

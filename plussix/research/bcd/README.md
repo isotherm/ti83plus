@@ -419,3 +419,81 @@ linked evaluator checks each.
 These are separate research images. The data favor the 31-byte Euclid
 change and the additional 84-byte power change ahead of the 67-byte
 general division shortcut.
+
+## Seven-digit TI-OS products and cached calls
+
+[The prototype](fp7.py) replaces only the multiplication backend in
+isolated emulator builds. [Chunk preparation](fp7.h) converts each
+operand once to normalized groups of seven decimal digits, least
+significant group first. [The inner loop](fp7.asm) skips zero chunks,
+loads two positive TI reals, calls [_FPMult](../../../bcall-reference/calls/40.md#s4084),
+aligns OP1 by exponent and column parity, and adds its digits into the
+packed result with ADC and DAA. Carry propagates past the partial product
+as needed. The largest partial is 9,999,999² = 99,999,980,000,001, so
+14 significant digits suffice. Accumulation stays in integer arithmetic.
+
+The BCALL version uses RST $28 and selector $4084 on each partial.
+The cached version calls [_FlashToRam](../../../bcall-reference/calls/50.md#s5017)
+once per active multiplication to copy the descriptor at $1B:$4084 to
+the stack. On the tested TI-83 Plus images it points into fixed page zero.
+The prototype checks the page and address range before calling via JP (HL),
+with ordinary BCALL as the fallback for a banked target. This assumes the
+descriptor layout on these ROMs. A raw address is insufficient for a
+banked target. No cached pointer survives the multiplication. Neither
+prototype is intended for installation or for arbitrary OS versions.
+
+### Direct general multiplier, mean T-states
+
+The first four rows each average 32 deterministic products. The last
+two are individual squares. The final column measures only the time
+from entry into the cached ROM target to the instruction after return,
+already included in the cached total. Direct timing masks timer sources.
+
+| Digits | Compact BCD | BCALL | Cached | ROM alone |
+|---|---:|---:|---:|---:|
+| 7 × 7 | 9,245 | 25,602 | 27,469 | 14,182 |
+| 14 × 14 | 19,288 | 78,087 | 77,419 | 54,763 |
+| 28 × 28 | 59,994 | 282,811 | 272,003 | 221,619 |
+| 50 × 50 | 174,192 | 986,507 | 935,139 | 797,111 |
+| 50 nines squared | 174,639 | 1,618,258 | 1,566,890 | 1,423,598 |
+| (10^49 + 1)² | 26,338 | 63,800 | 63,132 | 7,420 |
+
+Resolution costs 2,712 clocks and each cached call saves 845 clocks
+including the pointer loads and indirect call. Four nonzero partials
+recover the setup cost. The harness checks this equation for every
+product, including skipped rows and early returns. Even eliminating
+all setup, alignment and accumulation would leave the ROM alone taking
+4.58 times the compact loop's entire time at 50 × 50 random digits.
+Sparse inputs can have very cheap ROM products but still pay conversion
+and accumulation costs.
+
+### Signed Home evaluator with interrupts enabled
+
+| ES input or resource | Compact BCD | BCALL | Cached |
+|---|---:|---:|---:|
+| 9,999,999² | 60,239 | 86,968 | 88,835 |
+| 123456789012345 × 98765432109876 | 96,022 | 207,595 | 205,237 |
+| 50 × 50 dense digits | 350,753 | 1,171,484 | 1,119,155 |
+| Core bytes | 14,621 | 14,799 | 14,852 |
+| First page free | 240 | 62 | 9 |
+| Direct peak stack bytes, general / ES | 165 / 114 | 222 / 171 | 224 / 173 |
+
+Both ROMs gave identical timings. Each variant passed 21,869 direct
+cases per ROM. The [probe](fp7_probe.h) checked all 52,216 nonzero
+partial products per floating-point variant per ROM against host integer
+multiplication. Direct tests seed RAM with the reference closed-editor
+snapshot. Signed tests boot the selected ROM from reset and check both
+the full decimal text and the rounded native answer on the ES and forced
+general paths. These tests do not establish preservation of every OS
+scratch register. The release continues to use compact BCD.
+
+Run these commands from PlusSix after the normal build. Run sequentially
+because the two ROMs reuse local scratch files.
+
+```sh
+python3 -B research/bcd/fp7.py --build
+python3 -B research/bcd/bench.py --fp7
+PLUS_OS=119 python3 -B research/bcd/bench.py --fp7
+python3 -B research/bcd/fp7.py --home
+PLUS_OS=119 python3 -B research/bcd/fp7.py --home
+```
