@@ -6,23 +6,36 @@
 static unsigned word_at(unsigned addr) {
     return RAM(addr)+256*RAM(addr+1);
 }
-static byte saved_op1[9];
+static byte saved_op1[11];
+static unsigned saved_fps, saved_base;
 static void run(unsigned ticks) {
     unsigned begin=calc->z80.clock;
     while ((unsigned)(calc->z80.clock-begin)<ticks) {
         unsigned pc=R(pc);
         if (pc>=0x4000 && pc<0x8000 && calc->mempagemap[1]==21) {
             // Synthetic contention fixtures stop at the status screen.
-            if (pc==START && getenv("BUSY")) {
+            if (pc==START && getenv("BUSY") && *getenv("BUSY")!='l') {
                 RAM(0x8a24)|=0x10;
                 RAM(0x9b8c)=HOOK&255; RAM(0x9b8d)=HOOK>>8;
                 RAM(0x9b8e)=20;
                 if (*getenv("BUSY")=='a') { RAM(0x9b8c)^=1; RAM(0x9b8e)=21; }
             }
-            if (pc==HOOK+1 && (R(af)>>8)==0)
-                for(int j=0;j<9;j++)saved_op1[j]=RAM(0x8478+j);
-            if (pc==DONE)
-                for(int j=0;j<9;j++)if(saved_op1[j]!=RAM(0x8478+j))exit(14);
+            // Inject an insufficient MemChk return without damaging OS pointers.
+            if (pc==MEM_RESULT && getenv("BUSY") && *getenv("BUSY")=='l')
+                R(hl)=4615;
+            if (pc==HOOK+1 && (R(af)>>8)==0) {
+                for(int j=0;j<11;j++)saved_op1[j]=RAM(0x8478+j);
+                saved_fps=word_at(0x9824);
+                saved_base=word_at(0x9822);
+            }
+            if (pc==DONE) {
+                for(int j=0;j<11;j++)if(saved_op1[j]!=RAM(0x8478+j))exit(14);
+                if (!PROBE_END && (saved_fps!=word_at(0x9824) ||
+                                   saved_base!=word_at(0x9822)))exit(15);
+            }
+            if (!PROBE_END && pc==RENDER &&
+                (word_at(0x9824)!=saved_fps+4104 || word_at(0x9822)!=saved_base))
+                exit(16);
             if (pc==PROBE_END) {
                 unsigned end=R(de);
                 if(end<0x9802 || word_at(end-6146)!=6144) exit(12);

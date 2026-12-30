@@ -1,133 +1,155 @@
 # PlusSix · TI-83 Plus
 
-Milestone 0 is a one-page Z80 Flash app. It displays the literal
-`1÷3` as a stacked fraction on the native full-screen Home display.
-TI-OS still computes a 14-digit decimal real. This release changes
-presentation only. It does not implement rational arithmetic.
+PlusSix adds exact arithmetic to the native Home screen. Milestone 1
+runs in one Flash page. Enter an expression with the ordinary keys
+and press ENTER. No program wrapper, custom tokens or new variables
+are needed.
 
-![Native Home after entering 1 divided by 3, captured from TilEm](home.png)
+![TilEm LCD showing 2/3 + 1/7 as 17 over 21](sum.png)
 
-## Try it
+## Using the app
 
-1. Build or transfer `build/PlusSix.8xk`. Select **APPS → PlusSix**.
-2. Check for **PlusSix enabled**. Press ENTER or CLEAR to return to Home.
-3. Press **1 ÷ 3 ENTER**. The cursor should appear below the denominator.
-4. Try **2nd (−) × 3 ENTER**. TI-OS displays 1. Try **2nd ENTER**
-   to recall an entry, or store Ans to X and use X normally.
-5. Launch PlusSix again to disable it. Disable before removing or
-   replacing the application. Launching it once more enables it again.
+Transfer `build/PlusSix.8xk` and open **APPS → PlusSix**. If upgrading,
+disable the previous hook in the old application first. The first launch
+enables Auto. On later launches the menu shows the current mode.
+Choose a number, then press ENTER or CLEAR to return to Home.
 
-**Home hook busy** means the slot already has another owner. PlusSix
-leaves it alone. There is no hook chaining. Horizontal split mode uses
-the ordinary decimal display. The hook deliberately leaves equivalent
-inputs such as `2/6`, `(1/3)` and `1/3+0` alone.
+| Key | Mode | Effect |
+|---|---|---|
+| 1 | Auto | Use exact arithmetic for supported integer and symbolic expressions. Decimal literals select TI-OS evaluation. |
+| 2 | Exact | Also interpret decimal literals as fractions, so `.5+1/3` becomes 5/6. |
+| 3 | Approx | Leave evaluation and display to TI-OS. |
+| 4 | Disable | Release the Home hook. Do this before removal or replacement. |
 
-## Build and test
+**Home hook busy** means a different hook owns the slot. PlusSix will
+leave it alone. The mode lives in the fourth byte of the active hook
+slot. It is not a persistent setting across a RAM reset.
 
-Run from this directory with Make, Pasmo 0.5.3 and RabbitSign 2.1.
-The standard TI-83 Plus 0104 shareware signing support is needed.
-Debian's RabbitSign omits it. If needed, pass
-`make KEY=/path/to/0104.key` using the shareware file distributed with
+### What works
+
+| Enter | Display |
+|---|---|
+| `2/3+1/7` | 17/21 |
+| `1/3-1/2` | −1/6 |
+| `(2/3)²` | 4/9 |
+| `2^(−3)` | 1/8 |
+| `2^64` | 18446744073709551616 |
+| `10^15+1−10^15` | 1, followed by 2 for native `Ans+1` |
+| `π/2` | π/2 |
+| `e+e` | 2e |
+
+The evaluator handles signs, parentheses, implied products, the four
+arithmetic operations, integer powers from −99 to 99, square, cube and
+reciprocal. Use the calculator's negation key for a negative operand.
+Like terms involving π and Euler's e combine. The native e token and
+`e^(1)` are accepted. A sum such as π+1 needs a more general symbolic
+representation and currently uses the native decimal result.
+
+The renderer uses Home's large-font cells. Fractions with sides up to
+15 characters use three rows. Longer results wrap at 15 characters and
+use a slash for division. Read continued rows consecutively. At 100
+digits the result fills seven rows and the input scrolls out of view.
+
+### What stays native
+
+TI-OS evaluates first. Only a successful real result on full-screen
+Home reaches the arithmetic engine. Native parser errors, overflow
+and domain checks therefore still apply. Programs, assignments, lists,
+matrices, variable references, Ans inputs, unsupported functions,
+split screens and over-budget calculations keep native behavior.
+**Even in Exact mode an unsupported expression falls back to TI-OS.**
+A decimal result in this mode is not a guarantee of exactness.
+
+For a supported rational expression, PlusSix calculates with integers
+through the last operation, rounds once to a 14-digit TI real and calls
+[StoAns](../bcall-reference/calls/4A.md#s4ABF). This corrects native
+roundoff in examples such as the cancellation test above. A symbolic
+result containing π or e keeps TI's numeric approximation in Ans.
+There is no second Ans or separate variable namespace. Storing Ans to
+X and using X in programs works as usual. Precision beyond 14 digits,
+fraction structure and symbolic constants **do not survive in a native
+real**. Use ENTRY to edit or reuse the original expression for exact
+work. An expression ending in a store arrow uses TI-OS throughout.
+
+## Implementation and memory
+
+[plussix.asm](plussix.asm) owns the header, menu, hooks, memory and
+display. [arithmetic.c](arithmetic.c) is compiled to Z80 with SDCC.
+No C runtime startup, heap, mutable global or recursive parser is
+needed. The compiler choice says nothing about TI's ROM source language.
+
+1. Home event 2 always proceeds. At event 0, save OP1 and find the
+   current OS temporary program `#` with ChkFindSym. ENTRY can still
+   refer to the previous submission at this point. Check the length
+   and reject archived or missing data.
+2. Ask [MemChk](../bcall-reference/calls/42.md#s42E5) for free space.
+   Require 4,104 bytes plus a 512-byte margin. Reserve 456 nine-byte
+   entries with [AllocFPS1](../bcall-reference/calls/43.md#s43A8).
+   In the first fraction test FPS moves from $9DF8 to $AE00 and the
+   FP base stays at $9DF8. No address in the free area is hard-coded.
+3. Copy at most 128 token bytes into the reservation. The iterative
+   operator stack has 32 slots and the value stack has ten. The C
+   routine receives the workspace in HL and returns success in A.
+   [pack.py](pack.py) checks the linker map and packages ROM-only
+   code at $4400. IY is reserved for TI-OS.
+4. Numerators and denominators have variable active lengths up to 100
+   decimal digits **including intermediate products**. Long division
+   and Euclid reduce fractions. Powers use repeated squaring. A budget
+   of 255 GCD division steps covers the whole input. The output limit
+   is 105 characters. Any capacity failure declines the replacement
+   before drawing. This is bounded multiprecision arithmetic.
+5. On success, draw through PutC and NewLine, copy any rounded real
+   to OP1 and release the reservation with
+   [DeallocFPS1](../bcall-reference/calls/43.md#s43A2). On fallback
+   release the same reservation. Store numeric Ans after release,
+   restore all 11 original OP1 bytes, and return NZ only for handled
+   results. The OS owns history and scrolling.
+
+The [milestone 0 notes](milestone-0.md) record the original display
+probe. A temporary string also worked, but its allocation persisted
+into the next editor session. The release now pairs stack reservation
+and release within one callback. The separate Probe build still checks
+the full 6 KiB temporary string on a clean emulator image.
+
+## Build and verify
+
+Use Make, Pasmo 0.5.3, SDCC 4.2 with Z80 libraries, RabbitSign 2.1,
+Python 3 and a host C compiler. Debian omits standard 0104 shareware
+support from RabbitSign. Where necessary pass `KEY=/path/to/0104.key`
+to Make using the publicly distributed shareware file from
 [upstream RabbitSign](https://www.ticalc.org/archives/files/fileinfo/383/38392.html).
-Local tools under `build/usr/bin` and the extracted upstream package
-under `build/rabbitsign-2.1` are also recognized.
+The local tools in `build/usr/bin` and extracted package under
+`build/rabbitsign-2.1` are recognized. No signing material is tracked.
+
+Run from this directory.
 
 ```sh
 make
 make -B test
 ```
 
-The first command produces the release. The second rebuilds, verifies
-signatures, and runs the suite with Python 3 and a C compiler. It needs
-the [reference cache](../bcall-reference/reproduce.md) through the
-TilEm build step, specifically `ti83plus.rom` and
-`tilem-2.0/emu/libtilemcore.a` with its headers. It does not require
-Ghidra or any other installed calculator app. The recorder reuses the
-reference's TilEm shims. Logs and the raw LCD capture `home.pbm` are
-in `build/`. The PNG above is the scanout enlarged fivefold.
+The release image before signing is 7,922 bytes with this toolchain.
+The tests need the [reference cache](../bcall-reference/reproduce.md)
+through the TilEm build, specifically `ti83plus.rom` and the TilEm 2.0
+headers and `libtilemcore.a`. No other installed app is required.
+Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 
-**Keep Probe.8xk in the emulator.** This separate instrumented build
-has the same internal name as PlusSix and deliberately requests a large
-temporary object without a free-memory check on a clean test image.
+The clean rebuild passed 3,031 host checks and 50 TilEm sessions
+covering 829 screen snapshots.
 
-## What the OS actually does
+[check_math.py](check_math.py) runs deterministic host checks against
+Python Fraction and Decimal, including signed results, long operands,
+rounding to BCD and rejection at capacity. [test.py](test.py) boots
+each TilEm session from a fresh OS 1.16 image with boot 1.00. It
+decodes the actual signed package into the erased app page and uses
+the keypad. [runner.c](runner.c) records the LCD, text shadow, callback
+events, OP1 and FP boundaries. Logs and PBM captures are in `build/`.
 
-These observations are specific to TI-83 Plus OS 1.16, boot 1.00,
-in TilEm 2.0. See the [hook traces](../bcall-reference/applications.md)
-and the earlier [cancellation experiment](../check-cas-home.py).
-
-- The 408-byte unsigned image includes its header. The installed app
-  occupies one 16 KiB page. In this fixture the entry is `15:406F`.
-  The installer reads the mapped page from port 6 and registers the
-  marker at `$410B` with [EnableHomescreenHook](../bcall-reference/calls/4F.md#s4FAB).
-  The OS enters one byte later. Disable checks the active bit and
-  both address and page. The OS can leave a stale pointer when disabled.
-- A normal ENTER gave Home events 1 (key), 2 (submit), 0 (display).
-  Returning NZ on submission would cancel evaluation and leave the
-  previous Ans. PlusSix always passes submission through. Only the display
-  callback for a verified match returns NZ to suppress the decimal.
-- On display, OP1 was `00 7F 33 33 33 33 33 33 33`. A value check alone
-  also matches 2/6. Conversely, [GetLastEntryPtr](../bcall-reference/calls/42.md#s42A9)
-  still saw the **previous** entry. In a prototype this put the fraction
-  on the following answer. Instead, PlusSix saves four OP1 bytes on the CPU
-  stack, looks up the OS temporary program `#` (type 05, name 23) with
-  [ChkFindSym](../bcall-reference/calls/42.md#s42F1), then restores OP1.
-  It checks carry, the RAM page indicator and all five bytes
-  `03 00 31 83 33` at the returned address. This address moved from
-  `$9DB5` to `$9DB3` in a recall test. Never cache it.
-- PutS read unrelated bytes when given a pointer into the banked app
-  page. The status screen fetches one character at a time in app code.
-  PutC and NewLine maintain Home's text shadow and LCD together. A final
-  NewLine is essential or the next input can overwrite the denominator.
-  The bar is the native minus glyph. Three text rows trade space for
-  correct native scrolling and restoration.
-- No application heap, AppVar, private Ans, alternate variable table or
-  fixed scratch region is used. The release borrows registers, CPU
-  stack space and four restored OP1 bytes. The app is hand-written
-  assembly. Ghidra's Z80 disassembly and C-like output alone cannot
-  identify the original ROM implementation language.
-
-## Temporary storage experiment
-
-[Probe](probe.inc) calls [CreateTempString](../bcall-reference/calls/43.md#s4324)
-with HL = 6144 inside the same display callback. On each of 16 passes
-the OS returned a two-byte length at `$9DF8`. The payload occupied
-`$9DFA–$B5F9`. Both FP base and FPS advanced to `$B5FA`. The test
-filled and verified every payload byte. At the next display the
-allocation started at the same address. The call clobbered OP1, which
-an explicit register-area comparison caught. Saving and restoring the
-real fixed the failure. The subsequent native Ans calculation worked.
-
-This establishes **temporary capacity on an empty calculator**. It
-does not establish a reserved pool, availability with user data, or
-survival across OS operations. An editor-open snapshot showed FP base
-and FPS at `$FCF2`, very different from callback entry. Future arithmetic
-should measure free space at point of use, budget for OS stacks, cap
-requests, and test low-memory unwinding before relying on this path.
-A fixed six-byte record is possible inside such an object, but the
-number of records must depend on what the OS can currently provide.
-
-## Verification and limits
-
-The suite passed 33 fresh emulator sessions with 570 keypad or idle
-snapshots. It validates the signed container and Intel HEX records,
-maps the decoded page into a fresh in-memory copy of the pinned ROM,
-boots the calculator and selects the app through APPS.
-
-- Check all 144 LCD bits in the three fraction cells, the independent
-  Home text buffer, cursor placement, callback order and OP1 restoration.
-- Repeat ENTER 32 times across scrolling boundaries. Check the CPU
-  stack at the same callback instruction each time, since an idle
-  sample may catch an interrupt. Check FP pointers and ENTRY recall.
-- Compare Ans, assignment to X, arithmetic, equivalent expressions,
-  lists, and horizontal split behavior with hook-disabled runs. Compare
-  divide-by-zero and syntax error LCDs, quit the error and retry.
-- Visit MODE, Y= and GRAPH, turn off and wake with ON, and disable and
-  re-enable PlusSix. Two synthetic busy-slot tests change the page or
-  address at app entry and verify that the existing slot is preserved.
-
-The harness checks an already installed page. It does not exercise
-link installation, hardware, other OS releases, relocation, or live
-coexistence with third-party hook owners. A two-app image experiment
-did not expose both apps in APPS, so the contention checks use synthetic
-descriptors. The release has no dependency on Omnicalc or Symbolic.
+The suite checks scrolling, ENTRY, repeated evaluation, native errors,
+graph transitions, power, mode selection, numeric fallback, 100-digit
+output, and corrected Ans both directly and through X. Busy-slot tests
+inject two conflicting descriptors. The low-memory test injects a
+MemChk result one byte below the threshold. These are synthetic
+boundary cases. The emulator runs an already installed page. Link
+transfer, actual hardware, other OS versions and live coexistence
+with third-party hook owners have not been verified.

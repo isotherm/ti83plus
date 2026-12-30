@@ -36,7 +36,7 @@ def prepare(name):
     assert rom[0x50000 + sym['hook']] == 0x83
     flags = [f'-D{k}={sym.get(v, 0)}' for k, v in
              [('HOOK', 'hook'), ('RENDER', 'render'), ('START', 'start'), ('DONE', 'done'),
-              ('CHECK', 'checkEntry'), ('PROBE_END', 'probeEnd')]]
+              ('MEM_RESULT','memResult'), ('CHECK', 'checkEntry'), ('PROBE_END', 'probeEnd')]]
     subprocess.run(['cc', '-O2', '-I'+str(emu), *flags, 'runner.c',
                     emu/'libtilemcore.a', '-lm', '-o', 'build/runner'], check=True)
 
@@ -92,19 +92,17 @@ def fraction(s, row=1):
 prepare('PlusSix')
 screens, events, _ = run('first', home + third)
 first = screens[-1]
-assert screens[-6].text.startswith(b'PlusSix enabled')
+assert screens[-6].text.startswith(b'PlusSix Auto')
 assert first.text.startswith(b'1/3') and b'.333' not in first.text
 fraction(first)
 assert [e[2] for e in events if int(e[1],16)==sym['hook']+1][-3:] == ['01','02','00']
-assert events[-1][-1] == 'op1=007f33333333333333'
+assert events[-3][-1] == 'op1=007f33333333333333'
 Path('build/home.pbm').write_bytes(b'P4\n96 64\n' + first.lcd)
 
 for case, seq, result in [
         ('ans', ans3, b'1'), ('store', '36 11 2a 28 9 f 28 c 12 9', b'1'),
-        ('ordinary', '1a a 12 9', b'5'), ('samevalue', '1a d 13 9', b'.3333333333'),
-        ('suffix', '22 d 12 a 21 9', b'.3333333333'),
-        ('parentheses', '1d 22 d 12 15 9', b'.3333333333'),
-        ('half', '22 d 1a 9', b'.5'), ('list', '36 1d 22 25 1a 36 15 9', b'{1 2}')]:
+        ('decimal', '19 1b 9', b'.5'), ('sqrt', '36 2d 1a 15 9', b'1.414213562'),
+        ('list', '36 1d 22 25 1a 36 15 9', b'{1 2}')]:
     control = run(case+'-stock', third+clear+seq)[0][-1]
     actual = run(case, home+third+clear+seq)[0][-1]
     assert actual.text == control.text and actual.text.rstrip().endswith(result+b'\xe0'), actual
@@ -134,7 +132,7 @@ for case, keys in [('dividezero','22 d 21 9 '), ('syntax','22 d 9 ')]:
     assert screens[-7].lcd == stock.lcd
     fraction(screens[-1])
 
-screens, _, _ = run('toggle', home+third+launch+'f f '+third+home+clear+third)
+screens, _, _ = run('toggle', home+third+launch+'23 f f '+third+home+clear+third)
 disabled = next(s for s in screens if s.text.startswith(b'PlusSix off'))
 assert not disabled.enabled
 assert any(not s.enabled and b'.3333333333' in s.text for s in screens)
@@ -151,9 +149,54 @@ split, log, _ = run('split', home+keys)
 assert not any(int(e[1],16) == sym['render'] for e in log)
 assert split[-1].text == stock.text and b'.3333333333' in stock.text
 
+def answer(name, keys, result, prefix=home):
+    screens, events, _ = run(name, prefix+keys+' 9')
+    s=screens[-1]
+    rows=[s.text[i:i+16].strip() for i in range(0,128,16)]
+    rows=[r for r in rows if r and r!=b'\xe0']
+    assert rows[-len(result):]==result,(name,rows)
+    assert s.stacks==first.stacks,(name,s.stacks)
+    return s
+
+for name,keys in [('samevalue','1a d 13'),('suffix','22 d 12 a 21'),('parentheses','1d 22 d 12 15')]:
+    fraction(answer(name,keys,[b'1',b'-',b'3']))
+answer('half','22 d 1a',[b'1',b'-',b'2'])
+answer('ordinary','1a a 12',[b'5'])
+example=answer('sum','1a d 12 a 22 d 24',[b'17',b'--',b'21'])
+Path('build/sum.pbm').write_bytes(b'P4\n96 64\n'+example.lcd)
+answer('negative','22 d 12 b 22 d 1a',[b'-1',b'--',b'6'])
+answer('product','1d 1a a 12 15 c 1d 12 d 24 15',[b'15',b'--',b'7'])
+answer('inverse','1a e 11 12',[b'1',b'-',b'8'])
+answer('square','1d 1a d 12 15 2d',[b'4',b'-',b'9'])
+answer('pi','36 e d 1a',[b'\xc4',b'-',b'2'])
+answer('e','36 d a 36 d',[b'2\xdb'])
+answer('large','1a e 13 23',[b'184467440737095',b'51616'])
+answer('power99','1a e 14 14',[b'633825300114114',b'700748351602688'])
+wide, _, _=run('hundred-digits',home+'22 21 e 14 14 9 '+'0 '*5)
+assert wide[-1].text.replace(b' ',b'').rstrip(b'\xe0')==b'1'+b'0'*99
+assert wide[-1].stacks==first.stacks
+answer('exact-decimal','19 1b a 22 d 12',[b'5',b'-',b'6'],launch+'1a 9 ')
+answer('approx','22 d 12',[b'.3333333333'],launch+'12 9 ')
+answer('auto-decimal','19 1b a 22 d 12',[b'.8333333333'])
+cancel='22 21 e 22 1b a 22 b 22 21 e 22 1b 9 '
+s,_,_=run('cancellation',home+cancel+'36 11 a 22 9')
+assert s[-6].text.rstrip().endswith(b'1 \xe0') and s[-1].text.rstrip().endswith(b'2\xe0')
+assert run('stock-cancellation',cancel)[0][-1].text.rstrip().endswith(b'0\xe0')
+
+s,_,_=run('corrected-store',home+cancel+'36 11 2a 28 9 f 28 a 22 9')
+assert s[-1].text.rstrip().endswith(b'2\xe0')
+s,_,_=run('modes',launch+'1a 9 27 1 9 12 9 27 1 9 22 9 f '+third)
+assert any(row.text.startswith(b'PlusSix Exact') for row in s)
+assert any(row.text.startswith(b'PlusSix Approx') for row in s)
+fraction(s[-1])
+low, events, _ = run('low-memory',home+third,'low')
+assert low[-1].text.rstrip().endswith(b'.3333333333\xe0')
+assert not any(int(e[1],16)==sym['render'] for e in events)
+assert low[-1].stacks==first.stacks
+
 prepare('Probe')
 screens, events, probes = run('temporary', home+third+'9 '*15+ans3)
-assert probes == [['9df8','b5fa','b5fa','b5fa']]*16
+assert probes == [['9df8','b5fa','b5fa','b5fa']]*17
 assert screens[-1].text.rstrip().endswith(b'1\xe0')
-assert screens[-1].stacks == first.stacks
+assert screens[-1].stacks == ('fce9','fce9')
 print('PASS: signed PlusSix and temporary-storage probe on TI-83 Plus OS 1.16')
