@@ -4,6 +4,10 @@ The input is still TI's flat edit line. Press ENTER for mathematical
 layout. Use ↑ to select an older input, TRACE to switch to the answer,
 and ENTER to recall it. Ans(1) through Ans(99) use the same records.
 
+The captures and timings below describe the original 4.75 build.
+[Current Home](home.md#superscripts-and-automatic-scrolling) restores
+TI’s five-pixel superscripts and lowers their baseline.
+
 ## Why X² and +2XY were out of line
 
 [The previous renderer](milestone-4.5.md) split the sum into terms

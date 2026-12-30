@@ -52,6 +52,23 @@ explicit multiplication sign for `Ans × (2)`.
 | **CLEAR** | Leave recall or close the native menu without submitting. |
 
 ![Native MATH tabs](images/preview-home.png)
+### Superscripts and automatic scrolling
+
+![Aligned powers in a partial derivative](images/home-power.png)
+
+The [TI-84 Plus MathPrint examples](https://education.ti.com/-/media/TI84Plus_guidebook_EN.pdf#page=44)
+show readable five-pixel exponents beside a larger base. PlusSix uses
+TI’s small font for both. In the answer above, the exponent occupies
+scanlines 16–20 and both Xs occupy 18–22. This raises the original
+digit two pixels and leaves scanline 23 clear. A simple power fits
+in one Home row, including in a fraction numerator.
+
+TI-OS scrolls automatically when output reaches the bottom of Home.
+A formula can span several rows, but the eighth scanline of each row
+stays in place. In TilEm a four-pixel rise crossed that boundary and
+left part of the digit behind. Up and Down browse history under
+PlusSix control, where the app can move the whole bitmap.
+
 ![Scrolling powers on Home](images/scroll-home.png)
 ![Token history](images/history-home.png)
 

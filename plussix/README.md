@@ -12,7 +12,7 @@ use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
 vertical scrolling. See [Milestone 3.5](docs/milestone-3.5.md).
 
 ![Fraction on the native LCD](docs/images/bar-home.png)
-![Series on the native LCD](docs/images/home475-series.png)
+![Series on the native LCD](docs/images/series-home.png)
 
 Choose a function **first**. **MATH → ALG 2** inserts `factor(`.
 Type `X²−9)` and press ENTER. For an integral, press **MATH**, **Right**
@@ -29,7 +29,7 @@ integrals. Explicitly close function arguments before pressing ENTER.
 ![Integral with pi as upper bound](docs/images/home475-circle.png)
 
 ![Integral entry](docs/images/call-entry.png)
-![Evaluated integral](docs/images/home475-integral.png)
+![Evaluated integral](docs/images/integral-home.png)
 
 **MATH 9** still inserts the native numerical fnInt token.
 Use the GRAPH tab for graph operations and ADV for advanced operations. Ordinary ENTER uses native X when assigned.
@@ -95,7 +95,7 @@ Like terms involving π and Euler's e combine. The native e token and
 representation and currently uses the native decimal result.
 
 The [symbolic renderer](src/typeset.h) combines TI's proportional
-font with compact superscript digits. It borrows a 387-byte strip
+font with full-height digits raised two pixels. It borrows a 387-byte strip
 on the float stack and updates the affected LCD rows. It can also
 draw directly under memory pressure. History can temporarily borrow
 screen snapshots for cancellation and panning.

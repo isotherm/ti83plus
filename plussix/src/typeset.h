@@ -163,19 +163,16 @@ static const char *callName(U code) {
     return code>=0xdb && code<=0xf4?names[code-0xdb]:"?(";
 }
 static U isCall(Record *r) { return r->in>=2 && r->t[0]==0xbb; }
-static U baseline(U *s,U n,U y) {
-    U i,base=y;
-    /* Close the gap without putting ink on a skipped eighth line.
-     * Root roofs already occupy that space. */
-    if(y>=8) for(i=0;i<n;i++) {
-        if(s[i]==0xbc) { base=y; break; }
-        if(s[i]==13 || s[i]==0xf0 || s[i]==0xbf) base=y-2;
+static U hasPower(U *s,U n) {
+    while(n--) {
+        U t=*s++;
+        if(t==13 || t==0xf0 || t==0xbf) return 1;
     }
-    return base;
+    return 0;
 }
 /* y=0 is a measuring pass. Draw radical roofs across the radicand,
  * and move a complete literal exponent above its base. */
-static int runAt(U *s,U n,int x,U y,U base) {
+static int span(U *s,U n,int x,U y) {
     int origin=x,start[3];
     U i,up=0,roots=0,depth=0,level[3],roof[3];
     for(i=0;i<n;i++) {
@@ -184,13 +181,13 @@ static int runAt(U *s,U n,int x,U y,U base) {
         if(c==0xbb && i+1<n) name=callName(s[++i]);
         /* A single level of exponents fits Home. Keep parentheses
          * when the argument itself needs another level of layout. */
-        if(c==0xbf && (!y || y>=8)) {
+        if(c==0xbf) {
             U j=i+1;
             while(j<n && (letter(s[j]) || (s[j]>='0' && s[j]<='9') ||
                           s[j]==0xb0 || s[j]==0x70 || s[j]==0x71)) ++j;
             if(j>i+1 && j<n && s[j]==17) {
-                x+=letterAt('e',x,base);
-                while(++i<j) x+=letterAt(character(s[i]),x,y?y-8:0);
+                x+=letterAt('e',x,y);
+                while(++i<j) x+=powerAt(character(s[i]),x,y);
                 up=0;
                 continue;
             }
@@ -207,7 +204,7 @@ static int runAt(U *s,U n,int x,U y,U base) {
                 if(t==0xbc || t==16 || word(t)) ++d;
                 if(t==17) --d;
                 if(t==0xbc && h<5) h+=2;
-                if(t==13 || t==0xf0 || t==0xbf) h=7;
+                if((t==13 || t==0xf0 || t==0xbf) && h<3) h=3;
             }
             if(y) {
                 if(h>y) h=1;
@@ -230,17 +227,14 @@ static int runAt(U *s,U n,int x,U y,U base) {
         }
         if(c==0x70 || c==0x71) ++x;
         if(name) {
-            while(*name) x+=letterAt(*name++,x,base);
-        } else if(up && y>=8) x+=script(character(c),x,y-8);
-        else x+=letterAt(character(c),x,base);
+            while(*name) x+=letterAt(*name++,x,y);
+        } else if(up) x+=powerAt(character(c),x,y);
+        else x+=letterAt(character(c),x,y);
         if(x>94 && !BUFFERED) return 96;
         if(s[i]==13) up=0;
     }
     while(y && roots) { --roots; bar(start[roots],roof[roots],x-start[roots]); }
     return x-origin;
-}
-static int span(U *s,U n,int x,U y) {
-    return runAt(s,n,x,y,baseline(s,n,y));
 }
 /* A raised denominator needs its own clearance below the bar.
  * Reserve the same depth across a sum to keep all bars level. */
@@ -256,11 +250,31 @@ static U deepBottom(U *s,U n) {
     }
     return 0;
 }
+/* A term beside a stacked fraction sits closer to its bar. Keep
+ * every unstacked term on the same baseline and leave space when
+ * one of them needs a superscript of its own. */
+static U termRow(U *s,U n,U y) {
+    U i,start=0,frac=0,stacked=0,depth=0;
+    if(!y) return 0;
+    for(i=0;i<n;i++) {
+        U t=s[i];
+        if(t==0xbc) return y;
+        if(t==16 || (t!=0x72 && word(t))) ++depth;
+        if(t==17 && depth) --depth;
+        if(!depth && t==0x83) frac=stacked=1;
+        if(!depth && (t==0x70 || t==0x71)) {
+            if(!frac && hasPower(s+start,i-start)) return y;
+            start=i+1;
+            frac=0;
+        }
+    }
+    return stacked && (frac || !hasPower(s+start,n-start))?y-2:y;
+}
 /* A top-level sum is a sequence of terms. Each term can carry its own
  * fraction. Parentheses and function arguments protect internal signs. */
 static int formula(U *s,U n,int x,U y) {
     /* One baseline for the whole sum, even across a fraction. */
-    U i=0,a,b,depth,base=baseline(s,n,y);
+    U i=0,a,b,depth,line=termRow(s,n,y);
     int top,bottom,w,origin=x;
     while(i<n) {
         a=i; depth=b=0;
@@ -273,12 +287,12 @@ static int formula(U *s,U n,int x,U y) {
             ++i;
         } while(i<n && (depth || (s[i]!=0x70 && s[i]!=0x71)));
         if(!b || b+1==i) {
-            w=runAt(s+a,i-a,x,y,base);
+            w=span(s+a,i-a,x,line);
             if(x+w>94 && !BUFFERED) return 96;
             x+=w;
         } else {
             if(s[a]==0x70 || s[a]==0x71) {
-                x+=runAt(s+a,1,x,y,base); ++a;
+                x+=span(s+a,1,x,line); ++a;
             }
             top=span(s+a,b-a,0,0);
             bottom=span(s+b+1,i-b-1,0,0);
@@ -347,26 +361,25 @@ static U inputRows(Record *r) {
         U i;
         for(i=2;i<r->in;i++) {
             if(r->t[i]==0xbb) { ++i; continue; }
-            if(r->t[i]==13 || r->t[i]==0xf0 || r->t[i]==0xbf || r->t[i]==0xbc) return 2;
+            if(r->t[i]==0xbc) return 2;
         }
         if(inputCells(r)>16) return 2;
     }
-    if(r->kind==INTEGRAL || hasRoot(r)) return 2;
+    if(hasRoot(r)) return 2;
     return 1;
 }
 static U resultRows(Record *r) {
-    U i,power=0,frac=0,root=hasRoot(r);
+    U i,frac=0,root=hasRoot(r);
     for(i=0;i<r->out;i++) {
         U t=VALUE(r)[i];
         if(t==0x83) frac=1;
-        if(t==0xf0 || t==13 || t==0xbf) power=1;
         if(t==0xbc) root=1;
     }
     if(frac) {
         if(!ISFORMAL(r->kind) && !root && !isCall(r)) return 3;
-        return (power || root?3:2)+deepBottom(VALUE(r),r->out);
+        return (root?3:2)+deepBottom(VALUE(r),r->out);
     }
-    return power || root || r->kind==INTEGRAL?2:1;
+    return root?2:1;
 }
 /* The two hooks and the stem fit in one seven-scanline band. */
 static void integralSign(U y) {
@@ -386,11 +399,10 @@ static void inputMath(Record *r,U y) {
         mathLabel((w-d+1)/2,y+1,"d");
         rule(0,y+8,w);
         mathLabel(1,y+9,"d"); mathPut(v);
-        U base=baseline(r->t+2,r->in-5,y+9);
         x=w+2;
-        x+=letterAt('(',x,base);
+        x+=letterAt('(',x,y+9);
         x+=span(r->t+2,r->in-5,x,y+9);
-        letterAt(')',x,base);
+        letterAt(')',x,y+9);
         return;
     }
     if(limits(r,&lo,&hi,&end)) {
@@ -400,7 +412,7 @@ static void inputMath(Record *r,U y) {
         integralSign(y+8);
         x=7+(a>b?a:b);
         x+=span(t+2,lo-5,x,y+9);
-        mathLabel(x+2,baseline(t+2,lo-5,y+9),"dX");
+        mathLabel(x+2,y+9,"dX");
         if(end+1<r->in) span(t+end+1,r->in-end-1,COL+2,y+9);
         return;
     }
@@ -410,10 +422,11 @@ static void inputMath(Record *r,U y) {
     }
     while(i<r->in && r->t[i]!=0x2b) ++i;
     if(r->kind==INTEGRAL) {
-        integralSign(y+8);
+        if(inputRows(r)==2) y+=8;
+        integralSign(y);
         x=isCall(r)?2:0;
-        x=7+span(r->t+x,i-x-(x && i==r->in),7,y+9);
-        at(x+3,baseline(r->t,i,y+9)); mathPut('d');
+        x=7+span(r->t+x,i-x-(x && i==r->in),7,y+1);
+        at(x+3,y+1); mathPut('d');
         mathPut(i+1<r->in && letter(r->t[i+1])?r->t[i+1]:'X');
     } else if(r->kind==TAYLOR) {
         mathLabel(0,y+1,"taylor(");
@@ -442,13 +455,14 @@ static U inputCells(Record *r) {
 static void pretty(void) {
     Journal *j=journal();
     Record *r;
-    U w,rows,need,in,decorate,cells;
+    U w,rows,need,in,decorate,cells,power;
     if(!j || (j->handled!=FORMAL && j->handled!=NUMBER) ||
        !(r=record(j,1)) || (ISFORMAL(r->kind)?FORMAL:r->kind)!=j->handled) return;
     need=resultRows(r);
     in=inputRows(r);
     decorate=in==2 || r->kind==TAYLOR || isCall(r);
-    if(!decorate && (j->handled==NUMBER || need==1)) return;
+    power=hasPower(VALUE(r),r->out);
+    if(!decorate && (j->handled==NUMBER || (need==1 && !power))) return;
     if(!(w=formula(VALUE(r),r->out,0,0)) || w>93) return;
     rows=END(j)[1]?3:(END(j)[0]+14)/15;
     if(rows>3) return;
@@ -467,7 +481,7 @@ static void pretty(void) {
         inputMath(r,y);
         if(STRIP) transfer((unsigned)y<<8,((unsigned)((CUR-rows)*8-1)<<8)+95);
     }
-    if(need==1 && (!decorate || in==1)) goto done;
+    if(need==1 && !power && (!decorate || in==1)) goto done;
     blank((unsigned)(CUR-rows)<<11,((unsigned)(CUR*8-1)<<8)+95);
     resultMath(r,CUR,need,w);
     if(STRIP) transfer((unsigned)(CUR-rows)<<11,((unsigned)(CUR*8-1)<<8)+95);
@@ -534,7 +548,7 @@ static void repairMath(void) {
             blank((unsigned)start<<11,((unsigned)(start+in)*8-1)*256+95);
             inputMath(r,start*8);
         }
-        if(out>1 || in>1) {
+        if(out>1 || in>1 || hasPower(VALUE(r),r->out)) {
             blank((unsigned)(end-out)<<11,((unsigned)end*8-1)*256+95);
             resultMath(r,end,out,w);
         }

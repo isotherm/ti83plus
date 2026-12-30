@@ -166,35 +166,26 @@ static void dot(int x,int y) {
     if((unsigned)x<96 && (unsigned)y<56)
         desk->frame[y*12+(x>>3)]|=128>>(x&7);
 }
-/* Four rows of ink put the foot of a power just above TI's
- * skipped separator. Widths match the small decimal digits. */
-static const U raised[10][8]={
-    {4,0,0,14,10,10,14,0},{4,0,0,4,12,4,14,0},
-    {4,0,0,12,2,4,14,0},{4,0,0,14,6,2,14,0},
-    {4,0,0,10,10,14,2,0},{4,0,0,14,12,2,12,0},
-    {4,0,0,6,8,14,14,0},{4,0,0,14,2,4,4,0},
-    {4,0,0,14,14,10,14,0},{4,0,0,14,14,2,12,0}
-};
-static U drawGlyph(U c,int x,U y,const U *data) {
+static U letterAt(U c,int x,U y) {
     U w,i,shift;
     int row;
     if(!y || !BUFFERED) {
         if(y && y<=57 && (unsigned)x<96) {
-            w=data?4:font(c);
-            if(w && w<=8 && x+w<=96) stamp(((unsigned)y<<8)+x,data?data:(U*)0x8462);
+            w=font(c);
+            if(w && w<=8 && x+w<=96) stamp(((unsigned)y<<8)+x,(U*)0x8462);
             return w;
         }
         return pixels(c);
     }
     x-=desk->xoff;
     if(x<=-8 || x>=96) return pixels(c);
-    w=data?4:font(c);
+    w=font(c);
     if(!w || w>8) return 0;
     shift=16-w-(x&7);
     row=desk->yoff+y;
     for(i=0;i<7;i++,row++) {
         if((unsigned)row<56) {
-            unsigned v=(unsigned)(data?data+1:(const U*)0x8463)[i]<<shift;
+            unsigned v=(unsigned)((const U*)0x8463)[i]<<shift;
             U *p=desk->frame+row*12+(x>>3);
             if(x>=0) *p|=v>>8;
             if(x<88) p[1]|=v;
@@ -202,8 +193,21 @@ static U drawGlyph(U c,int x,U y,const U *data) {
     }
     return w;
 }
-static U letterAt(U c,int x,U y) { return drawGlyph(c,x,y,0); }
-static U script(U c,int x,U y) { return drawGlyph(c,x,y,raised[c-'0']); }
+/* Five native ink rows, raised two pixels in the seven rows that
+ * SCREENUP copies. Discard only the top padding byte of Load_SFont
+ * so even a power in the first band stays inside the scratch strip. */
+static U powerAt(U c,int x,U y) {
+    U i,w,*data=(U*)0x8462;
+    if(!y) return pixels(c);
+    if(BUFFERED) return letterAt(c,x,y-2);
+    w=font(c);
+    if((unsigned)x<96 && x+w<=96 && w && w<=8 && y<=58) {
+        for(i=1;i<=6;i++) data[i]=data[i+1];
+        data[7]=0;
+        stamp(((unsigned)(y-1)<<8)+x,data);
+    }
+    return w;
+}
 static void bar(int x,U y,int length) {
     if(BUFFERED) {
         int end;

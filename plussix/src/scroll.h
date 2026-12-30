@@ -62,7 +62,7 @@ static void large(U *s,U n,U col,U row) {
 }
 static void olderResult(Record *r,U end,U rows) {
     U *s=VALUE(r),n=r->out,w,i;
-    if(rows==1 && n<=15) {
+    if(rows==1 && n<=15 && !hasPower(s,n)) {
         large(s,n,15-n,end-1);
         return;
     }
@@ -112,14 +112,14 @@ static void drawHistory(Journal *j,Record *sel) {
 }
 
 /* A pair has a fixed pixel height independent of horizontal position.
- * Reserve a full band above and below each fraction for powers/roots. */
+ * Allow extra clearance for radicals and raised denominators. */
 static U bands(U *s,U n) {
     U h=0,f=0,deep=deepBottom(s,n);
     while(n--) {
         U t=*s++;
         if(t==0xbb && n) { ++s; --n; continue; }
         if(t==0x83) f=1;
-        if(t==13 || t==0xf0 || t==0xbf || t==0xbc) h=1;
+        if(t==0xbc) h=1;
     }
     return f?(deep?32:h?24:17):(h?14:9);
 }
