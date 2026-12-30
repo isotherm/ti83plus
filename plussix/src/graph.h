@@ -91,20 +91,6 @@ static U exportGraph(void) {
     desk->answer[2]=' '; desk->answer[3]='O'; desk->answer[4]='K'; desk->length=5;
     return 1;
 }
-static U graphMenu(void) {
-    U k;
-    k=menu("Graph  /  free Y slot\0"
-           "1 Send polynomial\0"
-           "2 Send derivative\0"
-           "3 Tangent P,x\0"
-           "4 Shift P(X+a),a\0"
-           "5 Slope P,x\0"
-           "6 Roots\0"
-           "7 Mirror   8 Even part\0");
-    if(k==0x95 || k==0x96) return k-0x95+24;
-    if(k==0x94) return 2;
-    return k>=0x8f && k<=0x93 ? k-0x8f+13 : 255;
-}
 static U *lookupY(U token) __naked {
     token;
     __asm

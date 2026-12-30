@@ -57,27 +57,6 @@ void saveMode(U m) {
     Journal *j=journal();
     if(j) j->mode=m;
 }
-static U letter(U c) { return c>='A' && c<='Z'; }
-static U *readReal(U name) {
-    U *p;
-    OP[0]=0; OP[1]=name; OP[2]=OP[3]=0;
-    if(name==0x72) {
-        __asm
-            push ix
-            rst 0x28
-            .dw 0x4b52
-            pop ix
-        __endasm;
-    }
-    p=lookup();
-    if(!p || (p[0]&31)) return 0;
-    return p;
-}
-static U same(U *a,U *b) {
-    U i;
-    for(i=0;i<9;i++) if(a[i]!=b[i]) return 0;
-    return 1;
-}
 U *substitute(U *src) {
     Journal *j=journal();
     if(j && j->handled==29 && *src==j->original) { j->handled=1; return 0; }

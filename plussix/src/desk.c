@@ -122,19 +122,6 @@ static U compute(U *w) __naked {
         jp 0x9872
     __endasm;
 }
-/* Menu labels are zero-terminated strings in Flash. Keep the final
- * empty string as a sentinel so short menus require no padding. */
-static U menu(const char *labels) {
-    U y=0;
-    wipe();
-    while(*labels) {
-        at(0,y);
-        while(*labels) put(*labels++);
-        ++labels;
-        y+=8;
-    }
-    return key();
-}
 #include "graph.h"
 static U numeric(void) {
     U *w,ok=0,i;
@@ -175,67 +162,11 @@ static U character(U t) {
     }
 }
 #include "typeset.h"
-static void draw(Record *r) {
-    U n=r->out,i;
-    wipe();
-    label(0,0,"History");
-    at(72,0);
-    if(desk->age>9) put('0'+desk->age/10);
-    put('0'+desk->age%10);
-    span(r->t,r->in,1,15);
-    if(desk->status) label(0,35,"Cannot insert");
-    else {
-        i=formula(VALUE(r),n,0,0);
-        if(i<=93) formula(VALUE(r),n,93-i,36);
-        else {
-            span(VALUE(r)+desk->pan,n-desk->pan,1,35);
-            label(0,45,"TRACE scroll");
-        }
-    }
-    label(0,56,desk->argument?"   Input     > Result":"> Input       Result");
-}
-static U advancedMenu(void) {
-    U k;
-    k=menu("Advanced\0"
-           "1 Det 2x2 or 3x3\0"
-           "2 Inverse 2x2\0"
-           "3 Solve 2x3\0"
-           "4 Complex product\0"
-           "5 Complex quotient\0"
-           "6 Y'=aY+b, Y(0)=c\0"
-           "CLEAR cancel\0");
-    return k>=0x8f && k<=0x94 ? k-0x8f+18 : 255;
-}
-static U calcMenu(void) {
-    U k;
-    k=menu("Calculus\0"
-           "1 Derivative P[,n]\0"
-           "2 Integral\0"
-           "3 Definite P,a,b\0"
-           "4 Limit P,x\0"
-           "5 Taylor P,X,n[,0]\0"
-           "6 Partial d/dX\0"
-           "CLEAR cancel\0");
-    return k>=0x8f && k<=0x94 ? k-0x8f+7 : 255;
-}
-static U choose(void) {
-    U k;
-    k=menu("Algebra\0"
-           "1 Expand / collect\0"
-           "2 Factor\0"
-           "3 Solve = 0\0"
-           "4 Divide P,Q\0"
-           "5 Value P,x\0"
-           "6 Define F(X)\0"
-           "7 Evaluate F at x\0");
-    return k>=0x8f && k<=0x95 ? k-0x8f : 255;
-}
-#include "prepare.h"
 #include "home.h"
 U entry(void) {
     if(REQUEST==7) { restoreRules(); return 0; }
     if(REQUEST==6) { pretty(); return 1; }
-    if(REQUEST==5) return prepareLine();
+    if(REQUEST==5) return extended(0);
     zero((U*)desk,sizeof(Desk));
     return home();
 }

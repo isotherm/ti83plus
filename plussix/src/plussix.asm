@@ -50,7 +50,21 @@ install:
         if defined PROBE
         xor a
         else
-        call initHome
+        bit 6,(iy+$36)
+        jr nz,noMenu
+        in a,(6)
+        ld hl,menuHook
+        bcall $5083
+        xor a
+        ld ($9bc3),a
+        bit 5,(iy+$36)
+        jr nz,noMenu
+        in a,(6)
+        ld hl,redisp
+        bcall $506b
+        xor a
+        ld ($9bbf),a
+noMenu: call initHome
         endif
         ld (mode),a
 menu:   bcall $4546
@@ -95,6 +109,7 @@ waitKey:
         call saveMode
         jr menu
 disable:
+        call clearMenus
         bcall $4fae
         bcall $4546
         ld hl,0
@@ -508,7 +523,7 @@ restoreNative:
         djnz restoreNative
         xor a
         ret
-; Only the two vertical arrows enter the Home overlay.
+; Up selects retained entries. Native menu choices arrive as tagged keys.
 onKey:
         bit 0,(iy+20)
         jp nz,pass
@@ -519,7 +534,28 @@ onKey:
         jr z,overlay
         cp 3
         jr z,overlay
-        cp 4
+        cp $9a
+        jp c,pass
+        cp $b4
+        jp nc,pass
+        bit 6,(iy+$36)
+        jp z,pass
+        ld a,($9bc0)
+        cp low menuHook
+        jp nz,pass
+        ld a,($9bc1)
+        cp high menuHook
+        jp nz,pass
+        ld a,($9bc2)
+        push bc
+        ld b,a
+        in a,(6)
+        cp b
+        pop bc
+        jp nz,pass
+        ld a,($9bc3)
+        add a,$99
+        cp b
         jp nz,pass
 overlay:
         ld a,1
@@ -572,6 +608,10 @@ openView:
         ld hl,21             ; saved B after six OP words and five pushes
         add hl,sp
         ld a,(hl)
+        cp 3
+        jr z,historyKey
+        ld a,4
+historyKey:
         ld hl,($86d7)
         push hl
         call dispatch
@@ -747,6 +787,91 @@ replyEnd:
         ld b,6
         jp restoreSubmission
 lowMsg: db "No RAM",0
+clearMenus:
+        ld hl,($9bc0)
+        ld de,menuHook
+        or a
+        sbc hl,de
+        jr nz,clearRedisp
+        ld a,($9bc2)
+        ld b,a
+        in a,(6)
+        cp b
+        jr nz,clearRedisp
+        bcall $5086
+clearRedisp:
+        ld hl,($9bbc)
+        ld de,redisp
+        or a
+        sbc hl,de
+        jr nz,skipMenu
+        ld a,($9bbe)
+        ld b,a
+        in a,(6)
+        cp b
+        jr nz,skipMenu
+        bcall $506e
+skipMenu:
+        ret
+redisp: db $83
+        push af
+        ld a,($9bbf)
+        or a
+        jr z,noRestore
+        xor a
+        ld ($9bbf),a
+        pop af
+        cp $40
+        jr nz,normalDisp
+        push hl
+        push de
+        push bc
+        push ix
+        call menuBuffer
+        jr c,skipPixels
+        ld a,(hl)
+        cp $36
+        jr nz,skipPixels
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld (curRow),de
+        inc hl
+        ld bc,$4000
+        bcall $4870
+        pop ix
+        pop bc
+        pop de
+        pop hl
+        ld a,1
+        or a
+        ret
+skipPixels:
+        pop ix
+        pop bc
+        pop de
+        pop hl
+normalDisp:
+        cp a
+        ret
+noRestore:
+        pop af
+        cp a
+        ret
+menuBuffer:
+        ld hl,($96f8)
+        ld de,($96f6)
+        or a
+        sbc hl,de
+        ld bc,1024
+        or a
+        sbc hl,bc
+        ret c
+        ld hl,160
+        add hl,de
+        ret
+        include "src/menu.inc"
         defs $8000-$,$ff
         incbin "build/desk.bin"
         defs $c000-$,$ff

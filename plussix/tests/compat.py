@@ -22,7 +22,7 @@ for n in (422,557,597,622,627,632,637,647,657):
 # A formal request should never accidentally evaluate X numerically when
 # there is room for an editor but insufficient space for the closed gate.
 s,_,_=run('pressure-command',home+dim(999,'22')+dim(999,'1a')+dim(557,'12')+
-          'f 28 2d 1 17 22 0 f '+third)
+          'f 28 2d 2f 3 3 22 0 f '+third)
 assert b'No RAM' in s[-6].text and s[-6].stacks==s[-1].stacks
 assert s[-1].text[30:64:16]==b'1-3'
 
@@ -41,8 +41,8 @@ for name,body,want in [('frac','22 d 12',b'.3333333333'),('store','22 d 12 2a 28
 # Memory management > AppVars > ENTER. Reset destroys RAM, retaining Flash.
 archive='36 a 1a 4 4 9 9 0 0 '
 for name,interruption in [('archive-history',''),('interrupted','36 37 1a a 12 1 23 ')]:
-    s,_,_=run(name,launch+'1a 9 28 2d a 22 1 2f 13 '+archive+interruption+
-              'reset '+archive+'36 37 '+launch+'9 4 9 f 23 1 2f 24 0')
+    s,_,_=run(name,launch+'1a 9 28 2d a 22 2f 3 13 '+archive+interruption+
+              'reset '+archive+'36 37 '+launch+'9 4 9 f 23 2f 3 24 0')
     archived=[x for x in s if b'*P6HIST' in x.text]
     assert any(x.enabled for x in archived) and any(not x.enabled for x in archived)
     assert any(b' P6HIST' in x.text and not x.enabled for x in s)

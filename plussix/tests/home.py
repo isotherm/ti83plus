@@ -26,46 +26,46 @@ assert compact(s[-1]).endswith(b'17/21+138--21')
 picture('history-home',s[9])
 s=session('input',third+'4 9 2 23 9')
 assert compact(s[-1]).endswith(b'1/41-4')
-s=session('gap','22 d 12 2 1 f 23 9')
+s=session('gap','22 d 12 2 2f f 23 9')
 assert compact(s[-1])==b'1/41-4'
-s=session('cancel',third+'28 2d 1 2f f f')
+s=session('cancel',third+'28 2d 2f 3 f')
 assert s[-1].text==s[5].text and s[-1].lcd==s[5].lcd
 s=session('wrap',''.join(k+' 9 ' for k in '22 1a 12 23 1b 13 24'.split())+'4 '*8+'1 9')
 assert compact(s[-1]).endswith(b'2')
-s=session('derivative','12 2a 28 9 28 2d 1 17 22 36 11 a 28 9')
-assert compact(s[8]).endswith(b'2X') and compact(s[-1]).endswith(b'Ans+X2X+3')
-picture('editor-home',s[6])
-s=session('factor','28 2d b 14 1 2f 1a 4 3 9 9')
+s=session('derivative','12 2a 28 9 28 2d 2f 3 3 22 36 11 a 28 9')
+assert compact(s[9]).endswith(b'2X') and compact(s[-1]).endswith(b'Ans+X2X+3')
+picture('editor-home',s[8])
+s=session('factor','28 2d b 14 2f 3 1a 4 3 9 9')
 assert compact(s[6]).endswith(b'(X+3)(X-3)')
 assert compact(s[-1]).endswith(b'(X+3)(X-3)X^2-9')
 picture('factor-home',s[6])
-s=session('define','28 2d a 22 1 2f 13 23 1 2f 24 36 11 a 22 9')
+s=session('define','28 2d a 22 2f 3 13 23 2f 3 24 36 11 a 22 9')
 assert compact(s[-1]).endswith(b'17Ans+118')
 for name,seq,want in [
-    ('matrix','22 25 1a 25 12 25 23 1 33 22',b'-2'),
-    ('radical','36 2d 1c 15 1 2f 22',b'2\x10(2)'),
-    ('expand','1d 28 a 22 15 2d 1 2f 22',b'X^2+2X+1'),
-    ('unsupported','28 e 24 1 2f 22',b'Unevaluated'),
-    ('recall-y','28 2d 1 35 22 1 35 22',b'X^2'),
+    ('matrix','22 25 1a 25 12 25 23 2f 3 3 3 3 22',b'-2'),
+    ('radical','36 2d 1c 15 2f 3 22',b'2\x10(2)'),
+    ('expand','1d 28 a 22 15 2d 2f 3 22',b'X^2+2X+1'),
+    ('unsupported','28 e 24 2f 3 22',b'Unevaluated'),
+    ('recall-y','28 2d 2f 3 3 3 22 2f 3 3 3 22 22',b'X^2'),
     ('new','22 d 12 9',b'1/31-3')]:
     s=session(name,seq+' 0')
     assert compact(s[-1]).endswith(want),(name,compact(s[-1]))
-s=session('integral','28 2d 25 21 25 1a 1 17 12 36 11 a 22 9')
-assert compact(s[8]).endswith(b'8-3') and compact(s[-1]).endswith(b'11--3')
+s=session('integral','28 2d 25 21 25 1a 2f 3 3 12 36 11 a 22 9')
+assert compact(s[9]).endswith(b'8-3') and compact(s[-1]).endswith(b'11--3')
 s=session('decimal','19 1b 9 4 3 9 a 22 9')
 assert compact(s[-1]).endswith(b'.5+11.5')
-s=session('formal-chain','1d 28 a 22 15 2d 9 36 11 b 22 9 36 11 1 2f 1a')
+s=session('formal-chain','1d 28 a 22 15 2d 9 36 11 b 22 9 36 11 2f 3 1a')
 assert compact(s[-1]).endswith(b'Ans-1X^2+2XAns(X+2)(X)')
 s=session('indexed','22 d 12 9 1a 9 36 11 1d 1a 15 a 22 9')
 assert compact(s[-1]).endswith(b'Ans(2)+14-3')
 s=session('formal-index','28 2d 9 1a 9 36 11 1d 1a 15 a 22 9')
 assert compact(s[-1]).endswith(b'Ans(2)+1X^2+1')
-s=session('preview','22 d 12 1 f 9')
+s=session('preview','22 d 12 2f f 9')
 picture('preview-home',s[3])
 assert s[2].lcd==s[4].lcd and s[2].lcd!=s[3].lcd
-s=session('setting','1 37 f 19 1b 9')
+s=session('setting','27 1 9 1a 9 19 1b 9')
 assert compact(s[-1]).endswith(b'1-2')
-s=session('overlay','28 2d 1 35 22 28 2d 1 35 1a 35 31 '+'0 '*24)
+s=session('overlay','28 2d 2f 3 3 3 22 28 2d 2f 3 3 3 1a 35 31 '+'0 '*24)
 stock=run('manual-home-graph','35 28 e 1a 1 1a 28 31 '+'0 '*24)[0][-1]
 assert stock.lcd==s[-1].lcd
 print('Home recall, editing, menus, native Ans, variables and graph passed')
@@ -81,21 +81,56 @@ picture('bar-home',s[7])
 s=session('root-native','36 2d 1c 15 9 4 f 36 11 9')
 assert compact(s[4]).endswith(b'2\x10(2)') and s[4].lcd==s[6].lcd
 assert compact(s[-1]).endswith(b'Ans2\x10(2)')
-assert row(s[4],6)==0xfc<<84 and row(s[4],22)==0x1f8  # both roofs
+assert row(s[4],8)==0xfc<<84 and row(s[4],24)==0x1f8  # both roofs
 picture('root-home',s[4])
-s=session('series','26 28 15 25 28 25 1b 1 17 1b 0 4 f')
-assert compact(s[10]).endswith(b'X-X^3/6+X^5/120')
-assert s[10].lcd==s[-1].lcd
-picture('series-home',s[10])
+s=session('series','26 28 15 25 28 25 1b 2f 3 3 1b 0 4 f')
+assert compact(s[11]).endswith(b'X-X^3/6+X^5/120')
+assert s[11].lcd==s[-1].lcd
+picture('series-home',s[11])
 picture('history-home',s[-2])
-s=session('antiderivative','28 2d 1 17 1a 36 11 1d 22 15 9')
+s=session('antiderivative','28 2d 2f 3 3 1a 0 36 11 1d 22 15 9')
 assert compact(s[-1]).endswith(b'Ans(1)X^3/3+C')
-picture('integral-home',s[4])
+picture('integral-home',s[6])
 print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')
-assert row(s[4],1)>>89==7 and row(s[4],13)>>93==7
-assert all(row(s[4],y)&(1<<92) for y in range(3,12))
-assert row(s[4],29)==0x3ff240  # bar, clear column, plus and C
-s=session('explicit-series','26 28 15 25 28 25 1b 25 21 1 17 1b 0')
+assert row(s[6],8)>>89==7 and row(s[6],14)>>93==7
+assert all(row(s[6],y)&(1<<92) for y in range(10,13))
+assert row(s[6],35)==0x3ff240  # bar, clear column, plus and C
+s=session('explicit-series','26 28 15 25 28 25 1b 25 21 2f 3 3 1b 0')
 assert compact(s[-1]).endswith(b'X-X^3/6+X^5/120')
-s=session("missing-series-variable","26 28 15 25 1b 1 17 1b 0")
+s=session("missing-series-variable","26 28 15 25 1b 2f 3 3 1b 0")
 assert compact(s[-1]).endswith(b"Unevaluated")
+
+# SCREENUP moves seven scanlines per band. A full two-band result
+# must survive repeated OS scrolls without a single dropped pixel.
+s=session('scroll-powers','28 2d 9 '*5+'4 4 4 3 1 1 1')
+def band(screen,first,last):
+    return screen.lcd[first*96:last*96]
+power=band(s[2],1,3)
+assert any(power)
+for i in (8,11,14):
+    assert band(s[i],2,4)==power and band(s[i],5,7)==power
+    assert all(row(s[i],y)==0 for y in range(7,64,8))
+assert band(s[15],4,5)==bytes(x^255 for x in band(s[14],4,5))
+assert band(s[16],1,2)==bytes(x^255 for x in band(s[14],1,2))
+assert band(s[16],2,7)==band(s[14],2,7)
+assert band(s[17],2,4)==power
+assert band(s[18],2,4)==bytes(x^255 for x in power)
+assert band(s[-1],0,7)==band(s[14],0,7)
+picture('scroll-home',s[14])
+picture('history-home',s[16])
+s=session('down','28 2d 1 9')
+assert s[2].lcd==s[1].lcd and compact(s[-1]).endswith(b'X^2')
+s=session('cancel-math','28 2d 9 28 2d 2f 3 f')
+assert s[-1].lcd==s[4].lcd
+picture('algebra-menu',s[6])
+s=session('integrate-x','28 2d 25 28 2f 3 3 1a 0 22 9')
+assert compact(s[8]).endswith(b'X^3/3+C')
+assert band(s[8],1,6)==band(s[10],0,5)
+picture('calc-menu',s[6])
+s=session('limits-x','28 2d 25 28 25 21 25 1a 2f 3 3 1a 0')
+assert compact(s[-1]).endswith(b'8-3')
+s=session('fnint','2f 14 28 2d 25 28 25 21 25 1a 15 9 0')
+assert compact(s[-1]).endswith(b'2.666666667')
+s=session('native-num','2f 2 2 2 22 11 12 15 9')
+assert compact(s[-1]).endswith(b'3')
+print('Scroll fidelity, inline history, MATH tabs and native fnInt passed')

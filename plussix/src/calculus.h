@@ -120,6 +120,15 @@ static U calculus(Arena *w,U *s,U n,U op) {
     Z x=1,y;
     Poly *p=&w->p;
     if(op==12) return partial(w,s,n);
+    if(op==8 && k+1<n && s[k+1]=='X') {
+        if(k+2==n) n=k;
+        else if(k+3<n && s[k+2]==0x2b) {
+            /* Normalize the variable argument for definite integration. */
+            U i;
+            for(i=k+1;i<n-2;i++) s[i]=s[i+2];
+            n-=2; op=9; desk->command=9;
+        }
+    }
     if(op==9) {
         U v;
         if(k==n || !parse(w,p,s,k)) return 0;

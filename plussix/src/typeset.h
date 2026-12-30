@@ -85,7 +85,7 @@ static U span(U *s,U n,U x,U y) {
             --depth;
         }
         if(c==0x70 || c==0x71) ++x;
-        if(y) at(x,up?y-5:y);
+        if(y) at(x,up && y>=8?y-8:y);
         if(name) {
             while(*name) {
                 if(y) put(*name);
@@ -128,9 +128,9 @@ static U formula(U *s,U n,U x,U y) {
             w=(top>bottom?top:bottom)+2;
             if(x+w>94) return 96;
             if(y) {
-                span(s+a,b-a,x+(w-top)/2,y-5);
+                span(s+a,b-a,x+(w-top)/2,y-8);
                 rule(x,y+2,w);
-                span(s+b+1,i-b-1,x+(w-bottom)/2,y+4);
+                span(s+b+1,i-b-1,x+(w-bottom)/2,y+8);
             }
             x+=w;
         }
@@ -142,66 +142,69 @@ static U hasRoot(Record *r) {
     for(i=0;i<r->in;i++) if(r->t[i]==0xbc) return 1;
     return 0;
 }
-/* Augment the completed input on the LCD only. ENTRY remains the
- * exact flat token sequence the user typed. */
-static void operation(Record *r,U cmd,U rows) {
-    U i=0,w,y;
-    if(!r->in || r->in>12 || CUR<=rows) return;
-    if(cmd!=8 && cmd!=11 && !hasRoot(r)) return;
-    while(i<r->in && r->t[i]!=0x2b) ++i;
-    w=span(r->t,i,0,0);
-    if(w>(cmd==11?44:cmd==8?73:92)) return;
-    y=(CUR-rows-1)*8;
-    if(cmd!=11) {
-        U x;
-        if(i!=r->in) return;
-        /* Reserve two rows for a roof or a tall integral. */
-        nextRow();
-        y=(CUR-rows-2)*8;
-        blank((unsigned)y<<8,((unsigned)(y+15)<<8)+95);
-        if(cmd!=8) { span(r->t,i,1,y+7); return; }
-        rule(4,y+1,3); rule(3,y+2,2);
-        ink(((unsigned)(y+3)<<8)+3,((unsigned)(y+11)<<8)+3);
-        rule(2,y+12,2); rule(0,y+13,3);
-        x=9+span(r->t,i,9,y+7);
-        label(x+3,y+7,"dX");
-    } else if(i+1<r->in) {
-        U x;
-        if(!y) {
-            U k;
-            for(k=0;k<i;k++) if(r->t[k]==13 || r->t[k]==0xf0) return;
-        }
-        blank((unsigned)y<<8,((unsigned)(y+7)<<8)+95);
-        label(0,y+1,"taylor(");
-        x=COL; x+=span(r->t,i,x,y+1);
-        x+=span(r->t+i,r->in-i,x,y+1);
-        at(x,y+1); put(')');
+/* SCREENUP moves only rows 0..6 of each eight-pixel band. Keep every
+ * glyph, bar and stroke inside these bands, including raised digits. */
+static U inputRows(Record *r) {
+    if(r->kind==INTEGRAL || hasRoot(r)) return 2;
+    return 1;
+}
+static U resultRows(Record *r) {
+    U i,power=0,frac=0,root=hasRoot(r);
+    for(i=0;i<r->out;i++) {
+        U t=VALUE(r)[i];
+        if(t==0x83) frac=1;
+        if(t==0xf0 || t==13) power=1;
+        if(t==0xbc) root=1;
     }
+    if(frac) return power?4:3;
+    return power || root || r->kind==INTEGRAL?2:1;
+}
+static void inputMath(Record *r,U y) {
+    U i=0,x;
+    while(i<r->in && r->t[i]!=0x2b) ++i;
+    if(r->kind==INTEGRAL) {
+        /* A seven-pixel integral fits between the two skipped lines. */
+        rule(4,y+8,3); rule(3,y+9,2);
+        ink(((unsigned)(y+10)<<8)+3,((unsigned)(y+12)<<8)+3);
+        rule(2,y+13,2); rule(0,y+14,3);
+        x=9+span(r->t,i,9,y+9);
+        label(x+3,y+9,"dX");
+    } else if(r->kind==TAYLOR) {
+        label(0,y+1,"taylor(");
+        x=COL; x+=span(r->t,r->in,x,y+1);
+        at(x,y+1); put(')');
+    } else span(r->t,r->in,1,y+9);
+}
+static void resultMath(Record *r,U end,U rows,U w) {
+    formula(VALUE(r),r->out,93-w,end*8-(rows>=3?15:7));
 }
 static void pretty(void) {
     Journal *j=journal();
     Record *r;
-    U *s,i,w,rows,need=2,shape=0;
+    U w,rows,need,in,decorate;
     if(!j || (j->handled!=FORMAL && j->handled!=NUMBER) ||
-       !(r=record(j,1)) || r->kind!=j->handled) return;
-    if(hasRoot(r) || j->prepared==8) shape=1;
-    if(!shape && j->handled==NUMBER) return;
-    s=VALUE(r);
-    for(i=0;i<r->out;i++) {
-        if(s[i]==0x83) { need=3; shape=1; }
-        if(s[i]==0xf0 || s[i]==0xbc) shape=1;
-    }
-    if(!(w=formula(s,r->out,0,0)) || w>93) return;
+       !(r=record(j,1)) || (ISFORMAL(r->kind)?FORMAL:r->kind)!=j->handled) return;
+    need=resultRows(r);
+    in=inputRows(r);
+    decorate=in==2 || r->kind==TAYLOR;
+    if(!decorate && (j->handled==NUMBER || need==1)) return;
+    if(!(w=formula(VALUE(r),r->out,0,0)) || w>93) return;
     rows=END(j)[1]?3:(END(j)[0]+14)/15;
     if(rows>3) return;
-    if(!shape) { operation(r,j->prepared,rows); return; }
     while(rows<need) { nextRow(); ++rows; }
     if(CUR<rows) return;
-    operation(r,j->prepared,rows);
+    if(decorate && r->in<=12 && CUR>rows &&
+       span(r->t,r->in,0,0)<=(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) {
+        U y;
+        if(in==2) nextRow();
+        y=(CUR-rows-in)*8;
+        blank((unsigned)y<<8,((unsigned)((CUR-rows)*8-1)<<8)+95);
+        inputMath(r,y);
+    }
+    if(need==1) return;
     blank((unsigned)(CUR-rows)<<11,((unsigned)(CUR*8-1)<<8)+95);
-    formula(s,r->out,93-w,CUR*8-(rows==3?13:9));
+    resultMath(r,CUR,need,w);
 }
-
 /* TI restores the character shadow after leaving MODE. Reconnect visible
  * fraction bars whose shadow consists of a right-aligned dash run. */
 static void restoreRules(void) {

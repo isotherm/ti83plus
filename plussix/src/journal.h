@@ -4,6 +4,9 @@
 #define MAXLINE 128
 #define LIMIT_BYTES 8192
 #define FORMAL 1
+#define INTEGRAL 5
+#define TAYLOR 6
+#define ISFORMAL(k) ((k)==FORMAL || (k)==INTEGRAL || (k)==TAYLOR)
 #define NUMBER 2
 #define APPROX 3
 #define MESSAGE 4
@@ -48,6 +51,27 @@ no_object:
         ld de,#0
         ret
     __endasm;
+}
+static U letter(U c) { return c>='A' && c<='Z'; }
+static U *readReal(U name) {
+    U *p;
+    OP[0]=0; OP[1]=name; OP[2]=OP[3]=0;
+    if(name==0x72) {
+        __asm
+            push ix
+            rst 0x28
+            .dw 0x4b52
+            pop ix
+        __endasm;
+    }
+    p=lookup();
+    if(!p || (p[0]&31)) return 0;
+    return p;
+}
+static U same(U *a,U *b) {
+    U i;
+    for(i=0;i<9;i++) if(a[i]!=b[i]) return 0;
+    return 1;
 }
 static void journalName(void) {
     OP[0]=0x15; OP[1]='P'; OP[2]='6'; OP[3]='H';

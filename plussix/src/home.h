@@ -120,16 +120,17 @@ static U toLine(void) {
     for(i=0;i<n;i++) desk->edit.t[i]=desk->equation[i];
     return 1;
 }
+#include "scroll.h"
 static void browse(Journal *j) {
     U age=1,result=0,i,k;
-    if(!j->count) { wipe(); label(0,25,"History empty"); key(); return; }
+    if(!j->count) return;
     for(;;) {
         Record *r=record(j,age);
         if(!r || !r->in) return;
         desk->age=age;
-        draw(r);
+        drawHistory(j,r);
         k=key();
-        if(k==9 || k==0x40) return;
+        if(k==9 || k==0x40 || (k==4 && age==1)) return;
         if(k==5) {
             U *src=result?VALUE(r):r->t;
             desk->edit.n=result?r->out:r->in;
@@ -149,43 +150,21 @@ static void browse(Journal *j) {
         } else desk->pan=0;
     }
 }
-/* The OS owns all editing. Down only selects a command. Read the live
- * gap for context, never reinsert the expression to submit it. */
+/* The monitor has already restored Home. Apply its selected command
+ * by returning ENTER through the Home key hook, leaving the gap intact. */
 static U editHome(Journal *j) {
-    unsigned left=PTR(0x96f6)-PTR(0x96f4),right=PTR(0x96fa)-PTR(0x96f8);
-    U k,cmd;
-    for(;;) {
-        wipe();
-        label(0,0,"PlusSix");
-        label(52,0,MODE==2?"Approx":MODE?"Exact":"Auto");
-        if(left+right>MAXLINE) {
-            label(0,23,"Over 128 bytes");
-            key(); return 1;
-        }
-        if(!left && !right) {
-            label(0,17,"Y=   Recall curve");
-            label(0,27,"MODE   Cycle mode");
-            label(0,37,"CLEAR   Return");
-        } else {
-            label(0,12,"MATH   Algebra");
-            label(0,22,"VARS   Calculus");
-            label(0,32,"Y=     Graph");
-            label(0,42,"ZOOM   Advanced");
-            label(0,54,"MODE   Cycle mode");
-        }
-        k=key();
-        if(k==0x45) { MODE=j->mode=(MODE+1)%3; continue; }
-        if(k==9 || k==0x40 || k==4) return 1;
-        if(!left && !right) {
-            if(k==0x49) { recallY(); if(desk->edit.n) replaceLine(); }
-            return 1;
-        }
-        if(k==5) return 5;
-        cmd=k==0x2e?advancedMenu():k==0x49?graphMenu():k==0x35?calcMenu():k==0x32?choose():255;
-        if(cmd==255) continue;
-        j->pending=cmd+1;
-        return 5;
+    U cmd=*(volatile U*)0x9bc3;
+    unsigned n=PTR(0x96f6)-PTR(0x96f4)+ (PTR(0x96fa)-PTR(0x96f8));
+    *(volatile U*)0x9bc3=0;
+    desk->returned=1;
+    if(!n && cmd==14) {
+        recallY();
+        if(desk->edit.n) replaceLine();
+        return 1;
     }
+    if(!n || n>MAXLINE || !cmd || cmd>26) return 1;
+    j->pending=cmd;
+    return 5;
 }
 static void stoAns(void) __naked {
     __asm
@@ -293,7 +272,10 @@ static U action(Journal *j) {
         j->destination=0;
     }
     if(kind!=MESSAGE) {
-        r=append(j,kind,j->original,desk->edit.n);
+        U tag=kind;
+        if(kind==FORMAL && desk->command==8) tag=INTEGRAL;
+        if(kind==FORMAL && desk->command==11) tag=TAYLOR;
+        r=append(j,tag,j->original,desk->edit.n);
         if(!r) kind=MESSAGE;
         if(r) {
             for(i=0;i<desk->edit.n;i++) VALUE(r)[i]=desk->edit.t[i];
@@ -310,17 +292,24 @@ static U action(Journal *j) {
 }
 static U home(void) {
     Journal *j=journal();
-    U result=1;
-    if(!j) return 0;
+    U run;
+    if(!j) {
+        if(REQUEST==4) { *(volatile U*)0x9bc3=0; return 1; }
+        return 0;
+    }
     desk->book.mode=MODE;
     if(REQUEST==2) return action(j);
     j->pending=0;
+    if(REQUEST==4) return editHome(j);
+    if(!j->count) return 1;
     if((unsigned)(PTR(0x96f8)-PTR(0x96f6))>=1792) {
         desk->snap=PTR(0x96f6)+128;
         savePixels(desk->snap);
     }
-    if(REQUEST==3) browse(j);
-    else result=editHome(j);
+    run=*(volatile U*)0x8a02 & 1;
+    *(volatile U*)0x8a02 &= 0xfe;
+    browse(j);
+    if(run) *(volatile U*)0x8a02 |= 1;
     restoreScreen();
-    return result;
+    return 1;
 }

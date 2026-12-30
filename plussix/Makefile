@@ -3,7 +3,7 @@ SIGN = rabbitsign $(if $(wildcard $(KEY)),-k $(KEY))
 export PATH := $(CURDIR)/build/usr/bin:$(PATH)
 all: build/PlusSix.8xk
 
-build/PlusSix.bin: src/plussix.asm src/gate.inc build/surds.bin build/poly.bin build/desk.bin build/core.bin
+build/PlusSix.bin: src/plussix.asm src/menu.inc src/gate.inc build/surds.bin build/poly.bin build/desk.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
 	cat build/surds.bin >> $@
@@ -12,7 +12,7 @@ build/PlusSix.8xk: build/PlusSix.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
 
-build/Probe.bin: src/plussix.asm src/gate.inc build/surds.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
+build/Probe.bin: src/plussix.asm src/menu.inc src/gate.inc build/surds.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
 	pasmo --bin --equ PROBE=1 $< $@ build/Probe.sym
 	cat build/surds.bin >> $@
 
@@ -51,8 +51,10 @@ build/%.rel: src/%.c src/desk.h
 build/poly.rel: src/calculus.h src/advanced.h
 # Bound SDCC register allocation time on the Home submission parser.
 build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
-build/desk.rel: src/graph.h src/prepare.h src/typeset.h src/journal.h src/home.h
+build/desk.rel: src/graph.h src/typeset.h src/scroll.h src/journal.h src/home.h
 build/poly.rel build/surds.rel: src/checked.h
+build/surds.rel: src/prepare.h src/journal.h
+build/surds.rel: ZFLAGS += --max-allocs-per-node 2000
 build/desk.bin build/poly.bin build/surds.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
 	python3 tools/bank.py $*

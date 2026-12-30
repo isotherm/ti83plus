@@ -369,7 +369,14 @@ static U command(Work *w) {
     show(p);
     return 1;
 }
+#ifdef __SDCC
+#include "journal.h"
+#include "prepare.h"
+#endif
 U entry(void *scratch) {
+#ifdef __SDCC
+    if(!scratch) return prepareLine();
+#endif
     desk->length=desk->split=desk->status=0;
     if(command(scratch) && !desk->status) return 1;
     desk->length=0; return 0;
