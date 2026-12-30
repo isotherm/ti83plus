@@ -4,7 +4,7 @@ Open **APPS → PlusSix → ENTER** once. Type expressions on the normal
 flat Home line. PlusSix handles [token editing](milestone-3.75.md) in the TI-OS
 edit buffer. TI supplies the blinking cursor, menus and ENTRY. PlusSix typesets results automatically on full-screen Home.
 There is no separate editor. A busy Home hook prevents installation.
-A busy Menu slot leaves the standard MATH columns unchanged. A busy
+See [calculus and program calls](milestone-4.md). A busy Menu slot leaves the standard MATH columns unchanged. A busy
 cxRedisp slot allows TI to repaint the text shadow when MATH closes.
 
 Press **MODE** again to choose CAS Home or Classic. On the native Y=
@@ -178,9 +178,9 @@ and re-enable the hook to retry installation after freeing space.
 
 ## TilEm measurements
 
-The [five-page build](milestone-3.75.md) uses 76,498 bytes before
+The [six-page build](milestone-4.md) uses 96,168 bytes before
 signing. The following kernel timings and pressure readings are baseline
-measurements from the previous four-page release.
+measurements from the earlier four-page release.
 
 On the clean fixture, MemChk reported 24,276 bytes at 1/3. Its packed
 kernel reserved 81 FPS bytes and took 36,813 emulator clocks. Forcing

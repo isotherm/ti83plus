@@ -1,5 +1,8 @@
 # Milestone 3.75 · Function entry on CAS Home
 
+This page describes the 3.75 release. [Milestone 4](milestone-4.md)
+replaced its character aliases and added a TI-BASIC parser hook.
+
 Launch PlusSix once. At the Home prompt, press **MATH**, **Right** twice,
 then **2**. The cursor follows `∫(`. Enter **X**, **x²**, **,**, **X**,
 **)** and **ENTER**. Add `,0,3` before the closing parenthesis for a

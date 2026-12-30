@@ -1,6 +1,6 @@
 # PlusSix · TI-83 Plus
 
-PlusSix is a five-page TI-83 Plus Flash app. Enter a flat expression
+PlusSix is a six-page TI-83 Plus Flash app. Enter a flat expression
 on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **MATH** to
 choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
@@ -18,7 +18,14 @@ Choose a function **first**. **MATH → ALG 2** inserts `factor(`.
 Type `X²−9)` and press ENTER. For an integral, press **MATH**, **Right**
 twice, then **2**. Finish `∫(X²,X)` or `∫(X²,X,0,2)` and press ENTER.
 The results are X³/3+C and 8/3. You can also enter `∫(X²,X,0,3)+5`.
-See [entry, recall and token limits](docs/milestone-3.75.md).
+See [calculus, BASIC and token limits](docs/milestone-4.md).
+
+Try `d(Xsin(X),X)` with **CALC 1**, or enter `real(61,"X²,X")`
+in a TI-BASIC program. **CALC 2** accepts definite and indefinite
+integrals. Explicitly close function arguments before pressing ENTER.
+
+![Product rule](docs/images/calc-product.png)
+![Integral with pi as upper bound](docs/images/calc-circle.png)
 
 ![Integral entry](docs/images/call-entry.png)
 ![Evaluated integral](docs/images/call-integral.png)
@@ -54,7 +61,7 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
 leave it alone. Disable the competing hook before enabling PlusSix.
-The app also installs Menu, Token, cxRedisp and GetCSC
+The app also installs Menu, Token, Parser, cxRedisp and GetCSC
 hooks if their slots are available. A busy Menu slot leaves the stock
 menu in place. A busy GetCSC slot leaves the second pages unavailable. The new P6HIST AppVar stores mode,
 history, symbolic bindings and F(X). Older P6HOME and PLUS6H files are left untouched.
@@ -94,8 +101,8 @@ digits the result fills seven rows and the input scrolls out of view.
 ### What stays native
 
 TI-OS evaluates ordinary numerical submissions first. Native parser
-errors, overflow and domain checks still apply. Programs, lists,
-matrices and split screens stay native. Unassigned letters, symbolic Ans,
+errors, overflow and domain checks still apply. Programs use TI-OS with the optional [two-argument real extension](docs/milestone-4.md#calling-calculus-from-a-program).
+Lists, matrices and split screens stay native. Unassigned letters, symbolic Ans,
 indexed Ans and explicit commands can take the formal path instead.
 Unsupported formal operations may return Unevaluated.
 
@@ -105,7 +112,7 @@ through the last operation, rounds once to a 14-digit TI real and calls
 roundoff in examples such as the cancellation test above. A symbolic
 result containing π or e keeps TI's numeric approximation in Ans.
 Home resolves symbolic Ans from packed TI tokens before evaluation.
-TI-BASIC retains the last native numeric Ans. Ans(1) refers to the
+TI-BASIC uses native Ans, including native string results from the parser hook. Ans(1) refers to the
 latest retained expression and Ans(99) to the oldest in a full
 99-entry history. To multiply by a group, enter the multiplication
 sign explicitly. The [guide](docs/home.md) covers editing, recall
@@ -130,12 +137,13 @@ The assembly layer controls fixed addresses, register preservation
 and the hook's return flags. C lets the host tests run the same general
 parser and arithmetic as the calculator. The packed path calls the OS
 through inline assembly and is tested in TilEm. See the [packed evaluator measurements](docs/packed.md).
-The five pages need no C startup, heap or recursion. A versioned
+The six pages need no C startup, heap or recursion. A versioned
 P6HIST AppVar holds variable-length history, mode, symbolic bindings and F(X).
 [The Home hook](src/home.h) temporarily borrows appBackUpScreen
 and restores it on exit. The third bank holds symbolic commands. The fourth bank handles
 sparse polynomials and exact radical arithmetic. The fifth prepares
-submissions, evaluates nested calls and records their results.
+submissions, evaluates nested calls and records their results. The sixth
+holds the calculus kernel.
 See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice says nothing about TI's ROM source language.
 
 1. Event 2 captures the input before TI replaces Ans. Explicit math
@@ -197,14 +205,14 @@ make
 make -B test
 ```
 
-The release image before signing is 76,498 bytes with this toolchain.
+The release image before signing is 96,168 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
 Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 
 The host suites check 3,031 numeric, 1,808 polynomial and calculus,
-and 787 sparse algebra cases. The
+345 additional calculus cases and the sparse algebra suite. The
 default target also exercises 90 OS calls on 1.16, the signed app
 and the temporary-storage probe. [The emulator driver](tests/emu.py)
 decodes and checks the signed package, loads pages in descending

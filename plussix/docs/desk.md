@@ -48,19 +48,16 @@ algebra bounds above. Trigonometric formulas assume radians.
 
 | Key | Example | Scope |
 |---|---|---|
-| 1 | `d(X^4,X,2)` → 12X² | Polynomial derivative of order 1–9, default 1. First derivative of sin and cos with polynomial arguments, ln(X). |
-| 2 | `∫(sin(2X),X)` → −cos(2X)/2+C | Polynomials, sin and cos with affine arguments, ln(X), Xsin(X), Xcos(X), constant divided by a linear polynomial. |
-| 3 | `defInt(X²,0,2)` → 8/3 | Polynomial definite integral at integer endpoints |
-| 4 | `limit((X²−1)/(X−1),X,1)` → 2 | Polynomial or rational limit at an integer. Repeated differentiation resolves removable zeros. Group compound sides of a quotient. |
-| 5 | `taylor(sin(X),X,5)` → X−X³/6+X⁵/120 | Taylor polynomial at zero, with optional fourth argument 0, through order 0–6 for polynomials, sin(X) and cos(X) |
-| 6 | `partial(X²Y,X)` → (2X)Y | Partial derivative in X of a product P(X)Y^m, with one digit m |
+| 1 | `d(X^4,X,2)` → 12X² | First, higher and partial derivatives, products, quotients and chain rule |
+| 2 | `∫(2Xcos(X²),X)` → sin(X²)+C | Exact polynomial and selected elementary integrals, substitution, parts and rational functions |
+| 3 | `defInt(X²,0,2)` → 8/3 | Short form of `∫(X²,X,0,2)` |
+| 4 | `limit((X²−1)/(X−1),X,1)` → 2 | Polynomial and rational limits, selected trigonometric limits, directions −1 or 1 |
+| 5 | `taylor(sin(X),X,5)` → X−X³/6+X⁵/120 | Through order six. Optional integer center for polynomials. |
+| 6 | `partial(X²Y,Y)` → X² | Also available as `d(X²Y,Y)` |
 
-CALC 2 accepts either `∫(X²,X)` for an antiderivative or `∫(X²,X,0,2)`
-for an exact definite integral. The argument order follows the
-[TI-89 integral](https://education.ti.com/html/eguides/graphing/89-Titanium/PDFs/TI-89-Guidebook_EN.pdf#page=267).
-Only X is supported. The original single expression for CALC 2
-and the three arguments for CALC 3 still work. For a numerical result
-use **MATH 9** and complete `fnInt(X²,X,0,2)` with ENTER.
+Use `∫(X²,X)` for an antiderivative and `∫(X²,X,0,2)` for a definite
+integral. For numerical quadrature use **MATH 9** and complete
+`fnInt(X²,X,0,2)`. See [calculus examples, limits and TI-BASIC calls](milestone-4.md).
 
 The comma separates arguments. Close parentheses explicitly. A rejected
 problem displays Unevaluated. Use native ENTRY to recall the input. No numerical
