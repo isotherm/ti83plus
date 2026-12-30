@@ -4,7 +4,7 @@
         db $80,$12,1,4
         db $80,$21,1,$80,$31,5
         db $80,$47,"PlusSix"
-        db $80,$81,1,$80,$90
+        db $80,$81,2,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
         db 2,$0d,$40
         defs 64,0
@@ -64,7 +64,7 @@ menu:   bcall $4546
         ld hl,approxMsg
 show:   call print
         ld hl,choices
-        ld b,5
+        ld b,6
 nextMsg:
         push bc
         push hl
@@ -81,6 +81,8 @@ waitKey:
         cp 9
         jr z,quit
         sub $8f
+        cp 4
+        jp z,openDesk
         cp 3
         jr z,disable
         jr nc,waitKey
@@ -118,7 +120,7 @@ title:  db "PlusSix ",0
 autoMsg: db "Auto",0
 exactMsg: db "Exact",0
 approxMsg: db "Approx",0
-choices: db "1 Auto",0,"2 Exact",0,"3 Approx",0,"4 Disable",0
+choices: db "1 Auto",0,"2 Exact",0,"3 Approx",0,"4 Disable",0,"5 Math desk",0
 exitMsg: db "ENTER for Home",0
 offMsg: db "PlusSix off",0
 busyMsg: db "Home hook busy",0
@@ -423,3 +425,6 @@ glyph:  push bc
         ret
         defs $4400-$,0
         incbin "build/core.bin"
+        include "src/gate.inc"
+        defs $8000-$,$ff
+        incbin "build/desk.bin"

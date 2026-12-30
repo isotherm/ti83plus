@@ -1,6 +1,6 @@
 # PlusSix · TI-83 Plus
 
-PlusSix adds exact arithmetic to the native Home screen. Milestone 1.5
+PlusSix adds exact arithmetic to the native Home screen. The original milestone 1.5
 runs in one Flash page. See the [expression stack research](docs/milestone-1.5.md)
 for the Cabamap comparison, bit-5 tests and timings. Enter an expression with the ordinary keys
 and press ENTER. No program wrapper, custom tokens or new variables
@@ -26,6 +26,7 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 | 2 | Exact | Also interpret decimal literals as fractions, so `.5+1/3` becomes 5/6. |
 | 3 | Approx | Leave evaluation and display to TI-OS. |
 | 4 | Disable | Release the Home hook. Do this before removal or replacement. |
+| 5 | [Math desk](docs/desk.md) | Open the proportional editor and recall previous entries. |
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
 leave it alone. The mode lives in the fourth byte of the active hook

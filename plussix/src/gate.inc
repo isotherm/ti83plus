@@ -1,0 +1,34 @@
+; The active app owns appBackUpScreen. Run the page switch from RAM.
+; A = relative page, DE = argument. Return A. Page zero calls the
+; Home arithmetic core. Other pages have a JP at $4000.
+openDesk:
+        ld hl,gate
+        ld de,$9872
+        ld bc,gateEnd-gate
+        ldir
+        in a,(6)
+        ld ($989f),a
+        ld a,1
+        call $9872
+        jp menu
+gate:   ld c,a
+        in a,(6)
+        push af
+        ld a,($989f)
+        sub c
+        out (6),a
+        ex de,hl
+        ld a,c
+        or a
+        jr z,coreCall
+        call $4000
+        jr gateDone
+coreCall:
+        call evaluate
+gateDone:
+        ld c,a
+        pop af
+        out (6),a
+        ld a,c
+        ret
+gateEnd:
