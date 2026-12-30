@@ -17,7 +17,7 @@ int evaluate(const U *s,U n,U op,U *out) {
 evaluate=ctypes.CDLL('./build/surds.so').evaluate
 evaluate.argtypes=[ctypes.c_char_p,ctypes.c_ubyte,ctypes.c_ubyte,ctypes.c_char_p]
 evaluate.restype=ctypes.c_int
-table=str.maketrans('+-*/^~(),@', ''.join(map(chr,[112,113,130,131,240,176,16,17,43,188])))
+table=str.maketrans('+-*/^~(),@.', ''.join(map(chr,[112,113,130,131,240,176,16,17,43,188,58])))
 count=0
 def check(src,op,want):
     global count
@@ -38,6 +38,12 @@ for expr,expected in [
     ('@2)+1/0',''), ('@0)','0'), ('@X^2)',''), ('30000A+A',''),
     ('@30001)',''), ('X^7',''), ('0^0',''), ('1/(2-@4))','')]:
     check(expr,0,expected)
+check('@3+2@2))',0,'1+@2)')
+check('@3-2@2))',0,'-1+@2)')
+check('@5+2@6))',0,'@2)+@3)')
+check('@2+@2))',0,'')
+check('.5X+X/3',0,'5X/6')
+check('1.2.3A',0,'')
 check('X^2+1,@2)',4,'3')
 check('AB+B,A,@8)',4,'B+2B@2)')
 check('X^2-2,X-@2)',3,'X+@2) R 0')

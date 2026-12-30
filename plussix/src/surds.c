@@ -115,7 +115,7 @@ static U divide(Work *w,Sum *a,Sum *b) {
     for(i=0;i<a->n;i++) scale(a->t+i,b->t->d,b->t->n);
     return !desk->status;
 }
-static U root(Sum *s) {
+static U simpleRoot(Sum *s) {
     Term *t=s->t;
     Z i=2,n,a=1;
     if(!s->n) return 1;
@@ -127,6 +127,29 @@ static U root(Sum *s) {
     }
     t->r=n; i=gcd(a,t->d); t->n=a/i; t->d/=i;
     return !desk->status;
+}
+/* sqrt(u + v sqrt(r)) = sqrt((u+D)/2) +/- sqrt((u-D)/2)
+ * when D = sqrt(u^2 - v^2 r) is rational. The larger component
+ * comes first so the principal square root stays nonnegative. */
+static U root(Work *w,Sum *s) {
+    Sum *a=&w->aux,*b=&w->rem;
+    U negative;
+    if(s->n<2) return simpleRoot(s);
+    if(s->n!=2 || s->t->degree || s->t->r!=1 || s->t->n<=0) return 0;
+    negative=s->t[1].n<0;
+    a->n=b->n=1;
+    a->t[0]=s->t[0]; b->t[0]=s->t[1];
+    if(!multiply(w,a,a) || !multiply(w,b,b)) return 0;
+    negate(b);
+    if(!add(a,b) || !simpleRoot(a) || !a->n || a->t->r!=1) return 0;
+    b->t[0]=s->t[0]; s->n=1;
+    if(!add(s,a)) return 0;
+    negate(a);
+    if(!add(b,a)) return 0;
+    scale(s->t,1,2); scale(b->t,1,2);
+    if(desk->status || !simpleRoot(s) || !simpleRoot(b)) return 0;
+    if(negative) negate(b);
+    return add(s,b);
 }
 static U power(Work *w,Sum *a,Z n) {
     if(n>DEG || n< -DEG || (!n && !a->n)) return 0;
@@ -145,7 +168,7 @@ static U apply(Work *w) {
     if(!w->n) return 0;
     b=&w->stack[w->n-1];
     if(op==0xb0) { negate(b); return 1; }
-    if(op==0xbc) return root(b);
+    if(op==0xbc) return root(w,b);
     if(w->n<2) return 0;
     --w->n; a=b-1;
     if(op==0x82) return multiply(w,a,b);
@@ -177,16 +200,30 @@ static U parse(Work *w,Sum *dest,U *s,U len,U replace) {
     while(i<len) {
         U t=s[i++];
         if(t==0xb0 && need) { if(!push(w,t)) return 0; }
-        else if((t>='A' && t<='Z') || digit(t) || t==16 || t==0xbc) {
+        else if((t>='A' && t<='Z') || digit(t) || t==0x3a || t==16 || t==0xbc) {
             Sum *v;
             if(!need && !push(w,0x82)) return 0;
             if(t==16 || t==0xbc) { if(!push(w,t)) return 0; need=1; continue; }
             if(w->n==8) return 0;
             v=&w->stack[w->n++];
-            if(digit(t)) {
-                Z x=t-'0';
-                while(i<len && digit(s[i])) x=plus(times(x,10),s[i++]-'0');
+            if(digit(t) || t==0x3a) {
+                Z x=0,d=1;
+                U point=0,seen=0;
+                --i;
+                while(i<len && (digit(s[i]) || s[i]==0x3a)) {
+                    if(s[i]==0x3a) {
+                        if(point) return 0;
+                        point=1;
+                    } else {
+                        x=plus(times(x,10),s[i]-'0');
+                        if(point) d=times(d,10);
+                        seen=1;
+                    }
+                    ++i;
+                }
+                if(!seen || desk->status) return 0;
                 constant(v,x);
+                if(x && d!=1) scale(v->t,1,d);
             } else if(t==replace) *v=w->arg;
             else { constant(v,1); v->t->degree=1; v->t->v[0]=t; }
             need=0;
@@ -280,7 +317,7 @@ static U roots(Work *w,Sum *p,U factor) {
     *d=*b;
     if(!multiply(w,d,b) || !multiply(w,c,a)) return 0;
     for(i=0;i<c->n;i++) scale(c->t+i,-4,1);
-    if(!add(d,c) || !root(d)) return 0;
+    if(!add(d,c) || !root(w,d)) return 0;
     negate(b); *x=*y=*b;
     if(!add(x,d)) return 0;
     negate(d);
