@@ -4,7 +4,7 @@
 #include <tilem.h>
 void *tilem_malloc_atomic(size_t n) { return tilem_malloc(n); }
 #define R(name) c->z80.r.name.w.l
-static unsigned step, hook;
+static unsigned step, hook, leave;
 static FILE *trace;
 static byte peek(TilemCalc *c, unsigned addr) {
     dword p=c->hw.mem_ltop(c,addr & 65535);
@@ -20,6 +20,12 @@ static int execute(TilemCalc *c,dword addr,void *data) {
         dump(c,peek(c,0x9898)+256*peek(c,0x9899),36); putchar(32);
         dump(c,peek(c,0x989a)+256*peek(c,0x989b),64); puts("");
     }
+    if(leave && page==41 && pc==leave && R(af)>>8==1) {
+        unsigned hash=0;
+        for(int i=0;i<768;i++) hash=hash*33+peek(c,0x9872+i);
+        printf("released %d %08x ",step,hash);
+        dump(c,0x9824,2); puts("");
+    }
     if(page==41 && pc==hook) {
         if((R(af)>>8)==2 || !(R(af)>>8)) {
             unsigned hash=0;
@@ -34,8 +40,10 @@ static int execute(TilemCalc *c,dword addr,void *data) {
     }
     if(page==0x37 && (pc==0x6f36 || pc==0x7016 || pc==0x7164 || pc==0x7137)) {
         printf("result %d %04x %04x %04x %04x %04x ",step,pc,R(af),R(bc),R(hl),R(sp));
-        dump(c,0x848e,30); putchar(' ');
-        dump(c,0x86f0,38); puts("");
+        if (pc==0x6f36 && R(hl)==0x9891) dump(c,0x9891,128);
+        else dump(c,0x848e,30);
+        putchar(' ');
+        dump(c,0x86f0,136); puts("");
     }
     if(trace && page==0x34 && pc==0x61c4) {
         unsigned a=peek(c,0x8df2)+256*peek(c,0x8df3);
@@ -64,7 +72,9 @@ int main(int argc,char **argv) {
     tilem_calc_reset(c);
     memset(c->ram,0,c->hw.ramsize);
     c->hw.stateloaded(c,0);
-    hook=strtoul(argv[1],NULL,16);
+    char *end;
+    hook=strtoul(argv[1],&end,16);
+    if(*end==',') leave=strtoul(end+1,NULL,16);
     run(c,1500000);
     tilem_z80_add_breakpoint(c,TILEM_BREAK_MEM_EXEC,0,65535,~0u,execute,NULL);
     for(int i=2;i<argc;i++) {

@@ -4,7 +4,7 @@
 
 This is a research result from TilEm model 4. The [test hook](feed.asm) replaces the Home callback in a disposable image. The release app is unchanged. Nothing here establishes a supported interface across OS versions.
 
-The subsequent [live integration](live/README.md) replaces the split experiment with a signed app that computes each result on the calculator and handles exact Ans.
+The subsequent [live integration](live/README.md) replaces the split experiment with a signed app that computes each result on the calculator and handles exact Ans. Its [length-based writer and recall tests](live/README.md#longer-results-and-recall) cover answers through 105 native bytes. The short-buffer observations below describe the original probe.
 
 ## What the calculator drew
 

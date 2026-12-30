@@ -17,6 +17,9 @@ bcall   macro selector
 op1     equ $8478
 fps     equ $9824
 frame   equ 774+1692
+limit   equ 128
+record  equ limit+4
+borrow  equ 144             ; 16 FPS slots for header + tokens
 start:  bcall $4546
         ld hl,0
         ld ($844b),hl
@@ -52,7 +55,7 @@ install:
         sbc hl,de
         jr c,blocked
         call name
-        ld hl,68
+        ld hl,4+2*record
         bcall $4e6a
         inc de
         inc de
@@ -63,7 +66,7 @@ exists: call state
         jr c,blocked
         xor a
         ld (hl),a
-        ld de,32
+        ld de,record
         add hl,de
         ld (hl),a
         ld hl,hook
@@ -88,8 +91,8 @@ version: db "2.53MP"
 onMsg:  db "P6MP: formal X",0
 offMsg: db "P6MP off",0
 badMsg: db "P6MP unavailable",0
-varName: db $15,"P6MPANS",0
-magic:  db "P6M1"
+varName: db $15,"P6MPLNG",0
+magic:  db "P6M2"
 name:   ld hl,varName
         ld de,op1
         ld bc,9
@@ -116,8 +119,8 @@ verify: ld a,(de)
         ret
 invalid: scf
         ret
-signature: dw 68
-        db "P6M1"
+signature: dw 4+2*record
+        db "P6M2"
 
 hook:   db $83
         cp 2
@@ -147,7 +150,7 @@ save:   ld e,(hl)
         call submit
         call state
         jp c,miss
-        ld de,32
+        ld de,record
         add hl,de
         ld a,(hl)
         or a
@@ -170,23 +173,23 @@ display:
         jp z,miss
         call state
         jp c,miss
-        ; A complete pending record is 32 bytes, immediately after LAST.
+        ; A complete pending record follows LAST.
         ; Promote it before any BCALL that could move the AppVar.
         push hl
-        ld de,32
+        ld de,record
         add hl,de
         pop de
         ld a,(hl)
         or a
         jp z,miss
-        cp 29
+        cp limit+1
         jp nc,miss
         push hl
-        ld bc,32
+        ld bc,record
         ldir
         pop hl
         ld (hl),0
-        ld de,29
+        ld de,limit+1
         add hl,de
         ld a,(hl)
         or a
@@ -206,16 +209,24 @@ display:
         ld hl,op1
         set 7,(hl)
 store:  bcall $4abf             ; StoAns
-stage:  call state
-        jp c,miss
+stage:  ld hl,borrow
+        bcall $43a8
+        call buffer
+        ex de,hl
+        ld hl,$9891
+        ld bc,borrow
+        ldir
+        call state
+        jr nc,ready
+        call release
+        jr miss
+ready:
         ld b,0
         ld c,(hl)
         inc hl
         push bc
-        ld de,$848e
+        ld de,$9891
         ldir
-        xor a
-        ld (de),a
         pop bc
         ld a,c
         jr restore
@@ -232,7 +243,7 @@ back:   pop de
         djnz back
         ld a,c
         or a
-        jr z,leave
+        jp z,leave
         cp $fd
         jr z,failMemory
         cp $fe
@@ -241,17 +252,27 @@ back:   pop de
         jr nz,paint
         ld a,2
         or a
-        jr leave
-paint:  ld hl,$848e
+        jp leave
+; In MP mode type 02 reads $82B3 bytes from $9891 (37:6FEE,7013).
+paint:  push bc
+        ld hl,($82b3)
+        push hl
+        ld hl,$9891
+        ld ($82b3),bc
         set 2,(iy+$49)
         res 6,(iy+$49)
-        ld a,$18
+        ld a,2
         bcall $53c8
+        pop hl
+        ld ($82b3),hl
+        pop bc
+        call recall
+        call release
         res 2,(iy+$49)
         res 5,(iy+0)
         ld a,1
         or a
-        jr leave
+        jp leave
 failMemory:
         pop ix
         pop bc
@@ -269,10 +290,57 @@ leave:  pop ix
         pop hl
         ret
 
+buffer: ld hl,(fps)
+        ld de,borrow
+        or a
+        sbc hl,de
+        ret
+release: call buffer
+        ld de,$9891
+        ld bc,borrow
+        ldir
+        ld de,borrow
+        bcall $43a2
+        ret
+
+; Type 02 paints but ENTER on the selected row does not insert it.
+; 37:7297 copies $86EC to RAM page 83:$577E, newest first.
+; Compare header and payload before changing only the recall type.
+recall: ld a,($86f3)
+        cp 2
+        ret nz
+        ld hl,($86f5)
+        or a
+        sbc hl,bc
+        ret nz
+        ld a,c
+        add a,11             ; checked length 1..128 plus record header
+        ld c,a
+        push bc
+        ld hl,$577e
+        ld de,$9891
+        call $1881
+        pop bc
+        ld hl,$86ec
+        ld de,$9891
+compare: ld a,(de)
+        cp (hl)
+        ret nz
+        inc hl
+        inc de
+        dec c
+        jr nz,compare
+        ld hl,$9891
+        ld (hl),$18
+        ld de,$5785
+        ld bc,1
+        call $1881
+        ret
+
 submit: call state
         ret c
         push hl
-        ld de,32
+        ld de,record
         add hl,de
         ld (hl),0
         bit 5,(iy+$44)
@@ -312,7 +380,7 @@ scan:   ld a,b
         jr nz,scan
 needRam:
         pop hl
-        ld de,32
+        ld de,record
         add hl,de
         ld (hl),$fe
         ret
@@ -362,7 +430,7 @@ found:  jr c,forget
         sbc hl,de
         call $9872
 forget: ld hl,($989a)
-        ld de,32
+        ld de,record
         add hl,de
         ld a,(hl)
         or a
