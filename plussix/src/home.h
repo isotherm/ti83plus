@@ -85,17 +85,10 @@ static void replaceLine(void) __naked {
         ld (0x96f8),hl
         ex de,hl
         ldir
-        ; JcursorLast collapses multiple wraps into one flag. Advance
-        ; token by token so each native scroll is completed exactly once.
-recall_next:
         rst 0x28
-        .dw 0x4933
-        jr z,recall_done
-        rst 0x28
-        .dw 0x4942
-        call 0x7f30
-        jr recall_next
-recall_done:
+        .dw 0x4921
+        ld a,#0x62
+        ld (0x9b8b),a
         res 5,12(iy)
         pop ix
         ret
@@ -109,19 +102,7 @@ static U browse(Journal *j) {
         Record *r=record(j,age);
         if(!r || !r->in) return 1;
         desk->age=age;
-        if(!desk->frame && (r->in>15 || r->out>15 || desk->pan) &&
-           (unsigned)(PTR(0x96f8)-PTR(0x96f6))>=2560) {
-            desk->frame=desk->snap+768;
-            for(i=0;i<96;i++) desk->frame[672+i]=desk->snap[672+i];
-        }
-        if(desk->frame) viewport(j,r);
-        else {
-            volatile U *flags=(volatile U*)0x89fd;
-            U old=*flags;
-            *flags&=0xfd;
-            drawHistory(j,r);
-            *flags=old;
-        }
+        viewport(j,r);
         k=key();
         if(k>=0x2c && k<=0x49) return k;
         if(k==9 || (k==4 && age==1)) return 1;
@@ -190,6 +171,16 @@ static U editHome(void) {
 static U home(void) {
     Journal *j=journal();
     U run,exitKey;
+    if(REQUEST==6) {
+        Record *r;
+        if(j && (r=record(j,1))) {
+            desk->age=1;
+            desk->frame=PTR(0x96f6)+32;
+            if(*(volatile U*)0x9b8b==0x63) appendView(r);
+            else viewport(j,r);
+        }
+        return 0;
+    }
     if(REQUEST==8) {
         U choice=*(volatile U*)0x9b8b;
         *(volatile U*)0x9b8b=0;
@@ -211,7 +202,9 @@ static U home(void) {
     j->pending=0;
     if(REQUEST==4) return editHome();
     if(!j->count) return 1;
-    if((unsigned)(PTR(0x96f8)-PTR(0x96f6))>=1792) {
+    if((unsigned)(PTR(0x96f8)-PTR(0x96f6))<2560) return 1;
+    {
+        desk->frame=PTR(0x96f6)+896;
         desk->snap=PTR(0x96f6)+128;
         savePixels(desk->snap);
     }

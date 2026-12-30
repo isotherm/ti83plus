@@ -88,10 +88,10 @@ static U language(void) __naked {
     __endasm;
 }
 U entry(void) {
-    STRIP=0;
+
     if(REQUEST==9) return language();
-    if(REQUEST==7) { restoreRules(); repairMath(); return 0; }
-    if(REQUEST==6) { pretty(); return 1; }
+
+
     if(REQUEST==5) return language();
     zero((U*)desk,sizeof(Desk));
     if(REQUEST==2) return language();

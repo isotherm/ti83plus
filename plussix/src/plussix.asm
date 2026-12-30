@@ -334,6 +334,7 @@ render: call drawResult
         push ix
         pop hl
         call publish
+        call incremental
         push de
         pop ix
         endif
@@ -447,28 +448,7 @@ bar:    ld a,'-'
         push de
         call centered
         pop de
-        ; Keep the native shadow for OS scroll/ENTRY, but draw a single
-        ; uninterrupted rule after NewLine has completed any scrolling.
-        ld a,(curRow)
-        add a,a
-        add a,a
-        add a,a
-        sub 13
-        ld h,a
-        ld a,d
-        add a,a
-        add a,d
-        add a,a
-        ld l,a
-        ld a,90
-        sub l
-        ld l,a
-        ld d,h
-        ld e,89
-        push ix
-        bcall $4d62
-        pop ix
-        ret
+        jp fractionRule
 centered:
         ld a,d
         sub b
@@ -500,7 +480,7 @@ chars:  ld a,(hl)
         inc hl
         call glyph
         djnz chars
-newline:jp $7f00
+newline:jp advance
 glyph:  push bc
         push hl
         push ix
@@ -546,7 +526,7 @@ onKey:
         call z,makeRoom
         ld a,b
         cp $0d
-        call z,entryStart
+        call z,recallPaint
         ld a,b
         cp $40
         jr z,overlay
@@ -578,10 +558,7 @@ onKey:
 overlay:
         ld a,1
 onSubmit:
-        push af
-        cp 2
-        call z,$7f30
-        pop af
+
         push af
         push bc
         push de
@@ -657,14 +634,12 @@ named:
         ld ($9bc3),a
         ; Menu calls wrap the following expression. Never overwrite
         ; its first token when inserting a function before it.
-        bcall $4957
+        call field
         res 5,(iy+12)
         ld a,1
         jp finishAction
 insertCall:
         bcall $4909
-        bcall $4903
-        bcall $4942
         ret
 normalKey:
         cp $40
@@ -674,8 +649,8 @@ normalKey:
         ld a,($9b8b)
         or a
         jr nz,openView
-repair: ld a,7
-        call smallGate
+repair: ld a,$61
+        call requestPaint
         xor a
         jp finishAction
 openView:
@@ -898,6 +873,7 @@ saveReply:
         ld a,d
         or e
         jr nz,replyDraw
+        call noRecord
         ld hl,lowMsg
         call print
         call newline
@@ -906,15 +882,11 @@ replyDraw:
         call paintAnswer
         jr replyEnd
 paintAnswer:
+        call noRecord
+        call incremental
         ld ix,-14
         add ix,de
         call drawResult
-        ld hl,($86d7)
-        push hl
-        ld a,6
-        call smallGate
-        pop hl
-        ld ($86d7),hl
         ret
 replyEnd:
         call finishReply
@@ -1071,28 +1043,40 @@ menuBuffer:
         ld hl,160
         add hl,de
         ret
-; Keep the original prompt row across TI's 2nd ENTRY callback. $50..57
-; are outside the graph command and scan replay ranges of our key slot.
-entryStart:
-        push bc
-        push de
+recallPaint:
+        ld a,$62
+requestPaint:
         push hl
-        push ix
+        push de
+        push bc
+        push af
         call ownKeys
-        jr nz,entryDone
-        call promptRow
-        or $50
+        jr nz,notOurScan
+        pop af
         ld ($9b8b),a
-entryDone:
-        pop ix
-        pop hl
-        pop de
+        push af
+notOurScan:
+        pop af
         pop bc
+        pop de
+        pop hl
         ret
-        include "src/prompt.inc"
 ; ENTER at the bottom would scroll before the submission callback.
 ; An empty ENTER repeats without advancing, so leave it alone.
 makeRoom:
+        push de
+        push hl
+        ld hl,($96f8)
+        ld de,($96f6)
+        or a
+        sbc hl,de
+        ld de,1792
+        or a
+        sbc hl,de
+        pop hl
+        pop de
+        ld a,$60
+        call nc,requestPaint
         ld a,(curRow)
         cp 7
         ret nz
@@ -1108,8 +1092,16 @@ makeRoom:
         or a
         sbc hl,de
         jr z,noRoom
-room:   ld hl,(curRow)
-        call newline
+room:   push ix
+        push bc
+        bcall $4933
+        jr z,atEnd
+        bcall $4921
+        call field
+atEnd:  pop bc
+        pop ix
+        ld hl,(curRow)
+        call advance
         dec l
         ld (curRow),hl
 noRoom: pop de
@@ -1117,12 +1109,38 @@ noRoom: pop de
         ret
         include "src/entry.inc"
         include "src/menu.inc"
-        defs $7f00-$,$ff
-        incbin "build/scroll.bin"
+fractionRule:
+        ld a,($9b8b)
+        cp $60
+        ret z
+        cp $63
+        ret z
+        ; Keep the native shadow for OS scroll/ENTRY, but draw a single
+        ; uninterrupted rule after NewLine has completed any scrolling.
+        ld a,(curRow)
+        add a,a
+        add a,a
+        add a,a
+        sub 13
+        ld h,a
+        ld a,d
+        add a,a
+        add a,d
+        add a,a
+        ld l,a
+        ld a,90
+        sub l
+        ld l,a
+        ld d,h
+        ld e,89
+        push ix
+        bcall $4d62
+        pop ix
+        ret
+        include "src/scroll.asm"
         defs $8000-$,$ff
         incbin "build/desk.bin"
-        defs $bf00-$,$ff
-        incbin "build/scroll.bin"
+
         defs $c000-$,$ff
         incbin "build/poly.bin"
 

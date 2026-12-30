@@ -395,52 +395,7 @@ which:  db "Y= number? 0-9",0
 ; The monitor handles context keys before Home sees a translated key.
 ; Replay one translated key after the history callback has unwound.
 beforeScan:
-        ld a,(state)
-        and $f8
-        cp $50
-        jr nz,checkScroll
-        ld a,(state)
-        push af
-        xor a
-        ld (state),a
-        pop af
-        bit 2,(iy+5)
-        jr z,replayScan
-        push hl
-        push de
-        push bc
-        push ix
-        and 7
-        push af
-        call promptRow
-        ld c,a
-        pop af
-        sub c
-        jr c,oneLine
-        jr z,oneLine
-        ld b,a
-recallLines:
-        set 2,(iy+5)
-        call $7f30
-        djnz recallLines
-oneLine:
-        pop ix
-        pop bc
-        pop de
-        pop hl
-checkScroll:
-        bit 2,(iy+5)
-        jr z,replayScan
-        ld a,($859a)
-        cp $40
-        jr nz,replayScan
-        ld a,(mode)
-        and $40
-        jr nz,replayScan
-        bit 0,(iy+20)
-        jr nz,replayScan
-        bit 2,(iy+1)
-        call nz,$7f30
+        call pin
 replayScan:
         ld a,(state)
         cp $ff
@@ -458,7 +413,7 @@ scan:   ld a,$1a
         or a
         ret
 
-        include "src/prompt.inc"
+
 
 ; Only CAS Home uses these extended character tokens as function keys.
 ; Token strings have a length byte. TI pages our code out on return.
@@ -532,5 +487,101 @@ spellings:
         db 2,"d(",2,8,"(",7,"defInt(",6,"limit(",7,"taylor(",8,"partial("
         include "src/basic.inc"
 
-        defs $7f00-$,$ff
-        incbin "build/scroll.bin"
+pin:
+        ld a,($859a)
+        cp $40
+        ret nz
+        ld a,(mode)
+        and $40
+        ret nz
+        ld a,($85de)
+        or a
+        ret nz
+        bit 0,(iy+20)
+        ret nz
+        bit 2,(iy+1)
+        ret z
+        ld a,(state)
+        cp $63
+        jr z,paintPrompt
+        cp $61
+        jr z,paintPrompt
+        cp $62
+        jr z,paintPrompt
+        ld a,(row)
+        cp 7
+        ret z
+paintPrompt:
+        push hl
+        push bc
+        push de
+        push ix
+        ld hl,$8478
+        ld b,6
+pinSave:
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push de
+        djnz pinSave
+        ld hl,($86d7)
+        push hl
+        bcall $45be
+        ld a,7
+        ld (row),a
+        ld a,(state)
+        cp $62
+        jr nz,noField
+        call field
+noField:
+        ld a,(state)
+        cp $63
+        jr z,reflow
+        cp $61
+        jr z,reflow
+        cp $62
+        jr nz,pinDone
+reflow:
+        ld hl,($96f8)
+        ld de,($96f6)
+        or a
+        sbc hl,de
+        ld bc,1600
+        or a
+        sbc hl,bc
+        jr c,pinDone
+        ld hl,800
+        add hl,de
+        push hl
+        ex de,hl
+        ld hl,$9872
+        ld bc,768
+        ldir
+        ld a,6
+        call dispatch
+        pop hl
+        ld de,$9872
+        ld bc,768
+        ldir
+        xor a
+        ld (state),a
+pinDone:
+        bcall $45c4
+        pop hl
+        ld ($86d7),hl
+        ld hl,$8483
+        ld b,6
+pinRestore:
+        pop de
+        ld (hl),d
+        dec hl
+        ld (hl),e
+        dec hl
+        djnz pinRestore
+        pop ix
+        pop de
+        pop bc
+        pop hl
+        ret
+        include "src/field.inc"

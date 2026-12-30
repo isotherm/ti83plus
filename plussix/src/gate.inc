@@ -13,7 +13,12 @@ dispatch:
         endif
         ld ($989f),a
         if defined BASIC_GATE
+        ld a,($989e)
+        cp 6
+        ld a,1
+        jr z,toGate
         ld a,4
+toGate:
         else
         ld a,($989e)
         cp 10

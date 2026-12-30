@@ -1,6 +1,4 @@
-; TI's monitor supplies translated events and owns blink/shift timing.
-; PlusSix controls token editing in the live gap. Use lower-level OS
-; cursor and display services so a two-byte call is one editing unit.
+; Keep the native gap, overwrite/insert mode, cursor and key translation.
 editorKey:
         push hl
         push de
@@ -8,44 +6,92 @@ editorKey:
         push ix
         ld a,b
         cp 1
-        jr z,stepRight
+        jp z,stepRight
         cp 2
-        jr z,stepLeft
+        jp z,stepLeft
         cp 10
-        jr z,deleteNext
+        jp z,deleteNext
+        cp 9
+        jp z,clearLine
         cp $80
-        jr c,delegateKey
+        jp c,delegateKey
         cp $c6
-        jr nc,delegateKey
-        ; At a fresh prompt TI handles automatic Ans, graph-mode X,
-        ; token translations and the first digit of a new expression.
-        ld hl,($96f6)
-        ld de,($96f4)
-        or a
-        sbc hl,de
-        jr z,delegateKey
-        ; InsDisp takes a translated key in A and wraps like Home.
-        ; finsDisp is for single-line fields and scrolls horizontally.
+        jp nc,delegateKey
+        bcall $4930
+        jr nz,insertKey
+        bcall $4933
+        jp z,delegateKey         ; native Ans and first-token translations
+insertKey:
+        ; A single digit at the end needs no token walk or reflow.
+        ld a,b
+        cp $8e
+        jr c,translate
+        cp $98
+        jr nc,translate
+        bcall $4933
+        jr nz,translate
+        ld a,(curCol)
+        cp 15
+        jr z,slideDigit
         ld a,b
         bcall $494e
         res 5,(iy+12)
-        jr keyDone
+        jr accepted
+slideDigit:
+        ld a,b
+        bcall $4a02
+        push de
+        bcall $4909
+        ld hl,$8579
+        ld de,$8578
+        ld bc,14
+        ldir
+        pop de
+        ld a,e
+        ld ($8586),a
+        ld a,$ce
+        ld ($8578),a
+        ld a,' '
+        ld ($8587),a
+        call fieldPaint
+        res 5,(iy+12)
+        jr accepted
+translate:
+        ld a,b
+        bcall $4a02
+        bit 4,(iy+5)
+        jr nz,insertOnly
+        bcall $490f
+        jr typed
+insertOnly:
+        bcall $4909
+typed:  res 5,(iy+12)
+        jr changed
 stepRight:
         bcall $4933
-        jr z,delegateKey
-        bcall $4942
+        jp z,delegateKey
+        bcall $4906
         jr moved
 stepLeft:
         bcall $4930
-        jr z,delegateKey
-        bcall $493f
+        jp z,delegateKey
+        bcall $4903
 moved:  res 4,(iy+5)
-        jr keyDone
+        jr changed
+clearLine:
+        bcall $4930
+        jr nz,erase
+        bcall $4933
+        jp z,delegateKey
+erase:  bcall $4936
+        jr moved
 deleteNext:
         bcall $4933
-        jr z,delegateKey
-        bcall $475f
-keyDone:
+        jp z,delegateKey
+        bcall $4912
+changed:
+        call field
+accepted:
         ld a,1
         or a
         jr returnKey
@@ -58,3 +104,4 @@ returnKey:
         pop de
         pop hl
         ret
+        include "src/field.inc"

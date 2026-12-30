@@ -6,7 +6,7 @@ from emu import prepare,run,home
 prepare('PlusSix')
 for variant,want in [('trace','123'),('traceZ','143'),('traceN','13')]:
     screens,_,_=run('key-'+variant,home+'22 1a 12 9',variant)
-    assert screens[-1].text[:16].strip()==want.encode()
+    assert screens[-1].text[80:96].strip()==want.encode()
     print(variant,want)
 screens,events,_=run('gap',home+'22 d 12 2 3 2a 30 2f 9 36 11 c 12 9','trace')
 ed=[e for e in events if e[0]=='edit']

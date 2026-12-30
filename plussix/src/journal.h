@@ -286,6 +286,7 @@ static Record *append(Journal *j,U kind,U n,U len,U reply) {
     r->kind=kind; r->in=n; r->out=len;
     for(i=0;i<n;i++) r->t[i]=p[i+2];
     ++j->count;
+    if(*(volatile U*)0x9b8b==0x60) *(volatile U*)0x9b8b=0x61;
     return r;
 }
 #endif

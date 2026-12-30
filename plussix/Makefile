@@ -3,15 +3,11 @@ SIGN = rabbitsign $(if $(wildcard $(KEY)),-k $(KEY))
 export PATH := $(CURDIR)/build/usr/bin:$(PATH)
 all: build/PlusSix.8xk
 
-build/scroll.bin: src/scroll.asm
-	mkdir -p build
-	pasmo --bin $< $@ build/scroll.sym
-
-build/contexts.bin: src/contexts.asm src/prompt.inc build/scroll.bin src/basic.inc src/gate.inc build/core.bin
+build/contexts.bin: src/contexts.asm src/field.inc src/basic.inc src/gate.inc build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
-build/PlusSix.bin: src/plussix.asm tools/append.py build/contexts.bin src/entry.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin build/core.bin
+build/PlusSix.bin: src/plussix.asm src/scroll.asm tools/append.py build/contexts.bin src/entry.inc src/field.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
 	python3 tools/append.py $@
@@ -20,7 +16,7 @@ build/PlusSix.8xk: build/PlusSix.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
 
-build/Probe.bin: src/plussix.asm tools/append.py build/contexts.bin src/entry.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
+build/Probe.bin: src/plussix.asm src/scroll.asm tools/append.py build/contexts.bin src/entry.inc src/field.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
 	pasmo --bin --equ PROBE=1 $< $@ build/Probe.sym
 	python3 tools/append.py $@
 

@@ -1,157 +1,110 @@
-/* The open editor already holds a pixel snapshot for cancellation. For
- * visible entries, reuse it verbatim and only invert the selected rows.
- * Reconstruct older entries from packed tokens, never cached bitmaps. */
-static void invert(unsigned from,unsigned to) __naked {
-    from;to;
+/* Coordinates are relative to a common horizontal axis. The editor
+ * stays in the last eight scanlines, outside the clipped frame. */
+static void showFrame(U *p) __naked {
+    p;
     __asm
         push ix
+        ld bc,#0x3800
         rst 0x28
-        .dw 0x4d5f
+        .dw 0x4870
         pop ix
         ret
     __endasm;
 }
-static void highlight(U start,U end) {
-    invert((unsigned)start<<11,((unsigned)(end*8-1)<<8)+95);
-}
-static U height(Record *r) { return inputRows(r)+resultRows(r); }
-static U visibleRows(Journal *j,U age) {
-    U i=1,end=CUR;
-    if(!desk->snap || end>7 || desk->pan) return 0;
-    while(i<=age) {
-        Record *r=record(j,i);
-        U h,first;
-        if(!r || !r->in || r->in>15 || r->out>15) return 0;
-        h=height(r);
-        if(h>end) return 0;
-        first=isCall(r)?callName(*(r->t+1))[0]:character(r->t[0]);
-        if(first==0x72) first='A';
-        if(((U*)0x8508)[(end-h)*16]!=first) return 0;
-        if(i==age) return end;
-        end-=h; ++i;
+static U stacked(U *s,U n) {
+    U i,d=0;
+    for(i=0;i<n;i++) {
+        U t=s[i];
+        if(t==0xbb && i+1<n) { if(!lowerLetter(s[++i])) ++d; }
+        else if(t==16 || t==0xbc || (t!=0x72 && word(t))) ++d;
+        else if(t==17 && d) --d;
+        else if(!d && t==0x83) return 1;
     }
     return 0;
 }
-/* PutMap uses the same six-pixel cells as TI's edit line. Draw only
- * to the LCD, keeping the live cursor and text shadow available. */
-static void cell(U c) __naked {
-    c;
-    __asm
-        push ix
-        rst 0x28
-        .dw 0x4501
-        pop ix
-        ret
-    __endasm;
-}
-#define COLUMN (*(volatile U*)0x844c)
-static void large(U *s,U n,U col,U row) {
-    U i,oldRow=CUR,oldCol=COLUMN;
-    CUR=row;
-    for(i=0;i<n && col<16;i++) {
-        U t=s[i];
-        const char *p=word(t);
-        if(p) {
-            while(*p && col<16) { COLUMN=col++; cell(*p++); }
-        } else {
-            COLUMN=col++;
-            cell(t==13?0x12:character(t));
+static U shape(Record *r,U result,U *axis) {
+    U *s=result?VALUE(r):r->t,n=result?r->out:r->in;
+    U up=lift(s,n),lo,hi,end;
+    if(!result) {
+        if(derivativeInput(r)) { *axis=7; return 15; }
+        if(limits(r,&lo,&hi,&end)) { *axis=10; return 21; }
+        if(r->kind==INTEGRAL) { *axis=up>2?up+3:5; return *axis+5; }
+    }
+    if(stacked(s,n)) {
+        U bottom=0,top=0,i;
+        for(i=0;i<n;i++) if(s[i]==0x83) {
+            top=lift(s,i);
+            bottom=lift(s+i+1,n-i-1);
+            break;
         }
+        *axis=7+top;
+        return *axis+8+bottom;
     }
-    COLUMN=oldCol; CUR=oldRow;
-}
-static void olderResult(Record *r,U end,U rows) {
-    U *s=VALUE(r),n=r->out,w,i;
-    if(rows==1 && n<=15 && !hasPower(s,n)) {
-        large(s,n,15-n,end-1);
-        return;
-    }
-    if(rows==3 && !ISFORMAL(r->kind) && !hasRoot(r)) {
-        for(i=0;i<n && s[i]!=0x83;i++);
-        if(i && i<=15 && i+1<n && n-i-1<=15) {
-            U tail=n-i-1;
-            w=i>tail?i:tail;
-            large(s,i,15-w+(w-i)/2,end-3);
-            rule(90-6*w,8*end-13,6*w);
-            large(s+i+1,tail,15-w+(w-tail)/2,end-1);
-            return;
-        }
-    }
-    w=formula(s,n,0,0);
-    if(w<=93) resultMath(r,end,rows,w);
-    else span(s,n,1,end*8-7);
-}
-static void drawHistory(Journal *j,Record *sel) {
-    U age=desk->age,end=visibleRows(j,age),start,mid,h;
-    if(desk->snap) putPixels(desk->snap);
-    if(end) {
-        mid=end-resultRows(sel); start=mid-inputRows(sel);
-    } else {
-        /* Keep the working line below the list. Scroll by whole pairs. */
-        U used=height(sel),bottom=7;
-        Record *r;
-        while(age>1 && (r=record(j,age-1)) && used+height(r)<=7) {
-            used+=height(r); --age;
-        }
-        blank(0,0x375f);
-        start=mid=0;
-        while((r=record(j,age)) && (h=height(r))<=bottom) {
-            U y=bottom-h,rows=resultRows(r);
-            if(age==desk->age) {
-                start=y; mid=bottom-rows; end=bottom;
-            }
-            if(inputRows(r)==2 || r->kind==TAYLOR || isCall(r)) inputMath(r,y*8);
-            else large(r->t,r->in,0,y);
-            olderResult(r,bottom,rows);
-            bottom=y;
-            ++age;
-        }
-    }
-    if(desk->argument) highlight(mid,end);
-    else highlight(start,mid);
-}
-
-/* A pair has a fixed pixel height independent of horizontal position.
- * Allow extra clearance for radicals and raised denominators. */
-static U bands(U *s,U n) {
-    U h=0,f=0,deep=deepBottom(s,n);
-    while(n--) {
-        U t=*s++;
-        if(t==0xbb && n) { ++s; --n; continue; }
-        if(t==0x83) f=1;
-        if(t==0xbc) h=1;
-    }
-    return f?(deep?32:h?24:17):(h?14:9);
+    *axis=3+up;
+    return 7+up;
 }
 static U pairHeight(Record *r) {
-    return bands(r->t,r->in)+bands(VALUE(r),r->out);
+    U a,h=shape(r,0,&a);
+    return h+shape(r,1,&a);
 }
-static void viewLine(U *s,U n,int top,U selected,U result) {
-    U h=bands(s,n);
-    int w=formula(s,n,0,0),i,end=top+h;
+static int integral(Record *r,U y) {
+    U i,lo,hi,end,*s=r->t,v='X';
+    int x=7;
+    if(limits(r,&lo,&hi,&end)) {
+        int a=span(s+hi,end-hi,5,y-7),b=span(s+lo,hi-lo-1,5,y+7);
+        x+=a>b?a:b;
+        i=lo-3;
+    } else {
+        for(i=2;i<r->in && s[i]!=0x2b;i++);
+        if(i+1<r->in && letter(s[i+1])) v=s[i+1];
+        end=r->in;
+    }
+    bar(3,y-1,2); bar(4,y,1); stem(2,y,y+5);
+    bar(0,y+5,1); bar(0,y+6,2);
+    if(i>2) x+=span(s+2,i-2,x,y);
+    x+=2;
+    x+=letterAt('d',x,y);
+    x+=letterAt(v,x,y);
+    if(end<r->in && end+1<r->in) x+=span(s+end+1,r->in-end-1,x+1,y)+1;
+    return x;
+}
+static int derivative(Record *r,U y) {
+    U v=r->t[r->in-2],d=pixels('d'),w=d+pixels(v)+1;
+    int x=w+2;
+    letterAt('d',(w-d+1)/2,y-4);
+    bar(0,y+3,w);
+    letterAt('d',1,y+4); letterAt(v,1+d,y+4);
+    x+=letterAt('(',x,y);
+    x+=span(r->t+2,r->in-5,x,y);
+    return x+letterAt(')',x,y);
+}
+static int viewLine(Record *r,int top,U selected,U result) {
+    U *s=result?VALUE(r):r->t,n=result?r->out:r->in,axis;
+    U h=shape(r,result,&axis),y=16+axis-3;
+    int w,i,end=top+h,saved=desk->xoff;
+    if(end<=0 || top>=56) return end;
+    if(!selected) desk->xoff=0;
+    desk->yoff=top-16;
+    if(!result && derivativeInput(r)) w=derivative(r,y);
+    else if(!result && isCall(r) && (r->kind==INTEGRAL || (h==21 && (s[1]==0x6d || s[1]==0xe3)))) w=integral(r,y);
+    else {
+        w=result?formula(s,n,0,0):0;
+        w=formula(s,n,result && w<94?95-w:1,y);
+    }
     if(selected) {
         desk->wide=w>94?w-94:0;
-        if(desk->xoff>desk->wide) desk->xoff=desk->wide;
+        if(top<0) top=0;
+        if(end>56) end=56;
+        for(i=top*12;i<end*12;i++) desk->frame[i]^=255;
     }
-    if(end>0 && top<56) {
-        int saved=desk->xoff;
-        if(!selected) desk->xoff=0;
-        desk->yoff=top-16;
-        formula(s,n,result && w<94?95-w:1,16+(h>=24?16:h==17?9:h==14?8:1));
-        desk->xoff=saved;
-        if(selected) {
-            if(top<0) top=0;
-            if(end>56) end=56;
-            for(i=top*12;i<end*12;i++) desk->frame[i]^=255;
-        }
-    }
-    return;
+    desk->xoff=saved;
+    return top+h;
 }
 static void viewport(Journal *j,Record *sel) {
     U age=desk->age;
     int top=56-pairHeight(sel)+desk->fine;
     Record *r=sel;
-    if(desk->argument==0 && top<0) top=0;
+    if(!desk->argument && top<0) top=0;
     zero(desk->frame,672);
     while(top>0 && age<j->count) {
         r=record(j,++age);
@@ -159,13 +112,45 @@ static void viewport(Journal *j,Record *sel) {
         top-=pairHeight(r);
     }
     while(top<56 && r) {
-        U selected=age==desk->age;
-        viewLine(r->t,r->in,top,selected && !desk->argument,0);
-        top+=bands(r->t,r->in);
-        viewLine(VALUE(r),r->out,top,selected && desk->argument,1);
-        top+=bands(VALUE(r),r->out);
+        U selected=REQUEST==3 && age==desk->age;
+        top=viewLine(r,top,selected && !desk->argument,0);
+        top=viewLine(r,top,selected && desk->argument,1);
         if(!--age) break;
         r=record(j,age);
     }
-    putPixels(desk->frame);
+    showFrame(desk->frame);
+}
+
+/* SaveDisp always reads 768 bytes. Move the surviving scanlines
+ * inside that temporary frame without touching the live entry row. */
+static void shiftFrame(U *frame,unsigned bytes) __naked {
+    frame;bytes;
+    __asm
+        push hl
+        add hl,de
+        pop bc
+        push hl
+        ld hl,#672
+        or a
+        sbc hl,de
+        push bc
+        ld b,h
+        ld c,l
+        pop de
+        pop hl
+        ldir
+        ret
+    __endasm;
+}
+static void appendView(Record *r) {
+    U h=pairHeight(r);
+    int top=56-h;
+    if(top>0) {
+        savePixels(desk->frame);
+        shiftFrame(desk->frame,12*h);
+    } else top=0;
+    zero(desk->frame+12*top,672-12*top);
+    top=viewLine(r,top,0,0);
+    viewLine(r,top,0,1);
+    showFrame(desk->frame);
 }

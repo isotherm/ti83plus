@@ -10,11 +10,18 @@ static unsigned word_at(unsigned addr) {
 static byte saved_op1[11], saved_backup[768];
 // VAT growth moves both FP pointers. Check the exact displacement
 // against the AppVar length independently of the calculator code.
-static int history_size(void) {
-    for(unsigned i=0x9d95;i<0xfc00;i++)
-        if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && (RAM(i+3)==2 || RAM(i+3)==3))
-            return word_at(i-2);
+/* TI relocates variables above the open edit gap. Bytes inside it
+ * may contain a stale header from before the editor reopened. */
+static unsigned history_address(void) {
+    for(unsigned i=0x9d95;i<0xfcf0;i++) {
+        if((RAM(0x89f1)&4) && i>=word_at(0x96f6) && i<word_at(0x96f8)) continue;
+        if(!memcmp(&RAM(i),"P6J",3) && (RAM(i+3)==2 || RAM(i+3)==3)) return i;
+    }
     return 0;
+}
+static int history_size(void) {
+    unsigned i=history_address();
+    return i?word_at(i-2):0;
 }
 static int old_size;
 static unsigned saved_fps, saved_base, saved_es, saved_ops, reserved;
@@ -229,14 +236,12 @@ static void press(int k) {
             while(!calc->z80.halted && calc->z80.clock-begin<30000) run(1);
             if(!calc->z80.halted) exit(24);
         }
-        int size=history_size();
-        for(unsigned i=0x9d95;size && i<0xfc00;i++)
-            if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && (RAM(i+3)==2 || RAM(i+3)==3)) {
-                printf("history ");
-                for(int j=0;j<size;j++)printf("%02x",RAM(i+j));
-                puts("");
-                break;
-            }
+        unsigned i=history_address();
+        if(i) {
+            printf("history ");
+            for(int j=0;j<word_at(i-2);j++)printf("%02x",RAM(i+j));
+            puts("");
+        }
     }
     printf("screen %02x %04x %04x %02x %02x%02x%02x ",k,R(pc),R(sp),
            RAM(0x8a24),RAM(0x9b8e),RAM(0x9b8d),RAM(0x9b8c));
@@ -291,9 +296,8 @@ int main(int argc,char **argv) {
             /* Simulate the v2 writer in the disposable calculator.
              * Move the first pair over the six new cursor bytes.
              * The spare capacity is legal v2 scratch. */
-            unsigned a=0x9d95;
-            while(a<0xfc00 && memcmp(&RAM(a),"P6J\003",4)) ++a;
-            if(a==0xfc00 || RAM(a+4)!=1 || word_at(a+21)!=38) return 37;
+            unsigned a=history_address();
+            if(!a || RAM(a+4)!=1 || word_at(a+21)!=38) return 37;
             memmove(&RAM(a+23),&RAM(a+29),9);
             RAM(a+3)=2;
             RAM(a+21)=32;
