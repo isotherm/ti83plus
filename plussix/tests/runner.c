@@ -12,7 +12,7 @@ static byte saved_op1[11], saved_backup[768];
 // against the AppVar length independently of the calculator code.
 static int history_size(void) {
     for(unsigned i=0x9d95;i<0xfc00;i++)
-        if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && RAM(i+3)==2)
+        if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && (RAM(i+3)==2 || RAM(i+3)==3))
             return word_at(i-2);
     return 0;
 }
@@ -230,7 +230,7 @@ static void press(int k) {
         }
         int size=history_size();
         for(unsigned i=0x9d95;size && i<0xfc00;i++)
-            if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && RAM(i+3)==2) {
+            if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && (RAM(i+3)==2 || RAM(i+3)==3)) {
                 printf("history ");
                 for(int j=0;j<size;j++)printf("%02x",RAM(i+j));
                 puts("");
@@ -286,7 +286,22 @@ int main(int argc,char **argv) {
     reset_image();
     for(int i=1;i<argc;i++) {
         if(!strcmp(argv[i],"reset"))reset_image();
+        else if(!strcmp(argv[i],"legacy")) {
+            /* Simulate the v2 writer in the disposable calculator.
+             * Move the first pair over the six new cursor bytes.
+             * The spare capacity is legal v2 scratch. */
+            unsigned a=0x9d95;
+            while(a<0xfc00 && memcmp(&RAM(a),"P6J\003",4)) ++a;
+            if(a==0xfc00 || RAM(a+4)!=1 || word_at(a+21)!=38) return 37;
+            memmove(&RAM(a+23),&RAM(a+29),9);
+            RAM(a+3)=2;
+            RAM(a+21)=32;
+        }
         else press(strtol(argv[i],NULL,16));
+#ifdef GATE_LENGTH
+        if(fixture && !strcmp(fixture,"series") && !strcmp(argv[i],"9"))
+            printf("sample %u %u %d\n",callbacks,vat_ops,history_size());
+#endif
     }
 #ifdef GATE_LENGTH
     printf("timing %u %u %u %u\n",callbacks,gate_calls,gate_clocks,vat_ops);

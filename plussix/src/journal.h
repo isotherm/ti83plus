@@ -1,5 +1,7 @@
-/* Records contain native tokens. The newest record starts directly
- * after the header. A letter store adds its nine-byte VAT fingerprint. */
+/* Token records grow backwards from END. Offsets count bytes back
+ * from END, so changing a definition or relocating the AppVar cannot
+ * invalidate them. Logical order is head..0 then wrap..tail when
+ * wrapped, otherwise head..tail. A pair never straddles the seam. */
 #define KEEP 99
 #define MAXLINE 128
 #define LIMIT_BYTES 8192
@@ -13,7 +15,7 @@
 typedef struct {
     U magic[4],count,mode,pending,handled,destination,prepared,original;
     U fingerprint[9],fnLength;
-    unsigned used;
+    unsigned used,head,tail,wrap;
 } Journal;
 typedef struct { U kind,in,out,t[1]; } Record;
 #define FUNCTION(j) ((U *)(j)+sizeof(Journal))
@@ -51,8 +53,7 @@ static void *view(Journal *j,unsigned age) __naked {
 #else
 /* Pinned assignments precede the evictable pairs. Their high bit
  * distinguishes them from existing v2 records. No empty table cost. */
-static U *bindings(Journal *j,U name) {
-    U *p=BINDINGS(j);
+static U *scanBindings(Journal *j,U name,U *p) {
     while(p<END(j) && (*p&128)) {
         Record *r=(Record*)p;
         if(p+3>END(j) || r->in || !r->out || r->out>MAXLINE ||
@@ -62,6 +63,7 @@ static U *bindings(Journal *j,U name) {
     }
     return name?0:p;
 }
+#define bindings(j,k) scanBindings(j,k,BINDINGS(j))
 static U *lookup(void) __naked {
     __asm
         push ix
@@ -101,16 +103,26 @@ static void journalName(void) {
     OP[0]=0x15; OP[1]='P'; OP[2]='6'; OP[3]='H';
     OP[4]='I'; OP[5]='S'; OP[6]='T'; OP[7]=OP[8]=0;
 }
-static Journal *journal(void) {
+static Journal *findJournal(U upgrade) {
     U *p;
     Journal *j;
     journalName(); p=lookup();
-    if(!p || *(unsigned *)p<sizeof(Journal) || *(unsigned *)p>LIMIT_BYTES+256) return 0;
+    U *base;
+    unsigned cap;
+    if(!p || *(unsigned *)p<23 || *(unsigned *)p>LIMIT_BYTES+256) return 0;
     j=(Journal *)(p+2);
-    if(j->magic[0]!='P'||j->magic[1]!='6'||j->magic[2]!='J'||j->magic[3]!=2 ||
-       j->count>KEEP || j->fnLength>MAXLINE || j->used<sizeof(Journal)+j->fnLength || j->used>SIZE(j) || !FIRST(j)) return 0;
+    if(j->magic[0]!='P'||j->magic[1]!='6'||j->magic[2]!='J'||
+       j->count>KEEP || j->fnLength>MAXLINE || j->used>SIZE(j)) return 0;
+    if(upgrade && j->magic[3]==2 && j->used>=23+j->fnLength) return j;
+    if(j->magic[3]!=3 || j->used<sizeof(Journal)+j->fnLength) return 0;
+    base=FIRST(j);
+    if(!base) return 0;
+    cap=END(j)-base;
+    if(j->head>cap || j->wrap>cap ||
+       (j->wrap?(j->tail>=j->wrap || j->head>j->tail):j->tail>j->head)) return 0;
     return j;
 }
+#define journal() findJournal(0)
 #endif
 static U supported(U t) {
     return (t>='0' && t<=0x3a) || (t>='A' && t<='Z') ||
@@ -123,17 +135,23 @@ static U *submission(void) {
     OP[0]=5; OP[1]='#'; OP[2]=OP[3]=0;
     return lookup();
 }
-static Record *record(Journal *j,U age) {
-    U *p=FIRST(j);
-    if(!age || age>j->count) return 0;
-    for(;;) {
-        Record *r=(Record *)p;
-        if(p+3>END(j) || r->in>MAXLINE || r->out>MAXLINE ||
-           p+WIDTHOF(r)>END(j)) return 0;
-        if(!--age) return r;
-        p+=WIDTHOF(r);
+/* Traverse once for either an age or the newest store to a letter. */
+static Record *seek(Journal *j,U age,U name) {
+    unsigned at=j->head,n;
+    U left=j->count;
+    if(!age || age>left) return 0;
+    while(left--) {
+        Record *r=(Record*)(END(j)-at);
+        if(at<3 || !r->in || r->in>MAXLINE || r->out>MAXLINE) return 0;
+        n=WIDTHOF(r);
+        if(n>at) return 0;
+        if(name?r->kind==name:!--age) return r;
+        at-=n;
+        if(!at) at=j->wrap;
     }
+    return 0;
 }
+#define record(j,k) seek(j,k,0)
 /* SDCC passes pointer in HL, byte count in DE. No live pointers into
  * movable RAM may be retained across these calls. */
 static U insert(U *at,unsigned n) __naked {
@@ -183,56 +201,88 @@ static void unbind(Journal *j,U name) {
         SIZE(j)-=size; j->used-=size;
     }
 }
-static U scratch(Journal *j,U n) {
+/* Reuse small replies between callbacks. A substitution or long
+ * reply gives its temporary space back immediately after use. */
+static U scratch(Journal *j,unsigned n) {
     unsigned old=SIZE(j),want=j->used+n;
+    if(old>=want && old-j->used<=16) return 1;
     if(old<want && !insert((U*)j+old,want-old)) return 0;
     if(old>want) erase((U*)j+want,old-want);
     SIZE(j)=want;
     return 1;
 }
-static void moveRecords(U *dest,U *src,unsigned n) __naked {
-    dest;src;n;
-    __asm
-        ex de,hl
-        pop af
-        pop bc
-        push af
-        ld a,b
-        or c
-        ret z
-        ldir
-        ret
-    __endasm;
-}
-static Record *append(Journal *j,U kind,U n,U len,U tail) {
-    unsigned bytes=3u+n+len+(kind>='A'?9:0);
-    U i,*p;
+static U evict(Journal *j) {
     Record *r;
-    if(!n || n>MAXLINE || len>MAXLINE) return 0;
-    while(j->count>=KEEP || j->used+bytes>LIMIT_BYTES) {
-        r=record(j,j->count);
-        if(!r) return 0;
-        j->used-=WIDTHOF(r);
-        --j->count;
+    if(j->count<=1) {
+        j->count=0;
+        j->head=j->tail=j->wrap=0;
+        return 1;
     }
-    if(!scratch(j,0)) return 0;
-    r=(Record*)FIRST(j);
-    /* Reserve the reply in the same move. Its bytes settle after the
-     * last record when the following submission has been relocated. */
-    if(!insert((U*)r,bytes+tail)) return 0;
-    if(tail) {
-        U *src=(U*)r+bytes+tail;
-        moveRecords((U*)r+bytes,src,END(j)-(U*)r);
+    r=record(j,j->count-1);
+    if(!r) return 0;
+    j->tail=END(j)-(U*)r-WIDTHOF(r);
+    if(j->wrap && !j->tail) j->wrap=0;
+    --j->count;
+    return 1;
+}
+/* Keep the old contiguous v2 records in place relative to END. */
+static U upgradeHistory(Journal *j) {
+    U *base=scanBindings(j,0,(U*)j+23+j->fnLength);
+    unsigned span;
+    if(!base) return 0;
+    span=END(j)-base;
+    if(!insert((U*)j+23,6)) return 0;
+    SIZE(j)+=6; j->used+=6;
+    j->head=span;
+    j->tail=j->wrap=0;
+    j->magic[3]=3;
+    return 1;
+}
+static Record *append(Journal *j,U kind,U n,U len,U reply) {
+    unsigned bytes=3u+n+len+(kind>='A'?9:0),cap,room,grow,extra;
+    U i,*p,*base,turn=0;
+    Record *r;
+    if(!n || n>MAXLINE || len>MAXLINE || !(base=FIRST(j))) return 0;
+    cap=END(j)-base;
+    /* Reserve the first pair and reply together. Reuse any
+     * substitution tail before asking TI to move the heap. */
+    if(!cap) {
+        if(j->used+bytes>LIMIT_BYTES || !scratch(j,bytes+reply)) return 0;
+        j->used+=bytes;
+        cap=bytes;
+        *base=0;
+    } else if(!scratch(j,reply)) return 0;
+    if(j->count==KEEP && !evict(j)) return 0;
+    for(;;) {
+        room=(j->wrap?j->tail:cap)-j->head;
+        if(bytes<=room) break;
+        if(!j->wrap && bytes<=j->tail) {
+            turn=1;
+            break;
+        }
+        /* Insert before the high segment only on growth. A full ring
+         * can reuse the oldest slots with no VAT relocation. */
+        grow=bytes-room;
+        if(j->used+grow<=LIMIT_BYTES) {
+            extra=grow;
+            if(cap && grow<48 && j->used+48<=LIMIT_BYTES) extra=48;
+            if(!insert(END(j)-j->head,extra)) {
+                if(extra==grow || !insert(END(j)-j->head,grow)) return 0;
+                extra=grow;
+            }
+            SIZE(j)+=extra;
+            j->used+=extra;
+            if(j->wrap) { j->wrap+=extra; j->tail+=extra; }
+            else *base=0;
+            break;
+        }
+        if(!j->count || !evict(j)) return 0;
     }
-    SIZE(j)+=bytes+tail;
-    j->used+=bytes;
     p=submission();
-    if(!p || p[0]!=n || p[1]) {
-        if(tail) erase(END(j),tail);
-        erase((U*)r,bytes);
-        SIZE(j)-=bytes+tail; j->used-=bytes;
-        return 0;
-    }
+    if(!p || p[0]!=n || p[1]) return 0;
+    if(turn) { j->wrap=j->head; j->head=0; }
+    j->head+=bytes;
+    r=(Record*)(END(j)-j->head);
     r->kind=kind; r->in=n; r->out=len;
     for(i=0;i<n;i++) r->t[i]=p[i+2];
     ++j->count;

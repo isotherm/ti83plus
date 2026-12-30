@@ -113,3 +113,4 @@ run: all
 .PHONY: benchmark
 benchmark: all
 	python3 tests/benchmark.py
+	python3 tests/history_bench.py

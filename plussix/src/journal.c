@@ -35,10 +35,11 @@ skip_create:
     __endasm;
 }
 U initHome(void) {
-    Journal *j=journal();
+    Journal *j=findJournal(1);
     U *p;
     unsigned i;
     if(j) {
+        if(j->magic[3]==2 && !upgradeHistory(j)) return 0;
         j->pending=j->handled=0;
         if(j->fingerprint[0]!=254) j->fingerprint[0]=255;
         scratch(j,0);
@@ -48,7 +49,7 @@ U initHome(void) {
     p=create(sizeof(Journal));
     if(p) {
         for(i=0;i<sizeof(Journal);i++) p[i]=0;
-        p[0]='P'; p[1]='6'; p[2]='J'; p[3]=2; ((Journal*)p)->used=sizeof(Journal);
+        p[0]='P'; p[1]='6'; p[2]='J'; p[3]=3; ((Journal*)p)->used=sizeof(Journal);
     }
     return 0;
 }
