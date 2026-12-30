@@ -16,6 +16,117 @@ static U font(U c) __naked {
         ret
     __endasm;
 }
+/* HL = (row << 8) | pixel column, DE = width followed by seven
+ * right-aligned font bytes. Split into two interleaved columns on
+ * the stack. Only the affected LCD bytes are read and merged. */
+static void stamp(unsigned pos,const U *glyph) __naked {
+    pos;glyph;
+    __asm
+        push ix
+        push hl
+        ld a,l
+        and #7
+        ld c,a
+        ld a,(de)
+        add a,c
+        ld c,a
+        ld a,#16
+        sub c
+        ld c,a
+        ld hl,#7
+        add hl,de
+        ld b,#7
+stamp_split:
+        push bc
+        ld e,(hl)
+        dec hl
+        ld d,#0
+        ld b,c
+        inc b
+        jr stamp_test
+stamp_shift:
+        sla e
+        rl d
+stamp_test:
+        djnz stamp_shift
+        pop bc
+        push de
+        djnz stamp_split
+        ld ix,#0
+        add ix,sp
+        ld h,15(ix)
+        ld a,14(ix)
+        rrca
+        rrca
+        rrca
+        and #15
+        or #0x20
+        ld l,a
+        ld a,i
+        push af
+        di
+        call lcd_ready
+        in a,(#0x10)
+        and #3
+        or #4
+        push af
+        ld a,#5
+        out (#0x10),a
+        inc ix
+        call stamp_column
+        ld a,c
+        cp #8
+        jr nc,stamp_finish
+        dec ix
+        inc l
+        call stamp_column
+stamp_finish:
+        pop de
+        pop bc
+        call lcd_exit
+        ld hl,#16
+        add hl,sp
+        ld sp,hl
+        pop ix
+        ret
+stamp_position:
+        call lcd_ready
+        ld a,h
+        or #0x80
+        out (#0x10),a
+        call lcd_ready
+        ld a,l
+        out (#0x10),a
+        ret
+stamp_column:
+        call stamp_position
+        call lcd_ready
+        in a,(#0x11)
+        push ix
+        ld b,#7
+stamp_read:
+        call lcd_ready
+        in a,(#0x11)
+        or 0(ix)
+        ld 0(ix),a
+        inc ix
+        inc ix
+        djnz stamp_read
+        pop ix
+        call stamp_position
+        push ix
+        ld b,#7
+stamp_write:
+        call lcd_ready
+        ld a,0(ix)
+        out (#0x11),a
+        inc ix
+        inc ix
+        djnz stamp_write
+        pop ix
+        ret
+    __endasm;
+}
 #define BUFFERED (REQUEST==3 && desk->frame)
 static void dot(int x,int y) {
     if((unsigned)x<96 && (unsigned)y<56)
@@ -25,7 +136,11 @@ static U letterAt(U c,int x,U y) {
     U w,i,shift;
     int row;
     if(!y || !BUFFERED) {
-        if(y && (unsigned)x<=90) { at(x,y); put(c); }
+        if(y && y<=57 && (unsigned)x<=90) {
+            w=font(c);
+            if(w && w<=8 && x+w<=96) stamp(((unsigned)y<<8)+x,(U*)0x8462);
+            return w;
+        }
         return pixels(c);
     }
     x-=desk->xoff;

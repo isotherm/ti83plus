@@ -47,10 +47,14 @@ lcd_byte:
         cp h
         jr nc,lcd_row
 lcd_done:
+        pop de
+        pop bc
+lcd_exit:
         call lcd_ready
-        pop af
+        ld a,d
         out (#0x10),a
         call lcd_ready
+        push bc
         pop af
         jp po,lcd_return
         ei
