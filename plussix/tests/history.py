@@ -37,11 +37,11 @@ assert pairs(r[-4])==[bytes.fromhex('02 03 03 318333 318333')]
 assert pairs(r[-1])==[bytes.fromhex('01 02 03 580d 58f032')]+pairs(r[-4])
 s,r=audit('eviction','22 9 1a 9 12 9 '+'9 '*97+'36 11 1d 14 14 15 9 0')
 assert r[-1][4]==99 and len(r[-1])<600
-assert s[-1].text.rstrip().endswith(b'2 \xe0')
+assert s[-1].text.rstrip(b' \xe0').endswith(b'2')
 s,r=audit('missing','22 9 36 11 1d 1a 15 9 0')
 assert b'Unevaluated' in s[-1].text
 s,r=audit('long-recall','21 '*55+'22 a 12 9 4 9 0 0 0 0 0 0 9 0')
-assert r[-1][4]==2 and s[-1].text.rstrip().endswith(b'4 \xe0')
+assert r[-1][4]==2 and s[-1].text.rstrip(b' \xe0').endswith(b'4')
 print('Packed records, age 99, eviction, missing index and >40-byte recall passed')
 # Cross the physical seam twice. Check every retained age rather
 # than relying on one recent answer or repeated identical values.

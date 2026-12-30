@@ -36,4 +36,10 @@ for name,keys,at in [('token','22 '*15+'26 ',3),('menu','22 '*13+'2f 3 1a ',3),
     s=case(name,full+keys)
     assert band(s[-1],at,3)==original,name
     if name=='repeat': assert band(s[-1],5,2)==original[96:]
-print('All eight scanlines survived native edits, submissions and repeated scrolls')
+# One flag can cover multiple SCREENUP calls. Walk back through three
+# short inputs to the 34-cell line with both recall mechanisms.
+for name,keys in [('native-long','36 9 '*4),('history-long','4 '*4+'9 0')]:
+    s=case(name,'21 '*33+'22 9 f '+full+keys)
+    assert band(s[-1],2,3)==original,name
+    assert s[-1].text[80:114]==b'0'*33+b'1'
+print('All eight scanlines survived native edits, recall and repeated scrolls')

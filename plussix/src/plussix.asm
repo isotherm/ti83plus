@@ -545,6 +545,9 @@ onKey:
         cp 5
         call z,makeRoom
         ld a,b
+        cp $0d
+        call z,entryStart
+        ld a,b
         cp $40
         jr z,overlay
         cp 3
@@ -1068,6 +1071,25 @@ menuBuffer:
         ld hl,160
         add hl,de
         ret
+; Keep the original prompt row across TI's 2nd ENTRY callback. $50..57
+; are outside the graph command and scan replay ranges of our key slot.
+entryStart:
+        push bc
+        push de
+        push hl
+        push ix
+        call ownKeys
+        jr nz,entryDone
+        call promptRow
+        or $50
+        ld ($9b8b),a
+entryDone:
+        pop ix
+        pop hl
+        pop de
+        pop bc
+        ret
+        include "src/prompt.inc"
 ; ENTER at the bottom would scroll before the submission callback.
 ; An empty ENTER repeats without advancing, so leave it alone.
 makeRoom:

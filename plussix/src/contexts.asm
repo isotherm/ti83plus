@@ -395,6 +395,40 @@ which:  db "Y= number? 0-9",0
 ; The monitor handles context keys before Home sees a translated key.
 ; Replay one translated key after the history callback has unwound.
 beforeScan:
+        ld a,(state)
+        and $f8
+        cp $50
+        jr nz,checkScroll
+        ld a,(state)
+        push af
+        xor a
+        ld (state),a
+        pop af
+        bit 2,(iy+5)
+        jr z,replayScan
+        push hl
+        push de
+        push bc
+        push ix
+        and 7
+        push af
+        call promptRow
+        ld c,a
+        pop af
+        sub c
+        jr c,oneLine
+        jr z,oneLine
+        ld b,a
+recallLines:
+        set 2,(iy+5)
+        call $7f30
+        djnz recallLines
+oneLine:
+        pop ix
+        pop bc
+        pop de
+        pop hl
+checkScroll:
         bit 2,(iy+5)
         jr z,replayScan
         ld a,($859a)
@@ -423,6 +457,8 @@ replayScan:
 scan:   ld a,$1a
         or a
         ret
+
+        include "src/prompt.inc"
 
 ; Only CAS Home uses these extended character tokens as function keys.
 ; Token strings have a length byte. TI pages our code out on return.

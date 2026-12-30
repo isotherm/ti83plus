@@ -85,8 +85,17 @@ static void replaceLine(void) __naked {
         ld (0x96f8),hl
         ex de,hl
         ldir
+        ; JcursorLast collapses multiple wraps into one flag. Advance
+        ; token by token so each native scroll is completed exactly once.
+recall_next:
         rst 0x28
-        .dw 0x493c
+        .dw 0x4933
+        jr z,recall_done
+        rst 0x28
+        .dw 0x4942
+        call 0x7f30
+        jr recall_next
+recall_done:
         res 5,12(iy)
         pop ix
         ret

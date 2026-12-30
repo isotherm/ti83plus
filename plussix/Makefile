@@ -7,7 +7,7 @@ build/scroll.bin: src/scroll.asm
 	mkdir -p build
 	pasmo --bin $< $@ build/scroll.sym
 
-build/contexts.bin: src/contexts.asm build/scroll.bin src/basic.inc src/gate.inc build/core.bin
+build/contexts.bin: src/contexts.asm src/prompt.inc build/scroll.bin src/basic.inc src/gate.inc build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
