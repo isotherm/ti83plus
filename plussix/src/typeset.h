@@ -11,13 +11,55 @@ static void ink(unsigned from,unsigned to) __naked {
         ret
     __endasm;
 }
+/* Whole scanlines only. TI uses eight-bit transfers. Preserve the
+ * controller's increment direction and the caller's interrupt state. */
 static void blank(unsigned from,unsigned to) __naked {
     from;to;
     __asm
-        push ix
-        rst 0x28
-        .dw 0x4d5c
-        pop ix
+        ld a,i
+        push af
+        di
+        call lcd_ready
+        in a,(#0x10)
+        and #3
+        or #4
+        push af
+        ld a,#7
+        out (#0x10),a
+lcd_row:
+        call lcd_ready
+        ld a,h
+        or #0x80
+        out (#0x10),a
+        call lcd_ready
+        ld a,#0x20
+        out (#0x10),a
+        ld b,#12
+lcd_byte:
+        in a,(#0x10)
+        rlca
+        jr c,lcd_byte
+        xor a
+        out (#0x11),a
+        djnz lcd_byte
+        inc h
+        ld a,d
+        cp h
+        jr nc,lcd_row
+lcd_done:
+        call lcd_ready
+        pop af
+        out (#0x10),a
+        call lcd_ready
+        pop af
+        jp po,lcd_return
+        ei
+lcd_return:
+        ret
+lcd_ready:
+        in a,(#0x10)
+        rlca
+        jr c,lcd_ready
         ret
     __endasm;
 }
