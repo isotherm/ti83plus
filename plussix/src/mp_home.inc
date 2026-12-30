@@ -78,7 +78,26 @@ mpTokens:
         jp nc,mpNoRam
         cp 29
         jp nc,mpLong
-        ld de,$848e
+        ; TI expands each fraction in place. Count the extra bytes
+        ; before choosing the fixed OP buffer.
+        bit 5,(iy+$44)
+        jr z,mpFits
+        push hl
+        ld b,c
+        ld d,c
+mpCount:ld a,(hl)
+        inc hl
+        cp $83
+        jr z,mpExtra
+        cp '/'
+        jr nz,mpNext
+mpExtra:inc d
+mpNext: djnz mpCount
+        pop hl
+        ld a,d
+        cp 29
+        jp nc,mpLong
+mpFits: ld de,$848e
         push bc
         call mpEncode
         xor a

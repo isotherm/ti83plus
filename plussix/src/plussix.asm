@@ -4,7 +4,14 @@
         db $80,$12,1,4
         db $80,$21,1,$80,$31,5
         db $80,$47,"PlusSix"
-        db $80,$81,6,$80,$90
+        if defined NATIVE_MP
+contextBank equ 1
+gateArg equ $9896
+        else
+contextBank equ 2
+gateArg equ $9890
+        endif
+        db $80,$81,contextBank+4,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
         db 2,$0d,$40
         defs 64,0
@@ -75,7 +82,7 @@ noMenu: call initTokens
         bit 0,(iy+$34)
         jr nz,initSettings
         in a,(6)
-        sub 2
+        sub contextBank
         ld hl,$7100
         bcall $4f7b
         xor a
@@ -802,9 +809,9 @@ saveGate:
         push de
         djnz saveGate
         ld a,c
-        ld ($9890),ix
+        ld (gateArg),ix
         call dispatch
-        ld ix,($9890)
+        ld ix,(gateArg)
         ld hl,$989f
         ld b,23
 restoreGate:
@@ -839,6 +846,15 @@ closedAction:
         ld hl,$9872
         ld bc,768
         ldir
+        if defined NATIVE_MP
+        ; The 83+ viewport dispatcher also clears activeDesk before
+        ; a closed-editor action. Here the saved screen is all scratch.
+        ld hl,$98a0
+        ld de,$98a1
+        ld bc,$9b72-$98a1
+        ld (hl),0
+        ldir
+        endif
         ld a,2
         call dispatch
         push af
@@ -976,14 +992,14 @@ initTokens:
         bit 1,(iy+$36)
         jr nz,parserReady
         in a,(6)
-        sub 2
+        sub contextBank
         ld hl,$7800
         bcall $5026
 parserReady:
         bit 0,(iy+$35)
         ret nz
         in a,(6)
-        sub 2
+        sub contextBank
         ld hl,$7600
         bcall $4f99
         ret
@@ -996,7 +1012,7 @@ freeTokens:
         ld a,($9bae)
         ld b,a
         in a,(6)
-        sub 2
+        sub contextBank
         cp b
         jr nz,skipParser
         bcall $5029
@@ -1009,7 +1025,7 @@ skipParser:
         ld a,($9bca)
         ld b,a
         in a,(6)
-        sub 2
+        sub contextBank
         cp b
         ret nz
         bcall $4f9c
@@ -1025,7 +1041,7 @@ ownKeys:
         ld a,($9b8a)
         ld b,a
         in a,(6)
-        sub 2
+        sub contextBank
         cp b
         ret
 foreign:ld a,1
@@ -1246,6 +1262,12 @@ regularCell:
         include "src/scroll.asm"
         endif
         defs $8000-$,$ff
+        if defined NATIVE_MP
+        incbin "build/poly.bin"
+        defs $b100-$,$ff
+        incbin "build/mp-contexts.bin"
+        defs $c000-$,$ff
+        else
         incbin "build/desk.bin"
 
         defs $c000-$,$ff
@@ -1257,3 +1279,4 @@ regularCell:
         .error Context bank overflow
         endif
         defs 0-$,$ff ; fourth bank appended by Make after address wrap
+        endif

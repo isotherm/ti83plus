@@ -8,6 +8,7 @@ bcall   macro selector
 state   equ $9b8b
 mode    equ $9b8f
 row     equ $844b
+        if not defined NATIVE_MP
         db $83
         cp $1b
         jp nz,beforeScan
@@ -414,6 +415,7 @@ scan:   ld a,$1a
 
 ; Only CAS Home uses these extended character tokens as function keys.
 ; Token strings have a length byte. TI pages our code out on return.
+        endif
         defs $7600-$,$ff
         db $83
         ld a,($859a)
@@ -483,6 +485,7 @@ spellings:
         db 7,"expand(",7,"factor(",6,"solve(",7,"divide(",6,"value(",7,"define(",2,"F("
         db 2,"d(",2,8,"(",7,"defInt(",6,"limit(",7,"taylor(",8,"partial("
         include "src/basic.inc"
+        if not defined NATIVE_MP
 
 ; The monitor has reopened the native editor. $61 rebuilds from
 ; journal tokens, $62 also restores a recalled field, and $63 moves
@@ -586,3 +589,4 @@ pinRestore:
         pop hl
         ret
         include "src/field.inc"
+        endif

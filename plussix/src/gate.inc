@@ -9,9 +9,16 @@ dispatch:
         ldir
         in a,(6)
         if defined BASIC_GATE
+        if defined NATIVE_MP
+        inc a
+        else
         add a,2
         endif
+        endif
         ld ($989f),a
+        if defined NATIVE_MP
+        ld a,4                 ; language handles every Home request
+        else
         if defined BASIC_GATE
         ld a,($989e)
         cp 6
@@ -27,8 +34,16 @@ toGate:
         ld a,4
 toGate:
         endif
+        endif
         jp $9872
-gate:   ld c,a
+gate:
+        if defined NATIVE_MP
+        ; Omit the viewport bank. Map logical 2..5 to 1..4 and
+        ; preserve logical zero for the arithmetic core.
+        sub 1
+        adc a,0
+        endif
+        ld c,a
         in a,(6)
         push af
         ld a,($989f)

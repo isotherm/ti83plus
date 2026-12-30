@@ -152,7 +152,10 @@ build/mp-language.bin: src/language.c src/mp_input.h src/journal.c src/desk.h sr
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/mp-language.ihx build/mp-language.rel
 	python3 tools/bank.py mp-language
 
-build/PlusSixMP.bin: src/plussix.asm src/mp_home.inc src/menu.inc src/gate.inc tools/append.py build/contexts.bin build/surds.bin build/mp-language.bin build/calculus.bin build/poly.bin build/desk.bin build/core.bin
+build/mp-contexts.bin: src/contexts.asm src/basic.inc src/gate.inc build/core.bin
+	pasmo --bin --equ NATIVE_MP=1 $< $@ build/mp-contexts.sym
+
+build/PlusSixMP.bin: src/plussix.asm src/mp_home.inc src/menu.inc src/gate.inc tools/append.py build/mp-contexts.bin build/surds.bin build/mp-language.bin build/calculus.bin build/poly.bin build/core.bin
 	pasmo --bin --equ NATIVE_MP=1 $< $@ build/PlusSixMP.sym
 	python3 tools/append.py $@ build/mp-language.bin
 

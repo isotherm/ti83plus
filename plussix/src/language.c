@@ -320,7 +320,11 @@ static U basic(void) {
 U entry(void) {
     Journal *j;
     /* The temporary gate holds the argument and result during this call. */
+#ifdef NATIVE_MP
+    U **arg=(U**)0x9896; /* past the five-page dispatcher's longer gate */
+#else
     U **arg=(U**)0x9890;
+#endif
     switch(REQUEST) {
     case 10: return initHome();
     case 11: saveMode(MODE); return 0;

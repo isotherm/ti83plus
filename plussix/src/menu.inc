@@ -203,12 +203,19 @@ head1: db 1,"MATH",32,2,"ALG",32,3,"CALC",32,">",0
 head2: db "< ",4,"GRAPH",32,5,"ADV",32,">",0
 head3: db "< ",6,"NUM",32,7,"CPX",32,8,"PRB",0
 mathTable:
+        if defined NATIVE_MP
+        db 8,10,7,6,8,6,9,7,7
+        else
         db 8,10,7,6,9,6,9,7,7
+        endif
         db $35,$35,$35,$35,$35,$3b,$25,$43
         db 0,$c3,$fe,$18,$fe,$16,$fe,$17,$fe,$15,0,$f1,0,$f2,0,$c7,0,$c8,0,$54
         db 0,$9a,0,$9b,0,$9c,0,$9d,0,$9e,0,$9f,0,$a0
         db 0,$a1,0,$a2,0,$a3,0,$a4,0,$a5,0,$a6
-        db 0,$a7,0,$a8,0,$a9,0,$aa,0,$ab,0,$9c,0,$b2,0,$b3,0,$b4
+        db 0,$a7,0,$a8,0,$a9,0,$aa,0,$ab,0,$9c,0,$b2,0,$b3
+        if not defined NATIVE_MP
+        db 0,$b4
+        endif
         db 0,$ac,0,$ad,0,$ae,0,$af,0,$b0,0,$b1
         db $fe,9,$fe,$1d,$fe,$1e,$fe,$1f,$fe,$20,$fe,$34,$fe,$35,$fc,$32,$fc,$33
         db $fc,$2f,$fc,$30,$fc,$83,$fc,$31,$fe,9,$fc,$37,$fc,$36
