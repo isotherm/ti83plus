@@ -69,3 +69,25 @@ s=session('overlay','28 2d 1 35 22 28 2d 1 35 1a 35 31 '+'0 '*24)
 stock=run('manual-home-graph','35 28 e 1a 1 1a 28 31 '+'0 '*24)[0][-1]
 assert stock.lcd==s[-1].lcd
 print('Home recall, editing, menus, native Ans, variables and graph passed')
+
+# Inspect the actual monochrome scanout independently of the text shadow.
+def row(screen,y):
+    return int.from_bytes(screen.lcd[12*y:12*y+12],'big')
+
+s=session('bar','1a d 12 a 22 d 24 9 4 f 37 36 37')
+assert s[7].lcd==s[9].lcd
+assert row(s[7],19)==row(s[-1],19)==0xfff<<6
+picture('bar-home',s[7])
+s=session('root-native','36 2d 1c 15 9 4 f 36 11 9')
+assert compact(s[4]).endswith(b'2\x10(2)') and s[4].lcd==s[6].lcd
+assert compact(s[-1]).endswith(b'Ans2\x10(2)')
+picture('root-home',s[4])
+s=session('series','26 28 15 25 1b 1 17 1b 0 4 f')
+assert compact(s[8]).endswith(b'X-X^3/6+X^5/120')
+assert s[8].lcd==s[-1].lcd
+picture('series-home',s[8])
+picture('history-home',s[-2])
+s=session('antiderivative','28 2d 1 17 1a 36 11 1d 22 15 9')
+assert compact(s[-1]).endswith(b'Ans(1)X^3/3+C')
+picture('integral-home',s[4])
+print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')

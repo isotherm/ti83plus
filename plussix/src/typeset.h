@@ -1,0 +1,148 @@
+/* Layout in pixels on the TI LCD. All coordinates are measured before
+ * painting. A result wider than the display keeps the wrapped OS text. */
+#define CUR (*(volatile U*)0x844b)
+static void ink(unsigned from,unsigned to) __naked {
+    from;to;
+    __asm
+        push ix
+        rst 0x28
+        .dw 0x4d62
+        pop ix
+        ret
+    __endasm;
+}
+static void blank(unsigned from,unsigned to) __naked {
+    from;to;
+    __asm
+        push ix
+        rst 0x28
+        .dw 0x4d5c
+        pop ix
+        ret
+    __endasm;
+}
+static void nextRow(void) __naked {
+    __asm
+        push ix
+        rst 0x28
+        .dw 0x452e
+        pop ix
+        ret
+    __endasm;
+}
+static void rule(U x,U y,U width) {
+    unsigned a=((unsigned)y<<8)+x;
+    if(width && x+width<=96) ink(a,a+width-1);
+}
+static const char *word(U t) {
+    switch(t) {
+    case 0xc2:return "sin(";
+    case 0xc4:return "cos(";
+    case 0xc7:return "atan(";
+    case 0xbe:return "ln(";
+    case 0x72:return "Ans";
+    default:return 0;
+    }
+}
+/* y=0 is a measuring pass. Draw radical roofs across the radicand,
+ * and move a complete literal exponent above its base. */
+static U span(U *s,U n,U x,U y) {
+    U i,origin=x,up=0,root=0,depth=0;
+    for(i=0;i<n;i++) {
+        U c=s[i];
+        const char *name=word(c);
+        if(c==0xf0 && i+1<n && s[i+1]>='0' && s[i+1]<='9') { up=1; continue; }
+        if(c<'0'||c>'9') up=0;
+        if(c==13) up=1;
+        if(c==0xbc && !root) {
+            root=x+3; depth=1;
+        } else if(root && (name || c==16 || c==0xbc)) ++depth;
+        else if(root && c==17 && !--depth) {
+            if(y && x>root) rule(root,y-1,x-root);
+            root=0;
+            continue;
+        }
+        if(y) at(x,up?y-5:y);
+        if(name) {
+            while(*name) {
+                if(y) put(*name);
+                x+=pixels(*name++);
+            }
+        } else {
+            c=character(c);
+            if(y) put(c);
+            x+=pixels(c);
+        }
+        if(x>94) return 96;
+        if(s[i]==13) up=0;
+    }
+    if(root && y && x>root) rule(root,y-1,x-root);
+    return x-origin;
+}
+/* A top-level sum is a sequence of terms. Each term can carry its own
+ * fraction. Parentheses and function arguments protect internal signs. */
+static U formula(U *s,U n,U x,U y) {
+    U i=0,a,b,depth,top,bottom,w,origin=x;
+    while(i<n) {
+        a=i; depth=b=0;
+        do {
+            U t=s[i];
+            if(t==16 || t==0xbc || word(t)) ++depth;
+            if(t==17 && depth) --depth;
+            if(!depth && t==0x83) { if(b) return 96; b=i; }
+            ++i;
+        } while(i<n && (depth || (s[i]!=0x70 && s[i]!=0x71)));
+        if(!b || b+1==i) {
+            w=span(s+a,i-a,x,y);
+            if(x+w>94) return 96;
+            x+=w;
+        } else {
+            if(s[a]==0x70 || s[a]==0x71) {
+                x+=span(s+a,1,x,y); ++a;
+            }
+            top=span(s+a,b-a,0,0);
+            bottom=span(s+b+1,i-b-1,0,0);
+            w=(top>bottom?top:bottom)+2;
+            if(x+w>94) return 96;
+            if(y) {
+                span(s+a,b-a,x+(w-top)/2,y-5);
+                rule(x,y+2,w);
+                span(s+b+1,i-b-1,x+(w-bottom)/2,y+4);
+            }
+            x+=w;
+        }
+    }
+    return x-origin;
+}
+static void pretty(void) {
+    Journal *j=journal();
+    Record *r;
+    U *s,i,w,rows,need=2,shape=0;
+    if(!j || j->handled!=FORMAL || !(r=record(j,1)) || r->kind!=FORMAL) return;
+    s=VALUE(r);
+    for(i=0;i<r->out;i++) {
+        if(s[i]==0x83) { need=3; shape=1; }
+        if(s[i]==0xf0 || s[i]==0xbc) shape=1;
+    }
+    if(!shape || !(w=formula(s,r->out,0,0)) || w>93) return;
+    rows=(END(j)[0]+14)/15;
+    if(rows>3) return;
+    while(rows<need) { nextRow(); ++rows; }
+    if(CUR<rows) return;
+    blank((unsigned)(CUR-rows)<<11,((unsigned)(CUR*8-1)<<8)+95);
+    formula(s,r->out,93-w,CUR*8-(rows==3?13:9));
+}
+
+/* TI restores the character shadow after leaving MODE. Reconnect visible
+ * fraction bars whose shadow consists of a right-aligned dash run. */
+static void restoreRules(void) {
+    U row,col,*p;
+    for(row=1;row<7;row++) {
+        p=(U*)0x8508+16*row;
+        if(p[14]!='-' || p[15]!=' ') continue;
+        col=15;
+        while(col && p[col-1]=='-') --col;
+        if(col && p[col-1]!=' ') continue;
+        rule(col*6,row*8+3,(15-col)*6);
+    }
+}

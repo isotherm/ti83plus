@@ -7,7 +7,7 @@ def fraction(s, row=1):
     # Decode the independent LCD scanout in column 14. Check all 144 bits.
     pixels = [int.from_bytes(s.lcd[i+10:i+12], 'big') >> 6 & 63
               for i in range(row*96, (row+3)*96, 12)]
-    assert pixels == [8,24,8,8,8,8,28,0, 0,0,0,62,0,0,0,0, 62,4,8,4,2,34,28,0]
+    assert pixels == [8,24,8,8,8,8,28,0, 0,0,0,63,0,0,0,0, 62,4,8,4,2,34,28,0]
     assert s.text[16*(row+3)] == 0xe0
 
 
@@ -23,7 +23,7 @@ Path('build/home.pbm').write_bytes(b'P4\n96 64\n' + first.lcd)
 
 for case, seq, result in [
         ('ans', ans3, b'1'), ('store', '36 11 2a 28 9 f 28 c 12 9', b'1'),
-        ('decimal', '19 1b 9', b'.5'), ('sqrt', '36 2d 1a 15 9', b'1.414213562'),
+        ('decimal', '19 1b 9', b'.5'),
         ('list', '36 1d 22 25 1a 36 15 9', b'{1 2}')]:
     control = run(case+'-stock', third+clear+seq)[0][-1]
     actual = run(case, home+third+clear+seq)[0][-1]

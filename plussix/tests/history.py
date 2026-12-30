@@ -8,9 +8,9 @@ def audit(name,keys):
     return s,rows
 
 s,r=audit('packed',third+'28 2d 9')
-assert len(r[0])==63
-assert r[-4][63:]==bytes.fromhex('02 03 03 318333 318333')
-assert r[-1][63:71]==bytes.fromhex('01 02 03 580d 58f032')
+assert len(r[0])==23
+assert r[-4][23:]==bytes.fromhex('02 03 03 318333 318333')
+assert r[-1][23:31]==bytes.fromhex('01 02 03 580d 58f032')
 s,r=audit('eviction','22 9 1a 9 12 9 '+'9 '*97+'36 11 1d 14 14 15 9 0')
 assert r[-1][4]==99 and len(r[-1])<600
 assert s[-1].text.rstrip().endswith(b'2 \xe0')

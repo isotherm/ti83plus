@@ -194,6 +194,9 @@ checkEntry:
         dec hl                ; prgm# length word
         if not defined PROBE
         call substitute
+        ld a,d
+        or e
+        jp z,rootResult
         ex de,hl
         ld c,(hl)
         ld b,0
@@ -409,6 +412,31 @@ bar:    ld a,'-'
         pop bc
         pop de
         ld b,c
+        push de
+        call centered
+        pop de
+        ; Keep the native shadow for OS scroll/ENTRY, but draw a single
+        ; uninterrupted rule after NewLine has completed any scrolling.
+        ld a,(curRow)
+        add a,a
+        add a,a
+        add a,a
+        sub 13
+        ld h,a
+        ld a,d
+        add a,a
+        add a,d
+        add a,a
+        ld l,a
+        ld a,90
+        sub l
+        ld l,a
+        ld d,h
+        ld e,89
+        push ix
+        bcall $4d62
+        pop ix
+        ret
 centered:
         ld a,d
         sub b
@@ -487,6 +515,8 @@ onKey:
         bit 2,(iy+1)
         jp z,pass
         ld a,b
+        cp $40
+        jr z,overlay
         cp 3
         jr z,overlay
         cp 4
@@ -512,6 +542,16 @@ saveSubmission:
         ld a,c
         cp 1
         jr nz,submit
+        ld hl,19
+        add hl,sp
+        ld a,(hl)
+        cp $40
+        jr nz,openView
+        ld a,7
+        call smallGate
+        xor a
+        jp finishAction
+openView:
         ld hl,($96f8)
         ld de,($96f6)
         or a
@@ -543,8 +583,13 @@ saveSubmission:
         ld bc,768
         ldir
         pop af
-        jr finishAction
+        jp finishAction
 submit:
+        ld a,5
+        call smallGate
+        jr submitReady
+smallGate:
+        ld c,a
         ; The pre-parser only needs the 46-byte RAM bank gate. Preserve
         ; its old contents on the hardware stack, even under pressure.
         ld hl,$9872
@@ -556,7 +601,7 @@ saveGate:
         inc hl
         push de
         djnz saveGate
-        ld a,5
+        ld a,c
         call dispatch
         ld hl,$989f
         ld b,23
@@ -567,13 +612,21 @@ restoreGate:
         ld (hl),e
         dec hl
         djnz restoreGate
+        ret
+submitReady:
+        or a
+        jp z,finishAction
+        call closedAction
+        jr c,commandShort
         or a
         jr z,finishAction
+        jr noWorkspace
+closedAction:
         bcall $42e5
         ld de,1648
         or a
         sbc hl,de
-        jr c,noWorkspace
+        ret c
         ld hl,774
         bcall $43a8
         call backupPtr
@@ -592,12 +645,14 @@ restoreGate:
         bcall $43a2
         pop af
         or a
-        jr z,finishAction
+        ret
+commandShort:
+        call finishReply
 noWorkspace:
         ld a,1
         ld hl,mode
         set 7,(hl)
-        jr finishAction
+        jp finishAction
 ignoreAction:
         xor a
 finishAction:
@@ -635,6 +690,17 @@ backupPtr:
         or a
         sbc hl,de
         ret
+rootResult:
+        call closedAction
+        jp c,miss
+        call answerPtr
+        ld a,d
+        or e
+        jp z,miss
+        call paintAnswer
+        call finishReply
+        ld c,1
+        jp restore
 reply:
         push af
         and $7f
@@ -661,9 +727,19 @@ saveReply:
         call newline
         jr replyEnd
 replyDraw:
+        call paintAnswer
+        jr replyEnd
+paintAnswer:
         ld ix,-14
         add ix,de
         call drawResult
+        ld hl,($86d7)
+        push hl
+        ld a,6
+        call smallGate
+        pop hl
+        ld ($86d7),hl
+        ret
 replyEnd:
         call finishReply
         ld c,1

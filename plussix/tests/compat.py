@@ -43,9 +43,9 @@ archive='36 a 1a 4 4 9 9 0 0 '
 for name,interruption in [('archive-history',''),('interrupted','36 37 1a a 12 1 23 ')]:
     s,_,_=run(name,launch+'1a 9 28 2d a 22 1 2f 13 '+archive+interruption+
               'reset '+archive+'36 37 '+launch+'9 4 9 f 23 1 2f 24 0')
-    archived=[x for x in s if b'*P6HOME' in x.text]
+    archived=[x for x in s if b'*P6HIST' in x.text]
     assert any(x.enabled for x in archived) and any(not x.enabled for x in archived)
-    assert any(b' P6HOME' in x.text and not x.enabled for x in s)
+    assert any(b' P6HIST' in x.text and not x.enabled for x in s)
     assert sum(x.text.startswith(b'PlusSix Exact') for x in s)>=2
     assert s[-7].text.startswith(b'X\x12+1') and s[-1].text.rstrip().endswith(b'17 \xe0')
 print('TI-BASIC, pressure, archive and interrupted session passed')

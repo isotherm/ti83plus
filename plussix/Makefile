@@ -45,7 +45,7 @@ build/%.rel: src/%.c src/desk.h
 	sdcc $(ZFLAGS) -c -o $@ $<
 
 build/poly.rel: src/calculus.h src/advanced.h
-build/desk.rel: src/graph.h src/prepare.h src/journal.h src/home.h
+build/desk.rel: src/graph.h src/prepare.h src/typeset.h src/journal.h src/home.h
 build/desk.bin build/poly.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
 	python3 tools/bank.py $*

@@ -12,6 +12,8 @@ typedef struct {
     U cursor, age, length, split, answer[128];
     U command, status, pan, argument;
     U equation[110], size;
+    U *snap;
+    U returned;
 } Desk;
 #ifdef __SDCC
 extern __at (0x98a0) Desk activeDesk;

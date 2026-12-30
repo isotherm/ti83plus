@@ -9,11 +9,12 @@
 #define MESSAGE 4
 typedef struct {
     U magic[4],count,mode,pending,handled,destination,prepared,original;
-    U fingerprint[9],fnLength,fn[40];
+    U fingerprint[9],fnLength;
     unsigned used;
 } Journal;
 typedef struct { U kind,in,out,t[1]; } Record;
-#define FIRST(j) ((U *)(j)+sizeof(Journal))
+#define FUNCTION(j) ((U *)(j)+sizeof(Journal))
+#define FIRST(j) (FUNCTION(j)+(j)->fnLength)
 #define END(j) ((U *)(j)+(j)->used)
 #define SIZE(j) (((unsigned *)(j))[-1])
 #define VALUE(r) ((r)->t+(r)->in)
@@ -36,7 +37,7 @@ no_object:
 }
 static void journalName(void) {
     OP[0]=0x15; OP[1]='P'; OP[2]='6'; OP[3]='H';
-    OP[4]='O'; OP[5]='M'; OP[6]='E'; OP[7]=OP[8]=0;
+    OP[4]='I'; OP[5]='S'; OP[6]='T'; OP[7]=OP[8]=0;
 }
 static Journal *journal(void) {
     U *p;
@@ -45,7 +46,7 @@ static Journal *journal(void) {
     if(!p || *(unsigned *)p<sizeof(Journal) || *(unsigned *)p>LIMIT_BYTES+256) return 0;
     j=(Journal *)(p+2);
     if(j->magic[0]!='P'||j->magic[1]!='6'||j->magic[2]!='J'||j->magic[3]!=2 ||
-       j->count>KEEP || j->fnLength>40 || j->used<sizeof(Journal) || j->used>SIZE(j)) return 0;
+       j->count>KEEP || j->fnLength>MAXLINE || j->used<sizeof(Journal)+j->fnLength || j->used>SIZE(j)) return 0;
     return j;
 }
 static U supported(U t) {

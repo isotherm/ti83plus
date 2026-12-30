@@ -57,11 +57,6 @@ static U pixels(U c) __naked {
         ret
     __endasm;
 }
-static U measure(U pos,U count) {
-    U width=0;
-    while(count--) width+=pixels(desk->answer[pos++]);
-    return width;
-}
 static void at(U x,U y) { COL=x; ROW=y; }
 static void put(U c) { if (COL<=90) glyph(c); }
 static void label(U x,U y,const char *s) {
@@ -165,91 +160,25 @@ static U character(U t) {
     default:return t;
     }
 }
-static void drawTokens(void) {
-    U i,first=desk->cursor>14 ? desk->cursor-14 : 0,raised=0,t;
-    at(1,16);
-    if (first) put('<');
-    for(i=first;i<=desk->edit.n && COL<90;i++) {
-        if(i==desk->cursor) put('|');
-        if(i==desk->edit.n) break;
-        t=desk->edit.t[i];
-        if(t==0xf0 && i+1<desk->edit.n && desk->edit.t[i+1]>='0' &&
-           desk->edit.t[i+1]<='9') { raised=1; continue; }
-        if(t==0x72) { label(COL,16,"Ans"); continue; }
-        if(t==0xbc) { put(0x10); put('('); continue; }
-        if(t==0xc2 || t==0xc4 || t==0xbe) {
-            label(COL,16,t==0xc2?"sin(":t==0xc4?"cos(":"ln(");
-            continue;
-        }
-        if(t==13 || raised) ROW=10;
-        put(character(t));
-        ROW=16;
-        if(i+1==desk->edit.n || desk->edit.t[i+1]<'0' || desk->edit.t[i+1]>'9') raised=0;
-    }
-}
-static void segment(U x,U y,U start,U count) {
-    at(x,y);
-    while(count--) {
-        U t=desk->answer[start++];
-        if(t=='^' && count && desk->answer[start]>='0' && desk->answer[start]<='9') {
-            ROW=y-5;
-            continue;
-        }
-        if(t<'0' || t>'9') ROW=y;
-        put(t);
-    }
-}
-/* Show the live fraction below the caret line. Only split an unambiguous
- * quotient. A sum such as 1/2+3 must never appear as 1/(2+3). */
-static void preview(void) {
-    U i,n=desk->edit.n,slash=0,depth=0;
-    desk->length=desk->split=0;
-    if(n<3 || n>29) return;
-    for(i=0;i<n;i++) {
-        U t=desk->edit.t[i];
-        if(t==16) ++depth;
-        else if(t==17) { if(!depth) return; --depth; }
-        else if(t==0x83 && !depth && !slash) slash=i;
-        else if((t>='0' && t<=0x3a) || (t>='A' && t<='Z') || t==0xb0 || t==0xf0) {}
-        else if(!depth || (t!=0x70 && t!=0x71 && t!=0x82 && t!=0x83)) return;
-        desk->answer[i]=character(t);
-    }
-    if(!depth && slash && slash+1<n && slash<=14 && n-slash<=15) {
-        desk->length=n; desk->split=slash;
-    }
-}
-static void draw(void) {
-    if(REQUEST==4) preview();
-    U n=desk->split,len=desk->length,d=len-n-1,width=n>d?n:d,i;
+#include "typeset.h"
+static void draw(Record *r) {
+    U n=r->out,i;
     wipe();
-    label(0,0,"PlusSix");
-    label(38,0,desk->book.mode==2?"Approx":desk->book.mode?"Exact":"Auto");
-    if(desk->age) { at(78,0); if(desk->age>9) put('0'+desk->age/10); put('0'+desk->age%10); }
-    drawTokens();
-    if(!desk->edit.n && !desk->status) {
-        label(0,28,"Type here   MODE cycles");
-        label(0,37,"Y= recall   Down edit");
-        label(0,46,"CLEAR exit");
-    } else if(desk->status) label(1,35,REQUEST==3?"Cannot insert":"Unevaluated");
-    else if(n && width<=14) {
-        U top=measure(0,n),bottom=measure(n+1,d);
-        width=top>bottom?top:bottom;
-
-        i=90-width;
-        segment(i+(width-top)/2,26,0,n);
-        at(i,32);
-        while(COL<90) { U last=COL; put('-'); if(COL<=last) break; }
-        segment(i+(width-bottom)/2,38,n+1,d);
-    } else if(len) {
-        if(len<=15) segment(90-measure(0,len),34,0,len);
+    label(0,0,"History");
+    at(72,0);
+    if(desk->age>9) put('0'+desk->age/10);
+    put('0'+desk->age%10);
+    span(r->t,r->in,1,15);
+    if(desk->status) label(0,35,"Cannot insert");
+    else {
+        i=formula(VALUE(r),n,0,0);
+        if(i<=93) formula(VALUE(r),n,93-i,36);
         else {
-            segment(1,29,desk->pan,15);
-            if(len>desk->pan+15) segment(1,42,desk->pan+15,len-desk->pan-15);
+            span(VALUE(r)+desk->pan,n-desk->pan,1,35);
+            label(0,45,"TRACE scroll");
         }
     }
-    if(REQUEST==3) label(0,55,desk->argument?"   Input     > Result":"> Input       Result");
-    else label(0,55,"MATH   VARS   Y=   ZOOM");
-
+    label(0,56,desk->argument?"   Input     > Result":"> Input       Result");
 }
 static U advancedMenu(void) {
     U k;
@@ -290,6 +219,8 @@ static U choose(void) {
 #include "prepare.h"
 #include "home.h"
 U entry(void) {
+    if(REQUEST==7) { restoreRules(); return 0; }
+    if(REQUEST==6) { pretty(); return 1; }
     if(REQUEST==5) return prepareLine();
     zero((U*)desk,sizeof(Desk));
     return home();

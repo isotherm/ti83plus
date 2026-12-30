@@ -38,9 +38,38 @@ blank_cell:
         ret
     __endasm;
 }
+static void savePixels(U *dst) __naked {
+    dst;
+    __asm
+        push ix
+        ld bc,#0x4000
+        rst 0x28
+        .dw 0x4c7b
+        pop ix
+        ret
+    __endasm;
+}
+static void putPixels(U *src) __naked {
+    src;
+    __asm
+        push ix
+        ld bc,#0x4000
+        rst 0x28
+        .dw 0x4870
+        pop ix
+        ret
+    __endasm;
+}
+static void restoreScreen(void) {
+    if(desk->returned) return;
+    if(desk->snap) putPixels(desk->snap);
+    else redraw();
+    desk->returned=1;
+}
 static void replaceLine(void) __naked {
     __asm
         push ix
+        call _restoreScreen
         rst 0x28
         .dw 0x4762
         ld hl,#_activeDesk+130
@@ -97,16 +126,8 @@ static void browse(Journal *j) {
     for(;;) {
         Record *r=record(j,age);
         if(!r || !r->in) return;
-        desk->cursor=desk->edit.n=r->in;
-        for(i=0;i<r->in;i++) desk->edit.t[i]=r->t[i];
-        desk->length=r->out; desk->split=0;
-        for(i=0;i<r->out;i++) {
-            U t=VALUE(r)[i];
-            if(t==0x83) desk->split=i;
-            desk->answer[i]=character(t);
-        }
         desk->age=age;
-        draw();
+        draw(r);
         k=key();
         if(k==9 || k==0x40) return;
         if(k==5) {
@@ -122,9 +143,9 @@ static void browse(Journal *j) {
         if(k==1 || k==2) result=(k==1);
         desk->argument=result;
         desk->status=0;
-        if(k==0x5a && desk->length>30) {
-            desk->pan+=15;
-            if(desk->pan+15>=desk->length) desk->pan=0;
+        if(k==0x5a && r->out>12) {
+            desk->pan+=12;
+            if(desk->pan>=r->out) desk->pan=0;
         } else desk->pan=0;
     }
 }
@@ -195,18 +216,40 @@ static U scalar(void) {
     release(1692);
     return FORMAL;
 }
+/* A bare symbolic answer is a value, even when the polynomial parser
+ * cannot operate on its radicals, integration constants or functions. */
+static U echoValue(U *p) {
+    U i,n=0;
+    for(i=0;i<*p;i++) {
+        U c=p[i+2];
+        const char *str=word(c);
+        if(c==0xbc) str="\x10(";
+        if(str) {
+            while(*str) {
+                if(n>=105) return 0;
+                desk->answer[n++]=*str++;
+            }
+        } else {
+            if(n>=105) return 0;
+            desk->answer[n++]=character(c);
+        }
+    }
+    desk->length=n;
+    return 1;
+}
 static U action(Journal *j) {
     U i,ok=0,kind=MESSAGE,*p;
     Record *r;
     desk->command=j->handled==27?0:j->handled-1;
     desk->book.fn.n=j->fnLength;
-    for(i=0;i<j->fnLength;i++) desk->book.fn.t[i]=j->fn[i];
-    if(j->handled && j->handled<=27) {
+    for(i=0;i<j->fnLength;i++) desk->book.fn.t[i]=FUNCTION(j)[i];
+    if(j->handled==28 && j->prepared) ok=echoValue(END(j));
+    else if(j->handled && j->handled<=27) {
         p=j->prepared?END(j):submission();
         if(p && !p[1] && *p && *p<=CAP) {
             desk->edit.n=*p;
             for(i=0;i<*p;i++) desk->edit.t[i]=p[i+2];
-            if(desk->command!=5 || *p<=40) ok=numeric();
+            ok=numeric();
         }
     }
     if(ok && desk->length) {
@@ -217,13 +260,22 @@ static U action(Journal *j) {
         for(i=0;i<desk->length;i++) desk->answer[i]=msg[i];
     }
     j=journal();
-    if(!j || !kind) return 1;
+    if(!j) return 1;
+    if(!kind) { j->handled=0; return 1; }
     if(ok && desk->command==5) {
-        j->fnLength=desk->book.fn.n;
-        for(i=0;i<j->fnLength;i++) j->fn[i]=desk->book.fn.t[i];
+        U n=desk->book.fn.n,old=j->fnLength;
+        if(n>old && (!insert(FUNCTION(j),n-old))) {
+            j->handled=0; return 1;
+        }
+        if(n<old) erase(FUNCTION(j),old-n);
+        SIZE(j)=SIZE(j)+n-old;
+        j->used=j->used+n-old;
+        j->fnLength=n;
+        for(i=0;i<j->fnLength;i++) FUNCTION(j)[i]=desk->book.fn.t[i];
     }
     if(kind!=MESSAGE) {
         r=append(j,kind,j->original,desk->edit.n);
+        if(!r) kind=MESSAGE;
         if(r) {
             for(i=0;i<desk->edit.n;i++) VALUE(r)[i]=desk->edit.t[i];
             if(kind==NUMBER) for(i=0;i<9;i++) j->fingerprint[i]=desk->equation[i];
@@ -231,8 +283,8 @@ static U action(Journal *j) {
     }
     /* Event 0 consumes this transient reply and releases the tail. */
     j->prepared=0;
-    j->handled=1;
-    if(!scratch(j,desk->length+2)) return 1;
+    j->handled=kind;
+    if(!scratch(j,desk->length+2)) { j->handled=0; return 1; }
     p=END(j); p[0]=desk->length; p[1]=desk->split;
     for(i=0;i<desk->length;i++) p[2+i]=desk->answer[i];
     return 1;
@@ -244,8 +296,12 @@ static U home(void) {
     desk->book.mode=MODE;
     if(REQUEST==2) return action(j);
     j->pending=0;
+    if((unsigned)(PTR(0x96f8)-PTR(0x96f6))>=1792) {
+        desk->snap=PTR(0x96f6)+128;
+        savePixels(desk->snap);
+    }
     if(REQUEST==3) browse(j);
     else result=editHome(j);
-    redraw();
+    restoreScreen();
     return result;
 }

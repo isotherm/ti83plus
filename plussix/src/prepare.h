@@ -59,8 +59,18 @@ U prepareLine(void) {
         if(!supported(p[i])) return cmd?1:0;
         if(p[i]==0x72 || (!cmd && (letter(p[i]) || p[i]==4))) need=1;
     }
+    /* Let TI evaluate a literal square root and own its real Ans.
+     * Only replace the resulting text on successful real evaluation. */
+    if(!cmd && MODE!=2 && p[0]==0xbc && n>=2 && n<=6) {
+        U last=n-(p[n-1]==17);
+        for(i=1;i<last && p[i]>='0' && p[i]<='9';i++);
+        if(i==last && last>1 && last<=5) { j->handled=29; return 0; }
+    }
     if(!need) { j->handled=cmd; return cmd; }
-    if(!scratch(j,130)) return cmd?1:0;
+    if(!scratch(j,130)) {
+        for(i=0;i<n;i++) if(p[i]==0x72) return 1;
+        return cmd?1:0;
+    }
     p=submission()+2; t=END(j)+2;
     if(!cmd && n>2 && p[n-2]==4 && letter(p[n-1])) {
         j->destination=p[n-1]; n-=2;
@@ -87,7 +97,16 @@ U prepareLine(void) {
                     if(!r || !real || r->kind==APPROX || !same(real,j->fingerprint)) r=0;
                 }
             }
-            if(r && r->kind==FORMAL) formal=1;
+            if(r && r->kind==FORMAL) {
+                if(!cmd && !pos && !j->destination && i+1==n) {
+                    for(k=0;k<r->out;k++) t[k]=VALUE(r)[k];
+                    END(j)[0]=j->prepared=r->out;
+                    END(j)[1]=0;
+                    j->handled=28;
+                    return 1;
+                }
+                formal=1;
+            }
         } else {
             real=readReal(c);
             if(!real && c=='X' && !j->destination) { formal=1; t[pos++]=c; continue; }
