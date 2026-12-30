@@ -44,7 +44,15 @@ static U normalize(void) {
 static U calls(U *source) {
     U *s=workLine->t,n=*source,i,a,b,op,depth,remaining;
     if(!n || n>CAP || source[1]) return 0;
-    for(i=0;i<n;i++) s[i]=source[2+i];
+    /* Collapse names in scratch only. ENTRY retains native spellings. */
+    for(i=0,a=0;i<n;) {
+        if(source[2+i]==0xbb) {
+            U width,code=nameAt(source+2+i,n-i,&width);
+            if(!code) return 0;
+            s[a++]=0xbb; s[a++]=code; i+=width;
+        } else s[a++]=source[2+i++];
+    }
+    n=a;
     for(;;) {
         for(a=n;a && s[a-1]!=0xbb;--a);
         if(!a) {
@@ -53,8 +61,8 @@ static U calls(U *source) {
             for(i=0;i<n;i++) desk->edit.t[i]=s[i];
             return numeric();
         }
-        if(a>=n || !casCode(s[a])) return 0;
-        op=s[a]-0xdb;
+        if(a>=n || !s[a] || s[a]>26) return 0;
+        op=s[a]-1;
         --a;
         depth=0;
         for(b=a+2;b<n;b++) {

@@ -35,6 +35,7 @@ static void rule(U x,U y,U width) {
     if(width && x+width<=96) ink(a,a+width-1);
 }
 #include "viewport.h"
+#include "names.h"
 static const char *callName(U code) {
     static const char *const names[]={
         "expand(","factor(","solve(","divide(","value(","define(","F(",
@@ -42,6 +43,12 @@ static const char *callName(U code) {
         "plot(","plotD(","tangent(","shift(","slope(",
         "det(","inv(","linear(","prod(","quot(","deSol(","mirror(","even("
     };
+    U id=shortCode(code),c=lowerLetter(code);
+    if(id) return names[id-1];
+    if(c) {
+        static const char letters[]="a\0b\0c\0d\0e\0f\0g\0h\0i\0j\0k\0l\0m\0n\0o\0p\0q\0r\0s\0t\0u\0v\0w\0x\0y\0z\0";
+        return letters+2*(c-'a');
+    }
     return code>=0xdb && code<=0xf4?names[code-0xdb]:"?(";
 }
 static U isCall(Record *r) { return r->in>=2 && r->t[0]==0xbb; }
@@ -106,7 +113,7 @@ static int formula(U *s,U n,int x,U y) {
         a=i; depth=b=0;
         do {
             U t=s[i];
-            if(t==0xbb && i+1<n) { ++i; ++depth; }
+            if(t==0xbb && i+1<n) { if(!lowerLetter(s[++i])) ++depth; }
             else if(t==16 || t==0xbc || (t!=0x72 && word(t))) ++depth;
             if(t==17 && depth) --depth;
             if(!depth && t==0x83) { if(b) return BUFFERED?span(s,n,origin,y):96; b=i; }
@@ -145,7 +152,7 @@ static U hasRoot(Record *r) {
  * an inner function for the outer argument list. */
 static U limits(Record *r,U *low,U *high,U *end) {
     U i=2,depth=0,*t=r->t;
-    if(!isCall(r) || t[1]!=0xe3) return 0;
+    if(!isCall(r) || (t[1]!=0x6d && t[1]!=0xe3)) return 0;
     for(;i<r->in;i++) {
         U c=t[i];
         if(c==0xbb || c==0x72) return 0;

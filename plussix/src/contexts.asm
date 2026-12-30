@@ -421,23 +421,45 @@ scan:   ld a,$1a
         ld a,(mode)
         bit 6,a
         ret nz
-        ld a,d
-        or a
-        ret nz
-        ld a,e
-        cp 12
-        ret nz
-        ld a,b
-        cp 5
-        ret nz
-        ld a,c
-        sub $60                  ; 03AA + 2*DB
-        cp 52
-        ret nc
         push bc
         push de
-        srl a
-        ld b,a
+        push hl
+        ld a,d
+        or a
+        jr nz,lowIndex
+        ld a,e
+        cp 12
+        jr nz,notOurs
+        ld d,b
+        ld e,c
+lowIndex:
+        ld hl,indices
+        ld b,0
+matchIndex:
+        ld a,(hl)
+        inc hl
+        cp e
+        jr nz,skipIndex
+        ld a,(hl)
+        cp d
+        jr z,indexFound
+skipIndex:
+        inc hl
+        inc b
+        ld a,b
+        cp 13
+        jr c,matchIndex
+notOurs:
+        pop hl
+        pop de
+        pop bc
+        ret
+indices:
+        dw $462,$464,$466,$468,$46a,$46c,$46e,$470,$484,$4a6,$4fe,$588,$520
+indexFound:
+        pop hl
+        ld a,b
+        or a
         ld hl,spellings
         jr z,found
 skipName:
@@ -459,7 +481,4 @@ found:  ld c,(hl)
 spellings:
         db 7,"expand(",7,"factor(",6,"solve(",7,"divide(",6,"value(",7,"define(",2,"F("
         db 2,"d(",2,8,"(",7,"defInt(",6,"limit(",7,"taylor(",8,"partial("
-        db 5,"plot(",6,"plotD(",8,"tangent(",6,"shift(",6,"slope("
-        db 4,"det(",4,"inv(",7,"linear(",5,"prod(",5,"quot(",6,"deSol("
-        db 7,"mirror(",5,"even("
         include "src/basic.inc"

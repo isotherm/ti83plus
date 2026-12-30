@@ -120,8 +120,11 @@ static U browse(Journal *j) {
             U *src=result?VALUE(r):r->t;
             desk->edit.n=result?r->out:r->in;
             for(i=0;i<desk->edit.n;i++) {
-                if(src[i]==0xbb && i+1<desk->edit.n && src[i+1]>=0xdb && src[i+1]<=0xf4) {
+                if(src[i]==0xbb && i+1<desk->edit.n && (shortCode(src[i+1]) || lowerLetter(src[i+1]) || (src[i+1]>=0xdb && src[i+1]<=0xe7))) {
                     desk->edit.t[i]=0xbb; ++i;
+                    if(src[i]>=0xdb && src[i]<=0xe7) {
+                        desk->edit.t[i]=shortNames[src[i]-0xdb]; continue;
+                    }
                 } else if(!supported(src[i]) && src[i]!=0x6a) break;
                 desk->edit.t[i]=src[i];
             }

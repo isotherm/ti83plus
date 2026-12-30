@@ -28,7 +28,30 @@ static Record *stored(Journal *j,U name,U *real) {
     }
     return 0;
 }
-static U casCode(U c) { return c>=0xdb && c<=0xf4; }
+#include "names.h"
+/* Graph and advanced functions use complete native lower-case spellings.
+ * Decode only outside strings and require the opening parenthesis. */
+static U nameAt(U *s,U n,U *width) {
+    static const char *const names[]={"plot","plotD","tangent","shift","slope",
+        "det","inv","linear","prod","quot","deSol","mirror","even"};
+    U i,j,c;
+    if(n<2 || *s!=0xbb) return 0;
+    c=shortCode(s[1]);
+    if(c) { *width=2; return c; }
+    if(!lowerLetter(s[1])) return 0;
+    for(i=0;i<13;i++) {
+        const char *p=names[i];
+        j=0;
+        while(j<n && *p) {
+            c=s[j++];
+            if(c==0xbb && j<n) c=lowerLetter(s[j++]);
+            if(c!=*p) break;
+            ++p;
+        }
+        if(!*p && j<n && s[j]==16) { *width=j+1; return 14+i; }
+    }
+    return 0;
+}
 /* Only explicit Ans(n) bypasses the current native value. For a symbolic
  * answer the OS has no corresponding real, so use the last expression. */
 U prepareLine(void) {
@@ -42,9 +65,15 @@ U prepareLine(void) {
     p=submission();
     if(!p || p[1] || !*p || *p>MAXLINE) return cmd?1:0;
     n=j->original=*p; p+=2;
-    for(i=0;i+1<n;i++) if(p[i]==0xbb && casCode(p[i+1])) { cmd=30; break; }
     for(i=0;i<n;i++) {
-        if(cmd==30 && p[i]==0xbb && i+1<n && casCode(p[i+1])) { ++i; continue; }
+        if(p[i]==0x2a) return 0;
+        if(p[i]==0xbb) {
+            if(nameAt(p+i,n-i,&k)) { cmd=30; i+=k-1; }
+            else ++i;
+        }
+    }
+    for(i=0;i<n;i++) {
+        if(cmd==30 && nameAt(p+i,n-i,&k)) { i+=k-1; continue; }
         if(!supported(p[i]) && !(cmd==30 && p[i]==0x6a)) return cmd?1:0;
         if(p[i]==0xbc && !cmd && MODE!=2) root=need=1;
         if(p[i]==0x72 || letter(p[i]) || (!cmd && p[i]==4)) need=1;
@@ -74,8 +103,9 @@ U prepareLine(void) {
         U c=p[i];
         if(pos>=MAXLINE) goto fail;
         if(cmd==30 && c==0xbb) {
-            if(pos>=MAXLINE-1 || i+1>=n) goto fail;
-            t[pos++]=c; t[pos++]=p[++i]; continue;
+            if(!nameAt(p+i,n-i,&k) || pos+k>MAXLINE) goto fail;
+            while(k--) t[pos++]=p[i++];
+            --i; continue;
         }
         if(c!=0x72 && (!letter(c) || (cmd && cmd!=7 && (c=='X' || !bindings(j,c))))) { t[pos++]=c; continue; }
         r=0; real=0;

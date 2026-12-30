@@ -599,24 +599,68 @@ saveSubmission:
         add hl,sp
         ld a,(hl)
         cp $9a
-        jr c,normalKey
+        jp c,normalKey
         ld a,($9bc3)
         cp 27
-        jr z,openView
-        add a,$da
+        jp z,openView
+        cp 14
+        jr nc,longName
+        ld hl,unusedCodes-1
         ld e,a
+        ld d,0
+        add hl,de
+        ld e,(hl)
         ld d,$bb
+        call insertCall
+        jr named
+longName:
+        dec a
+        ld b,a
+        ld hl,menuStrings
+nextLabel:
+        ld a,(hl)
+        inc hl
+        or a
+        jr nz,nextLabel
+        djnz nextLabel
+nextChar:
+        ld a,(hl)
+        inc hl
+        or a
+        jr z,named
+        ld d,0
+        cp '('
+        jr nz,notOpen
+        ld a,16
+notOpen:
+        cp 'a'
+        jr c,single
+        ld d,$bb
+        add a,$b0-'a'
+        cp $bb
+        jr c,single
+        inc a
+single: ld e,a
+        push hl
+        call insertCall
+        pop hl
+        jr nextChar
+unusedCodes:
+        db $5c,$5d,$5e,$5f,$60,$61,$62,$63,$6d,$7e,$aa,$ef,$bb
+named:
         xor a
         ld ($9bc3),a
         ; Menu calls wrap the following expression. Never overwrite
         ; its first token when inserting a function before it.
-        bcall $4909
-        bcall $4903
-        bcall $4942
         bcall $4957
         res 5,(iy+12)
         ld a,1
         jp finishAction
+insertCall:
+        bcall $4909
+        bcall $4903
+        bcall $4942
+        ret
 normalKey:
         cp $40
         jr nz,openView

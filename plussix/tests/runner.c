@@ -41,7 +41,7 @@ static void run(unsigned ticks) {
     unsigned begin=calc->z80.clock;
     while ((unsigned)(calc->z80.clock-begin)<ticks) {
         unsigned pc=R(pc);
-        if(fixture && !strcmp(fixture,"tokens")) {
+        if(fixture && !strncmp(fixture,"tokens",6)) {
             if(pc==START && calc->mempagemap[1]==21) {
                 // Run a throwaway Get_Tok_Strng caller in place of the
                 // installer. Keep the installed package on disk intact.
@@ -50,6 +50,11 @@ static void run(unsigned ticks) {
                 memcpy(bank+START-0x4000,code,sizeof code);
                 bank[0x3ff0]=0x83; bank[0x3ff1]=0xc9;
                 RAM(0x9bc8)=0xf0; RAM(0x9bc9)=0x7f; RAM(0x9bca)=21;
+                if(fixture[6]) {
+                    RAM(0x9bc8)=0; RAM(0x9bc9)=0x76; RAM(0x9bca)=19;
+                    RAM(0x859a)=0x40;
+                    RAM(0x9b8f)=fixture[6]=='C'?0x40:0;
+                }
                 RAM(0x8a25)|=1;
                 RAM(0xa000)=0xbb; RAM(0xa001)=0;
             }
@@ -57,6 +62,9 @@ static void run(unsigned ticks) {
                 printf("token %02x %04x %04x %04x\n",RAM(0xa001),R(bc),R(de),R(hl));
             if(pc==START+6 && calc->mempagemap[1]==21) {
                 printf("string %02x %02x %02x\n",RAM(0xa001),RAM(0x848e),R(bc));
+                printf("glyphs %02x ",RAM(0xa001));
+                for(int i=0;i<R(bc);++i)printf("%02x",RAM(0x848e + i));
+                puts("");
                 if(++RAM(0xa001)==0) exit(0);
             }
         }
