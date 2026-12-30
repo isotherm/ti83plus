@@ -495,7 +495,7 @@ beforeScan:
         jp z,yPending
         ld a,($9bc3)
         sub $9a
-        cp 9
+        cp 11
         jr nc,otherScan
         push hl
         push bc
@@ -504,14 +504,6 @@ beforeScan:
         pop de
         pop bc
         pop hl
-        ld a,(state)
-        cp $5f
-        jr nz,otherScan
-        xor a
-        ld (state),a
-        ld a,$44
-        cp a
-        ret
 otherScan:
         if not defined NATIVE_MP
         call pin

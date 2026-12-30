@@ -96,7 +96,8 @@ static U linkElementary(Work *w) __naked {
 }
 static U analyze(Work *w,U op) {
     Sum *p=&w->q;
-    U degree,sign,two;
+    U degree,sign,two,want=0;
+    if(op==10 || op==11) { want=op-9; op=3; }
     if(op==5 || op==6) {
         U n=desk->edit.n;
         if(!partials(w,desk->edit.t,n,n,op+2)) {
@@ -146,12 +147,52 @@ static U analyze(Work *w,U op) {
     /* The +sqrt branch has positive first derivative at its root,
      * irrespective of the leading coefficient. Save the other root
      * outside the parser stack before substituting the first one. */
-    if(two) *p=w->stack[5];
+    if(want && !two && want!=1+sign) { text("None"); return 1; }
+    if(two && want==2) {
+        w->arg=w->stack[5];
+        return coordinate(w,2);
+    }
+    if(two && !want) *p=w->stack[5];
     w->arg=w->stack[degree==1?0:4];
     if(!coordinate(w,op==3?(degree==1?1+sign:1):0)) return 0;
-    if(two) {
+    if(two && !want) {
         out(10); w->arg=*p;
         if(!coordinate(w,op==3?2:0)) return 0;
     }
     return 1;
+}
+
+/* The EXACT column mirrors TI's command order. Evaluate scaled terms
+ * directly to keep fractions and radicals until the final collection. */
+static U atPoint(Sum *dest,Sum *p,Z x,Z sign) {
+    U i;
+    for(i=0;i<p->n;i++) {
+        Term t;
+        t=p->t[i];
+        if(sign<0) t.n=-t.n;
+        while(t.degree) {
+            --t.degree;
+            scale(&t,x,1);
+        }
+        if(!collect(dest,&t)) return 0;
+    }
+    return !desk->status;
+}
+static U exactGraph(Work *w,U op) {
+    Sum *p=&w->q,*result=&w->arg;
+    if(op<5 || op>7) return analyze(w,op);
+    if(!parse(w,p,desk->edit.t,desk->edit.n,0) || !univariate(p)) return 0;
+    result->n=0;
+    if(op==6 && !derivative(p)) return 0;
+    if(op==7) {
+        U i;
+        for(i=0;i<p->n;i++) {
+            Term *t=p->t+i;
+            scale(t,1,++t->degree);
+        }
+        if(!atPoint(result,p,(I)desk->argument,1)) return 0;
+    }
+    if(!atPoint(result,p,(I)desk->age,op==7?-1:1)) return 0;
+    show(result);
+    return !desk->status;
 }

@@ -12,7 +12,7 @@ U entry(void *scratch) {
     U op=desk->command,n=desk->edit.n,*s=desk->edit.t;
     desk->length=desk->split=desk->status=0;
 #ifdef __SDCC
-    if(op==0x9a) return restoreSources();
+    if(op==0x9f) return restoreSources();
     if(op==0x90) return compileSources(scratch);
 #endif
     if(!n || n>CAP) return 0;

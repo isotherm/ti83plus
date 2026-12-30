@@ -185,7 +185,7 @@ static U compileSources(void *w) {
         for(to=0;to<10;to++) {
             unsigned off;
             if(!(pending&(1u<<to)) || !loadCurve(to,&desk->book.fn)) continue;
-            desk->command=0x9b;
+            desk->command=0x9e;
             if(!compileRow(w)) continue;
             n=desk->size;
             if(!p) p=linkFile(1);

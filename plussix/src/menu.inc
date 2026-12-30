@@ -253,23 +253,17 @@ checkCalc:
         jr z,calcTable
         cp 2
         jr z,calcHeaders
-        push af
-        ld a,($85df)
-        dec a
-        jr nz,calcPass
-        pop af
         cp 1
         jr z,calcItem
         cp 3
         jp nz,menuNormal
         ld a,b
+        cp $9a
+        jp c,menuNormal
         ld ($9bc3),a
         ld b,$44                ; let TI close its menu back to GRAPH
         xor a
         ret
-calcPass:
-        pop af
-        jp menuNormal
 calcTable:
         push bc
         push de
@@ -291,27 +285,44 @@ calcHeaders:
         ld bc,0
         jp writeMenu
 calcItem:
+        ld a,e
+        cp $9a
+        jp c,menuNormal
         push bc
         push hl
         push de
         ld a,e
         sub $9a
-        cp 9
+        cp 11
         jp nc,customDone
         ld hl,calcText
+        push af
+        ld a,($85df)
+        or a
+        jr z,calcFirst
+        pop af
+        cp 2
+        jr nc,calcLabel
+        ld hl,shortExact
+        jr calcLabel
+calcFirst:
+        pop af
+calcLabel:
         or a
         jp z,itemFound
         ld b,a
         jp findLabel
-calcTitle: db 1,"CALC",32,2,"CAS",0
+calcTitle: db 1,"CALC",32,2,"EXACT",0
 calcData:
-        db 2,7,9,$22,$22
-        db 0,$75,0,$79,0,$7d,0,$7e,0,$76,0,$77,0,$78
-        db 0,$9a,0,$9b,0,$9c,0,$9d,0,$9e,0,$9f,0,$a0,0,$a1,0,$a2
+        db 2,10,10,$22,$22
+        db 0,$75,0,$79,0,$7d,0,$7e,0,$76,0,$77,0,$78,0,$9a,0,$9c,0,$9b
+        db 0,$9e,0,$9a,0,$a3,0,$a4,0,$9b,0,$9f,0,$a0,0,$9d,0,$a1,0,$a2
 calcEnd:
+shortExact: db "Zeros",0,"Intersect",0
 calcText:
-        db "Exact zero",0,"Intersect",0,"Extrema",0,"Inflection",0
-        db "Link deriv.",0,"Link integral",0,"Unlink",0,"Distance",0,"Arc length",0
+        db "Exact zeros",0,"Exact intrsct",0,"Exact extrema",0,"Inflection",0
+        db "Value",0,"dy/dx",0,8,"f(x)dx",0,"Distance",0,"Arc length",0
+        db "Minimum",0,"Maximum",0
 ; Native Y= menu uses the same edit gap as Home. The extra column
 ; queues the selection until TI has closed the menu.
 yMath:

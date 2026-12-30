@@ -71,7 +71,6 @@ endPoint: db "X2=",0
         and $7f
         cp $49
         jr nz,returnChange
-        xor a
 changeEditor:
         bit 4,(iy+2)
         jr z,returnChange
@@ -86,7 +85,7 @@ changeEditor:
         ld bc,0
         cp $49
         jr nz,editorService
-        ld c,10
+        ld c,15
 editorService:
         ld d,b
         call graphService
@@ -155,8 +154,21 @@ calcNamed:
         ld b,a
         ld d,0
         ld a,c
-        cp 8
+        cp 5
         jr c,checkPair
+        cp 10
+        jr nc,runAnalysis
+        cp 7
+        jr nc,bounds
+        push bc
+        ld de,3
+        ld hl,pointX
+        call endpoint
+        pop bc
+        jr c,calcDone
+        ld d,a
+        jr runAnalysis
+bounds:
         push bc
         ld de,$0003
         ld hl,startPoint
@@ -175,7 +187,7 @@ calcNamed:
         jr runAnalysis
 checkPair:
         cp 2
-        jr nz,calcRun
+        jr nz,runAnalysis
         push bc
         ld a,b
         cp 1
@@ -188,52 +200,17 @@ secondCurve:
         pop bc
         jr c,calcDone
         ld d,a
-calcRun:
-        ld a,c
-        cp 5
-        jr c,runAnalysis
-        bit 2,(iy+$36)
-        jr z,noChange
-        ld hl,($9bb0)
-        ld a,h
-        cp $7c
-        jr nz,noChange
-        ld a,l
-        or a
-        jr nz,noChange
-        ld a,($9bb2)
-        ld e,a
-        in a,(6)
-        cp e
-        jr z,runAnalysis
-noChange:
-        ld hl,4
-        ld (row),hl
-        ld hl,busyText
-        call text
-        jr waitCalc
 runAnalysis:
         call graphService
-waitCalc:
-        ld a,(state)
-        push af
-        ld a,$ff
-        ld (state),a
         bcall $4972
-        pop af
-        ld (state),a
 calcDone:
         pop af
         ld (iy+13),a
         pop hl
         ld (row),hl
         bcall $486a
-        ld a,(state)
-        cp $5f
-        jr z,leaveCalc
         xor a
         ld (state),a
-leaveCalc:
         pop ix
         ret
 
@@ -297,10 +274,12 @@ nextCurve:
         jr chooseCurve
 curvePrompt: db "<Y >            ",0
 calcNames: db "Exact zero",0,"Intersect",0,"Extrema",0,"Inflection",0
-        db "Link derivative",0,"Link integral",0,"Unlink",0,"Distance",0,"Arc length",0
+        db "Exact value",0,"Exact slope",0,"Integral",0,"Distance",0,"Arc length",0
+        db "Minimum",0,"Maximum",0
+pointX: db "X=",0
 
 ; Preserve OP1 and appBackUpScreen, even if the VAT moves. Allow
-; headroom for nine replacements of both tokens and link snapshots.
+; headroom for ten replacements of both tokens and link snapshots.
 graphService:
         push bc
         push de
@@ -314,7 +293,7 @@ saveGraphOp:
         push de
         djnz saveGraphOp
         ld a,c
-        cp 10
+        cp 15
         jr nz,graphReserve
         ld hl,linkName
         ld de,$8478
@@ -336,7 +315,7 @@ graphReserve:
         ld a,(hl)
         or a
         jp z,graphRestore
-        cp 10
+        cp 15
         jp z,graphRestore
         ld hl,4
         ld (row),hl
@@ -368,10 +347,12 @@ graphRoom:
         ld a,$55
         call dispatch
         ld b,a
-        ld a,($9a27)
-        cp $90
+        ld hl,14
+        add hl,sp
+        ld a,(hl)
+        or a
         jr z,graphRelease
-        cp $9a
+        cp 15
         jr z,graphRelease
         ld hl,4
         ld (row),hl
@@ -382,11 +363,6 @@ graphRoom:
         call text
         jr graphRelease
 graphReply:
-        dec b
-        jr z,noPlotKey
-        ld a,$5f
-        ld (state),a
-noPlotKey:
         call showAnalysis
 graphRelease:
         call graphBackup
@@ -460,7 +436,6 @@ linkName: db $15,"P6LINK",0,0
 ramText: db "No RAM",0
 unsupportedText: db "Unavailable",0
 
-busyText: db "Hook busy",0
 curvePreview:
         or a
         jr nz,previewSlot

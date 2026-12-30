@@ -376,13 +376,13 @@ static U command(Work *w) {
 U entry(void *scratch) {
     desk->length=desk->split=desk->status=0;
 #ifdef __SDCC
-    if(desk->command>=0x90 && desk->command<=0x9b) scratch=(void*)(*(unsigned*)0x9824-1692);
-    if(desk->command==0x90 || desk->command==0x9a) return linkElementary(scratch);
-    if(desk->command==0x9b) return compileCurve(scratch);
-    if(desk->command>0x90 && desk->command<=0x99) {
+    if(desk->command>=0x90 && desk->command<=0x9f) scratch=(void*)(*(unsigned*)0x9824-1692);
+    if(desk->command==0x90 || desk->command==0x9f) return linkElementary(scratch);
+    if(desk->command==0x9e) return compileCurve(scratch);
+    if(desk->command>0x90 && desk->command<=0x9b) {
         U op=desk->command-0x90;
         if(op==2 && !loadCurve(desk->age,&desk->book.fn)) return 0;
-        return loadCurve(desk->cursor,&desk->edit) && analyze(scratch,op) && !desk->status;
+        return loadCurve(desk->cursor,&desk->edit) && exactGraph(scratch,op) && !desk->status;
     }
 #endif
     if(command(scratch) && !desk->status) return 1;
