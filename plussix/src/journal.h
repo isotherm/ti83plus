@@ -24,6 +24,31 @@ typedef struct { U kind,in,out,t[1]; } Record;
 #define VALUE(r) ((r)->t+(r)->in)
 #define WIDTHOF(r) (3u+(r)->in+(r)->out+((r)->kind>='A'?9:0))
 #define OP ((U *)0x8478)
+static U letter(U c) { return c>='A' && c<='Z'; }
+#ifdef HISTORY_VIEW
+/* Keep a single copy of VAT validation and age traversal in bank 4.
+ * The short gate saves these parameter bytes even on a redraw. */
+static void *view(Journal *j,unsigned age) __naked {
+    j;age;
+    __asm
+        ld (0x989a),hl
+        ld a,e
+        ld (0x989c),a
+        ld a,(0x989e)
+        push af
+        ld a,#17
+        ld (0x989e),a
+        ld a,#4
+        call 0x9872
+        pop af
+        ld (0x989e),a
+        ld de,(0x989a)
+        ret
+    __endasm;
+}
+#define journal() ((Journal*)view(0,0))
+#define record(j,age) ((Record*)view(j,age))
+#else
 /* Pinned assignments precede the evictable pairs. Their high bit
  * distinguishes them from existing v2 records. No empty table cost. */
 static U *bindings(Journal *j,U name) {
@@ -52,8 +77,6 @@ no_object:
         ret
     __endasm;
 }
-static U letter(U c) { return c>='A' && c<='Z'; }
-#ifndef HISTORY_VIEW
 static U *readReal(U name) {
     U *p;
     OP[0]=0; OP[1]=name; OP[2]=OP[3]=0;
@@ -74,7 +97,6 @@ static U same(U *a,U *b) {
     for(i=0;i<9;i++) if(a[i]!=b[i]) return 0;
     return 1;
 }
-#endif
 static void journalName(void) {
     OP[0]=0x15; OP[1]='P'; OP[2]='6'; OP[3]='H';
     OP[4]='I'; OP[5]='S'; OP[6]='T'; OP[7]=OP[8]=0;
@@ -89,6 +111,7 @@ static Journal *journal(void) {
        j->count>KEEP || j->fnLength>MAXLINE || j->used<sizeof(Journal)+j->fnLength || j->used>SIZE(j) || !FIRST(j)) return 0;
     return j;
 }
+#endif
 static U supported(U t) {
     return (t>='0' && t<=0x3a) || (t>='A' && t<='Z') ||
         t==0x70 || t==0x71 || t==0x72 || t==0x82 || t==0x83 ||
@@ -100,7 +123,6 @@ static U *submission(void) {
     OP[0]=5; OP[1]='#'; OP[2]=OP[3]=0;
     return lookup();
 }
-#endif
 static Record *record(Journal *j,U age) {
     U *p=FIRST(j);
     if(!age || age>j->count) return 0;
@@ -114,7 +136,6 @@ static Record *record(Journal *j,U age) {
 }
 /* SDCC passes pointer in HL, byte count in DE. No live pointers into
  * movable RAM may be retained across these calls. */
-#ifndef HISTORY_VIEW
 static U insert(U *at,unsigned n) __naked {
     at;n;
     __asm

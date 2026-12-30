@@ -318,6 +318,12 @@ U entry(void) {
     case 14: *arg=answerPtr(); return 0;
     case 15: finishReply(); return 0;
     case 16: nativeHistory(); return 0;
+    case 17: {
+        U age=*(U*)0x989c;
+        void **dest=(void**)0x989a;
+        *dest=age?(void*)record(*dest,age):(void*)journal();
+        return 0;
+    }
     }
     if(REQUEST==9) return basic();
     if(REQUEST==5) return prepareLine();
