@@ -65,5 +65,5 @@ for name,seq in [('graph3','0 9 35 34 31 0 0 36 37 '),
     assert screens[-1].enabled==(name=='omnicalc')
     if name=='omnicalc': assert screens[-1].vector==0x155de6
 emu.rom=initial
-busy=run('peer-busy',launch+'1b 22 d 12 9 f f','Omnicalc')[0][-1]
+busy=run('peer-busy',launch+'1b','Omnicalc')[0][-1]
 assert busy.text.startswith(b'Home hook busy') and busy.vector==0x135de6

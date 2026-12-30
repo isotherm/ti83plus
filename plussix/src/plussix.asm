@@ -42,9 +42,6 @@ start:  bcall $4546           ; ClrScrnFull
         jr menu
 busy:   ld hl,busyMsg
         call print
-        bcall $452e
-        ld hl,deskMsg
-        call print
         jp waitExit
 install:
         in a,(6)
@@ -110,11 +107,7 @@ waitExit:
         call print
 waitAgain:
         bcall $4972
-        bit 4,(iy+$34)
-        jr z,exitOnly
-        cp $93
-        jp z,openDesk
-exitOnly: cp 5
+        cp 5
         jr z,quit
         cp 9
         jr nz,waitAgain
@@ -135,7 +128,6 @@ exactMsg: db "Exact",0
 approxMsg: db "Approx",0
 choices: db "1 Auto",0,"2 Exact",0,"3 Approx",0,"4 Disable",0
         db "Up Hist Dn Math",0
-deskMsg: db "5 Math desk",0
 exitMsg: db "ENTER for Home",0
 offMsg: db "PlusSix off",0
 busyMsg: db "Home hook busy",0

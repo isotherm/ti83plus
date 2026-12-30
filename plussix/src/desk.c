@@ -69,80 +69,6 @@ static void label(U x,U y,const char *s) {
     while (*s) put(*s++);
 }
 static void zero(U *p,unsigned n) { while(n--) *p++=0; }
-/* Only this active app uses the backup screen. Save the book to a
- * versioned AppVar on exit. An archived book remains read-only. */
-static Book *storage(U create) __naked {
-    create;
-    __asm
-        push ix
-        push af
-        ld hl,#book_name
-        ld de,#0x8478
-        ld bc,#9
-        ldir
-        rst 0x28
-        .dw 0x42f1
-        jr c,missing_book
-        pop af
-        ld a,b
-        or a
-        jr nz,no_book
-        ex de,hl
-        ld a,(hl)
-        cp #39
-        jr nz,no_book
-        inc hl
-        ld a,(hl)
-        dec a
-        jr nz,no_book
-        inc hl
-        ld de,#signature
-        ld b,#4
-check_book:
-        ld a,(de)
-        cp (hl)
-        jr nz,no_book
-        inc hl
-        inc de
-        djnz check_book
-        ld de,#-4
-        add hl,de
-        ex de,hl
-        pop ix
-        ret
-missing_book:
-        pop af
-        or a
-        jr z,no_book
-        rst 0x28
-        .dw 0x42e5
-        ld de,#850
-        or a
-        sbc hl,de
-        jr c,no_book
-        ld hl,#book_name
-        ld de,#0x8478
-        ld bc,#9
-        ldir
-        ld hl,#295
-        rst 0x28
-        .dw 0x4e6a
-        inc de
-        inc de
-        pop ix
-        ret
-no_book:
-        ld de,#0
-        pop ix
-        ret
-book_name:
-        .db 0x15
-        .ascii "PLUS6H"
-        .db 0,0
-signature:
-        .ascii "P6H1"
-    __endasm;
-}
 static U *reserve(unsigned size) __naked {
     size;
     __asm
@@ -315,8 +241,8 @@ static void draw(void) {
     if(desk->age) { at(82,0); put('0'+desk->age); }
     drawTokens();
     if(!desk->edit.n && !desk->status) {
-        label(0,28,REQUEST?"Type here   MODE cycles":"Up recall  MODE settings");
-        label(0,37,REQUEST?"Y= recall   Down edit":"Y= graph  ZOOM more");
+        label(0,28,"Type here   MODE cycles");
+        label(0,37,"Y= recall   Down edit");
         label(0,46,"CLEAR exit");
     } else if(desk->status) label(1,35,REQUEST==3?"Cannot insert":"Unevaluated");
     else if(n && width<=14) {
@@ -336,24 +262,8 @@ static void draw(void) {
         }
     }
     if(REQUEST==3) label(0,55,desk->argument?"   Input     > Result":"> Input       Result");
-    else if(REQUEST==4) label(0,55,"MATH   VARS   Y=   ZOOM");
-    else label(0,55,len>30?"TRACE more   Up recall":"MATH algebra VARS calc");
-}
-static void recall(U age) {
-    if(age>desk->book.count) return;
-    desk->age=age;
-    if(age) desk->edit=desk->book.history[age-1];
-    else desk->edit.n=0;
-    desk->cursor=desk->edit.n;
-    desk->length=desk->split=desk->status=desk->pan=0;
-}
-static void remember(void) {
-    U i;
-    if(desk->age) return;
-    if(desk->book.count<HISTORY) ++desk->book.count;
-    for(i=desk->book.count-1;i;i--) desk->book.history[i]=desk->book.history[i-1];
-    desk->book.history[0]=desk->edit;
-    desk->age=1;
+    else label(0,55,"MATH   VARS   Y=   ZOOM");
+
 }
 static U advancedMenu(void) {
     U k;
@@ -393,53 +303,6 @@ static U choose(void) {
 }
 #include "home.h"
 U entry(void) {
-    Book *b;
-    U k,t,i;
     zero((U*)desk,sizeof(Desk));
-    if(REQUEST) return home();
-    desk->book.mode=1;
-    b=storage(0);
-    if(b && b->mode<=1 && b->count<=HISTORY && b->fn.n<=CAP) {
-        for(i=0;i<b->count && b->history[i].n<=CAP;i++);
-        if(i==b->count) desk->book=*b;
-    }
-    desk->book.magic[0]='P'; desk->book.magic[1]='6';
-    desk->book.magic[2]='H'; desk->book.magic[3]='1';
-    for(;;) {
-        draw();
-        k=key();
-        if(k==0x40 || (k==9 && !desk->edit.n)) break;
-        if(k==0x49 && !desk->edit.n) { recallY(); continue; }
-        if(k==0x45) desk->book.mode^=1;
-        else if(k==0x5a && desk->length>30) {
-            desk->pan+=15;
-            if(desk->pan+15>=desk->length) desk->pan=0;
-        }
-        else if(k==9) recall(0);
-        else if(k==3) recall(desk->age+1);
-        else if(k==4 && desk->age) recall(desk->age-1);
-        else if(k==1 && desk->cursor<desk->edit.n) ++desk->cursor;
-        else if(k==2 && desk->cursor) --desk->cursor;
-        else if((k==5 || k==0x2e || k==0x49 || k==0x32 || k==0x35) && desk->edit.n) {
-            desk->command=k==5?0:k==0x2e?advancedMenu():k==0x49?graphMenu():k==0x35?calcMenu():choose();
-            if(desk->command==255) continue;
-            desk->split=desk->length=desk->pan=0;
-            desk->status=!numeric();
-            remember();
-        } else if(k==10 && desk->edit.n) {
-            if(desk->cursor==desk->edit.n) --desk->cursor;
-            --desk->edit.n;
-            for(i=desk->cursor;i<desk->edit.n;i++) desk->edit.t[i]=desk->edit.t[i+1];
-            desk->age=desk->length=desk->split=desk->status=0;
-        } else if((t=token(k)) && desk->edit.n<CAP) {
-            for(i=desk->edit.n;i>desk->cursor;i--) desk->edit.t[i]=desk->edit.t[i-1];
-            desk->edit.t[desk->cursor++]=t;
-            ++desk->edit.n;
-            desk->age=desk->length=desk->split=desk->status=0;
-        }
-    }
-    b=storage(1);
-    if(b) *b=desk->book;
-    else { wipe(); label(0,24,"History not saved"); key(); }
-    return 0;
+    return home();
 }

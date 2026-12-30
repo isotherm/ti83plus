@@ -75,7 +75,7 @@ static void run(unsigned ticks) {
                 RAM(0x9b8e)=20;
                 if (*fixture=='a') { RAM(0x9b8c)^=1; RAM(0x9b8e)=21; }
             }
-            if(pc==START && fixture && (!strcmp(fixture,"Omnicalc") || !strcmp(fixture,"desk")) && !(RAM(0x8a24)&16)) {
+            if(pc==START && fixture && !strcmp(fixture,"Omnicalc") && !(RAM(0x8a24)&16)) {
                 RAM(0x8a24)|=16;
                 RAM(0x9b8c)=0xe6; RAM(0x9b8d)=0x5d; RAM(0x9b8e)=19;
             }
@@ -153,11 +153,6 @@ static void press(int k) {
     if(in_hook)exit(21);
     // Let Home reopen its editor after a long callback finishes.
     if(k==9 && !calc->z80.halted)run(800000);
-    if(fixture && !strcmp(fixture,"desk")) {
-        printf("desk ");
-        for(unsigned j=0;j<600;j++)printf("%02x",RAM(0x98a0+j));
-        puts("");
-    }
     printf("screen %02x %04x %04x %02x %02x%02x%02x ",k,R(pc),R(sp),
            RAM(0x8a24),RAM(0x9b8e),RAM(0x9b8d),RAM(0x9b8c));
     printf("%u %04x %04x ",calc->lcd.active,word_at(0x9822),word_at(0x9824));
