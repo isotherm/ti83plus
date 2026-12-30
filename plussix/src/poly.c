@@ -156,6 +156,7 @@ static U solve(Poly *p) {
     if(!a) { ratio(-c,b); return 1; }
     d=plus(times(b,b),-times(times(4,a),c));
     while(s*s<absz(d)) ++s;
+    if(d>0 && s*s!=d) return 0; /* Reduce real roots in the surd bank. */
     if(d<0 && s*s==-d) {
         Z q=times(2,a);
         if(!q) return 0;
@@ -195,6 +196,11 @@ static U factor(Arena *w,Poly *p) {
             out(')');
             *p=w->tmp; --d; --x;
         }
+    }
+    if(d==2 && !desk->length) {
+        Z disc=plus(times(p->c[1],p->c[1]),-times(times(4,p->c[0]),p->c[2]));
+        if(!desk->status && disc>0) return 0;
+        desk->status=0;
     }
     if(d) { out('('); printPoly(p); out(')'); }
     else if(p->c[0]!=1) num(p->c[0]);
@@ -236,7 +242,9 @@ static U command(Arena *w) {
     }
     if(op>=7) return calculus(w,s,n,op);
     while(k<n && s[k]!=0x2b) ++k;
-    if(!op && s[0]==0xbc) {
+    if(!op && s[0]==0xbc && n>1) {
+        U j;
+        for(j=1;j<n-1;j++) if(s[j]==17) return 0;
         if(s[n-1]==17) --n;
         if(!parse(w,p,s+1,n-1) || deg(p)) return 0;
         radical(p->c[0]); return 1;

@@ -1,6 +1,5 @@
 """Independent coefficient checks for the same portable bank used by the app."""
 import ctypes
-from fractions import Fraction
 from random import Random
 from subprocess import run
 run(['cc','-std=c99','-O2','-Wall','-Wextra','-Werror','-fPIC','-shared',
@@ -45,6 +44,10 @@ check('X^2-2,X-@2)',3,'X+@2) R 0')
 check('X^2+1,2X',3,'X/2 R 1')
 check('X+@8)',5,'F(X)=X+2@2)')
 check('@2)',6,'3@2)')
+check("X^2-2",2,"X=@2),-@2)")
+check("X^2-2",1,"(X-@2))(X+@2))")
+check("@2)X-3",2,"X=3@2)/2")
+check("X^2+2X-1",2,"X=-1+@2),-1-@2)")
 print(count,'sparse algebra checks passed')
 
 rng=Random(89)

@@ -258,6 +258,56 @@ static U quotient(Work *w,Sum *a,Sum *b) {
     }
     show(&w->rem); text(" R "); show(a); return 1;
 }
+/* Form roots in the same coefficient field. Discriminants outside
+ * the supported square-root domain stay unevaluated. */
+static U roots(Work *w,Sum *p,U factor) {
+    Sum *c=w->stack,*b=c+1,*a=b+1,*d=a+1,*x=d+1,*y=x+1,*den=y+1;
+    U i;
+    if(!univariate(p) || !p->n || !p->t->degree || p->t->degree>2) return 0;
+    a->n=b->n=c->n=0;
+    for(i=0;i<p->n;i++) {
+        Term t;
+        U k;
+        t=p->t[i]; k=t.degree; t.degree=0;
+        if(!collect(c+k,&t)) return 0;
+    }
+    if(!a->n) {
+        if(factor) return 0;
+        negate(c);
+        if(!divide(w,c,b)) return 0;
+        text("X="); show(c); return 1;
+    }
+    *d=*b;
+    if(!multiply(w,d,b) || !multiply(w,c,a)) return 0;
+    for(i=0;i<c->n;i++) scale(c->t+i,-4,1);
+    if(!add(d,c) || !root(d)) return 0;
+    negate(b); *x=*y=*b;
+    if(!add(x,d)) return 0;
+    negate(d);
+    if(!add(y,d)) return 0;
+    for(i=0;i<a->n;i++) scale(a->t+i,2,1);
+    *den=*a;
+    if(!divide(w,x,den)) return 0;
+    *den=*a;
+    if(!divide(w,y,den)) return 0;
+    if(factor) {
+        for(i=0;i<a->n;i++) scale(a->t+i,1,2);
+        if(a->n!=1 || a->t->n!=1 || a->t->r!=1 || a->t->d!=1) {
+            out('('); show(a); out(')');
+        }
+        for(i=0;i<2;i++) {
+            Sum *z=i?y:x;
+            negate(z);
+            text("(X");
+            if(z->n) { if(z->t->n>0) out('+'); show(z); }
+            out(')');
+        }
+    } else {
+        text("X="); show(x);
+        if(d->n) { out(','); show(y); }
+    }
+    return 1;
+}
 static U command(Work *w) {
     U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command,replace=0;
     Sum *p=&w->q;
@@ -268,16 +318,14 @@ static U command(Work *w) {
         s=desk->book.fn.t; k=desk->book.fn.n; replace='X';
     } else if(op==4 || op==3) {
         if(k==n) return 0;
-        if(op==4) {
-            replace='X';
-            if(k+3<n && s[k+2]==0x2b && s[k+1]>='A' && s[k+1]<='Z') {
-                replace=s[k+1]; n-=2; s+=2;
-                if(!parse(w,&w->arg,s+k+1,n-k-1,0)) return 0;
-                s-=2;
-            } else if(!parse(w,&w->arg,s+k+1,n-k-1,0)) return 0;
+        if(op==4) replace='X';
+        if(op==4 && k+3<n && s[k+2]==0x2b && s[k+1]>='A' && s[k+1]<='Z') {
+            replace=s[k+1];
+            if(!parse(w,&w->arg,s+k+3,n-k-3,0)) return 0;
         } else if(!parse(w,&w->arg,s+k+1,n-k-1,0)) return 0;
     } else if(k<n) return 0;
     if(!parse(w,p,s,k,replace)) return 0;
+    if(op==1 || op==2) return roots(w,p,op==1);
     if(op==3) return quotient(w,p,&w->arg);
     if(op==5) { desk->book.fn=desk->edit; text("F(X)="); }
     else if(op!=0 && op!=4 && op!=6) return 0;
