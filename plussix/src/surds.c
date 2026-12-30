@@ -368,8 +368,15 @@ static U command(Work *w) {
     show(p);
     return 1;
 }
+#ifdef __SDCC
+#include "analysis.h"
+#include "links.h"
+#endif
 U entry(void *scratch) {
     desk->length=desk->split=desk->status=0;
+#ifdef __SDCC
+    if(desk->command>=0x90 && desk->command<=0x99) return links(desk->command-0x90);
+#endif
     if(command(scratch) && !desk->status) return 1;
     desk->length=0; return 0;
 }

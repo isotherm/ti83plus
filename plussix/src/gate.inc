@@ -16,6 +16,12 @@ dispatch:
         endif
         endif
         ld ($989f),a
+        if defined BASIC_GATE
+        ld a,($989e)
+        cp $55
+        ld a,3
+        jp z,$9872
+        endif
         if defined NATIVE_MP
         ld a,4                 ; language handles every Home request
         else

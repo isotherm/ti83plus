@@ -3,7 +3,7 @@ SIGN = rabbitsign $(if $(wildcard $(KEY)),-k $(KEY))
 export PATH := $(CURDIR)/build/usr/bin:$(PATH)
 all: build/PlusSix.8xk
 
-build/contexts.bin: src/contexts.asm src/field.inc src/basic.inc src/gate.inc build/core.bin
+build/contexts.bin: src/contexts.asm src/graph_ui.inc src/field.inc src/basic.inc src/gate.inc build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
@@ -69,7 +69,7 @@ build/desk.rel: src/glyphs.h src/names.h src/graph.h src/typeset.h src/viewport.
 build/poly.rel build/surds.rel build/calculus.rel: src/checked.h src/coeff.h
 build/language.rel: src/prepare.h src/names.h src/journal.h src/glyphs.h src/export.h src/calls.h
 build/language.rel: ZFLAGS += --max-allocs-per-node 1500
-build/surds.rel: src/partials.h
+build/surds.rel: src/partials.h src/analysis.h src/links.h
 build/surds.rel: ZFLAGS += --max-allocs-per-node 2000
 build/desk.bin build/poly.bin build/surds.bin build/language.bin build/calculus.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
@@ -152,7 +152,7 @@ build/mp-language.bin: src/language.c src/mp_input.h src/journal.c src/desk.h sr
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/mp-language.ihx build/mp-language.rel
 	python3 tools/bank.py mp-language
 
-build/mp-contexts.bin: src/contexts.asm src/basic.inc src/gate.inc build/core.bin
+build/mp-contexts.bin: src/contexts.asm src/graph_ui.inc src/basic.inc src/gate.inc build/core.bin
 	pasmo --bin --equ NATIVE_MP=1 $< $@ build/mp-contexts.sym
 
 build/PlusSixMP.bin: src/plussix.asm src/graph.inc src/mp_home.inc src/menu.inc src/gate.inc tools/append.py build/mp-contexts.bin build/surds.bin build/mp-language.bin build/calculus.bin build/poly.bin build/core.bin
@@ -188,3 +188,7 @@ test-trace: all mp build/mp-runner
 
 trace-demo: test-trace
 	python3 tests/graph_demo.py --trace
+
+.PHONY: test-calc
+test-calc: all mp build/mp-runner
+	python3 tests/calc.py

@@ -77,7 +77,14 @@ install:
         xor a
         ld ($9bbf),a
         endif
-noMenu: call initTokens
+noMenu: bit 2,(iy+$36)
+        jr nz,skipChange
+        in a,(6)
+        sub contextBank
+        ld hl,$7c00
+        bcall $502c
+skipChange:
+        call initTokens
         bit 0,(iy+$34)
         jr nz,initSettings
         in a,(6)
@@ -1076,6 +1083,19 @@ clearKeys:
         bcall $4f7e
         ret
 clearMenus:
+        ld hl,($9bb0)
+        ld de,$7c00
+        or a
+        sbc hl,de
+        jr nz,clearMath
+        ld a,($9bb2)
+        ld b,a
+        in a,(6)
+        sub contextBank
+        cp b
+        jr nz,clearMath
+        bcall $502f
+clearMath:
         ld hl,($9bc0)
         ld de,menuHook
         or a

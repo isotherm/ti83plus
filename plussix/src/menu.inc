@@ -52,6 +52,9 @@ menuHook: db $83
         jr menuPass
 checkMath:
         ld a,($859a)
+        cp $44
+        jp z,checkCalc
+        ld a,($859a)
         cp $40
         jp nz,menuPass
         ld a,($85de)
@@ -227,3 +230,83 @@ menuStrings:
         db "plot(",0,"plotD(",0,"tangent(",0,"shift(",0,"slope(",0
         db "det(",0,"inv(",0,"linear(",0,"prod(",0,"quot(",0,"deSol(",0
         db "mirror(",0,"even(",0,"Recall Y",0
+
+; The function-mode CALC menu is $11 on all target OS images. TI
+; consumes its table in RAM while the app page is switched out.
+checkCalc:
+        call ownKeys
+        jp nz,menuPass
+        ld a,($85de)
+        cp $11
+        jp nz,menuPass
+        bit 4,(iy+2)
+        jp z,menuPass
+        bit 0,(iy+20)
+        jp nz,menuPass
+        pop af
+        pop bc
+        pop de
+        pop hl
+        or a
+        jr z,calcTable
+        cp 2
+        jr z,calcHeaders
+        push af
+        ld a,($85df)
+        dec a
+        jr nz,calcPass
+        pop af
+        cp 1
+        jr z,calcItem
+        cp 3
+        jp nz,menuNormal
+        ld a,b
+        ld ($9bc3),a
+        ld b,$44                ; let TI close its menu back to GRAPH
+        xor a
+        ret
+calcPass:
+        pop af
+        jp menuNormal
+calcTable:
+        push bc
+        push de
+        ld hl,calcData
+        ld de,$9872
+        ld bc,calcEnd-calcData
+        ldir
+        ld hl,$9872
+        pop de
+        pop bc
+        ld a,1
+        or a
+        ret
+calcHeaders:
+        push bc
+        push hl
+        push de
+        ld hl,calcTitle
+        ld bc,0
+        jp writeMenu
+calcItem:
+        push bc
+        push hl
+        push de
+        ld a,e
+        sub $9a
+        cp 9
+        jp nc,customDone
+        ld hl,calcText
+        or a
+        jp z,itemFound
+        ld b,a
+        jp findLabel
+calcTitle: db 1,"CALC",32,2,"CAS",0
+calcData:
+        db 2,7,9,$22,$22
+        db 0,$75,0,$79,0,$7d,0,$7e,0,$76,0,$77,0,$78
+        db 0,$9a,0,$9b,0,$9c,0,$9d,0,$9e,0,$9f,0,$a0,0,$a1,0,$a2
+calcEnd:
+calcText:
+        db "Exact zero",0,"Intersect",0,"Extrema",0,"Inflection",0
+        db "Link deriv.",0,"Link integral",0,"Unlink",0,"Distance",0,"Arc length",0

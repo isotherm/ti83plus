@@ -490,6 +490,26 @@ adjust: db "A: 0-9 or + / - ",0
 ; The monitor handles context keys before Home sees a translated key.
 ; Replay one translated key after the history callback has unwound.
 beforeScan:
+        ld a,($9bc3)
+        sub $9a
+        cp 9
+        jr nc,otherScan
+        push hl
+        push bc
+        push de
+        call calcAction
+        pop de
+        pop bc
+        pop hl
+        ld a,(state)
+        cp $5f
+        jr nz,otherScan
+        xor a
+        ld (state),a
+        ld a,$44
+        cp a
+        ret
+otherScan:
         if not defined NATIVE_MP
         call pin
         ld a,(state)
@@ -755,3 +775,5 @@ traceReady:
         jp quit
 traceRange: db "X OUT OF RANGE  ",0
 traceLabel: db "1:Tang.  2:Slope",0
+
+        include "src/graph_ui.inc"

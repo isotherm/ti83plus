@@ -5,6 +5,7 @@
 void *tilem_malloc_atomic(size_t n) { return tilem_malloc(n); }
 #define R(name) c->z80.r.name.w.l
 static unsigned step, hook, leave;
+static unsigned bank, service, reply, restore, begin, base_sp, sp_peak, fps_peak, action;
 static byte peek(TilemCalc *c, unsigned addr) {
     dword p=c->hw.mem_ltop(c,addr & 65535);
     return p<c->hw.romsize+c->hw.ramsize ? c->mem[p] : 0xff;
@@ -22,6 +23,28 @@ static unsigned word_at(TilemCalc *c,unsigned a) {
  * between the closed submission and the return from Home event zero. */
 static int observe(TilemCalc *c,dword addr,void *data) {
     unsigned pc=R(pc), page=c->hw.mem_ltop(c,pc)>>14, a=R(af)>>8;
+    if(service && page==bank) {
+        if(pc==service) {
+            action=R(bc)&255;
+            begin=c->z80.clock;
+            base_sp=R(sp);
+            sp_peak=fps_peak=0;
+        }
+        if(pc==reply) {
+            printf("analysis %u %u ",step,action);
+            dump(c,0x99a7,peek(c,0x99a5)); puts("");
+        }
+        if(pc==restore && base_sp) {
+            printf("service %u %u %u %u %u %u\n",step,action,c->z80.clock-begin,
+                   c->z80.clockspeed,sp_peak,fps_peak);
+            base_sp=0;
+        }
+    }
+    if(base_sp) {
+        unsigned used=(word_at(c,0x9824)-word_at(c,0x9822))&65535;
+        if(used>fps_peak) fps_peak=used;
+        if(R(sp)<base_sp && base_sp-R(sp)>sp_peak) sp_peak=base_sp-R(sp);
+    }
     if(page==top && pc==hook) {
         printf("event %u %02x ",step,a);
         dump(c,0x8478,9);
@@ -71,6 +94,9 @@ int main(int argc,char **argv) {
     TilemCalc *c=tilem_calc_new(argv[1][0]);
     if(!c || fread(c->mem,1,c->hw.romsize,stdin)!=c->hw.romsize || getchar()!=EOF) return 2;
     top=argv[1][0]=='p'?21:c->hw.romsize/16384-23;
+    bank=top-((argv[1][0]=='p'||argv[1][0]=='s')?2:1);
+    const char *marks=getenv("PLUS_GRAPH_MARKS");
+    if(marks && sscanf(marks,"%x,%x,%x",&service,&reply,&restore)!=3) return 2;
     tilem_calc_reset(c);
     memset(c->ram,0,c->hw.ramsize);
     c->hw.stateloaded(c,0);
