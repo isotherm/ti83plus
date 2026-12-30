@@ -30,3 +30,33 @@ static void observe(unsigned pc,unsigned page,unsigned elapsed,unsigned sp,unsig
         if(*p==0xef && ((p[1]==0xf7 && p[2]==0x42)||(p[1]==0x57 && p[2]==0x43))) ++vat_ops;
     }
 }
+
+/* Unlike the arithmetic meter, include editor work and native scrolling.
+ * Stop at the end of the next before-scan callback, before waiting for input. */
+static void scroll_meter(unsigned pc,unsigned page) {
+    static unsigned start,key,os,full,extra,low,entry,scan;
+    if(page==21 && pc==HOOK+1 && R(af)>>8==1) {
+        start=calc->z80.clock;
+        key=R(bc)>>8;
+        os=full=extra=scan=0;
+    }
+    if(!start)return;
+    if(page==7 && pc==target(0x4a5f)) ++os;
+    if(page>=19 && page<=21 && ((pc==0x7f00 && RAM(0x844b)==7) || (pc==0x7f30 && (RAM(0x89f5)&4)))) {
+        if((pc==0x7f00 && RAM(0x844b)==7))++full;
+        else ++extra;
+        low=entry=R(sp);
+    }
+    if(entry) {
+        if(R(sp)<low) low=R(sp);
+        if(R(sp)>entry) {
+            printf("depth %u\n",entry-low);
+            entry=0;
+        }
+    }
+    if(page==19 && pc==0x7101 && R(af)>>8==0x1a) scan=R(sp);
+    if(scan && R(sp)>scan) {
+        printf("scroll %02x %u %u %u %u\n",key,calc->z80.clock-start,os,full,extra);
+        start=0;
+    }
+}

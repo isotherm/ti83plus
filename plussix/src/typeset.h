@@ -125,8 +125,7 @@ static void blank(unsigned from,unsigned to) {
 static void nextRow(void) __naked {
     __asm
         push ix
-        rst 0x28
-        .dw 0x452e
+        call 0x7f00
         pop ix
         ret
     __endasm;
@@ -314,8 +313,6 @@ static U hasRoot(Record *r) {
     for(i=0;i<r->in;i++) if(r->t[i]==0xbc) return 1;
     return 0;
 }
-/* SCREENUP moves only rows 0..6 of each eight-pixel band. Keep every
- * glyph, bar and stroke inside these bands, including raised digits. */
 /* Locate literal integration bounds without confusing the commas of
  * an inner function for the outer argument list. */
 static U limits(Record *r,U *low,U *high,U *end) {
@@ -381,10 +378,11 @@ static U resultRows(Record *r) {
     }
     return root?2:1;
 }
-/* The two hooks and the stem fit in one seven-scanline band. */
+/* The bottom hook descends onto the eighth scanline. */
 static void integralSign(U y) {
-    static const U sign[]={5,3,5,4,4,4,20,24};
+    static const U sign[]={5,3,5,4,4,4,4,20};
     stamp((unsigned)y<<8,sign);
+    rule(0,y+7,2);
 }
 static void mathPut(U c) { COL+=letterAt(c,COL,ROW); }
 static void mathLabel(U x,U y,const char *s) {
@@ -396,9 +394,9 @@ static void inputMath(Record *r,U y) {
     if(derivativeInput(r)) {
         U v=r->t[r->in-2],d=pixels('d'),w=d+pixels(v)+1;
         /* Glyph advances include the blank column on their right. */
-        mathLabel((w-d+1)/2,y+1,"d");
-        rule(0,y+8,w);
-        mathLabel(1,y+9,"d"); mathPut(v);
+        powerAt('d',(w-d+1)/2,y+2);
+        rule(0,y+7,w);
+        mathLabel(1,y+8,"d"); mathPut(v);
         x=w+2;
         x+=letterAt('(',x,y+9);
         x+=span(r->t+2,r->in-5,x,y+9);
@@ -452,6 +450,7 @@ static U inputCells(Record *r) {
     }
     return n;
 }
+static U matches(U *s,U n,U *row,U result,U width);
 static void pretty(void) {
     Journal *j=journal();
     Record *r;
@@ -472,6 +471,8 @@ static void pretty(void) {
     cells=inputCells(r);
     if(decorate && (cells<=15 || (cells>16 && cells<=30 && in>=2)) &&
        CUR>=rows+(cells>16?2:1) &&
+       /* Empty ENTER repeats without printing the input. */
+       matches(r->t,r->in,(U*)0x8508+16*(CUR-rows-(cells>16?2:1)),0,cells>16?31:15) &&
        span(r->t,r->in,0,0)<=(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) {
         U y;
         if(in>=2 && cells<=15) nextRow();

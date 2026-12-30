@@ -395,6 +395,19 @@ which:  db "Y= number? 0-9",0
 ; The monitor handles context keys before Home sees a translated key.
 ; Replay one translated key after the history callback has unwound.
 beforeScan:
+        bit 2,(iy+5)
+        jr z,replayScan
+        ld a,($859a)
+        cp $40
+        jr nz,replayScan
+        ld a,(mode)
+        and $40
+        jr nz,replayScan
+        bit 0,(iy+20)
+        jr nz,replayScan
+        bit 2,(iy+1)
+        call nz,$7f30
+replayScan:
         ld a,(state)
         cp $ff
         jr z,scan
@@ -482,3 +495,6 @@ spellings:
         db 7,"expand(",7,"factor(",6,"solve(",7,"divide(",6,"value(",7,"define(",2,"F("
         db 2,"d(",2,8,"(",7,"defInt(",6,"limit(",7,"taylor(",8,"partial("
         include "src/basic.inc"
+
+        defs $7f00-$,$ff
+        incbin "build/scroll.bin"

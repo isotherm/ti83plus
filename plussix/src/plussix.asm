@@ -500,13 +500,7 @@ chars:  ld a,(hl)
         inc hl
         call glyph
         djnz chars
-newline:
-        push hl
-        push ix
-        bcall $452e
-        pop ix
-        pop hl
-        ret
+newline:jp $7f00
 glyph:  push bc
         push hl
         push ix
@@ -546,6 +540,10 @@ onKey:
         jp nz,pass
         bit 2,(iy+1)
         jp z,pass
+        res 2,(iy+5)
+        ld a,b
+        cp 5
+        call z,makeRoom
         ld a,b
         cp $40
         jr z,overlay
@@ -577,6 +575,10 @@ onKey:
 overlay:
         ld a,1
 onSubmit:
+        push af
+        cp 2
+        call z,$7f30
+        pop af
         push af
         push bc
         push de
@@ -1066,10 +1068,39 @@ menuBuffer:
         ld hl,160
         add hl,de
         ret
+; ENTER at the bottom would scroll before the submission callback.
+; An empty ENTER repeats without advancing, so leave it alone.
+makeRoom:
+        ld a,(curRow)
+        cp 7
+        ret nz
+        push hl
+        push de
+        ld hl,($96f6)
+        ld de,($96f4)
+        or a
+        sbc hl,de
+        jr nz,room
+        ld hl,($96fa)
+        ld de,($96f8)
+        or a
+        sbc hl,de
+        jr z,noRoom
+room:   ld hl,(curRow)
+        call newline
+        dec l
+        ld (curRow),hl
+noRoom: pop de
+        pop hl
+        ret
         include "src/entry.inc"
         include "src/menu.inc"
+        defs $7f00-$,$ff
+        incbin "build/scroll.bin"
         defs $8000-$,$ff
         incbin "build/desk.bin"
+        defs $bf00-$,$ff
+        incbin "build/scroll.bin"
         defs $c000-$,$ff
         incbin "build/poly.bin"
 

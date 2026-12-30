@@ -193,8 +193,8 @@ static U letterAt(U c,int x,U y) {
     }
     return w;
 }
-/* Five native ink rows, raised two pixels in the seven rows that
- * SCREENUP copies. Discard only the top padding byte of Load_SFont
+/* Raise five native ink rows two pixels. Discard only the top
+ * padding byte of Load_SFont
  * so even a power in the first band stays inside the scratch strip. */
 static U powerAt(U c,int x,U y) {
     U i,w,*data=(U*)0x8462;

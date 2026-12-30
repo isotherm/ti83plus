@@ -114,8 +114,8 @@ static void run(unsigned ticks) {
             if(pc==START && fixture && !strcmp(fixture,"foreignKeys") &&
                     !(RAM(0x8a24)&16)) {
                 static const byte handler[]={0x83,0xfe,0x1b,0xc0,0x78,0xfe,0xff,0xc9};
-                memcpy(calc->mem+19*16384+0x3f80,handler,sizeof handler);
-                RAM(0x9b88)=0x80; RAM(0x9b89)=0x7f;
+                memcpy(calc->mem+19*16384+0x3e80,handler,sizeof handler);
+                RAM(0x9b88)=0x80; RAM(0x9b89)=0x7e;
                 RAM(0x9b8a)=19; RAM(0x9b8b)=0x63;
                 RAM(0x8a24)|=1;
             }
@@ -198,6 +198,7 @@ static void run(unsigned ticks) {
         }
 #ifdef GATE_LENGTH
         unsigned t=calc->z80.clock,pg=calc->mempagemap[1],stack=R(sp),a=R(af)>>8;
+        if(fixture && !strcmp(fixture,"scroll")) scroll_meter(pc,pg);
 #endif
         if(tilem_z80_run(calc,calc->z80.halted?100:1,NULL))exit(11);
 #ifdef GATE_LENGTH
@@ -246,7 +247,7 @@ static void press(int k) {
     putchar(' ');
     for(int i=0;i<768;i++)printf("%02x",lcd[i]);
     puts("");
-    if(fixture && !strcmp(fixture,"foreignKeys") && RAM(0x9b89)==0x7f) {
+    if(fixture && !strcmp(fixture,"foreignKeys") && RAM(0x9b89)==0x7e) {
         printf("owner %02x %04x %02x %02x\n",RAM(0x8a24),word_at(0x9b88),
                RAM(0x9b8a),RAM(0x9b8b));
     }
