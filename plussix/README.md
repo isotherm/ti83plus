@@ -10,6 +10,11 @@ On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
 TI's native Classic or MathPrint editor. Use **↑** then **ENTER** to
 edit a result. Use **2nd ENTER** to retrieve the original input.
 
+**On the graph**, press **TRACE** and use the arrows or type X and press
+**ENTER**. Press **TRACE** again and choose **1** for a tangent or **2**
+for the slope. See the [TRACE guide](docs/trace.md) and
+[animated demo](docs/images/trace.gif).
+
 **On both builds**, type directly into a native **Y=** row. Press **Y=**
 again to use that row, or **GRAPH** again after plotting to start on Y₁.
 Use **← / →** to switch equations. Choose a tool to differentiate,
@@ -253,6 +258,8 @@ Additional targets use the local research assets.
 | `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, commands, history and compatibility on OS 1.19. |
 | `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
+| `make test-trace` | Check cursor selection and typed points against native graphs. |
+| `make trace-demo` | Repeat the TRACE tests and generate the side-by-side GIF. |
 | `make test-graph` | Compare graph actions on both families and both Silver Editions with hand-entered plots. |
 | `make graph-demo` | Repeat the graph suite and animate the captured LCDs with Pillow. |
 | `make test-mp` | Test the signed shared-engine app on both 2.53MP models in Classic and MathPrint. |

@@ -10,6 +10,9 @@ six-page PlusSix build on the 83+ and five-page PlusSixMP on 2.53MP.
 [First iteration](images/graph5-tools.gif) ·
 [Second iteration including exact roots and Adjust A](images/graph5.gif)
 
+For direct cursor selection and typed decimal points, see the
+[TRACE update](trace.md). The menu measurements below predate that update.
+
 ## Try it
 
 Type directly into TI’s Y= editor. The 83+ and Classic keep their compact
@@ -61,7 +64,7 @@ and `even(P)`. The 83+ also offers Recall Y. Use Copy to Home on
 either family. The following bounds matter.
 
 * Ordinary integer polynomials use the checked degree-six engine.
-  Tangent and slope accept integer points. Shift computes P(X+a).
+  Tangent and slope accept integer points and now support [decimals](trace.md). Shift computes P(X+a).
   The existing solver handles linear and quadratic zeros, with the
   radical engine handling supported irrational roots.
 * A leading letter other than X may scale a polynomial. For instance
