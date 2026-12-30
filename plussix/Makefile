@@ -60,7 +60,7 @@ build/%.rel: src/%.c src/desk.h
 	mkdir -p build
 	sdcc $(ZFLAGS) -c -o $@ $<
 
-build/calculus.rel: src/polynomial.h src/calculus.h src/checked.h src/methods.h src/quotients.h src/endpoints.h
+build/calculus.rel: src/linked_functions.h src/polynomial.h src/calculus.h src/checked.h src/methods.h src/quotients.h src/endpoints.h
 build/calculus.rel: ZFLAGS += --max-allocs-per-node 1600
 build/poly.rel: src/trace.h src/graph_expr.h src/polynomial.h src/calculus.h src/advanced.h
 # Bound SDCC register allocation time on the Home submission parser.
@@ -192,3 +192,7 @@ trace-demo: test-trace
 .PHONY: test-calc
 test-calc: all mp build/mp-runner
 	python3 tests/calc.py
+
+.PHONY: calc-demo
+calc-demo: test-calc
+	python3 tests/graph_demo.py --calc

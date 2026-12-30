@@ -10,6 +10,12 @@ On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
 TI's native Classic or MathPrint editor. Use **↑** then **ENTER** to
 edit a result. Use **2nd ENTER** to retrieve the original input.
 
+**From a completed graph**, press **2nd TRACE → CAS** to open the new
+column alongside TI’s CALC commands. Choose **5** for a linked derivative
+or **6** for a linked integral. Edit the source in Y= and leave the editor
+to update the dependent curves. See [linked graphs and exact analysis](docs/milestone-5.5.md)
+and the [TilEm demo](docs/images/calc55.gif).
+
 **On the graph**, press **TRACE** and use the arrows or type X and press
 **ENTER**. Press **TRACE** again and choose **1** for a tangent or **2**
 for the slope. See the [TRACE guide](docs/trace.md) and
@@ -84,10 +90,12 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
 leave it alone. Disable the competing hook before enabling PlusSix.
-The app also installs Menu, Token, Parser, cxRedisp and GetCSC
+The app also uses Menu, Token, Parser, AppChange, GetCSC and, on the 83+, cxRedisp
 hooks if their slots are available. A busy Menu slot leaves the stock
 menu in place. A busy GetCSC slot disables the fixed editor, pixel history and
-second pages. The P6HIST AppVar stores mode,
+second pages. Linked curves use AppChange and a small **P6LINK** AppVar.
+Keep it in RAM. Unlink a generated row before clearing its source if
+you want to keep the formula. The P6HIST AppVar stores mode,
 circular history, symbolic bindings and F(X). Launch with the previous
 v2 AppVar unarchived for automatic migration to v3. Older P6HOME and PLUS6H files are left untouched.
 
@@ -258,6 +266,8 @@ Additional targets use the local research assets.
 | `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, commands, history and compatibility on OS 1.19. |
 | `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
+| `make test-calc` | Exercise the native CALC tab, exact points and dependency updates on all eight configurations. |
+| `make calc-demo` | Replay CALC and generate the linked-curve animation. |
 | `make test-trace` | Check cursor selection and typed points against native graphs. |
 | `make trace-demo` | Repeat the TRACE tests and generate the side-by-side GIF. |
 | `make test-graph` | Compare graph actions on both families and both Silver Editions with hand-entered plots. |
