@@ -89,9 +89,9 @@ controls](milestone-5.md).
 
 [Graph3's registrations](../../bcall-reference/applications.md) use
 the graph, Y=, WINDOW and application change hooks. PlusSix leaves
-the first three available and uses AppChange for [linked curves](milestone-5.5.md)
-when free. From the graph, **2nd TRACE → CAS** offers exact analysis
-and linked derivatives and primitives. Home exports stay independent. Native parameters are shared, so changing A redraws all formulas
+the first three available and uses AppChange for [symbolic Y= rows](milestone-5.75.md)
+when free. In Y=, use **MATH → CALC** for derivatives and primitives.
+From the graph, **2nd TRACE → EXACT** offers exact analysis. Home exports stay independent. Native parameters are shared, so changing A redraws all formulas
 that still contain it.
 
 ## Advanced menu

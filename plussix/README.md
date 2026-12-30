@@ -10,11 +10,15 @@ On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
 TI's native Classic or MathPrint editor. Use **↑** then **ENTER** to
 edit a result. Use **2nd ENTER** to retrieve the original input.
 
-**From a completed graph**, press **2nd TRACE → CAS** to open the new
-column alongside TI’s CALC commands. Choose **5** for a linked derivative
-or **6** for a linked integral. Edit the source in Y= and leave the editor
-to update the dependent curves. See [linked graphs and exact analysis](docs/milestone-5.5.md)
-and the [TilEm demo](docs/images/calc55.gif).
+**In Y=**, enter X² in Y₁ and move down to Y₂. Use **MATH → CALC**
+to insert `d(`, then **MATH → Y-VARS** to insert Y₁. Finish with
+`,X)`. GRAPH plots both curves. Reopen Y= to edit `d(Y₁,X)` directly.
+
+**From a completed function graph**, **2nd TRACE** opens CALC.
+Keys **8**, **9** and **0** find exact zeros, extrema and intersections.
+Use **→** for **EXACT** to see all ten operations. See the
+[equation and CALC guide](docs/milestone-5.75.md) and
+[side-by-side TilEm demo](docs/images/calc575.gif).
 
 **On the graph**, press **TRACE** and use the arrows or type X and press
 **ENTER**. Press **TRACE** again and choose **1** for a tangent or **2**
@@ -94,8 +98,8 @@ The app also uses Menu, Token, Parser, AppChange, GetCSC and, on the 83+, cxRedi
 hooks if their slots are available. A busy Menu slot leaves the stock
 menu in place. A busy GetCSC slot disables the fixed editor, pixel history and
 second pages. Linked curves use AppChange and a small **P6LINK** AppVar.
-Keep it in RAM. Unlink a generated row before clearing its source if
-you want to keep the formula. The P6HIST AppVar stores mode,
+Keep it in RAM to preserve symbolic Y= expressions. Replace a call
+with an ordinary formula to make that row independent. The P6HIST AppVar stores mode,
 circular history, symbolic bindings and F(X). Launch with the previous
 v2 AppVar unarchived for automatic migration to v3. Older P6HOME and PLUS6H files are left untouched.
 

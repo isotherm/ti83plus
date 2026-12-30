@@ -90,7 +90,8 @@ either family. The following bounds matter.
 The [Graph3 hook trace](../../bcall-reference/applications.md) shows
 Y=, WINDOW, GRAPH and application-change registrations. PlusSix leaves
 those slots available in milestone 5. The [5.5 extension](milestone-5.5.md)
-uses AppChange for optional linked equations. The optional GetCSC hook recognizes a repeated
+uses AppChange for optional linked equations. [Milestone 5.75](milestone-5.75.md)
+makes those dependencies editable in Y=. The optional GetCSC hook recognizes a repeated
 physical key in the matching context. The 84+ now installs this narrow
 handler without enabling the 83+ prompt pin or viewport. If the hook
 is occupied, the repeated-key tools are unavailable. Home commands

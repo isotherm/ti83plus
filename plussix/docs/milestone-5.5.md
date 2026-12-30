@@ -1,5 +1,8 @@
 # Milestone 5.5 · CALC and linked curves
 
+The [5.75 update](milestone-5.75.md) replaces the link menu below with
+direct symbolic Y= entry and an EXACT column in CALC.
+
 ![Native CALC and linked curves on both calculators](images/calc55.gif)
 
 ## Try a live derivative
