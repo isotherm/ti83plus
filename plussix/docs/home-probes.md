@@ -42,8 +42,13 @@ lookup made a perfectly valid A appear missing.
 
 TI performs the store. Calling StoOther a second time inside the result
 callback moved FPBase and FPS by nine bytes in the store experiment.
-PlusSix therefore only reads the destination, and remembers its exact
-form if all nine bytes agree with the rounded result. Native Ans uses
+The cause was a dirty third name byte. The erroneous call could
+create a *different* VAT record. The final implementation checks for
+an existing RAM real, explicitly zeros the two trailing name bytes and
+calls StoOther only if native rounding differs. It checks all nine
+stored bytes again before attaching a hint. The direct-store test uses
+`10^15+1−10^15→X`, disables the hook, then reads native X. Both ROMs
+return 1 with no stack drift. Native Ans uses
 StoAns after releasing the arithmetic frame. The RAM AppVar P6HOME holds
 one Ans hint and four letter hints. Reuse requires a fresh VAT lookup
 and matching native real, even after BASIC or other editors run.
@@ -51,7 +56,13 @@ A same-value rewrite is indistinguishable from an unchanged value.
 Reinstallation discards the hints. No private variable overrides an
 absent native name. Input expansion is bounded to 128 token bytes.
 
-The initial journal cost 1,207 data bytes including its length word.
+The milestone 1.75 journal cost 1,207 data bytes including its length word.
 MemChk for 1/3 returned 23,094 bytes on the fixture. Its ES arithmetic
 still reserved 81 bytes, while (1/3)+1 used 1,692. The optional journal
 is skipped on insufficient memory, a name conflict or an archived copy.
+
+
+The [integrated editor](home.md) adds a 41-byte F(X) slot. The final
+MemChk reading is 23,053 bytes for 1/3. The open editor has 13 fewer
+bytes above the gap due to the VAT record. The native calculator and
+BASIC comparisons account for that difference in both stack pointers.

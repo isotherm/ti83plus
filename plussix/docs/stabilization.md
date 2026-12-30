@@ -1,4 +1,7 @@
-# PlusSix stabilization report
+# Stabilization baseline before Home integration
+
+These measurements describe the two-page build at `738386f`.
+For the three-page release see [Home integration](home.md).
 
 The signed build occupies **two Flash pages**. The first contains the
 Home hook and both numeric evaluators. The second combines the active

@@ -1,43 +1,22 @@
-# Math desk
+# Home math commands
 
-Open APPS → PlusSix → 5. The standard Home hook remains available after
-leaving the desk. The desk is a separate exact editor with its own
-history. Its results leave the native numeric Ans unchanged.
+Type the input on native Home, then press **↓**. The menus below
+operate on that line. Press CLEAR to dismiss a menu, then CLEAR to
+cancel editing. Press Down again to return edited tokens to the
+native line. See [Home controls](home.md) for recall and settings.
 
-![TilEm Math desk](images/desk.png)
+![Small-font Home editor](images/editor-home.png)
 
-Enter up to 40 tokens with the usual keys. ENTER evaluates. Left and
-right move the insertion point, DEL removes the current token or the
-last one at the end. Up and Down recall six recent submissions for
-editing. CLEAR empties the line, then exits. MODE toggles Exact and
-Auto for decimal input. TRACE advances one line through answers longer than 30 characters.
-
-TI-OS VPutMap draws proportional characters directly on the LCD. The
-editor raises literal powers and square tokens and draws a radical
-glyph. SFont_Len supplies actual pixel widths for centering fractions
-and aligning short results. Results with sides up to 14 characters use
-three lines. The desk raises simple integer exponents on output.
-The input is a token editor, with linear division and parentheses.
-This is a bounded display, without arbitrary nested mathematical boxes.
-
-To preserve a book across RAM loss, exit the desk first. In TI-OS
-open 2nd → MEM → Mem Mgmt/Del → AppVars and press ENTER on PLUS6H.
-An asterisk marks the archived book. Unarchive it there before using
-it again. Changes made while the book is archived cannot be saved.
-
-A versioned 295-byte PLUS6H AppVar holds history, a definition slot
-and settings. It is created on normal desk exit. The app checks type,
-length, signature and record bounds before loading. An archived or
-incompatible book is left alone and the desk reports a failed save.
-The active desk uses appBackUpScreen. A short RAM trampoline calls
-other Flash pages relative to the installed app page. The ordinary
-Home callback never needs the desk's RAM or history.
+TI-OS VPutMap renders the proportional characters. SFont_Len supplies
+pixel widths for centering fractions and aligning short results.
+The editor raises literal powers and square tokens, draws radicals
+and previews simple fractions. History stacks fractions with sides
+up to 14 characters. The native transcript keeps its large font.
 
 ## Algebra
 
-Enter an expression first. ENTER expands and collects polynomials in
-the independent variable X, regardless of the value of native X.
-MATH opens a command list.
+**MATH 1** expands and collects polynomials in the formal variable X,
+regardless of the value of native X. Ordinary ENTER evaluates numerically.
 
 | Key | Input | Result |
 |---|---|---|
@@ -46,10 +25,10 @@ MATH opens a command list.
 | 3 | X²−9 | X=3,−3 |
 | 4 | X²−1,X−1 | X+1 with remainder 0 |
 | 5 | X²+1,3 | 10 |
-| 6 | X²+1 | Save as F(X) on normal desk exit |
+| 6 | X²+1 | Save as F(X) immediately |
 | 7 | 4 | 17 with this definition |
 
-ENTER also simplifies square roots of integers. Use the calculator's
+MATH 1 also simplifies square roots of integers. Use the calculator's
 negation key for negative inputs. Polynomial coefficients and intermediate
 integers are limited to ±30,000 and degree six. Division requires integral
 quotient coefficients. Factoring extracts common content and searches
@@ -76,7 +55,7 @@ algebra bounds above. Trigonometric formulas assume radians.
 | 6 | X²Y → (2X)Y | Partial derivative in X of a product P(X)Y^m, with one digit m |
 
 The comma separates arguments. Close parentheses explicitly. A rejected
-problem stays in the editor and displays Unevaluated. No numerical
+problem displays Unevaluated. Press Up and ENTER to recall the input. No numerical
 sampling is used to guess a limit or a symbolic identity.
 
 ## Native graph workflow
@@ -86,7 +65,7 @@ polynomial from the native function editor. With a nonempty line Y=
 opens the graph commands. Choose 1 to send a polynomial or 2 to add
 its derivative. For commands 3–5 enter P,a. They give the tangent at
 a, horizontal shift P(X+a) and slope at a. Command 6 solves P=0.
-Leave the desk, return to Home and press GRAPH.
+After export, press GRAPH from Home.
 
 ![Native graph of X squared and its derivative](images/overlay.png)
 

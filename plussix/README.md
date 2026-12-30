@@ -1,20 +1,18 @@
 # PlusSix · TI-83 Plus
 
-PlusSix is a two-page TI-83 Plus Flash application. On **Home**,
+PlusSix is a three-page TI-83 Plus Flash application. On **Home**,
 enter ordinary infix arithmetic to get formatted fractions and long
 integer results. TI-OS still owns the input line, variables and Ans.
-Open **APPS → PlusSix → 5** for the [Math desk](docs/desk.md).
-It adds editable history, symbolic X, polynomial and calculus commands,
-graph export, small matrices and complex arithmetic.
+Press **↓** at the native prompt to edit the current expression or
+choose a math command. Press **↑** for scrollable input and result
+history. See [Home controls and persistence](docs/home.md).
 
 ![TilEm LCD showing 2/3 + 1/7 as 17 over 21](docs/images/sum.png)
+![Result recall on Home](docs/images/history-home.png)
 
-![Small-font editor in TilEm](docs/images/desk.png)
-
-In the desk, enter `X²−9` and press MATH then 2 to factor it. Press
-MATH then 3 to solve it. VARS opens calculus, Y= opens graph operations
-and ZOOM opens advanced operations. Up recalls an entry. CLEAR twice
-from a populated line saves the book and returns to the app menu.
+To factor `X²−9`, type it on Home and press **↓ MATH 2**.
+Use **↓ VARS** for calculus, **↓ Y=** for graph operations and
+**↓ ZOOM** for advanced operations. Ordinary ENTER uses native X.
 Use [the command guide](docs/desk.md) for syntax and limits.
 See the [compatibility report](docs/stabilization.md) before installing.
 
@@ -31,11 +29,10 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 | 2 | Exact | Also interpret decimal literals as fractions, so `.5+1/3` becomes 5/6. |
 | 3 | Approx | Leave evaluation and display to TI-OS. |
 | 4 | Disable | Release the Home hook. Do this before removal or replacement. |
-| 5 | [Math desk](docs/desk.md) | Open the proportional editor and recall previous entries. |
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
-leave it alone. Press 5 to use the desk independently. The Home mode lives in the fourth byte of the active hook
-slot. It is not a persistent setting across a RAM reset.
+leave it alone. Press 5 to use the desk independently. The current mode is also saved
+in P6HOME. Archive it before clearing RAM and unarchive before reinstalling.
 
 ### What works on Home
 
@@ -64,10 +61,9 @@ digits the result fills seven rows and the input scrolls out of view.
 
 ### What stays native
 
-TI-OS evaluates first. Only a successful real result on full-screen
+For ordinary ENTER, TI-OS evaluates first. Only a successful real result on full-screen
 Home reaches the arithmetic engine. Native parser errors, overflow
-and domain checks therefore still apply. Programs, assignments, lists,
-matrices, variable references, Ans inputs, unsupported functions,
+and domain checks therefore still apply. Programs, lists, matrices, unsupported functions,
 split screens and over-budget calculations keep native behavior.
 **Even in Exact mode an unsupported expression falls back to TI-OS.**
 A decimal result in this mode is not a guarantee of exactness.
@@ -80,8 +76,10 @@ result containing π or e keeps TI's numeric approximation in Ans.
 There is no second Ans or separate variable namespace. Storing Ans to
 X and using X in programs works as usual. Precision beyond 14 digits,
 fraction structure and symbolic constants **do not survive in a native
-real**. Use ENTRY to edit or reuse the original expression for exact
-work. An expression ending in a store arrow uses TI-OS throughout.
+real**. PlusSix keeps bounded exact hints for Ans and four letters.
+Each use checks the actual nine bytes in the VAT. TI-OS handles → stores.
+PlusSix corrects a rounded result in an existing real when necessary.
+See the [Home probes](docs/home-probes.md) for the limitations.
 
 ## Project layout
 
@@ -102,12 +100,15 @@ The assembly layer controls fixed addresses, register preservation
 and the hook's return flags. C lets the host tests run the same general
 parser and arithmetic as the calculator. The packed path calls the OS
 through inline assembly and is tested in TilEm. See the [packed evaluator measurements](docs/packed.md).
-Neither page needs C startup, a heap or recursion. The desk uses
-appBackUpScreen only while active. It persists its own mode, six inputs
-and F(X) in the PLUS6H AppVar. Home remains independent of that book.
+The three pages need no C startup, heap or recursion. A versioned
+P6HOME AppVar holds six history pairs, the mode, F(X) and exact hints.
+[The Home editor](src/home.h) temporarily borrows appBackUpScreen
+and restores it on exit. The third bank holds symbolic commands.
 See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice says nothing about TI's ROM source language.
 
-1. Home event 2 always proceeds. At event 0, save OP1 and find the
+1. Event 2 captures the input before TI replaces Ans. Explicit math
+   commands consume that submission. For normal ENTER, TI evaluates
+   first. At event 0, save OP1 and find the
    current OS temporary program `#` with ChkFindSym. ENTRY can still
    refer to the previous submission at this point. Check the length
    and reject archived or missing data.
@@ -117,8 +118,8 @@ See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice
    parser reserves 1,692 bytes. Ask [MemChk](../bcall-reference/calls/42.md#s42E5) for free space.
    Require the chosen size plus a 512-byte margin. Reserve whole
    nine-byte entries with [AllocFPS1](../bcall-reference/calls/43.md#s43A8).
-   In the first fraction test FPS moves from $9DF8 to $9E49 and the
-   FP base stays at $9DF8. No address in the free area is hard-coded.
+   In the first fraction test FPS moves from $A2D8 to $A329 and the
+   FP base stays at $A2D8. No address in the free area is hard-coded.
 3. Read up to 128 native tokens by pointer. The general
    operator stack has 32 slots and the value stack has ten. The C
    routine receives the workspace in HL and returns success in A.
@@ -139,7 +140,7 @@ See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice
    [DeallocFPS1](../bcall-reference/calls/43.md#s43A2). On fallback
    release the same reservation. Store numeric Ans after release,
    restore all 11 original OP1 bytes, and return NZ only for handled
-   results. The OS owns history and scrolling.
+   results. The OS still owns ENTRY and scrolling.
 
 The [milestone 0 notes](docs/milestone-0.md) record the original display
 probe. A temporary string also worked, but its allocation persisted

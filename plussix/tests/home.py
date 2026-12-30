@@ -1,5 +1,5 @@
 """Full signed-app workflows, beginning at the native TI Home prompt."""
-from emu import Path,prepare,run,home,launch,third
+from emu import Path,prepare,run,home,third
 prepare('PlusSix')
 
 def session(name,seq):
@@ -15,6 +15,11 @@ def compact(s):
 def picture(name,s):
     Path('build/'+name+'.pbm').write_bytes(b'P4\n96 64\n'+s.lcd)
 
+# The real may predate PlusSix, or change without a Home store event.
+s=run('home-existing','1b 2a 28 9 '+home+'f 28 d 1a 9')[0]
+assert compact(s[-1]).endswith(b'X/25-2')
+s=session('basic-replace','22 d 12 2a 28 9 1f 3 3 9 2f 9 14 2a 28 36 37 1f 9 9 f 28 d 1a 9')
+assert compact(s[-1]).endswith(b'X/29-2')
 s=session('result','1a d 12 a 22 d 24 9 4 3 9 a 22 9')
 assert s[8].lcd!=s[9].lcd and compact(s[10]).endswith(b'17/21')
 assert compact(s[-1]).endswith(b'17/21+138--21')
