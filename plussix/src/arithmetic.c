@@ -37,6 +37,10 @@ static void small(Big *a, U n) {
     a->n = n ? 1 : 0;
     a->d[0] = n;
 }
+static U one(const Big *a) { return a->n==1 && get(a,0)==1; }
+#ifdef __SDCC
+#include "packed.h"
+#else
 static void copy(Big *to, const Big *a) {
     U i = ((to->n = a->n)+1)/2;
     while (i) { --i; to->d[i] = a->d[i]; }
@@ -44,7 +48,6 @@ static void copy(Big *to, const Big *a) {
 static void trim(Big *a) {
     while (a->n && !get(a,a->n-1)) --a->n;
 }
-static U one(const Big *a) { return a->n==1 && get(a,0)==1; }
 static I cmp(const Big *a, const Big *b) {
     U n = a->n;
     if (n!=b->n) return (I)(n-b->n);
@@ -94,11 +97,25 @@ static void sub(Big *a, const Big *b) {
     }
     trim(a);
 }
+#endif
 static U mul(Big *out, const Big *a, const Big *b) {
-    U i,j,n;
+    U i;
+#ifndef __SDCC
+    U j,n;
+#endif
     if (!a->n || !b->n) { out->n=0; return 1; }
     if (one(a)) { copy(out,b); return 1; }
     if (one(b)) { copy(out,a); return 1; }
+#ifdef __SDCC
+    if (a->n+b->n>DIGITS+1) return 0;
+    if (a->n<b->n) { const Big *t=a; a=b; b=t; }
+    out->n=0;
+    for (i=b->n;i;) {
+        U d=get(b,--i);
+        if (!digit(out,0)) return 0;
+        while (d--) if (!add(out,a)) return 0;
+    }
+#else
     n=a->n+b->n;
     if (n>DIGITS+1) return 0;
     if (n>DIGITS) n=DIGITS;
@@ -118,20 +135,28 @@ static U mul(Big *out, const Big *a, const Big *b) {
         }
     }
     trim(out);
+#endif
     return 1;
 }
 /* Long division by a nonzero magnitude. Each step takes <=9 subtractions. */
 static void divide(Work *w, const Big *a, const Big *b) {
     U i=a->n;
-    w->r.n=0;
+    /* Seed with the largest whole-byte prefix strictly shorter than b.
+     * No quotient digit can be nonzero there, including during Euclid. */
+    U j=0;
+    i=i<b->n ? 0 : (i-b->n+2)&~1;
+    if (i>a->n) i=a->n;
+    w->r.n=a->n-i;
+    while (j<(w->r.n+1)/2) { w->r.d[j]=a->d[i/2+j]; ++j; }
     w->q.n=i;
+    if (i) w->q.d[(i-1)/2]=0;
     while (i) {
         U d=0;
         digit(&w->r,get(a,--i));
         while (cmp(&w->r,b)>=0) { sub(&w->r,b); ++d; }
         set(&w->q,i,d);
     }
-    trim(&w->q);
+    while (w->q.n && !get(&w->q,w->q.n-1)) --w->q.n;
 }
 static void unit(Rat *v) {
     small(&v->num,1); small(&v->den,1);

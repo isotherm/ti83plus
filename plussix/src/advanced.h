@@ -75,8 +75,9 @@ static U linearFactor(Poly *p,Poly *trial,Z q,Z root) {
     clear(trial);
     while(i) {
         x=plus(p->c[i],times(x,root));
-        if(desk->status || x%q) return 0;
-        x/=q; trial->c[--i]=x;
+        if(desk->status) return 0;
+        if(x && !(x=exactQuotient(x,q))) return 0;
+        trial->c[--i]=x;
     }
     return plus(p->c[0],times(x,root))==0 && !desk->status;
 }

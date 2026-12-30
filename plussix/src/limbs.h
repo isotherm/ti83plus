@@ -1,5 +1,5 @@
-/* PlusSix private integer cells. Least significant block first. Only the
- * seven packed bytes go to TI arithmetic. The tags never describe TI reals. */
+/* PlusSix private integer cells. Least significant block first. The
+ * arithmetic loops skip the two tags and process seven BCD bytes per cell. */
 typedef struct { U flags, index, d[7]; } Cell;
 typedef char cell_size[sizeof(Cell)==9 ? 1 : -1];
 #define MORE 0x20
@@ -10,57 +10,6 @@ typedef char cell_size[sizeof(Cell)==9 ? 1 : -1];
 typedef char check_prefix[offsetof(Work,buf)==16 ? 1 : -1];
 #define ES_PTR (*(Cell * volatile *)0x9302)
 
-/* Native RST 28h wrappers. Explicit stack ABI, byte return in L.
- * HL and DE point at the rightmost packed bytes. SUB14D computes DE-HL. */
-static U block(U subtract, U carry, U *dst, U *src) __sdcccall(0) __naked {
-    subtract; carry; dst; src;
-    __asm
-        ld hl,#2
-        add hl,sp
-        ld b,(hl)
-        inc hl
-        ld a,(hl)
-        inc hl
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        inc hl
-        ld c,(hl)
-        inc hl
-        ld h,(hl)
-        ld l,c
-        rra
-        bit 0,b
-        jr nz,bcsub
-        rst 0x28
-        .dw 0x41fe
-        jr carryout
-bcsub:
-        rst 0x28
-        .dw 0x4204
-carryout:
-        ld l,#0
-        rl l
-        ret
-    __endasm;
-}
-static U shift14(U digitIn, U *end) __sdcccall(0) __naked {
-    digitIn; end;
-    __asm
-        ld hl,#2
-        add hl,sp
-        ld a,(hl)
-        inc hl
-        ld c,(hl)
-        inc hl
-        ld h,(hl)
-        ld l,c
-        rst 0x28
-        .dw 0x41e9
-        ld l,a
-        ret
-    __endasm;
-}
 /* Read the operator from EST with the OS copy routine. OP1 is borrowed
  * under the Home hook's save/restore and is never parsed as a real. */
 static U topToken(void) __naked {
@@ -104,41 +53,269 @@ unsigned frameSize(const U *p) {
     while (i<len) if (!isDigit(p[i++])) return LIMIT;
     return PREFIX+9+54*widthFor(len);
 }
-static void clearCells(Cell *a,U n) {
-    U i,j;
-    for (i=0;i<n;++i) {
-        a[i].flags=i+1<n ? MORE : 0;
-        a[i].index=i;
-        for (j=0;j<7;++j) a[i].d[j]=0;
-    }
+/* n is always positive. Preserve the cell tags even in GCD scratch. */
+static void clearCells(Cell *a,U n) __sdcccall(0) __naked {
+    a; n;
+    __asm
+        ld hl,#4
+        add hl,sp
+        ld b,(hl)
+        dec hl
+        ld d,(hl)
+        dec hl
+        ld e,(hl)
+        ex de,hl
+        ld c,#0
+clear_cell:
+        ld (hl),#0x20
+        dec b
+        jr nz,clear_more
+        ld (hl),#0
+clear_more:
+        inc hl
+        ld (hl),c
+        inc c
+        ld e,#7
+clear_payload:
+        inc hl
+        ld (hl),#0
+        dec e
+        jr nz,clear_payload
+        inc hl
+        ld a,b
+        or a
+        jr nz,clear_cell
+        ret
+    __endasm;
 }
-static void moveCells(Cell *dst,const Cell *src,U n) {
-    while (n--) *dst++=*src++;
+static void moveCells(Cell *dst,const Cell *src,U n) __sdcccall(0) __naked {
+    dst; src; n;
+    __asm
+        ld hl,#6
+        add hl,sp
+        ld a,(hl)
+        ld c,a
+        add a,a
+        add a,a
+        add a,a
+        add a,c
+        ld c,a
+        ld b,#0
+        dec hl
+        ld d,(hl)
+        dec hl
+        ld e,(hl)
+        dec hl
+        ld a,(hl)
+        dec hl
+        ld l,(hl)
+        ld h,a
+        ex de,hl
+        ldir
+        ret
+    __endasm;
 }
-static U nonzero(Cell *a,U n) {
-    U j;
-    while (n--) for (j=0;j<7;++j) if (a[n].d[j]) return 1;
-    return 0;
+/* Start at the high cell's first pair (9*n-7). C counts remaining
+ * decimal places, including leading zeros still to inspect. */
+static U places(Cell *a,U n) __sdcccall(0) __naked {
+    a; n;
+    __asm
+        ld hl,#4
+        add hl,sp
+        ld a,(hl)
+        ld c,a
+        dec hl
+        ld d,(hl)
+        dec hl
+        ld e,(hl)
+        add a,a
+        add a,a
+        add a,a
+        ld b,a
+        add a,c
+        sub #7
+        ld l,a
+        ld h,#0
+        add hl,de
+        ld a,b
+        sub c
+        add a,a
+        ld c,a
+        ld de,#-16
+places_cell:
+        ld b,#7
+places_pair:
+        ld a,(hl)
+        or a
+        jr nz,places_found
+        inc hl
+        dec c
+        dec c
+        jr z,places_zero
+        djnz places_pair
+        add hl,de
+        jr places_cell
+places_found:
+        cp #16
+        ld a,c
+        sbc a,#0
+places_zero:
+        ld l,a
+        ret
+    __endasm;
 }
-static I order(Cell *a,Cell *b,U n) {
-    U j;
-    while (n--) for (j=0;j<7;++j) {
-        U x=a[n].d[j], y=b[n].d[j];
-        if (x!=y) return x>y ? 1 : -1;
-    }
-    return 0;
+/* Each chain has 1..10 cells. Walk the seven payload bytes directly,
+ * skipping both tag bytes. All stack ABI routines return in L. */
+static I order(Cell *a,Cell *b,U n) __sdcccall(0) __naked {
+    a; b; n;
+    __asm
+        ld hl,#6
+        add hl,sp
+        ld a,(hl)
+        ld b,a
+        add a,a
+        add a,a
+        add a,a
+        add a,b
+        sub #7
+        ld c,a
+        dec hl
+        ld d,(hl)
+        dec hl
+        ld e,(hl)
+        dec hl
+        ld a,(hl)
+        dec hl
+        ld l,(hl)
+        ld h,a
+        ld a,b
+        ld b,#0
+        add hl,bc
+        ex de,hl
+        add hl,bc
+        ld c,a
+order_cell:
+        ld b,#7
+order_pair:
+        ld a,(de)
+        cp (hl)
+        jr nz,order_diff
+        inc hl
+        inc de
+        djnz order_pair
+        dec c
+        jr z,order_equal
+        ld a,c
+        ld bc,#-16
+        add hl,bc
+        ex de,hl
+        add hl,bc
+        ex de,hl
+        ld c,a
+        jr order_cell
+order_equal:
+        ld l,#0
+        ret
+order_diff:
+        sbc a,a
+        or #1
+        ld l,a
+        ret
+    __endasm;
 }
-static U combine(Cell *a, Cell *b,U n,U subtract) {
-    U carry=0;
-    while (n--) {
-        carry=block(subtract,carry,&a->d[6],&b->d[6]);
-        ++a; ++b;
-    }
-    return carry;
+static U combine(Cell *a,Cell *b,U n,U subtract) __sdcccall(0) __naked {
+    a; b; n; subtract;
+    __asm
+        ld hl,#7
+        add hl,sp
+        ld c,(hl)
+        dec hl
+        ld b,(hl)
+        dec hl
+        ld d,(hl)
+        dec hl
+        ld e,(hl)
+        dec hl
+        ld a,(hl)
+        dec hl
+        ld l,(hl)
+        ld h,a
+        push bc
+        ld bc,#8
+        add hl,bc
+        ex de,hl
+        add hl,bc
+        pop bc
+        or a
+combine_cell:
+        push bc
+        ld b,#7
+        bit 0,c
+        jr nz,combine_sub
+combine_add:
+        ld a,(de)
+        adc a,(hl)
+        daa
+        ld (de),a
+        dec de
+        dec hl
+        djnz combine_add
+        jr combine_next
+combine_sub:
+        ld a,(de)
+        sbc a,(hl)
+        daa
+        ld (de),a
+        dec de
+        dec hl
+        djnz combine_sub
+combine_next:
+        pop bc
+        dec b
+        jr z,combine_done
+        push af
+        push bc
+        ld bc,#16
+        add hl,bc
+        ex de,hl
+        add hl,bc
+        ex de,hl
+        pop bc
+        pop af
+        jr combine_cell
+combine_done:
+        ld l,#0
+        rl l
+        ret
+    __endasm;
 }
-static U timesTen(Cell *a,U n,U incoming) {
-    while (n--) { incoming=shift14(incoming,&a->d[6]); ++a; }
-    return incoming;
+static U timesTen(Cell *a,U n,U incoming) __sdcccall(0) __naked {
+    a; n; incoming;
+    __asm
+        ld hl,#5
+        add hl,sp
+        ld a,(hl)
+        dec hl
+        ld c,(hl)
+        dec hl
+        ld d,(hl)
+        dec hl
+        ld e,(hl)
+        ld hl,#8
+        add hl,de
+        ld de,#16
+shift_cell:
+        ld b,#7
+shift_pair:
+        rld
+        dec hl
+        djnz shift_pair
+        add hl,de
+        dec c
+        jr nz,shift_cell
+        ld l,a
+        ret
+    __endasm;
 }
 /* Cells are written from the right, walking the token stream backwards. */
 static void packDigits(Cell *a,const U *end,U length) {
@@ -190,21 +367,11 @@ digit_low:
         ret
     __endasm;
 }
-static U places(Cell *a,U n) {
-    while (n) {
-        U j;
-        --n;
-        for (j=0;j<7;++j) {
-            U v=a[n].d[j];
-            if (v) return 14*(n+1)-2*j-(v<16);
-        }
-    }
-    return 0;
-}
 /* Decimal Horner multiplication and long division. The extra digit
  * reserved by widthFor covers the shift before the next subtraction. */
 static U multiplyCells(Cell *out,Cell *a,Cell *b,U n) {
-    U i=places(b,n);
+    U i=places(b,n),j=places(a,n);
+    if (i>j) { Cell *t=a; a=b; b=t; i=j; }
     clearCells(out,n);
     while (i) {
         U d=atDigit(b,--i);
@@ -220,6 +387,17 @@ static U divmodCells(Cell *q,Cell *r,Cell *a,Cell *b,U n) {
     active=widthFor(width);
     if (active>n) active=n;
     if (q) clearCells(q,n);
+    /* Equal lengths imply a single quotient digit. Euclid encounters
+     * this case frequently, including successive Fibonacci numbers. */
+    if (i<=width) {
+        U d=0;
+        moveCells(r,a,n);
+        while (order(r,b,active)>=0) {
+            if (++d>9 || combine(r,b,active,1)) return 0;
+        }
+        if (q) q->d[6]=d;
+        return 1;
+    }
     clearCells(r,n);
     while (i) {
         U d=0;
@@ -262,7 +440,7 @@ static U encode(Work *w,Cell *a,Cell *b,Cell *q,Cell *r,U n,U neg) {
     U *real=w->real;
     for (j=0;j<9;j++) real[j]=0;
     real[1]=128;
-    if (!nonzero(a,n)) return 1;
+    if (!places(a,n)) return 1;
     if (b) {
         if (!divmodCells(q,r,a,b,n)) return 0;
         a=q;
@@ -278,7 +456,7 @@ static U encode(Work *w,Cell *a,Cell *b,Cell *q,Cell *r,U n,U neg) {
     while (i<15) {
         if (j) d=atDigit(a,--j);
         else {
-            if (!b || !nonzero(r,n)) { d=0; break; }
+            if (!b || !places(r,n)) { d=0; break; }
             if (timesTen(r,n,0)) return 0;
             d=0;
             while (order(r,b,n)>=0) {
@@ -334,15 +512,19 @@ U evaluateStack(Work *w) {
         if (!multiplyCells(x,a,b,n)) return 0;
     } else if (token==OVER) {
         U budget=255;
-        if (!nonzero(b,n)) return 0;
+        Cell *scratch=r;
+        if (!places(b,n)) return 0;
         if (order(a,b,n)<0) { moveCells(x,b,n); moveCells(y,a,n); }
         else { moveCells(x,a,n); moveCells(y,b,n); }
         /* Euclid needs only remainders. Skip final division by unity. */
-        while (nonzero(y,n)) {
-            if (places(y,n)==1 && y->d[6]==1) { x=y; break; }
+        while ((an=places(y,n))!=0) {
+            if (an==1 && y->d[6]==1) { x=y; break; }
             if (!budget-- || !divmodCells(0,r,x,y,n)) return 0;
-            moveCells(x,y,n); moveCells(y,r,n);
+            { Cell *t=x; x=y; y=r; r=t; }
         }
+        /* Restore the low scratch chain before encoding and output. */
+        if (x==scratch) { moveCells(r,x,n); x=r; }
+        r=scratch;
         if (places(x,n)==1 && x->d[6]==1) {
             x=a;
         } else {

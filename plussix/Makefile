@@ -24,6 +24,7 @@ build/Probe.8xk: build/Probe.bin
 .DELETE_ON_ERROR:
 test: all build/Probe.8xk
 	python3 tests/check_math.py
+	python3 tests/check_kernels.py
 	python3 tests/check_poly.py
 	python3 tests/check_surds.py
 	python3 research/bit5.py
@@ -52,7 +53,7 @@ build/poly.rel: src/calculus.h src/advanced.h
 # Bound SDCC register allocation time on the Home submission parser.
 build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
 build/desk.rel: src/graph.h src/prepare.h src/typeset.h src/journal.h src/home.h
-build/poly.rel build/surds.rel: src/checked.h
+build/poly.rel build/surds.rel: src/checked.h src/coeff.h
 build/desk.bin build/poly.bin build/surds.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
 	python3 tools/bank.py $*
@@ -77,7 +78,7 @@ verify:
 	$(MAKE) test-119
 	$(MAKE) cabamap
 
-build/arithmetic.rel: src/limbs.h
+build/arithmetic.rel: src/limbs.h src/packed.h
 build/journal.rel: src/journal.h
 
 .PHONY: run

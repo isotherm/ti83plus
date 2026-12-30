@@ -67,8 +67,7 @@ def exercise(run,home,base):
             assert int(frame[1])==n and bytes.fromhex(frame[2])==expected,expr
             size,cycles,adds,subs,shifts,reads,ok=map(int,stats[1:8])
             assert size==27+54*n and reads==1 and ok==1,(expr,stats)
-            assert adds+subs or op=='/',(expr,stats)
-            if op=='*' or (op=='/' and min(abs(a),abs(b))>1): assert shifts,(expr,stats)
+            assert adds==subs==shifts==0,(expr,stats)
             result={'+':a+b,'-':a-b,'*':a*b,'/':Fraction(a,b) if op=='/' else None}[op]
             assert bytes.fromhex(stats[8])==native(result),(expr,result,stats)
             num,den=str(result.numerator),str(result.denominator)
