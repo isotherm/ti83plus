@@ -57,7 +57,7 @@ for name,seq in [('graph3','0 9 35 34 31 0 0 36 37 '),
                  ('symbolic','0 0 9 9 9 f f '),('omnicalc','0 9 22 f f ')]:
     other=(cache/(name+'.rom')).read_bytes()
     emu.rom=initial[:21*16384]+other[21*16384:22*16384]+initial[22*16384:]
-    emu.rom[17*16384:21*16384]=emu.base[17*16384:21*16384]
+    emu.rom[16*16384:21*16384]=emu.base[16*16384:21*16384]
     screens,events,_=run('peer-'+name,launch+seq+'f 1a a 12 9 f '+third,'peer')
     assert events[-1][0]=='peer' and int(events[-1][1])>0,(name,events[-1])
     print(name,events[-1],hex(screens[-1].vector))

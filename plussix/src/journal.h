@@ -91,7 +91,7 @@ static U supported(U t) {
     return (t>='0' && t<=0x3a) || (t>='A' && t<='Z') ||
         t==0x70 || t==0x71 || t==0x72 || t==0x82 || t==0x83 ||
         t==0xb0 || t==0xf0 || t==16 || t==17 || t==13 || t==0x2b ||
-        t==0xc7 || t==0xac || t==0xbc || t==0xc2 || t==0xc4 || t==0xbe || t==4;
+        t==0xb2 || t==0xbf || t==0xc7 || t==0xac || t==0xbc || t==0xc2 || t==0xc4 || t==0xbe || t==4;
 }
 static U *submission(void) {
     OP[0]=5; OP[1]='#'; OP[2]=OP[3]=0;

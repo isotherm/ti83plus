@@ -10,6 +10,14 @@ static U symbolic(void *scratch) __naked {
         jp 0x9872
     __endasm;
 }
+static U differentiate(void *scratch) __naked {
+    scratch;
+    __asm
+        ex de,hl
+        ld a,#5
+        jp 0x9872
+    __endasm;
+}
 static U extended(void *scratch) __naked {
     scratch;
     __asm
@@ -85,7 +93,7 @@ static U numeric(void) {
         desk->length=w[14]; desk->split=w[15];
         for (i=0;i<desk->length;i++) desk->answer[i]=w[16+i];
     }
-    if(!ok) ok=symbolic(w);
+    if(!ok) ok=(desk->command>=7 && desk->command<=12)?differentiate(w):symbolic(w);
     release(size);
     if(!ok && (desk->command<=8 || desk->command==12)) {
         w=reserve(1692);
@@ -114,7 +122,9 @@ static U toLine(void) {
         else if(i+3<desk->length && (c=='s' || c=='c') && desk->answer[i+3]=='(') {
             c=c=='s'?0xc2:0xc4; i+=3;
         }
+        else if(c=='e' && i+2<desk->length && desk->answer[i+1]=='^' && desk->answer[i+2]=='(') { c=0xbf; i+=2; }
         else if(c=='l' && i+2<desk->length && desk->answer[i+2]=='(') { c=0xbe; i+=2; }
+        else if(c=='a' && i+3<desk->length && desk->answer[i+1]=='b' && desk->answer[i+3]=='(') { c=0xb2; i+=3; }
         else if(c=='a' && i+4<desk->length && desk->answer[i+4]=='(') { c=0xc7; i+=4; }
         else if(c=='(') c=16;
         else if(c==')') c=17;

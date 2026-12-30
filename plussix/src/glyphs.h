@@ -11,6 +11,8 @@ static U character(U t) {
 }
 static const char *word(U t) {
     switch(t) {
+    case 0xb2:return "abs(";
+    case 0xbf:return "e^(";
     case 0xc2:return "sin(";
     case 0xc4:return "cos(";
     case 0xc7:return "atan(";

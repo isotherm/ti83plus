@@ -7,7 +7,7 @@ build/contexts.bin: src/contexts.asm src/basic.inc src/gate.inc build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
-build/PlusSix.bin: src/plussix.asm tools/append.py build/contexts.bin src/entry.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/poly.bin build/desk.bin build/core.bin
+build/PlusSix.bin: src/plussix.asm tools/append.py build/contexts.bin src/entry.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
 	python3 tools/append.py $@
@@ -16,7 +16,7 @@ build/PlusSix.8xk: build/PlusSix.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
 
-build/Probe.bin: src/plussix.asm tools/append.py build/contexts.bin src/entry.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
+build/Probe.bin: src/plussix.asm tools/append.py build/contexts.bin src/entry.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
 	pasmo --bin --equ PROBE=1 $< $@ build/Probe.sym
 	python3 tools/append.py $@
 
@@ -29,6 +29,7 @@ build/Probe.8xk: build/Probe.bin
 test: all build/Probe.8xk
 	python3 tests/check_math.py
 	python3 tests/check_poly.py
+	python3 tests/check_calculus.py
 	python3 tests/check_surds.py
 	python3 research/bit5.py
 	python3 research/home.py
@@ -56,7 +57,9 @@ build/%.rel: src/%.c src/desk.h
 	mkdir -p build
 	sdcc $(ZFLAGS) -c -o $@ $<
 
-build/poly.rel: src/calculus.h src/advanced.h
+build/calculus.rel: src/polynomial.h src/calculus.h src/checked.h src/methods.h src/quotients.h src/endpoints.h
+build/calculus.rel: ZFLAGS += --max-allocs-per-node 1600
+build/poly.rel: src/polynomial.h src/calculus.h src/advanced.h
 # Bound SDCC register allocation time on the Home submission parser.
 build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
 build/desk.rel: src/glyphs.h src/graph.h src/typeset.h src/viewport.h src/scroll.h src/journal.h src/home.h
@@ -65,7 +68,7 @@ build/language.rel: src/prepare.h src/journal.h src/glyphs.h src/export.h src/ca
 build/language.rel: ZFLAGS += --max-allocs-per-node 1500
 build/surds.rel: src/partials.h
 build/surds.rel: ZFLAGS += --max-allocs-per-node 2000
-build/desk.bin build/poly.bin build/surds.bin build/language.bin: build/%.bin: build/%.rel tools/bank.py
+build/desk.bin build/poly.bin build/surds.bin build/language.bin build/calculus.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
 	python3 tools/bank.py $*
 

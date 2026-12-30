@@ -5,6 +5,15 @@ static void diff(Poly *p) {
     for(i=0;i<DEG;i++) p->c[i]=times(p->c[i+1],i+1);
     p->c[DEG]=0;
 }
+static U constant(Arena *w,const U *s,U len,Z *result) {
+    if(!parse(w,&w->q,s,len) || deg(&w->q)) return 0;
+    *result=w->q.c[0]; return 1;
+}
+static U find(const U *s,U n,U t) {
+    U i=0; while(i<n && s[i]!=t) ++i;
+    return i;
+}
+#if !defined(__SDCC) || defined(CALC_BANK)
 static void term(Z a,Z b,U e,U first) {
     Z g=gcd(a,b);
     if(!a) return;
@@ -37,14 +46,6 @@ static void definite(Poly *p,Z lo,Z hi) {
         n/=g; d/=g;
     }
     if(!desk->status) ratio(n,d);
-}
-static U constant(Arena *w,const U *s,U len,Z *result) {
-    if(!parse(w,&w->q,s,len) || deg(&w->q)) return 0;
-    *result=w->q.c[0]; return 1;
-}
-static U find(const U *s,U n,U t) {
-    U i=0; while(i<n && s[i]!=t) ++i;
-    return i;
 }
 /* sin(aX+b), cos(aX+b), ln(X) and the first integration-by-parts
  * step for X sin(X) and X cos(X). */
@@ -183,7 +184,7 @@ static U calculus(Arena *w,U *s,U n,U op) {
         }
         if(deg(p) || deg(&w->q)!=1) return 0;
         if(p->c[0]!=w->q.c[1]) ratio(p->c[0],w->q.c[1]);
-        text("ln|"); printPoly(&w->q); text("|+C");
+        text("ln(abs("); printPoly(&w->q); text("))+C");
         return 1;
     }
     if(!parse(w,p,s,k)) return k==n && (op==7 || op==8) && elementary(w,s,n,op);
@@ -196,3 +197,4 @@ static U calculus(Arena *w,U *s,U n,U op) {
     if(op==8) { integral(p); text("+C"); return 1; }
     return 0;
 }
+#endif
