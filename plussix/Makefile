@@ -162,3 +162,15 @@ build/PlusSixMP.bin: src/plussix.asm src/mp_home.inc src/menu.inc src/gate.inc t
 build/PlusSixMP.8xk: build/PlusSixMP.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
+
+.PHONY: test-mp
+test-mp: all mp build/mp-runner
+	python3 tests/mp.py
+
+build/mp-runner: tests/mp_runner.c
+	mkdir -p build
+	$(CC) -O2 -I../bcall-reference/.cache/tilem-2.0/emu $< ../bcall-reference/.cache/tilem-2.0/emu/libtilemcore.a -lm -o $@
+
+.PHONY: run-mp
+run-mp: mp build/mp-runner
+	python3 tools/launch_mp.py
