@@ -12,24 +12,24 @@ use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
 vertical scrolling. See [Milestone 3.5](docs/milestone-3.5.md).
 
 ![Fraction on the native LCD](docs/images/bar-home.png)
-![Series on the native LCD](docs/images/home45-series.png)
+![Series on the native LCD](docs/images/home475-series.png)
 
 Choose a function **first**. **MATH → ALG 2** inserts `factor(`.
 Type `X²−9)` and press ENTER. For an integral, press **MATH**, **Right**
 twice, then **2**. Finish `∫(X²,X)` or `∫(X²,X,0,2)` and press ENTER.
 The results are X³/3+C and 8/3. You can also enter `∫(X²,X,0,3)+5`.
 See [calculus, BASIC and token limits](docs/milestone-4.md) and
-[Milestone 4.5 display and timing results](docs/milestone-4.5.md).
+[Milestone 4.75 layout, history and timings](docs/milestone-4.75.md).
 
 Try `d(Xsin(X),X)` with **CALC 1**, or enter `real(61,"X²,X")`
 in a TI-BASIC program. **CALC 2** accepts definite and indefinite
 integrals. Explicitly close function arguments before pressing ENTER.
 
-![Product rule](docs/images/home45-product.png)
-![Integral with pi as upper bound](docs/images/home45-circle.png)
+![Product rule](docs/images/home475-product.png)
+![Integral with pi as upper bound](docs/images/home475-circle.png)
 
 ![Integral entry](docs/images/call-entry.png)
-![Evaluated integral](docs/images/home45-integral.png)
+![Evaluated integral](docs/images/home475-integral.png)
 
 **MATH 9** still inserts the native numerical fnInt token.
 Use the GRAPH tab for graph operations and ADV for advanced operations. Ordinary ENTER uses native X when assigned.
@@ -64,8 +64,9 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 leave it alone. Disable the competing hook before enabling PlusSix.
 The app also installs Menu, Token, Parser, cxRedisp and GetCSC
 hooks if their slots are available. A busy Menu slot leaves the stock
-menu in place. A busy GetCSC slot leaves the second pages unavailable. The new P6HIST AppVar stores mode,
-history, symbolic bindings and F(X). Older P6HOME and PLUS6H files are left untouched.
+menu in place. A busy GetCSC slot leaves the second pages unavailable. The P6HIST AppVar stores mode,
+circular history, symbolic bindings and F(X). Launch with the previous
+v2 AppVar unarchived for automatic migration to v3. Older P6HOME and PLUS6H files are left untouched.
 
 ### What works on Home
 
@@ -93,8 +94,10 @@ Like terms involving π and Euler's e combine. The native e token and
 `e^(1)` are accepted. A sum such as π+1 needs a more general symbolic
 representation and currently uses the native decimal result.
 
-The [symbolic renderer](src/typeset.h) merges the OS proportional
-font directly into LCD columns. Browsing history can temporarily borrow
+The [symbolic renderer](src/typeset.h) combines TI's proportional
+font with compact superscript digits. It borrows a 387-byte strip
+on the float stack and updates the affected LCD rows. It can also
+draw directly under memory pressure. History can temporarily borrow
 screen snapshots for cancellation and panning.
 Home keeps the large font for numeric fractions. Sides up to
 15 characters fit in three rows. Longer results wrap at 15 characters and
@@ -230,7 +233,7 @@ Additional targets use the local research assets.
 |---|---|
 | `make compatibility` | Graph3, Symbolic and Omnicalc ROM fixtures from the reference cache, TI-BASIC, real list pressure, RAM loss and archive round trips |
 | `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, commands, history and compatibility on OS 1.19. |
-| `make benchmark` | Measure seven signed-app Home examples and check LCD output with longer controller delays. |
+| `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
 | `make verify` | All groups in sequence. Logs and PBMs in `build/` are reused between OS versions. |
 

@@ -95,17 +95,19 @@ supported tokens are single-byte. See [algebra limits](desk.md).
 
 ## RAM and persistence
 
-The versioned **P6HIST** AppVar grows as you use it. The previous
+The **P6HIST** AppVar grows in small blocks and wraps between complete
+pairs. Launch PlusSix with an unarchived v2 file to migrate the old
+history in place. The older application cannot open v3. The previous
 P6HOME and standalone PLUS6H books are left untouched. Old entries
 are not imported. Disable an older hook before replacing the app.
 
 | Item | Bytes |
 |---|---:|
-| Fixed payload including mode, counters and native Ans fingerprint | 23 |
+| Fixed payload including mode, counters and native Ans fingerprint and ring offsets | 29 |
 | AppVar length word and VAT entry | 15 |
-| Empty total | 38 |
+| Empty total | 44 |
 | First 1/3 pair | +9 |
-| Six 1/3 pairs, including overhead | 92 |
+| Six 1/3 pairs, including overhead and three spare bytes | 101 |
 | Function F(X) | Length of the current definition |
 | Numeric letter store | Nine additional bytes for the real |
 | Pinned symbolic binding | 12 bytes plus the result tokens, independent of history |
@@ -117,8 +119,9 @@ reserved 1,261 bytes before the first key. Display strings were easy to
 send to PutC but lost the distinction between TI tokens and characters.
 History now keeps division as $83 and power as $F0. The renderer computes
 positions when drawing. The evaluators still emit temporary glyphs.
-A temporary command reply bridges events 2 and 0 and is released on
-display. Reference expansion can temporarily add 130 bytes.
+A temporary reply bridges events 2 and 0. Up to 16 bytes of short
+reply space can remain allocated for reuse. Reference expansion can
+temporarily add 130 bytes. See the [ring format and timings](milestone-4.75.md).
 
 For a backup, select **2nd → MEM → Mem Mgmt/Del → AppVars → P6HIST**
 and press ENTER. An asterisk marks the archived copy. Unarchive it
@@ -170,7 +173,9 @@ and re-enable the hook to retry installation after freeing space.
   checks the displacement of FPBase and FPS against the actual AppVar
   size change. It also compares the borrowed screen bytes before and
   after the hook.
-* The renderer measures proportional OS glyphs, draws raised literal
+* Closed-editor display temporarily reserves a 387-byte FPS strip
+  when at least 899 bytes are free. Direct drawing remains available.
+  The renderer measures proportional OS glyphs, draws raised literal
   exponents and radical roofs, and centers numerator and denominator
   runs on solid rules. Separate terms can have their own fractions.
   General nested layouts are limited. Wide results retain wrapped
@@ -178,27 +183,27 @@ and re-enable the hook to retry installation after freeing space.
 
 ## TilEm measurements
 
-The [Milestone 4.5 build](milestone-4.5.md) uses 94,225 bytes before
-signing. See its [callback timings](milestone-4.5.md#measured-cost)
-for costs including history and drawing. The following kernel timings and pressure readings are baseline
-measurements from the earlier four-page release.
+The [Milestone 4.75 build](milestone-4.75.md) uses 94,225 bytes before
+signing. See its [callback timings](milestone-4.75.md#benchmarks)
+for costs including history and drawing. The following kernel timings
+are baseline measurements from the earlier four-page release.
 
 On the clean fixture, MemChk reported 24,276 bytes at 1/3. Its packed
 kernel reserved 81 FPS bytes and took 36,813 emulator clocks. Forcing
 the general arithmetic path used 1,692 bytes and 226,137 clocks. These
 times exclude TI parsing, history growth and LCD drawing.
 
-The [pressure tests](../tests/compat.py) dimension two lists to 999
+The 4.75 [pressure tests](../tests/compat.py) dimension two lists to 999
 entries each, then vary a third. History growth changes free memory
 between submissions. Below the safety margin a record may be skipped.
 
 | Third list length | 2/3+1/7 | Next 1/3 |
 |---:|---|---|
-| 422 | 2,492 free, exact | 2,481 free, exact |
-| 557 | 1,277 free, decimal | 1,260 free, exact |
-| 627 | 647 free, decimal | 630 free, exact |
-| 632 | 602 free, decimal | 585 free, decimal |
-| 657 | 377 free, decimal | 381 free, decimal |
+| 422 | 2,486 free, exact | 2,475 free, exact |
+| 557 | 1,271 free, decimal | 1,254 free, exact |
+| 627 | 641 free, decimal | 624 free, exact |
+| 632 | 596 free, decimal | 579 free, decimal |
+| 657 | 371 free, decimal | 375 free, decimal |
 
 At 557 entries the derivative menu opened, the operation reported
 No RAM, and 1/3 still worked afterward. [History tests](../tests/history.py)
