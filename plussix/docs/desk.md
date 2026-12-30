@@ -1,22 +1,16 @@
 # Home math commands
 
-Type the input on native Home, then press **↓**. The menus below
-operate on that line. Press CLEAR to dismiss a menu, then CLEAR to
-cancel editing. Press Down again to return edited tokens to the
-native line. See [Home controls](home.md) for recall and settings.
+Enter the expression on the normal Home line. Press **↓** to open
+the command list. CLEAR backs out without changing the native line.
+[Home controls](home.md) covers history, symbolic Ans and settings.
 
-![Small-font Home editor](images/editor-home.png)
-
-TI-OS VPutMap renders the proportional characters. SFont_Len supplies
-pixel widths for centering fractions and aligning short results.
-The editor raises literal powers and square tokens, draws radicals
-and previews simple fractions. History stacks fractions with sides
-up to 14 characters. The native transcript keeps its large font.
+![Home commands](images/editor-home.png)
 
 ## Algebra
 
 **MATH 1** expands and collects polynomials in the formal variable X,
-regardless of the value of native X. Ordinary ENTER evaluates numerically.
+regardless of the value of native X. Ordinary ENTER uses an assigned X numerically and expands supported
+polynomials in unassigned X.
 
 | Key | Input | Result |
 |---|---|---|
@@ -28,7 +22,7 @@ regardless of the value of native X. Ordinary ENTER evaluates numerically.
 | 6 | X²+1 | Save as F(X) immediately |
 | 7 | 4 | 17 with this definition |
 
-MATH 1 also simplifies square roots of integers. Use the calculator's
+ENTER also simplifies literal square roots of up to four digits. Use the calculator's
 negation key for negative inputs. Polynomial coefficients and intermediate
 integers are limited to ±30,000 and degree six. Division requires integral
 quotient coefficients. Factoring extracts common content and searches
@@ -55,7 +49,7 @@ algebra bounds above. Trigonometric formulas assume radians.
 | 6 | X²Y → (2X)Y | Partial derivative in X of a product P(X)Y^m, with one digit m |
 
 The comma separates arguments. Close parentheses explicitly. A rejected
-problem displays Unevaluated. Press Up and ENTER to recall the input. No numerical
+problem displays Unevaluated. Use native ENTRY to recall the input. No numerical
 sampling is used to guess a limit or a symbolic identity.
 
 ## Native graph workflow

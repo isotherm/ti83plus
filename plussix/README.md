@@ -1,20 +1,18 @@
 # PlusSix · TI-83 Plus
 
-PlusSix is a three-page TI-83 Plus Flash application. On **Home**,
-enter ordinary infix arithmetic to get formatted fractions and long
-integer results. TI-OS still owns the input line, variables and Ans.
-Press **↓** at the native prompt to edit the current expression or
-choose a math command. Press **↑** for scrollable input and result
-history. See [Home controls and persistence](docs/home.md).
+PlusSix is a three-page TI-83 Plus Flash app. Enter a flat expression
+on native Home. Results use continuous fraction bars, superscripts and
+radical roofs. Press **↑** to recall an input or result and **↓** to
+choose a command. See [Home controls and persistence](docs/home.md).
 
-![TilEm LCD showing 2/3 + 1/7 as 17 over 21](docs/images/sum.png)
-![Result recall on Home](docs/images/history-home.png)
+![Fraction on the native LCD](docs/images/bar-home.png)
+![Series on the native LCD](docs/images/series-home.png)
 
 To factor `X²−9`, type it on Home and press **↓ MATH 2**.
 Use **↓ VARS** for calculus, **↓ Y=** for graph operations and
-**↓ ZOOM** for advanced operations. Ordinary ENTER uses native X.
+**↓ ZOOM** for advanced operations. Ordinary ENTER uses native X when assigned.
 Use [the command guide](docs/desk.md) for syntax and limits.
-See the [compatibility report](docs/stabilization.md) before installing.
+See the [current compatibility and RAM measurements](docs/home.md#tilem-measurements).
 
 ## Using the app
 
@@ -27,17 +25,21 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 |---|---|---|
 | 1 | Auto | Use exact arithmetic for supported integer and symbolic expressions. Decimal literals select TI-OS evaluation. |
 | 2 | Exact | Also interpret decimal literals as fractions, so `.5+1/3` becomes 5/6. |
-| 3 | Approx | Leave evaluation and display to TI-OS. |
+| 3 | Approx | Use TI-OS display for ordinary real answers. Explicit CAS commands remain available. |
 | 4 | Disable | Release the Home hook. Do this before removal or replacement. |
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
-leave it alone. Press 5 to use the desk independently. The current mode is also saved
-in P6HOME. Archive it before clearing RAM and unarchive before reinstalling.
+leave it alone. Disable the competing hook before enabling PlusSix.
+There is no standalone fallback. The new P6HIST AppVar stores mode,
+history and F(X). Older P6HOME and PLUS6H files are left untouched.
 
 ### What works on Home
 
 | Enter | Display |
 |---|---|
+| `(X+1)²` with unassigned X, then `Ans−1` | X²+2X+1, then X²+2X |
+| `1/3`, then `2`, then `Ans(2)+1` | 4/3 |
+| `√(8)` | 2√2 |
 | `2/3+1/7` | 17/21 |
 | `1/3-1/2` | −1/6 |
 | `(2/3)²` | 4/9 |
@@ -54,32 +56,31 @@ Like terms involving π and Euler's e combine. The native e token and
 `e^(1)` are accepted. A sum such as π+1 needs a more general symbolic
 representation and currently uses the native decimal result.
 
-The renderer uses Home's large-font cells. Fractions with sides up to
-15 characters use three rows. Longer results wrap at 15 characters and
+The [symbolic renderer](src/typeset.h) uses the OS proportional font.
+Home keeps the large font for numeric fractions. Sides up to
+15 characters fit in three rows. Longer results wrap at 15 characters and
 use a slash for division. Read continued rows consecutively. At 100
 digits the result fills seven rows and the input scrolls out of view.
 
 ### What stays native
 
-For ordinary ENTER, TI-OS evaluates first. Only a successful real result on full-screen
-Home reaches the arithmetic engine. Native parser errors, overflow
-and domain checks therefore still apply. Programs, lists, matrices, unsupported functions,
-split screens and over-budget calculations keep native behavior.
-**Even in Exact mode an unsupported expression falls back to TI-OS.**
-A decimal result in this mode is not a guarantee of exactness.
+TI-OS evaluates ordinary numerical submissions first. Native parser
+errors, overflow and domain checks still apply. Programs, lists,
+matrices and split screens stay native. Unassigned X, symbolic Ans,
+indexed Ans and explicit commands can take the formal path instead.
+Unsupported formal operations may return Unevaluated.
 
 For a supported rational expression, PlusSix calculates with integers
 through the last operation, rounds once to a 14-digit TI real and calls
 [StoAns](../bcall-reference/calls/4A.md#s4ABF). This corrects native
 roundoff in examples such as the cancellation test above. A symbolic
 result containing π or e keeps TI's numeric approximation in Ans.
-There is no second Ans or separate variable namespace. Storing Ans to
-X and using X in programs works as usual. Precision beyond 14 digits,
-fraction structure and symbolic constants **do not survive in a native
-real**. PlusSix keeps bounded exact hints for Ans and four letters.
-Each use checks the actual nine bytes in the VAT. TI-OS handles → stores.
-PlusSix corrects a rounded result in an existing real when necessary.
-See the [Home probes](docs/home-probes.md) for the limitations.
+Home resolves symbolic Ans from packed TI tokens before evaluation.
+TI-BASIC retains the last native numeric Ans. Ans(1) refers to the
+latest retained expression and Ans(99) to the oldest in a full
+99-entry history. To multiply by a group, enter the multiplication
+sign explicitly. The [guide](docs/home.md) covers editing, recall
+limits and the difference between symbolic and native values.
 
 ## Project layout
 
@@ -101,8 +102,8 @@ and the hook's return flags. C lets the host tests run the same general
 parser and arithmetic as the calculator. The packed path calls the OS
 through inline assembly and is tested in TilEm. See the [packed evaluator measurements](docs/packed.md).
 The three pages need no C startup, heap or recursion. A versioned
-P6HOME AppVar holds six history pairs, the mode, F(X) and exact hints.
-[The Home editor](src/home.h) temporarily borrows appBackUpScreen
+P6HIST AppVar holds variable-length history, mode and F(X).
+[The Home hook](src/home.h) temporarily borrows appBackUpScreen
 and restores it on exit. The third bank holds symbolic commands.
 See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice says nothing about TI's ROM source language.
 
@@ -118,9 +119,9 @@ See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice
    parser reserves 1,692 bytes. Ask [MemChk](../bcall-reference/calls/42.md#s42E5) for free space.
    Require the chosen size plus a 512-byte margin. Reserve whole
    nine-byte entries with [AllocFPS1](../bcall-reference/calls/43.md#s43A8).
-   In the first fraction test FPS moves from $A2D8 to $A329 and the
-   FP base stays at $A2D8. No address in the free area is hard-coded.
-3. Read up to 128 native tokens by pointer. The general
+   In the first fraction test FPS moves from $9E11 to $9E62 and the
+   FP base starts at $9E11. No address in the free area is hard-coded.
+3. Read up to 128 native token bytes by pointer. The general
    operator stack has 32 slots and the value stack has ten. The C
    routine receives the workspace in HL and returns success in A.
    [pack.py](tools/pack.py) checks the linker map and packages ROM-only
@@ -183,7 +184,7 @@ Additional targets use the local research assets.
 | Target | Extra inputs and coverage |
 |---|---|
 | `make compatibility` | Graph3, Symbolic and Omnicalc ROM fixtures from the reference cache, TI-BASIC, real list pressure, RAM loss and archive round trips |
-| `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, desk and compatibility on OS 1.19. |
+| `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, commands, history and compatibility on OS 1.19. |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
 | `make verify` | All groups in sequence. Logs and PBMs in `build/` are reused between OS versions. |
 

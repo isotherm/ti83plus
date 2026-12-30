@@ -1,137 +1,178 @@
-# PlusSix on native Home
+# Milestone 2.5 · Native Home and symbolic Ans
 
-Install the hook once with **APPS → PlusSix → ENTER**. The two vertical
-arrows on full-screen Home open different views of the current work.
+Open **APPS → PlusSix → ENTER** once. Type expressions on the normal
+flat Home line. TI-OS owns the cursor, insertion, deletion, menus and
+ENTRY. PlusSix typesets results automatically on full-screen Home.
+There is no separate editor. A busy hook slot prevents installation.
 
-| Keys | What happens |
+![Continuous fraction bar on Home](images/bar-home.png)
+![Simplified square root on Home](images/root-home.png)
+
+## Try it
+
+| Keys on Home | Result |
 |---|---|
-| `1/3 ENTER`, then `Ans+1 ENTER` | The first answer is stacked. The next is 4/3. |
-| `1/3 → A ENTER`, then `A+1 ENTER` | TI owns A. PlusSix can reuse its fraction while the native value matches. |
-| **↓** | Open the current line, including tokens after the cursor. You can start on an empty line too. |
-| **← → DEL** | Move or edit the small-font copy. Use ordinary digit and operation keys to insert. |
-| **↓** again | Send the edited expression back to the native line without evaluating. |
-| **ENTER** | Submit through TI-OS. A stored X has its usual numerical meaning. |
-| **CLEAR** | Dismiss the view and keep the original line. Inside a menu, return to the editor. |
-| **MODE** in the editor | Cycle Auto, Exact and Approx. The change takes effect immediately. |
-| **↑** on Home | Browse the last six retained expressions and results. Up goes older and Down newer. |
-| **←** or **→** in history | Select input or result. ENTER copies the selection into the native line for editing. TRACE scrolls long output. |
+| `1/3 ENTER`, `2 ENTER`, `Ans(2)+1 ENTER` | 4/3 |
+| `1/3 → A ENTER`, `A+1 ENTER` | 4/3 using native A |
+| `√(8) ENTER` | 2√2 with the TI real in numeric Ans |
+| `(X+1)² ENTER` with unassigned X | X²+2X+1 |
+| `Ans−1 ENTER` | X²+2X |
+| `Ans`, **↓ MATH 2** | (X+2)(X) |
+| `X²`, **↓ VARS 2** | An antiderivative with a stacked fraction and +C |
+| `X²,0,2`, **↓ VARS 3**, then `Ans+1 ENTER` | 8/3 then 11/3 |
 
-![A quotient being edited](images/preview-home.png)
-![Result selected for recall](images/history-home.png)
+Use **2nd (−)** for the native Ans token. Follow it with parentheses
+and a literal index from 1 to 99. Inside PlusSix this reserves syntax
+that TI-OS otherwise interprets as implicit multiplication. Use an
+explicit multiplication sign for `Ans × (2)`.
 
-## Formal work
+![Integral on Home](images/integral-home.png)
+![Maclaurin polynomial on Home](images/series-home.png)
 
-Enter `X²−9` at Home, then press **↓ MATH 2**. The selected command
-uses a formal X without changing the stored X. The answer appears on
-the native screen. To differentiate the same input, press **↑ ENTER**
-to recall it and **↓ VARS 1**. Use **↓ Y=** for graph commands and
-**↓ ZOOM** for advanced operations. The [command guide](desk.md)
-lists the supported forms.
+| Key | Action |
+|---|---|
+| **↑** | Open the newest input/result pair. Up moves older and Down newer. |
+| **←** or **→** | Select input or result. ENTER copies it to the OS line for editing. |
+| **TRACE** | Pan a long history result. |
+| **↓** | Choose MATH, VARS, Y= or ZOOM for the current input. See [commands](desk.md). |
+| **↓ Y=** on an empty line | Recall a native Y equation. |
+| **↓ MODE** | Cycle Auto, Exact and Approx. CLEAR returns to Home. |
+| **CLEAR** | Cancel a view. In a submenu it returns to the command list. |
 
-![Factorization on the native prompt](images/factor-home.png)
+![Home command list](images/editor-home.png)
+![Token history](images/history-home.png)
 
-A numeric command result that is an integer or simple fraction updates
-native Ans. Try `X²,0,2`, **↓ VARS 3**, then `Ans+1`. The definite
-integral gives 8/3 and the next result is 11/3. A polynomial, equation,
-matrix display or unevaluated operation preserves the previous Ans.
-Use result recall for expressions. Text such as a list of solutions,
-a graph confirmation or an integration constant cannot always be
-converted into editable TI tokens. The browser reports Cannot insert
-and still offers the input. Recalled output is an expression. A
-subsequent ordinary ENTER evaluates any letters numerically.
+## What Ans means
 
-## Scope and persistence
+Bare Ans follows the newest usable result. A symbolic expression
+can be used directly, fed into a formal command, or combined with
+other terms supported by the polynomial engine. A bare reference
+can also recall a radical or antiderivative without trying to expand
+it. Indexed Ans selects a retained result by age. The history limit
+is 99 pairs or approximately 8 KiB, whichever fills first.
 
-* The native editor, scrolling transcript, ENTRY, program execution,
-  graph and mode screens are still TI-OS. Home uses the large font.
-  The editor and history use the small OS font, raised literal powers,
-  radicals and stacked fractions. The live preview stacks a simple
-  quotient, keeping ambiguous sums linear. Nested typesetting is limited.
-* The small editor accepts up to 40 supported single-byte tokens.
-  The history ring retains inputs up to 40 bytes and results up to 64
-  characters. Longer calculations still have the usual native ENTRY.
-  A result must convert to at most 40 supported tokens for insertion.
-  Native fallback history covers supported real expressions, with the
-  displayed decimal precision. Programs and arbitrary token streams
-  cannot be replayed from this view.
-* The versioned **P6HOME** AppVar contains the ring, mode, one F(X)
-  definition, numeric hints and transient state. It takes 1,246 payload
-  bytes plus the size word and VAT entry. It is created on hook install.
-  An archived, incompatible or missing journal disables the views and
-  hints. Ordinary exact arithmetic can still operate. Restore RAM space
-  and disable and re-enable the hook to retry creation.
-* For a backup, use **2nd → MEM → Mem Mgmt/Del → AppVars**, select
-  P6HOME and press ENTER. An asterisk indicates an archived copy.
-  Unarchive it before using it. After a RAM clear unarchive first,
-  then relaunch PlusSix. History, mode and F(X) survive this round trip.
-  The numerical hints are invalidated on installation. An unarchived
-  journal is lost on RAM clear.
-* If another app owns the Home slot, PlusSix leaves it alone. Only the
-  busy screen offers **5** for the previous standalone editor. That
-  fallback has its own PLUS6H book and leaves native Ans unchanged.
-  There is no automatic migration between books.
+The TI-83 Plus has no native general symbolic expression type for Ans.
+PlusSix resolves symbolic references during Home submission. Native
+numeric Ans remains available to TI-BASIC and other applications.
+A purely formal answer leaves that real alone. Explicit formal commands
+treat X as a symbol even if assigned. Ordinary typing reads native X
+when present. For example, after storing 3 in X and differentiating
+X², `Ans+X` gives 2X+3. Real stores still go through TI-OS. A symbolic
+or indexed expression with a store arrow is unsupported.
 
-## Implementation and TilEm checks
+For numeric results, bare Ans checks the current native real against
+a nine-byte fingerprint. Stored letters use their latest retained
+store record and the same check. A changed value invalidates reuse.
+Rewriting the same bytes cannot be detected. Native integers with
+up to 14 digits can also be read without a previous record. Decimal
+fallback history uses TI's formatted precision. Bare numeric Ans can
+therefore be more precise than a recalled decimal.
 
-The [hook probes](home-probes.md) identified event 1 before editing,
-event 2 after closing the editor and event 0 for display. For the two
-arrow keys the hook checks editOpen, full-screen mode and a gap of at
-least 1,024 bytes. It saves 768 bytes of appBackUpScreen at the top of
-the open gap, runs the bank switch and editor in appBackUpScreen,
-then restores the saved bytes before returning. The runner compares all
-768 bytes after each overlay and submission. The line is copied from
-both sides of the gap. fDel and finsDisp replace the line only after
-confirmation. Clearing bit 5 at IY+12 after insertion prevents a
-spurious auto-Ans on the next operator. The cancellation test compares
-the complete LCD and text shadow with the pre-menu screen.
+History is a record of supported expressions. A graph confirmation,
+solution list, matrix display, error, unsupported tokens or program
+execution may produce no reusable expression. These do not supply a
+new indexed result. Indexed references outside the retained range
+display Unevaluated. General algebra on radicals, arbitrary functions
+and integration constants is still limited. The native editor can
+accept longer input than PlusSix can process. The current CAS bounds
+are 128 input or expanded token bytes and 105 output glyphs. Most
+supported tokens are single-byte. See [algebra limits](desk.md).
 
-A selected operation changes the key to ENTER. At event 2 the hook
-consumes this one submission, with a 774-byte FPS reservation for the
-backup. It computes after the editor closes, when normal allocation is
-available. Algebra uses 270 further bytes. Scalar conversion may use
-1,692 instead. All reservations leave a safety margin. The backup is
-found relative to the current FPS because exporting Y can move RAM.
-Event 0 displays the result and suppresses Done. The normal ENTER path
-never borrows the backup screen.
+## RAM and persistence
 
-The [Home workflows](../tests/home.py) drive the signed package with
-key presses. They cover editing in the middle of a line, recall of
-both sides, ring wrap, cancel, variables written before installation or
-by TI-BASIC, definitions, menus, fraction
-reuse, native decimal recall and a pixel comparison with a manually
-entered graph. [Compatibility tests](../tests/compat.py) exercise
-archive recovery, including reset in the middle of editing. These are
-emulator tests. Physical key timing, link installation and power loss
-during a Flash write remain untested.
+The versioned **P6HIST** AppVar grows as you use it. The previous
+P6HOME and standalone PLUS6H books are left untouched. Old entries
+are not imported. Disable an older hook before replacing the app.
 
-## Release measurements
+| Item | Bytes |
+|---|---:|
+| Fixed payload including mode, counters and native Ans fingerprint | 23 |
+| AppVar length word and VAT entry | 15 |
+| Empty total | 38 |
+| First 1/3 pair | +9 |
+| Six 1/3 pairs, including overhead | 92 |
+| Function F(X) | Length of the current definition |
+| Native letter store | Nine additional bytes for the real |
 
-The unsigned image occupies 44,396 bytes, padded between banks. The
-signed package needs three 16 KiB Flash pages. The Home bank includes
-13,484 bytes of compiled arithmetic and journal code. The editor bank
-uses 7,851 bytes and the symbolic bank uses 11,628 bytes. The previous
-two-page build had only 511 bytes of physical space after its combined
-editor and algebra code, including space needed for signing.
+A pair consists of kind, input length, output length, the two native
+token streams, and an optional store fingerprint. The emulator reads
+back `02 03 03 31 83 33 31 83 33` for 1/3. The earlier implementation
+reserved 1,261 bytes before the first key. Display strings were easy to
+send to PutC but lost the distinction between TI tokens and characters.
+History now keeps division as $83 and power as $F0. The renderer computes
+positions when drawing. The evaluators still emit temporary glyphs.
+A temporary command reply bridges events 2 and 0 and is released on
+display. Reference expansion can temporarily add 130 bytes.
 
-On both tested OS images, 1/3 reserved 81 FPS bytes and used 36,812
-TilEm clocks inside the arithmetic kernel. The forced general path
-reserved 1,692 and used 217,611 clocks. These exclude the OS parser,
-history, redraw and key handling. MemChk reported 23,053 bytes on
-first use. The AppVar's total RAM charge was 1,261 bytes including
-the VAT entry. The same journal is reused across submissions.
+For a backup, select **2nd → MEM → Mem Mgmt/Del → AppVars → P6HIST**
+and press ENTER. An asterisk marks the archived copy. Unarchive it
+before further use, and after a RAM reset unarchive before launching
+PlusSix. The archive tests recover mode, history and F(X), including
+a reset during a menu. A RAM-only copy is lost on reset. If creation
+fails or the AppVar is archived or incompatible, the editor remains
+native and the history-dependent features are unavailable. Disable
+and re-enable the hook to retry installation after freeing space.
 
-With two 999-element lists and L3 varied by keypad, the following
-MemChk readings were identical on OS 1.16 and 1.19.
+## Implementation notes
 
-| L3 length | 2/3+1/7 | 1/3 |
+* Event 1 presents the OS editing gap at $96F4–$96FB. Down reads the
+  two lengths and leaves both sides untouched. The command returns
+  ENTER to the OS. History recall uses fDel and finsDisp. Clearing
+  bit 5 at IY+12 prevents automatic insertion of a second Ans.
+* The open gap needs at least 1,024 free bytes to borrow and restore
+  appBackUpScreen. At 1,792 bytes the hook can also use SaveDisp and
+  RestoreDisp to preserve all 768 LCD bytes across menu cancellation.
+  With less space the fallback repaints the OS shadow. TI screens can
+  also restore their own plain-text shadow. On return via QUIT the
+  hook repairs fraction bars. Other typesetting can revert to flat
+  text after an OS redraw.
+* Event 2 reads the completed temporary program #. Symbolic and indexed
+  requests run before TI can evaluate X or multiply by the index.
+  For ordinary numeric input TI evaluates first. A literal square root
+  of up to four digits uses the successful real result from TI before
+  drawing a simplified form. Formal operations reserve 774 FPS bytes
+  for the screen backup, then 360 for algebra or 1,692 for general
+  arithmetic. The short bank switch saves 46 bytes on the CPU stack.
+* InsertMem and DelMem relocate live FPS data. The numeric hook recovers
+  its frame from the new FPS using the saved distance. The emulator
+  checks the displacement of FPBase and FPS against the actual AppVar
+  size change. It also compares the borrowed screen bytes before and
+  after the hook.
+* The renderer measures proportional OS glyphs, draws raised literal
+  exponents and radical roofs, and centers numerator and denominator
+  runs on solid rules. Separate terms can have their own fractions.
+  General nested layouts are limited. Wide results retain wrapped
+  text. The native shadow remains readable if TI repaints the screen.
+
+## TilEm measurements
+
+The 44,399-byte unsigned application uses three Flash pages. The first
+contains assembly and 13,197 bytes of compiled numeric and history
+code. The Home bank uses 12,192 bytes and algebra uses 11,631 bytes.
+Removing the standalone editor freed 1,290 bytes before the other
+changes. All measurements use the signed build in TilEm.
+
+On the clean fixture, MemChk reported 24,276 bytes at 1/3. Its packed
+kernel reserved 81 FPS bytes and took 36,813 emulator clocks. Forcing
+the general arithmetic path used 1,692 bytes and 226,137 clocks. These
+times exclude TI parsing, history growth and LCD drawing.
+
+The [pressure tests](../tests/compat.py) dimension two lists to 999
+entries each, then vary a third. History growth changes free memory
+between submissions. Below the safety margin a record may be skipped.
+
+| Third list length | 2/3+1/7 | Next 1/3 |
 |---:|---|---|
-| 291 | 2,448 free, exact | 2,452 free, exact |
-| 426 | 1,233 free, decimal | 1,237 free, exact |
-| 496 | 603 free, decimal | 607 free, exact |
-| 501 | 558 free, decimal | 562 free, decimal |
-| 526 | 333 free, decimal | 337 free, decimal |
+| 422 | 2,492 free, exact | 2,481 free, exact |
+| 557 | 1,277 free, decimal | 1,260 free, exact |
+| 627 | 647 free, decimal | 630 free, exact |
+| 632 | 602 free, decimal | 585 free, decimal |
+| 657 | 377 free, decimal | 381 free, decimal |
 
-At L3 length 426 the editor opened, but a derivative needed more
-space. It displayed No RAM, returned to Home and successfully stacked
-1/3 afterward. An unsupported command displays Unevaluated. Neither
-condition should silently evaluate a formal X at its stored value.
+At 557 entries the derivative menu opened, the operation reported
+No RAM, and 1/3 still worked afterward. [History tests](../tests/history.py)
+inspect token bytes, evict the oldest record, retrieve Ans(99) and
+recall a 58-byte input. [Home tests](../tests/home.py) compare actual
+pixels, exercise formal chains and compare graph output to hand-entered
+equations. Hardware installation, key timing and interrupted Flash
+writes remain unverified.

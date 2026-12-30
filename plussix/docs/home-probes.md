@@ -1,5 +1,8 @@
 # Milestone 1.75 · Native Home contract
 
+For the current packed format and key bindings see [milestone 2.5](home.md).
+The AppVar sizes and fixed hint counts below describe the earlier build.
+
 Run `python3 research/home.py` and then `PLUS_OS=119 python3 research/home.py`
 after building. The runner starts a disposable TilEm image with the signed
 application. Only the two return-convention experiments replace six bytes
