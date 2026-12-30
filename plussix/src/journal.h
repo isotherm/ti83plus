@@ -14,12 +14,26 @@ typedef struct {
 } Journal;
 typedef struct { U kind,in,out,t[1]; } Record;
 #define FUNCTION(j) ((U *)(j)+sizeof(Journal))
-#define FIRST(j) (FUNCTION(j)+(j)->fnLength)
+#define BINDINGS(j) (FUNCTION(j)+(j)->fnLength)
+#define FIRST(j) bindings(j,0)
 #define END(j) ((U *)(j)+(j)->used)
 #define SIZE(j) (((unsigned *)(j))[-1])
 #define VALUE(r) ((r)->t+(r)->in)
 #define WIDTHOF(r) (3u+(r)->in+(r)->out+((r)->kind>='A'?9:0))
 #define OP ((U *)0x8478)
+/* Pinned assignments precede the evictable pairs. Their high bit
+ * distinguishes them from existing v2 records. No empty table cost. */
+static U *bindings(Journal *j,U name) {
+    U *p=BINDINGS(j);
+    while(p<END(j) && (*p&128)) {
+        Record *r=(Record*)p;
+        if(p+3>END(j) || r->in || !r->out || r->out>MAXLINE ||
+           p+WIDTHOF(r)>END(j)) return 0;
+        if((*p&127)==name) return p;
+        p+=WIDTHOF(r);
+    }
+    return name?0:p;
+}
 static U *lookup(void) __naked {
     __asm
         push ix
@@ -46,7 +60,7 @@ static Journal *journal(void) {
     if(!p || *(unsigned *)p<sizeof(Journal) || *(unsigned *)p>LIMIT_BYTES+256) return 0;
     j=(Journal *)(p+2);
     if(j->magic[0]!='P'||j->magic[1]!='6'||j->magic[2]!='J'||j->magic[3]!=2 ||
-       j->count>KEEP || j->fnLength>MAXLINE || j->used<sizeof(Journal)+j->fnLength || j->used>SIZE(j)) return 0;
+       j->count>KEEP || j->fnLength>MAXLINE || j->used<sizeof(Journal)+j->fnLength || j->used>SIZE(j) || !FIRST(j)) return 0;
     return j;
 }
 static U supported(U t) {
@@ -111,6 +125,14 @@ static void erase(U *at,unsigned n) __naked {
         ret
     __endasm;
 }
+static void unbind(Journal *j,U name) {
+    Record *r=(Record*)bindings(j,name);
+    if(r) {
+        unsigned size=WIDTHOF(r);
+        erase((U*)r,size);
+        SIZE(j)-=size; j->used-=size;
+    }
+}
 static U scratch(Journal *j,U n) {
     unsigned old=SIZE(j),want=j->used+n;
     if(old<want && !insert((U*)j+old,want-old)) return 0;
@@ -129,16 +151,17 @@ static Record *append(Journal *j,U kind,U n,U len) {
         j->used-=WIDTHOF(r);
         --j->count;
     }
-    if(!scratch(j,0) || !insert(FIRST(j),bytes)) return 0;
+    if(!scratch(j,0)) return 0;
+    r=(Record*)FIRST(j);
+    if(!insert((U*)r,bytes)) return 0;
     SIZE(j)+=bytes;
     j->used+=bytes;
     p=submission();
     if(!p || p[0]!=n || p[1]) {
-        erase(FIRST(j),bytes);
+        erase((U*)r,bytes);
         SIZE(j)-=bytes; j->used-=bytes;
         return 0;
     }
-    r=(Record *)FIRST(j);
     r->kind=kind; r->in=n; r->out=len;
     for(i=0;i<n;i++) r->t[i]=p[i+2];
     ++j->count;

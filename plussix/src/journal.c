@@ -80,7 +80,7 @@ static U same(U *a,U *b) {
 }
 U *substitute(U *src) {
     Journal *j=journal();
-    if(j && j->handled==29 && *src==j->original && src[2]==0xbc) { j->handled=1; return 0; }
+    if(j && j->handled==29 && *src==j->original) { j->handled=1; return 0; }
     if(!j || !j->prepared || j->original!=*src || SIZE(j)<j->used+130) return src;
     return END(j);
 }
@@ -125,6 +125,10 @@ U *publish(U *w) {
     if(!j) return w;
     dest=j->destination;
     j->prepared=j->destination=0;
+    if(letter(dest)) {
+        unbind(j,dest);
+        w=FPS-frame;
+    }
     if(w[4] && letter(dest)) {
         p=readReal(dest);
         if(p && !same(p,w+5)) {

@@ -33,7 +33,14 @@ static U integer(U *t,U *p) {
 }
 static Record *stored(Journal *j,U name,U *real) {
     U age;
-    Record *r=(Record*)FIRST(j);
+    Record *r=(Record*)bindings(j,name);
+    if(r) {
+        if(real && same(real,VALUE(r)+r->out)) return r;
+        /* An external edit must not resurrect a previous assignment. */
+        VALUE(r)[r->out]=255; /* impossible real type */
+        return 0;
+    }
+    r=(Record*)FIRST(j);
     for(age=0;age<j->count;age++) {
         if((U*)r+3>END(j) || (U*)r+WIDTHOF(r)>END(j)) break;
         if(r->kind==name)
@@ -46,7 +53,7 @@ static Record *stored(Journal *j,U name,U *real) {
  * answer the OS has no corresponding real, so use the last expression. */
 U prepareLine(void) {
     Journal *j=journal();
-    U *p,*t,*real,n,i,k,pos=0,cmd,formal=0,indexed=0,need=0;
+    U *p,*t,*real,n,i,k,pos=0,cmd,formal=0,indexed=0,need=0,root=0,rewrite=0;
     Record *r;
     if(!j) return 0;
     cmd=j->pending; j->pending=0;
@@ -57,15 +64,10 @@ U prepareLine(void) {
     n=j->original=*p; p+=2;
     for(i=0;i<n;i++) {
         if(!supported(p[i])) return cmd?1:0;
-        if(p[i]==0x72 || (!cmd && (letter(p[i]) || p[i]==4))) need=1;
+        if(p[i]==0xbc && !cmd && MODE!=2) root=need=1;
+        if(p[i]==0x72 || letter(p[i]) || (!cmd && p[i]==4)) need=1;
     }
-    /* Let TI evaluate a literal square root and own its real Ans.
-     * Only replace the resulting text on successful real evaluation. */
-    if(!cmd && MODE!=2 && p[0]==0xbc && n>=2 && n<=6) {
-        U last=n-(p[n-1]==17);
-        for(i=1;i<last && p[i]>='0' && p[i]<='9';i++);
-        if(i==last && last>1 && last<=5) { j->handled=29; return 0; }
-    }
+    if(!cmd && MODE==2) return 0;
     if(!need) { j->handled=cmd; return cmd; }
     if(!scratch(j,130)) {
         for(i=0;i<n;i++) if(p[i]==0x72) return 1;
@@ -75,13 +77,25 @@ U prepareLine(void) {
     if(!cmd && n>2 && p[n-2]==4 && letter(p[n-1])) {
         j->destination=p[n-1]; n-=2;
     }
+    /* A native F retains its implicit-multiplication semantics. Only
+     * intercept a complete call when a definition is actually present. */
+    if(!cmd && !j->destination && j->fnLength && n>3 && p[0]=='F' &&
+       p[1]==16 && p[n-1]==17 && !readReal('F')) {
+        U depth=1;
+        for(i=2;i<n-1 && depth;i++) {
+            if(p[i]==16 || p[i]==0xbc) ++depth;
+            if(p[i]==17) --depth;
+        }
+        if(depth==1) { cmd=7; p+=2; n-=3; }
+    }
     for(i=0;i<n;i++) {
         U c=p[i];
         if(pos>=MAXLINE) goto fail;
-        if(c!=0x72 && (cmd || !letter(c))) { t[pos++]=c; continue; }
+        if(c!=0x72 && (!letter(c) || (cmd && cmd!=7 && (c=='X' || !bindings(j,c))))) { t[pos++]=c; continue; }
         r=0; real=0;
         if(c==0x72) {
             U age=1;
+            rewrite=1;
             if(i+1<n && p[i+1]==16) {
                 indexed=1; i+=2;
                 if(i>=n || p[i]<'1' || p[i]>'9') goto fail;
@@ -109,8 +123,9 @@ U prepareLine(void) {
             }
         } else {
             real=readReal(c);
-            if(!real && c=='X' && !j->destination) { formal=1; t[pos++]=c; continue; }
             r=stored(j,c,real);
+            if(!real) { formal=1; t[pos++]=c; continue; }
+            if(r && (r->kind&128)) formal=1;
         }
         t[pos++]=16;
         if(r) {
@@ -122,8 +137,26 @@ U prepareLine(void) {
         }
         t[pos++]=17;
     }
-    if((formal || indexed) && j->destination) goto fail;
+    if(j->destination && rewrite && (formal || indexed)) {
+        /* A bare TI Ans can be an older real. Let the native parser
+         * store the projection of the selected expression instead. */
+        U old=j->original;
+        if(pos>MAXLINE-2) goto fail;
+        if(pos+2>old && !insert(p+old,pos+2-old)) goto fail;
+        if(pos+2<old) erase(p+pos+2,old-pos-2);
+        j=journal(); p=submission();
+        if(!j || !p) return 1;
+        t=END(j)+2;
+        p[0]=j->original=pos+2;
+        for(i=0;i<pos;i++) p[2+i]=t[i];
+        p[2+pos]=4; p[3+pos]=j->destination;
+    }
     END(j)[0]=j->prepared=pos; END(j)[1]=0;
+    if(!cmd && ((root && !formal && !indexed && !rewrite) ||
+       (j->destination && (formal || indexed || root)))) {
+        j->handled=29; return 0;
+    }
+    if(root) formal=1;
     if(cmd || formal || indexed) {
         j->handled=cmd?cmd:formal?1:27;
         return 1;

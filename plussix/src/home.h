@@ -237,6 +237,20 @@ static U echoValue(U *p) {
     desk->length=n;
     return 1;
 }
+static U bind(Journal *j,U name) {
+    U i,n=desk->edit.n,*real;
+    Record *r;
+    unbind(j,name);
+    if(j->used+n+12>LIMIT_BYTES || !insert(BINDINGS(j),n+12)) return 0;
+    SIZE(j)+=n+12; j->used+=n+12;
+    r=(Record*)BINDINGS(j);
+    r->kind=128|name; r->in=0; r->out=n;
+    real=readReal(name);
+    if(!real) { unbind(j,name); return 0; }
+    for(i=0;i<n;i++) VALUE(r)[i]=desk->edit.t[i];
+    for(i=0;i<9;i++) VALUE(r)[n+i]=real[i];
+    return 1;
+}
 static U action(Journal *j) {
     U i,ok=0,kind=MESSAGE,*p;
     Record *r;
@@ -272,6 +286,11 @@ static U action(Journal *j) {
         j->used=j->used+n-old;
         j->fnLength=n;
         for(i=0;i<j->fnLength;i++) FUNCTION(j)[i]=desk->book.fn.t[i];
+    }
+    if(j->destination) {
+        if(kind==MESSAGE) unbind(j,j->destination);
+        else if(!bind(j,j->destination)) { j->handled=0; return 1; }
+        j->destination=0;
     }
     if(kind!=MESSAGE) {
         r=append(j,kind,j->original,desk->edit.n);
