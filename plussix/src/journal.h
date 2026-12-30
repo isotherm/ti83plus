@@ -1,21 +1,23 @@
-/* The stable part of a Home history entry contains no RAM pointers.
- * Lengths count bytes in the native token stream or displayed text. */
-#define KEEP 6
-#define SHOW 64
-#define SLOTS 5
-typedef struct { U n,t[40]; } Source;
-typedef struct { U n,t[SHOW]; } Result;
-typedef struct { Source input; Result output; U split,command; } Record;
-typedef struct { U name,real[9]; Result exact; } Hint;
+/* Records contain native tokens. The newest record starts directly
+ * after the header. A letter store adds its nine-byte VAT fingerprint. */
+#define KEEP 99
+#define MAXLINE 128
+#define LIMIT_BYTES 8192
+#define FORMAL 1
+#define NUMBER 2
+#define APPROX 3
+#define MESSAGE 4
 typedef struct {
-    U magic[4],count,head,mode;
-    Record history[KEEP];
-    Hint cache[SLOTS];
-    U destination,original,prepared,zero,t[128];
-    Source source;
-    U pending,handled;
-    Source fn;
+    U magic[4],count,mode,pending,handled,destination,prepared,original;
+    U fingerprint[9],fnLength,fn[40];
+    unsigned used;
 } Journal;
+typedef struct { U kind,in,out,t[1]; } Record;
+#define FIRST(j) ((U *)(j)+sizeof(Journal))
+#define END(j) ((U *)(j)+(j)->used)
+#define SIZE(j) (((unsigned *)(j))[-1])
+#define VALUE(r) ((r)->t+(r)->in)
+#define WIDTHOF(r) (3u+(r)->in+(r)->out+((r)->kind>='A'?9:0))
 #define OP ((U *)0x8478)
 static U *lookup(void) __naked {
     __asm
@@ -40,15 +42,104 @@ static Journal *journal(void) {
     U *p;
     Journal *j;
     journalName(); p=lookup();
-    if(!p || *(unsigned *)p!=sizeof(Journal)) return 0;
+    if(!p || *(unsigned *)p<sizeof(Journal) || *(unsigned *)p>LIMIT_BYTES+256) return 0;
     j=(Journal *)(p+2);
-    if(j->magic[0]!='P'||j->magic[1]!='6'||j->magic[2]!='J'||j->magic[3]!=1 ||
-       j->count>KEEP || j->head>=KEEP) return 0;
+    if(j->magic[0]!='P'||j->magic[1]!='6'||j->magic[2]!='J'||j->magic[3]!=2 ||
+       j->count>KEEP || j->fnLength>40 || j->used<sizeof(Journal) || j->used>SIZE(j)) return 0;
     return j;
 }
 static U supported(U t) {
     return (t>='0' && t<=0x3a) || (t>='A' && t<='Z') ||
         t==0x70 || t==0x71 || t==0x72 || t==0x82 || t==0x83 ||
         t==0xb0 || t==0xf0 || t==16 || t==17 || t==13 || t==0x2b ||
-        t==0xac || t==0xbc || t==0xc2 || t==0xc4 || t==0xbe || t==4;
+        t==0xc7 || t==0xac || t==0xbc || t==0xc2 || t==0xc4 || t==0xbe || t==4;
+}
+static U *submission(void) {
+    OP[0]=5; OP[1]='#'; OP[2]=OP[3]=0;
+    return lookup();
+}
+static Record *record(Journal *j,U age) {
+    U *p=FIRST(j);
+    if(!age || age>j->count) return 0;
+    for(;;) {
+        Record *r=(Record *)p;
+        if(p+3>END(j) || r->in>MAXLINE || r->out>MAXLINE ||
+           p+WIDTHOF(r)>END(j)) return 0;
+        if(!--age) return r;
+        p+=WIDTHOF(r);
+    }
+}
+/* SDCC passes pointer in HL, byte count in DE. No live pointers into
+ * movable RAM may be retained across these calls. */
+static U insert(U *at,unsigned n) __naked {
+    at;n;
+    __asm
+        push ix
+        push hl
+        push de
+        rst 0x28
+        .dw 0x42e5
+        pop de
+        ld bc,#512
+        or a
+        sbc hl,bc
+        jr c,full
+        sbc hl,de
+        jr c,full
+        pop hl
+        ex de,hl
+        rst 0x28
+        .dw 0x42f7
+        pop ix
+        ld a,#1
+        ret
+full:
+        pop hl
+        pop ix
+        xor a
+        ret
+    __endasm;
+}
+static void erase(U *at,unsigned n) __naked {
+    at;n;
+    __asm
+        push ix
+        rst 0x28
+        .dw 0x4357
+        pop ix
+        ret
+    __endasm;
+}
+static U scratch(Journal *j,U n) {
+    unsigned old=SIZE(j),want=j->used+n;
+    if(old<want && !insert((U*)j+old,want-old)) return 0;
+    if(old>want) erase((U*)j+want,old-want);
+    SIZE(j)=want;
+    return 1;
+}
+static Record *append(Journal *j,U kind,U n,U len) {
+    unsigned bytes=3u+n+len+(kind>='A'?9:0);
+    U i,*p;
+    Record *r;
+    if(!n || n>MAXLINE || len>MAXLINE) return 0;
+    while(j->count>=KEEP || j->used+bytes>LIMIT_BYTES) {
+        r=record(j,j->count);
+        if(!r) return 0;
+        j->used-=WIDTHOF(r);
+        --j->count;
+    }
+    if(!scratch(j,0) || !insert(FIRST(j),bytes)) return 0;
+    SIZE(j)+=bytes;
+    j->used+=bytes;
+    p=submission();
+    if(!p || p[0]!=n || p[1]) {
+        erase(FIRST(j),bytes);
+        SIZE(j)-=bytes; j->used-=bytes;
+        return 0;
+    }
+    r=(Record *)FIRST(j);
+    r->kind=kind; r->in=n; r->out=len;
+    for(i=0;i<n;i++) r->t[i]=p[i+2];
+    ++j->count;
+    return r;
 }

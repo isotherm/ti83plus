@@ -299,6 +299,8 @@ render: call drawResult
         push ix
         pop hl
         call publish
+        push de
+        pop ix
         endif
         ld a,1
 release:
@@ -517,7 +519,7 @@ saveSubmission:
         ld de,1024
         or a
         sbc hl,de
-        jr c,ignoreAction
+        jp c,ignoreAction
         ld hl,($96f8)
         ld de,768
         or a
@@ -543,11 +545,32 @@ saveSubmission:
         pop af
         jr finishAction
 submit:
-        call prepareLine
+        ; The pre-parser only needs the 46-byte RAM bank gate. Preserve
+        ; its old contents on the hardware stack, even under pressure.
+        ld hl,$9872
+        ld b,23
+saveGate:
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push de
+        djnz saveGate
+        ld a,5
+        call dispatch
+        ld hl,$989f
+        ld b,23
+restoreGate:
+        pop de
+        ld (hl),d
+        dec hl
+        ld (hl),e
+        dec hl
+        djnz restoreGate
         or a
         jr z,finishAction
         bcall $42e5
-        ld de,1558
+        ld de,1648
         or a
         sbc hl,de
         jr c,noWorkspace
@@ -632,15 +655,22 @@ saveReply:
         call answerPtr
         ld a,d
         or e
-        jr z,replyEnd
+        jr nz,replyDraw
+        ld hl,lowMsg
+        call print
+        call newline
+        jr replyEnd
+replyDraw:
         ld ix,-14
         add ix,de
         call drawResult
 replyEnd:
+        call finishReply
         ld c,1
         ld hl,op1+11
         ld b,6
         jp restoreSubmission
+lowMsg: db "No RAM",0
         defs $8000-$,$ff
         incbin "build/desk.bin"
         defs $c000-$,$ff

@@ -1,17 +1,15 @@
 typedef unsigned char U;
 typedef signed char I;
-#define CAP 40
-#define HISTORY 6
+#define CAP 128
 typedef struct { U n, t[CAP]; } Line;
 typedef struct {
-    U magic[4], mode, count;
-    Line history[HISTORY], fn;
-    U action, parameter;
+    U mode;
+    Line fn;
 } Book;
 typedef struct {
     Book book;
     Line edit;
-    U cursor, age, length, split, answer[108];
+    U cursor, age, length, split, answer[128];
     U command, status, pan, argument;
     U equation[110], size;
 } Desk;
@@ -22,4 +20,4 @@ Desk activeDesk;
 #endif
 #define desk (&activeDesk)
 #define MODE (*(volatile U *)0x9b8f)
-typedef char fits[(sizeof(Desk)<=720 && sizeof(Book)==295) ? 1 : -1];
+typedef char fits[(sizeof(Desk)<=720 && sizeof(Book)==130) ? 1 : -1];

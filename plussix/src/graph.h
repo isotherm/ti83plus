@@ -65,7 +65,7 @@ free_y:
         inc de
         ld c,b
         ld b,#0
-        ld hl,#_activeDesk+452
+        ld hl,#_activeDesk+395
         ldir
         rst 0x28
         .dw 0x4c00

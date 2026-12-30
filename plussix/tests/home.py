@@ -26,18 +26,18 @@ assert compact(s[-1]).endswith(b'17/21+138--21')
 picture('history-home',s[9])
 s=session('input',third+'4 9 2 23 9')
 assert compact(s[-1]).endswith(b'1/41-4')
-s=session('gap','22 d 12 2 1 38 23 9')
+s=session('gap','22 d 12 2 1 f 23 9')
 assert compact(s[-1])==b'1/41-4'
 s=session('cancel',third+'28 2d 1 2f f f')
 assert s[-1].text==s[5].text and s[-1].lcd==s[5].lcd
 s=session('wrap',''.join(k+' 9 ' for k in '22 1a 12 23 1b 13 24'.split())+'4 '*8+'1 9')
-assert compact(s[-1]).endswith(b'3')
+assert compact(s[-1]).endswith(b'2')
 s=session('derivative','12 2a 28 9 28 2d 1 17 22 36 11 a 28 9')
-assert compact(s[8]).endswith(b'2X') and compact(s[-1]).endswith(b'Ans+X6')
+assert compact(s[8]).endswith(b'2X') and compact(s[-1]).endswith(b'Ans+X2X+3')
 picture('editor-home',s[6])
 s=session('factor','28 2d b 14 1 2f 1a 4 3 9 9')
 assert compact(s[6]).endswith(b'(X+3)(X-3)')
-assert compact(s[-1]).endswith(b'(X+3)(X-3)\x1a9')
+assert compact(s[-1]).endswith(b'(X+3)(X-3)X^2-9')
 picture('factor-home',s[6])
 s=session('define','28 2d a 22 1 2f 13 23 1 2f 24 36 11 a 22 9')
 assert compact(s[-1]).endswith(b'17Ans+118')
@@ -46,14 +46,20 @@ for name,seq,want in [
     ('radical','36 2d 1c 15 1 2f 22',b'2\x10(2)'),
     ('expand','1d 28 a 22 15 2d 1 2f 22',b'X^2+2X+1'),
     ('unsupported','28 e 24 1 2f 22',b'Unevaluated'),
-    ('recall-y','28 2d 1 35 22 1 35 22 1',b'X^2'),
-    ('new','1 22 d 12 9',b'1/31-3')]:
+    ('recall-y','28 2d 1 35 22 1 35 22',b'X^2'),
+    ('new','22 d 12 9',b'1/31-3')]:
     s=session(name,seq+' 0')
     assert compact(s[-1]).endswith(want),(name,compact(s[-1]))
 s=session('integral','28 2d 25 21 25 1a 1 17 12 36 11 a 22 9')
 assert compact(s[8]).endswith(b'8-3') and compact(s[-1]).endswith(b'11--3')
 s=session('decimal','19 1b 9 4 3 9 a 22 9')
 assert compact(s[-1]).endswith(b'.5+11.5')
+s=session('formal-chain','1d 28 a 22 15 2d 9 36 11 b 22 9 36 11 1 2f 1a')
+assert compact(s[-1]).endswith(b'Ans-1X^2+2XAns(X+2)(X)')
+s=session('indexed','22 d 12 9 1a 9 36 11 1d 1a 15 a 22 9')
+assert compact(s[-1]).endswith(b'Ans(2)+14-3')
+s=session('formal-index','28 2d 9 1a 9 36 11 1d 1a 15 a 22 9')
+assert compact(s[-1]).endswith(b'Ans(2)+1X^2+1')
 s=session('preview','22 d 12 1 f 9')
 picture('preview-home',s[3])
 assert s[2].lcd==s[4].lcd and s[2].lcd!=s[3].lcd

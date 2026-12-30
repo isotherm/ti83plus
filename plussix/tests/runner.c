@@ -7,6 +7,15 @@ static unsigned word_at(unsigned addr) {
     return RAM(addr)+256*RAM(addr+1);
 }
 static byte saved_op1[11], saved_backup[768];
+// VAT growth moves both FP pointers. Check the exact displacement
+// against the AppVar length independently of the calculator code.
+static int history_size(void) {
+    for(unsigned i=0x9d95;i<0xfc00;i++)
+        if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && RAM(i+3)==2)
+            return word_at(i-2);
+    return 0;
+}
+static int old_size;
 static unsigned saved_fps, saved_base, saved_es, saved_ops, reserved;
 static unsigned started_at, in_hook, active_math, adds, subs, shifts, reads;
 static const char *fixture;
@@ -105,6 +114,7 @@ static void run(unsigned ticks) {
             }
             if (pc==HOOK+1 && (R(af)>>8)==0) {
                 for(int j=0;j<11;j++)saved_op1[j]=RAM(0x8478+j);
+                old_size=history_size();
                 saved_fps=word_at(0x9824);
                 saved_base=word_at(0x9822);
                 if(fixture && *fixture=='n') {
@@ -116,9 +126,14 @@ static void run(unsigned ticks) {
             if (pc==DONE) {
                 in_hook=0;
                 for(int j=0;j<11;j++)if(saved_op1[j]!=RAM(0x8478+j))exit(14);
+                int delta=history_size()-old_size;
                 if (saved_es!=word_at(0x9302))exit(20);
-                if (!PROBE_END && (saved_ops!=word_at(0x9828) || saved_fps!=word_at(0x9824) ||
-                                   saved_base!=word_at(0x9822)))exit(15);
+                if (!PROBE_END && (saved_ops!=word_at(0x9828) || saved_fps+delta!=word_at(0x9824) ||
+                                   saved_base+delta!=word_at(0x9822))) {
+                    fprintf(stderr,"FP %04x -> %04x, base %04x -> %04x, expected delta %d\n",
+                            saved_fps,word_at(0x9824),saved_base,word_at(0x9822),delta);
+                    exit(15);
+                }
             }
             if (!PROBE_END && pc==RENDER &&
                 (word_at(0x9824)!=saved_fps+reserved || word_at(0x9822)!=saved_base))
@@ -153,6 +168,16 @@ static void press(int k) {
     if(in_hook)exit(21);
     // Let Home reopen its editor after a long callback finishes.
     if(k==9 && !calc->z80.halted)run(800000);
+    if(fixture && !strcmp(fixture,"history")) {
+        int size=history_size();
+        for(unsigned i=0x9d95;size && i<0xfc00;i++)
+            if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && RAM(i+3)==2) {
+                printf("history ");
+                for(int j=0;j<size;j++)printf("%02x",RAM(i+j));
+                puts("");
+                break;
+            }
+    }
     printf("screen %02x %04x %04x %02x %02x%02x%02x ",k,R(pc),R(sp),
            RAM(0x8a24),RAM(0x9b8e),RAM(0x9b8d),RAM(0x9b8c));
     printf("%u %04x %04x ",calc->lcd.active,word_at(0x9822),word_at(0x9824));

@@ -135,10 +135,10 @@ static U menu(const char *labels) {
 #include "graph.h"
 static U numeric(void) {
     U *w,ok=0,i;
-    unsigned size=desk->command?270:1692;
+    unsigned size=desk->command?360:1692;
     for(i=0;i<desk->edit.n;i++) {
         U t=desk->edit.t[i];
-        if(t=='X' || t=='Y' || t==0xbc) size=270;
+        if(t=='X' || t=='Y' || t==0xbc) size=360;
     }
     w=reserve(size);
     if (!w) return 0;
@@ -153,20 +153,6 @@ static U numeric(void) {
     release(size);
     if(ok && ((desk->command>=13 && desk->command<=16) || desk->command>=24)) ok=exportGraph();
     return ok;
-}
-static U token(U k) {
-    if (k>=0x8e && k<=0x97) return k-0x8e+'0';
-    if (k>=0x9a && k<=0xb3) return k-0x9a+'A';
-    switch(k) {
-    case 0x80:return 0x70; case 0x81:return 0x71;
-    case 0x82:case 0x83:return k;
-    case 0x84:return 0xf0; case 0x85:return 16; case 0x86:return 17;
-    case 0x8b:return 0x2b; case 0x8c:return 0xb0; case 0x8d:return 0x3a;
-    case 0xc5:return 0x72; case 0x8a:return 4;
-    case 0xb4:return 'X'; case 0xbd:return 13; case 0xbe:return 0xbc;
-    case 0xb7:return 0xc2; case 0xb9:return 0xc4; case 0xbf:return 0xbe;
-    default:return 0;
-    }
 }
 static U character(U t) {
     switch(t) {
@@ -237,8 +223,8 @@ static void draw(void) {
     U n=desk->split,len=desk->length,d=len-n-1,width=n>d?n:d,i;
     wipe();
     label(0,0,"PlusSix");
-    label(42,0,desk->book.mode==2?"Approx":desk->book.mode?"Exact":"Auto");
-    if(desk->age) { at(82,0); put('0'+desk->age); }
+    label(38,0,desk->book.mode==2?"Approx":desk->book.mode?"Exact":"Auto");
+    if(desk->age) { at(78,0); if(desk->age>9) put('0'+desk->age/10); put('0'+desk->age%10); }
     drawTokens();
     if(!desk->edit.n && !desk->status) {
         label(0,28,"Type here   MODE cycles");
@@ -301,8 +287,10 @@ static U choose(void) {
            "7 Evaluate F at x\0");
     return k>=0x8f && k<=0x95 ? k-0x8f : 255;
 }
+#include "prepare.h"
 #include "home.h"
 U entry(void) {
+    if(REQUEST==5) return prepareLine();
     zero((U*)desk,sizeof(Desk));
     return home();
 }

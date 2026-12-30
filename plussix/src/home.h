@@ -43,7 +43,7 @@ static void replaceLine(void) __naked {
         push ix
         rst 0x28
         .dw 0x4762
-        ld hl,#_activeDesk+295
+        ld hl,#_activeDesk+130
         ld b,(hl)
 put_token:
         inc hl
@@ -61,24 +61,10 @@ put_token:
         ret
     __endasm;
 }
-static U loadLine(void) {
-    U *p=PTR(0x96f4),*q=PTR(0x96f8),i=0;
-    while(p<PTR(0x96f6)) {
-        if(i==CAP || !supported(*p)) return 0;
-        desk->edit.t[i++]=*p++;
-    }
-    desk->cursor=i;
-    while(q<PTR(0x96fa)) {
-        if(i==CAP || !supported(*q)) return 0;
-        desk->edit.t[i++]=*q++;
-    }
-    desk->edit.n=i;
-    return 1;
-}
 static U toLine(void) {
     U i,n=0,neg=1;
     if(!desk->length || desk->length>CAP) return 0;
-    for(i=0;i<desk->length;i++) {
+    for(i=desk->command==5?5:0;i<desk->length;i++) {
         U c=desk->answer[i];
         if(c=='-') c=neg?0xb0:0x71;
         else if(c=='+') c=0x70;
@@ -88,11 +74,16 @@ static U toLine(void) {
         else if(c==0x10 && i+1<desk->length && desk->answer[i+1]=='(') {
             c=0xbc; ++i;
         }
+        else if(i+3<desk->length && (c=='s' || c=='c') && desk->answer[i+3]=='(') {
+            c=c=='s'?0xc2:0xc4; i+=3;
+        }
+        else if(c=='l' && i+2<desk->length && desk->answer[i+2]=='(') { c=0xbe; i+=2; }
+        else if(c=='a' && i+4<desk->length && desk->answer[i+4]=='(') { c=0xc7; i+=4; }
         else if(c=='(') c=16;
         else if(c==')') c=17;
         else if(c=='.') c=0x3a;
         else if(c==0xc4) c=0xac;
-        else if(c!='X' && c!='Y' && (c<'0'||c>'9')) return 0;
+        else if(c!='X' && c!='Y' && c!='C' && (c<'0'||c>'9')) return 0;
         desk->equation[n++]=c;
         neg=c==16 || c==0xf0 || c==0x83 || c==0x82;
     }
@@ -101,28 +92,33 @@ static U toLine(void) {
     return 1;
 }
 static void browse(Journal *j) {
-    U age=0,result=0,i,k;
+    U age=1,result=0,i,k;
     if(!j->count) { wipe(); label(0,25,"History empty"); key(); return; }
     for(;;) {
-        Record *r=j->history+(j->head+age)%KEEP;
-        if(r->input.n>CAP || r->output.n>SHOW || r->split>=r->output.n) return;
-        desk->cursor=desk->edit.n=r->input.n;
-        for(i=0;i<desk->edit.n;i++) desk->edit.t[i]=r->input.t[i];
-        desk->length=r->output.n; desk->split=r->split;
-        for(i=0;i<desk->length;i++) desk->answer[i]=r->output.t[i];
-        desk->age=age+1;
+        Record *r=record(j,age);
+        if(!r || !r->in) return;
+        desk->cursor=desk->edit.n=r->in;
+        for(i=0;i<r->in;i++) desk->edit.t[i]=r->t[i];
+        desk->length=r->out; desk->split=0;
+        for(i=0;i<r->out;i++) {
+            U t=VALUE(r)[i];
+            if(t==0x83) desk->split=i;
+            desk->answer[i]=character(t);
+        }
+        desk->age=age;
         draw();
         k=key();
         if(k==9 || k==0x40) return;
         if(k==5) {
-            if(result && !toLine()) { desk->status=1; continue; }
-            for(i=0;i<desk->edit.n;i++) if(!supported(desk->edit.t[i])) break;
-            if(i!=desk->edit.n) { desk->status=1; continue; }
-            if(desk->edit.n) replaceLine();
+            U *src=result?VALUE(r):r->t;
+            desk->edit.n=result?r->out:r->in;
+            for(i=0;i<desk->edit.n && supported(src[i]);i++) desk->edit.t[i]=src[i];
+            if(!i || i!=desk->edit.n) { desk->status=1; continue; }
+            replaceLine();
             return;
         }
-        if(k==3 && age+1<j->count) ++age;
-        if(k==4 && age) --age;
+        if(k==3 && age<j->count) ++age;
+        if(k==4 && age>1) --age;
         if(k==1 || k==2) result=(k==1);
         desk->argument=result;
         desk->status=0;
@@ -132,39 +128,42 @@ static void browse(Journal *j) {
         } else desk->pan=0;
     }
 }
+/* The OS owns all editing. Down only selects a command. Read the live
+ * gap for context, never reinsert the expression to submit it. */
 static U editHome(Journal *j) {
-    U k,t,i,changed=0;
-    if(!loadLine()) return 0;
+    unsigned left=PTR(0x96f6)-PTR(0x96f4),right=PTR(0x96fa)-PTR(0x96f8);
+    U k,cmd;
     for(;;) {
-        draw();
+        wipe();
+        label(0,0,"PlusSix");
+        label(52,0,MODE==2?"Approx":MODE?"Exact":"Auto");
+        if(left+right>MAXLINE) {
+            label(0,23,"Over 128 bytes");
+            key(); return 1;
+        }
+        if(!left && !right) {
+            label(0,17,"Y=   Recall curve");
+            label(0,27,"MODE   Cycle mode");
+            label(0,37,"CLEAR   Return");
+        } else {
+            label(0,12,"MATH   Algebra");
+            label(0,22,"VARS   Calculus");
+            label(0,32,"Y=     Graph");
+            label(0,42,"ZOOM   Advanced");
+            label(0,54,"MODE   Cycle mode");
+        }
         k=key();
-        if(k==9 || k==0x40) return 1;
-        if(k==0x49 && !desk->edit.n) { recallY(); changed=1; continue; }
-        if(k==0x45) {
-            desk->book.mode=MODE=j->mode=(MODE+1)%3;
-            continue;
+        if(k==0x45) { MODE=j->mode=(MODE+1)%3; continue; }
+        if(k==9 || k==0x40 || k==4) return 1;
+        if(!left && !right) {
+            if(k==0x49) { recallY(); if(desk->edit.n) replaceLine(); }
+            return 1;
         }
-        if(k==1 && desk->cursor<desk->edit.n) ++desk->cursor;
-        else if(k==2 && desk->cursor) --desk->cursor;
-        else if((k==5 || k==0x2e || k==0x49 || k==0x32 || k==0x35 || k==4) && desk->edit.n) {
-            if(k!=5 && k!=4) {
-                U cmd=k==0x2e?advancedMenu():k==0x49?graphMenu():k==0x35?calcMenu():choose();
-                if(cmd==255) continue;
-                j->pending=cmd+1;
-            }
-            if(changed) replaceLine();
-            return k==4?1:5;
-        } else if(k==10 && desk->edit.n) {
-            if(desk->cursor==desk->edit.n) --desk->cursor;
-            --desk->edit.n;
-            for(i=desk->cursor;i<desk->edit.n;i++) desk->edit.t[i]=desk->edit.t[i+1];
-            changed=1;
-        } else if((t=token(k)) && desk->edit.n<CAP) {
-            for(i=desk->edit.n;i>desk->cursor;i--) desk->edit.t[i]=desk->edit.t[i-1];
-            desk->edit.t[desk->cursor++]=t;
-            ++desk->edit.n;
-            changed=1;
-        }
+        if(k==5) return 5;
+        cmd=k==0x2e?advancedMenu():k==0x49?graphMenu():k==0x35?calcMenu():k==0x32?choose():255;
+        if(cmd==255) continue;
+        j->pending=cmd+1;
+        return 5;
     }
 }
 static void stoAns(void) __naked {
@@ -178,10 +177,9 @@ static void stoAns(void) __naked {
 }
 static U scalar(void) {
     U i,*w;
-    if(!toLine()) return 1;
     for(i=0;i<desk->edit.n;i++) {
         U c=desk->edit.t[i];
-        if((c<'0'||c>'9') && c!=0xb0 && c!=0x83) return 1;
+        if((c<'0'||c>'9') && c!=0xb0 && c!=0x83 && c!=0x3a) return FORMAL;
     }
     w=reserve(1692);
     if(!w) return 0;
@@ -192,51 +190,51 @@ static U scalar(void) {
         release(1692);
         for(i=0;i<9;i++) OP[i]=desk->equation[i];
         stoAns();
-        Journal *j=journal();
-        if(j) {
-            Hint *h=j->cache;
-            h->name=0;
-            for(i=0;i<9;i++) h->real[i]=desk->equation[i];
-            h->exact.n=desk->length;
-            for(i=0;i<desk->length;i++) h->exact.t[i]=desk->answer[i];
-            h->name=0x72;
-        }
-    } else release(1692);
-    return 1;
+        return NUMBER;
+    }
+    release(1692);
+    return FORMAL;
 }
 static U action(Journal *j) {
-    U i,ok;
+    U i,ok=0,kind=MESSAGE,*p;
     Record *r;
-    desk->command=j->handled-1;
-    j->handled=0;
-    if(!j->source.n || j->source.n>CAP || j->fn.n>CAP) return 0;
-    desk->edit.n=j->source.n;
-    for(i=0;i<desk->edit.n;i++) desk->edit.t[i]=j->source.t[i];
-    desk->book.fn.n=j->fn.n;
-    for(i=0;i<j->fn.n;i++) desk->book.fn.t[i]=j->fn.t[i];
-    ok=numeric();
-    if(ok && desk->length) {
-        if(!scalar()) { j->handled=1; return 1; }
+    desk->command=j->handled==27?0:j->handled-1;
+    desk->book.fn.n=j->fnLength;
+    for(i=0;i<j->fnLength;i++) desk->book.fn.t[i]=j->fn[i];
+    if(j->handled && j->handled<=27) {
+        p=j->prepared?END(j):submission();
+        if(p && !p[1] && *p && *p<=CAP) {
+            desk->edit.n=*p;
+            for(i=0;i<*p;i++) desk->edit.t[i]=p[i+2];
+            if(desk->command!=5 || *p<=40) ok=numeric();
+        }
     }
-    else {
+    if(ok && desk->length) {
+        if(toLine()) kind=scalar();
+    } else {
         static const char msg[]="Unevaluated";
         desk->length=sizeof(msg)-1; desk->split=0;
         for(i=0;i<desk->length;i++) desk->answer[i]=msg[i];
     }
-    j=journal(); /* Y export and StoAns can move RAM objects */
-    if(!j) return 0;
-    if(ok && desk->command==5) j->fn=j->source;
-    j->t[0]=desk->length; j->t[1]=desk->split;
-    for(i=0;i<desk->length;i++) j->t[2+i]=desk->answer[i];
-    j->handled=1;
-    if(desk->length<=SHOW) {
-        j->head=j->head?j->head-1:KEEP-1;
-        if(j->count<KEEP) ++j->count;
-        r=j->history+j->head;
-        r->input=j->source; r->output.n=desk->length;
-        r->split=desk->split; r->command=desk->command+1;
-        for(i=0;i<desk->length;i++) r->output.t[i]=desk->answer[i];
+    j=journal();
+    if(!j || !kind) return 1;
+    if(ok && desk->command==5) {
+        j->fnLength=desk->book.fn.n;
+        for(i=0;i<j->fnLength;i++) j->fn[i]=desk->book.fn.t[i];
     }
+    if(kind!=MESSAGE) {
+        r=append(j,kind,j->original,desk->edit.n);
+        if(r) {
+            for(i=0;i<desk->edit.n;i++) VALUE(r)[i]=desk->edit.t[i];
+            if(kind==NUMBER) for(i=0;i<9;i++) j->fingerprint[i]=desk->equation[i];
+        }
+    }
+    /* Event 0 consumes this transient reply and releases the tail. */
+    j->prepared=0;
+    j->handled=1;
+    if(!scratch(j,desk->length+2)) return 1;
+    p=END(j); p[0]=desk->length; p[1]=desk->split;
+    for(i=0;i<desk->length;i++) p[2+i]=desk->answer[i];
     return 1;
 }
 static U home(void) {

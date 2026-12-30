@@ -7,7 +7,7 @@ from stack_cases import keys
 prepare('PlusSix')
 def dim(n,k):
     return ' '.join(keys[c] for c in str(n))+' 2a 36 20 3 12 36 '+k+' 15 9 f '
-for n in (291,426,466,491,496,501,506,516,526):
+for n in (422,557,597,622,627,632,637,647,657):
     name='pressure'+str(n)
     s,_,_=run(name,home+dim(999,'22')+dim(999,'1a')+dim(n,'12')+'1a d 12 a 22 d 24 9 f '+third)
     free=[int(l.split()[1]) for l in Path('build/'+name+'.log').read_text().splitlines()
@@ -21,7 +21,7 @@ for n in (291,426,466,491,496,501,506,516,526):
 
 # A formal request should never accidentally evaluate X numerically when
 # there is room for an editor but insufficient space for the closed gate.
-s,_,_=run('pressure-command',home+dim(999,'22')+dim(999,'1a')+dim(426,'12')+
+s,_,_=run('pressure-command',home+dim(999,'22')+dim(999,'1a')+dim(557,'12')+
           'f 28 2d 1 17 22 0 f '+third)
 assert b'No RAM' in s[-6].text and s[-6].stacks==s[-1].stacks
 assert s[-1].text[30:64:16]==b'1-3'
