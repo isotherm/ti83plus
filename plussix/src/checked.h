@@ -17,7 +17,7 @@ static void num(Z n) {
 }
 /* Factor out squares. After removing 4, only odd candidates matter.
  * Even the first square past BOUND fits in signed 16 bits (175^2). */
-static Z squareFactors(Z *value) {
+static inline Z squareFactors(Z *value) {
     Z n=*value,i=2,square=4,a=1;
     while(square<=n) {
         if(n%square) {
