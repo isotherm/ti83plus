@@ -250,7 +250,7 @@ static U action(Journal *j) {
         U tag=kind;
         if(kind==FORMAL && desk->command==8) tag=INTEGRAL;
         if(kind==FORMAL && desk->command==11) tag=TAYLOR;
-        r=append(j,tag,j->original,desk->edit.n);
+        r=append(j,tag,j->original,desk->edit.n,desk->length+2);
         if(!r) kind=MESSAGE;
         if(r) {
             for(i=0;i<desk->edit.n;i++) VALUE(r)[i]=desk->edit.t[i];
@@ -261,7 +261,7 @@ static U action(Journal *j) {
     /* Event 0 consumes this transient reply and releases the tail. */
     j->prepared=desk->command; /* operation label until event 0 */
     j->handled=kind;
-    if(!scratch(j,desk->length+2)) { j->handled=0; return 1; }
+    if(kind==MESSAGE && !scratch(j,desk->length+2)) { j->handled=0; return 1; }
     p=END(j); p[0]=desk->length; p[1]=desk->split;
     for(i=0;i<desk->length;i++) p[2+i]=desk->answer[i];
     return 1;

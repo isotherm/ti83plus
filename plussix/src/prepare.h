@@ -76,7 +76,9 @@ U prepareLine(void) {
         if(cmd==30 && nameAt(p+i,n-i,&k)) { i+=k-1; continue; }
         if(!supported(p[i]) && !(cmd==30 && p[i]==0x6a)) return cmd?1:0;
         if(p[i]==0xbc && !cmd && MODE!=2) root=need=1;
-        if(p[i]==0x72 || letter(p[i]) || (!cmd && p[i]==4)) need=1;
+        /* Calls can read # directly unless an argument needs substitution. */
+        if(p[i]==0x72 || (!cmd && p[i]==4) ||
+           (letter(p[i]) && (!cmd || cmd==7 || (p[i]!='X' && bindings(j,p[i]))))) need=1;
     }
     if(!cmd && MODE==2) return 0;
     if(!need) { j->handled=cmd; return cmd; }

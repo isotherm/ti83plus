@@ -1,5 +1,6 @@
 #include "desk.h"
 __at (0x98a0) Desk activeDesk;
+#define HISTORY_VIEW
 #include "journal.h"
 #define REQUEST (*(volatile U *)0x989e)
 #define COL (*(volatile U *)0x86d7)
@@ -55,7 +56,21 @@ static void label(U x,U y,const char *s) {
     at(x,y);
     while (*s) put(*s++);
 }
-static void zero(U *p,unsigned n) { while(n--) *p++=0; }
+/* Both the desk and the clipped history viewport exceed one byte. */
+static void zero(U *p,unsigned n) __naked {
+    p;n;
+    __asm
+        ld b,d
+        ld c,e
+        dec bc
+        ld (hl),#0
+        ld d,h
+        ld e,l
+        inc de
+        ldir
+        ret
+    __endasm;
+}
 #include "graph.h"
 #include "glyphs.h"
 #include "typeset.h"

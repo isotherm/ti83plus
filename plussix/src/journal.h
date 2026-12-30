@@ -53,6 +53,7 @@ no_object:
     __endasm;
 }
 static U letter(U c) { return c>='A' && c<='Z'; }
+#ifndef HISTORY_VIEW
 static U *readReal(U name) {
     U *p;
     OP[0]=0; OP[1]=name; OP[2]=OP[3]=0;
@@ -73,6 +74,7 @@ static U same(U *a,U *b) {
     for(i=0;i<9;i++) if(a[i]!=b[i]) return 0;
     return 1;
 }
+#endif
 static void journalName(void) {
     OP[0]=0x15; OP[1]='P'; OP[2]='6'; OP[3]='H';
     OP[4]='I'; OP[5]='S'; OP[6]='T'; OP[7]=OP[8]=0;
@@ -93,10 +95,12 @@ static U supported(U t) {
         t==0xb0 || t==0xf0 || t==16 || t==17 || t==13 || t==0x2b ||
         t==0xb2 || t==0xbf || t==0xc7 || t==0xac || t==0xbc || t==0xc2 || t==0xc4 || t==0xbe || t==4;
 }
+#ifndef HISTORY_VIEW
 static U *submission(void) {
     OP[0]=5; OP[1]='#'; OP[2]=OP[3]=0;
     return lookup();
 }
+#endif
 static Record *record(Journal *j,U age) {
     U *p=FIRST(j);
     if(!age || age>j->count) return 0;
@@ -110,6 +114,7 @@ static Record *record(Journal *j,U age) {
 }
 /* SDCC passes pointer in HL, byte count in DE. No live pointers into
  * movable RAM may be retained across these calls. */
+#ifndef HISTORY_VIEW
 static U insert(U *at,unsigned n) __naked {
     at;n;
     __asm
@@ -164,7 +169,21 @@ static U scratch(Journal *j,U n) {
     SIZE(j)=want;
     return 1;
 }
-static Record *append(Journal *j,U kind,U n,U len) {
+static void moveRecords(U *dest,U *src,unsigned n) __naked {
+    dest;src;n;
+    __asm
+        ex de,hl
+        pop af
+        pop bc
+        push af
+        ld a,b
+        or c
+        ret z
+        ldir
+        ret
+    __endasm;
+}
+static Record *append(Journal *j,U kind,U n,U len,U tail) {
     unsigned bytes=3u+n+len+(kind>='A'?9:0);
     U i,*p;
     Record *r;
@@ -177,13 +196,20 @@ static Record *append(Journal *j,U kind,U n,U len) {
     }
     if(!scratch(j,0)) return 0;
     r=(Record*)FIRST(j);
-    if(!insert((U*)r,bytes)) return 0;
-    SIZE(j)+=bytes;
+    /* Reserve the reply in the same move. Its bytes settle after the
+     * last record when the following submission has been relocated. */
+    if(!insert((U*)r,bytes+tail)) return 0;
+    if(tail) {
+        U *src=(U*)r+bytes+tail;
+        moveRecords((U*)r+bytes,src,END(j)-(U*)r);
+    }
+    SIZE(j)+=bytes+tail;
     j->used+=bytes;
     p=submission();
     if(!p || p[0]!=n || p[1]) {
+        if(tail) erase(END(j),tail);
         erase((U*)r,bytes);
-        SIZE(j)-=bytes; j->used-=bytes;
+        SIZE(j)-=bytes+tail; j->used-=bytes;
         return 0;
     }
     r->kind=kind; r->in=n; r->out=len;
@@ -191,3 +217,4 @@ static Record *append(Journal *j,U kind,U n,U len) {
     ++j->count;
     return r;
 }
+#endif

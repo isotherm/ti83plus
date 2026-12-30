@@ -116,7 +116,7 @@ U *publish(U *w) {
     }
     j->fingerprint[0]=255;
     for(i=0;i<len;i++) if(!supported(token(w[16+i]))) return w;
-    r=append(j,dest?dest:NUMBER,j->original,len);
+    r=append(j,dest?dest:NUMBER,j->original,len,0);
     w=FPS-frame;
     if(r) {
         for(i=0;i<len;i++) VALUE(r)[i]=token(w[16+i]);
@@ -156,6 +156,6 @@ void nativeHistory(void) {
     if(!p || !j->original || *p!=j->original) return;
     for(i=0;i<j->original;i++) if(!supported(p[i+2])) return;
     for(i=0;i<14 && text[i];i++) if(!supported(token(text[i]))) return;
-    r=append(j,APPROX,j->original,i);
+    r=append(j,APPROX,j->original,i,0);
     if(r) while(i) { --i; VALUE(r)[i]=token(text[i]); }
 }
