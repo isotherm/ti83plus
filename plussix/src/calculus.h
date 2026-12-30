@@ -127,6 +127,11 @@ static U calculus(Arena *w,U *s,U n,U op) {
         if(v==n || !constant(w,s,v,&x) || !constant(w,s+v+1,n-v-1,&y)) return 0;
         definite(p,x,y); return 1;
     }
+    if(op==11 && k+3<n && s[k+1]=='X' && s[k+2]==0x2b) {
+        U end=find(s+k+3,n-k-3,0x2b)+k+3;
+        if(end<n && (end+2!=n || s[end+1]!='0')) return 0;
+        return constant(w,s+k+3,end-k-3,&x) && series(w,s,k,x);
+    }
     if(k<n && !constant(w,s+k+1,n-k-1,&x)) return 0;
     if(op==11) return k<n && series(w,s,k,x);
     if(op==10 && k==n) return 0;

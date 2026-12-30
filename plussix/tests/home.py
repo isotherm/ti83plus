@@ -91,3 +91,9 @@ s=session('antiderivative','28 2d 1 17 1a 36 11 1d 22 15 9')
 assert compact(s[-1]).endswith(b'Ans(1)X^3/3+C')
 picture('integral-home',s[4])
 print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')
+assert row(s[4],1)>>89==7 and row(s[4],13)>>93==7
+assert all(row(s[4],y)&(1<<92) for y in range(3,12))
+assert row(s[4],29)==0x3ff240  # bar, clear column, plus and C
+s=session('explicit-series','26 28 15 25 28 25 1b 1 17 1b 0')
+assert compact(s[-1]).endswith(b'X-X^3/6+X^5/120')
+assert s[-1].lcd==Path('build/series-home.pbm').read_bytes()[-768:]

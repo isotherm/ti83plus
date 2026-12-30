@@ -282,7 +282,7 @@ static U action(Journal *j) {
         }
     }
     /* Event 0 consumes this transient reply and releases the tail. */
-    j->prepared=0;
+    j->prepared=desk->command; /* operation label until event 0 */
     j->handled=kind;
     if(!scratch(j,desk->length+2)) { j->handled=0; return 1; }
     p=END(j); p[0]=desk->length; p[1]=desk->split;

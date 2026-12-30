@@ -55,13 +55,23 @@ static U span(U *s,U n,U x,U y) {
         if(c<'0'||c>'9') up=0;
         if(c==13) up=1;
         if(c==0xbc && !root) {
-            root=x+3; depth=1;
+            /* Draw the check and overbar as one connected path. */
+            if(y) {
+                rule(x,y+3,2);
+                rule(x+1,y+4,2);
+                rule(x+2,y+5,1);
+                ink(((unsigned)(y-1)<<8)+x+3,((unsigned)(y+4)<<8)+x+3);
+                rule(x+2,y+5,2);
+            }
+            root=x+3; depth=1; x+=5;
+            continue;
         } else if(root && (name || c==16 || c==0xbc)) ++depth;
         else if(root && c==17 && !--depth) {
             if(y && x>root) rule(root,y-1,x-root);
             root=0;
             continue;
         }
+        if(c==0x70 || c==0x71) ++x;
         if(y) at(x,up?y-5:y);
         if(name) {
             while(*name) {
@@ -114,6 +124,43 @@ static U formula(U *s,U n,U x,U y) {
     }
     return x-origin;
 }
+/* Augment the completed input on the LCD only. ENTRY remains the
+ * exact flat token sequence the user typed. */
+static void operation(Record *r,U cmd,U rows) {
+    U i=0,w,y;
+    if(!r->in || r->in>12 || CUR<=rows) return;
+    if(cmd!=8 && cmd!=11 && r->t[0]!=0xbc) return;
+    while(i<r->in && r->t[i]!=0x2b) ++i;
+    w=span(r->t,i,0,0);
+    if(w>47) return;
+    y=(CUR-rows-1)*8;
+    if(cmd!=11) {
+        U x;
+        if(i!=r->in) return;
+        /* Reserve two rows for a roof or a tall integral. */
+        nextRow();
+        y=(CUR-rows-2)*8;
+        blank((unsigned)y<<8,((unsigned)(y+15)<<8)+95);
+        if(cmd!=8) { span(r->t,i,1,y+7); return; }
+        rule(4,y+1,3); rule(3,y+2,2);
+        ink(((unsigned)(y+3)<<8)+3,((unsigned)(y+11)<<8)+3);
+        rule(2,y+12,2); rule(0,y+13,3);
+        x=9+span(r->t,i,9,y+7);
+        label(x+3,y+7,"dX");
+    } else if(i+1<r->in) {
+        U x;
+        if(!y) {
+            U k;
+            for(k=0;k<i;k++) if(r->t[k]==13 || r->t[k]==0xf0) return;
+        }
+        blank((unsigned)y<<8,((unsigned)(y+7)<<8)+95);
+        label(0,y+1,"taylor(");
+        x=COL; x+=span(r->t,i,x,y+1);
+        if(r->t[i+1]!='X') { label(x,y+1,",X"); x=COL; }
+        x+=span(r->t+i,r->in-i,x,y+1);
+        at(x,y+1); put(')');
+    }
+}
 static void pretty(void) {
     Journal *j=journal();
     Record *r;
@@ -124,11 +171,13 @@ static void pretty(void) {
         if(s[i]==0x83) { need=3; shape=1; }
         if(s[i]==0xf0 || s[i]==0xbc) shape=1;
     }
-    if(!shape || !(w=formula(s,r->out,0,0)) || w>93) return;
+    if(!(w=formula(s,r->out,0,0)) || w>93) return;
     rows=(END(j)[0]+14)/15;
     if(rows>3) return;
+    if(!shape) { operation(r,j->prepared,rows); return; }
     while(rows<need) { nextRow(); ++rows; }
     if(CUR<rows) return;
+    operation(r,j->prepared,rows);
     blank((unsigned)(CUR-rows)<<11,((unsigned)(CUR*8-1)<<8)+95);
     formula(s,r->out,93-w,CUR*8-(rows==3?13:9));
 }
