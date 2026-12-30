@@ -74,7 +74,7 @@ static void run(unsigned ticks) {
             if(pc==SIZE_CHOSEN && fixture && *fixture=='g') R(de)=1692;
             // Inject boundary MemChk returns without damaging OS pointers.
             if(pc==MEM_RESULT && fixture && *fixture=='l') R(hl)=592;
-            if(pc==MEM_RESULT && fixture && *fixture=='t') R(hl)=593;
+            if(pc==MEM_RESULT && fixture && !strcmp(fixture,"threshold")) R(hl)=593;
             if(pc==MATH_ENTRY || pc==GENERAL) {
                 in_hook=1;
                 reserved=word_at(0x9824)-saved_fps;
@@ -107,7 +107,7 @@ static void run(unsigned ticks) {
                 for(int j=0;j<11;j++)if(saved_op1[j]!=RAM(0x8478+j))exit(14);
                 if (saved_es!=word_at(0x9302))exit(20);
                 if (!PROBE_END && (saved_ops!=word_at(0x9828) || saved_fps!=word_at(0x9824) ||
-                                   saved_base!=word_at(0x9822)))exit(15);
+                                   saved_base!=word_at(0x9822))){fprintf(stderr,"FPS %04x %04x base %04x %04x OPS %04x %04x\n",saved_fps,word_at(0x9824),saved_base,word_at(0x9822),saved_ops,word_at(0x9828));exit(15);}
             }
             if (!PROBE_END && pc==RENDER &&
                 (word_at(0x9824)!=saved_fps+reserved || word_at(0x9822)!=saved_base))

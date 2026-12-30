@@ -27,9 +27,9 @@ test: all build/Probe.8xk
 	python3 tests/test.py
 	python3 tests/desk.py
 
-build/core.bin: src/arithmetic.c src/limbs.h tools/pack.py
+build/core.bin: build/arithmetic.rel build/journal.rel tools/pack.py
 	mkdir -p build
-	sdcc -mz80 --reserve-regs-iy --opt-code-size --no-std-crt0 --code-loc 0x4400 -o build/core.ihx src/arithmetic.c
+	sdcc -mz80 --reserve-regs-iy --opt-code-size --no-std-crt0 --code-loc 0x4400 -o build/core.ihx build/arithmetic.rel build/journal.rel
 	python3 tools/pack.py
 
 .PHONY: cabamap
@@ -62,3 +62,6 @@ verify:
 	$(MAKE) compatibility
 	$(MAKE) test-119
 	$(MAKE) cabamap
+
+build/arithmetic.rel: src/limbs.h
+build/journal.rel: src/journal.h

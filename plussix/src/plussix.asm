@@ -50,7 +50,11 @@ install:
         in a,(6)
         ld hl,hook
         bcall $4fab
+        if defined PROBE
         xor a
+        else
+        call initHome
+        endif
         ld (mode),a
 menu:   bcall $4546
         ld hl,0
@@ -90,6 +94,7 @@ waitKey:
         jr z,disable
         jr nc,waitKey
         ld (mode),a
+        call saveMode
         jr menu
 disable:
         bcall $4fae
@@ -136,6 +141,10 @@ busyMsg: db "Home hook busy",0
 ; Pass all submissions through TI-OS. Only override display of real
 ; results on full-screen Home. Keep mode local to our registered slot.
 hook:   db $83
+        if not defined PROBE
+        cp 2
+        jp z,onSubmit
+        endif
         or a
         jp nz,pass
         bit 0,(iy+20)
@@ -184,6 +193,12 @@ checkEntry:
         cp 128
         jp nc,miss
         dec hl                ; prgm# length word
+        if not defined PROBE
+        call substitute
+        ex de,hl
+        ld c,(hl)
+        ld b,0
+        endif
         push hl
         push bc
         if defined PROBE
@@ -281,6 +296,11 @@ evaluated:
         or a
         jr z,release
 render: call drawResult
+        if not defined PROBE
+        push ix
+        pop hl
+        call publish
+        endif
         ld a,1
 release:
         if defined PROBE
@@ -434,5 +454,37 @@ glyph:  push bc
         defs $4400-$,0
         incbin "build/core.bin"
         include "src/gate.inc"
+onSubmit:
+        push bc
+        push de
+        push hl
+        push ix
+        ld hl,op1
+        ld b,6
+saveSubmission:
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push de
+        djnz saveSubmission
+        call prepareLine
+        ld hl,op1+11
+        ld b,6
+restoreSubmission:
+        pop de
+        ld (hl),d
+        dec hl
+        ld (hl),e
+        dec hl
+        djnz restoreSubmission
+        pop ix
+        pop hl
+        pop de
+        pop bc
+        ld a,2
+        cp a
+        ret
         defs $8000-$,$ff
         incbin "build/desk.bin"
+

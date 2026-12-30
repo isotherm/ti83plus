@@ -31,3 +31,27 @@ do arrive here. The integration should use those keys for recall and
 math actions, preserve native menus and keep the OS editor as the
 source of truth. The Home hook cannot assume the Flash app owns
 appBackUpScreen. Any temporary use needs a balanced save and restore.
+
+## Native number ownership
+
+At event 2 on both tested ROMs the freshly submitted program # can
+already be looked up. Read Ans here, before TI replaces it. Use AnsName
+and ChkFindSym. Single-letter real names need all three name bytes
+initialized, including both trailing zeros. A stale byte from an AppVar
+lookup made a perfectly valid A appear missing.
+
+TI performs the store. Calling StoOther a second time inside the result
+callback moved FPBase and FPS by nine bytes in the store experiment.
+PlusSix therefore only reads the destination, and remembers its exact
+form if all nine bytes agree with the rounded result. Native Ans uses
+StoAns after releasing the arithmetic frame. The RAM AppVar P6HOME holds
+one Ans hint and four letter hints. Reuse requires a fresh VAT lookup
+and matching native real, even after BASIC or other editors run.
+A same-value rewrite is indistinguishable from an unchanged value.
+Reinstallation discards the hints. No private variable overrides an
+absent native name. Input expansion is bounded to 128 token bytes.
+
+The initial journal cost 1,207 data bytes including its length word.
+MemChk for 1/3 returned 23,094 bytes on the fixture. Its ES arithmetic
+still reserved 81 bytes, while (1/3)+1 used 1,692. The optional journal
+is skipped on insufficient memory, a name conflict or an archived copy.

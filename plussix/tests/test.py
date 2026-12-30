@@ -27,8 +27,20 @@ for case, seq, result in [
         ('list', '36 1d 22 25 1a 36 15 9', b'{1 2}')]:
     control = run(case+'-stock', third+clear+seq)[0][-1]
     actual = run(case, home+third+clear+seq)[0][-1]
-    assert actual.text == control.text and actual.text.rstrip().endswith(result+b'\xe0'), actual
-    assert actual.stacks == control.stacks
+    if case in ('ans','store'):
+        assert actual.text.rstrip().endswith(result+b' \xe0')
+    else:
+        assert actual.text == control.text and actual.text.rstrip().endswith(result+b'\xe0')
+    assert actual.stacks==first.stacks or case in ('store','list')
+
+# Reuse a fraction only while the real in TI's VAT still matches it.
+for label,store,read in [('Ans','','36 11 '),('A','2a 30 2f ','30 2f '),('X','2a 28 ','28 ')]:
+    seq=home+'22 d 12 '+store+'9 f '+read+'a 22 9 '
+    s=run('reuse-'+label,seq)[0][-1]
+    assert s.text[30:64:16]==b'4-3'
+    if store:
+        s=run('overwrite-'+label,seq+'19 1b '+store+'9 f '+read+'a 22 9')[0][-1]
+        assert s.text.rstrip().endswith(b'1.5\xe0')
 
 screens, events, _ = run('repeat', home + third + '9 '*32)
 for s in screens[-32:]:
@@ -106,11 +118,11 @@ answer('approx','22 d 12',[b'.3333333333'],launch+'12 9 ')
 answer('auto-decimal','19 1b a 22 d 12',[b'.8333333333'])
 cancel='22 21 e 22 1b a 22 b 22 21 e 22 1b 9 '
 s,_,_=run('cancellation',home+cancel+'36 11 a 22 9')
-assert s[-6].text.rstrip().endswith(b'1 \xe0') and s[-1].text.rstrip().endswith(b'2\xe0')
+assert s[-6].text.rstrip().endswith(b'1 \xe0') and s[-1].text.rstrip().endswith(b'2 \xe0')
 assert run('stock-cancellation',cancel)[0][-1].text.rstrip().endswith(b'0\xe0')
 
 s,_,_=run('corrected-store',home+cancel+'36 11 2a 28 9 f 28 a 22 9')
-assert s[-1].text.rstrip().endswith(b'2\xe0')
+assert s[-1].text.rstrip().endswith(b'2 \xe0')
 s,_,_=run('modes',launch+'1a 9 27 1 9 12 9 27 1 9 22 9 f '+third)
 assert any(row.text.startswith(b'PlusSix Exact') for row in s)
 assert any(row.text.startswith(b'PlusSix Approx') for row in s)

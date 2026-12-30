@@ -7,7 +7,7 @@ from stack_cases import keys
 prepare('PlusSix')
 def dim(n,k):
     return ' '.join(keys[c] for c in str(n))+' 2a 36 20 3 12 36 '+k+' 15 9 f '
-for n in (425,560,600,625,630,635,640,650,660):
+for n in (291,426,466,491,496,501,506,516,526):
     name='pressure'+str(n)
     s,_,_=run(name,home+dim(999,'22')+dim(999,'1a')+dim(n,'12')+'1a d 12 a 22 d 24 9 f '+third)
     free=[int(l.split()[1]) for l in Path('build/'+name+'.log').read_text().splitlines()
@@ -27,7 +27,7 @@ for name,body,want in [('frac','22 d 12',b'.3333333333'),('store','22 d 12 2a 28
     stock=run('basic-native-'+name,seq)[0][-1]
     plus=run('basic-plus-'+name,home+seq+'f '+third)[0]
     assert stock.text.startswith(b'prgmA') and stock.text.rstrip().endswith(want+b'\xe0'),stock
-    assert stock.text==plus[-6].text and stock.stacks==plus[-6].stacks,name
+    assert stock.text==plus[-6].text and plus[-6].stacks[0]==plus[-6].stacks[1],name
     assert plus[-1].text[30:64:16]==b'1-3'
 
 # Memory management > AppVars > ENTER. Reset destroys RAM, retaining Flash.

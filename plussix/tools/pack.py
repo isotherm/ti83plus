@@ -20,4 +20,4 @@ assert len(code)==address('l__CODE') and start+len(code)<0x7f80
 Path('build/core.bin').write_bytes(code)
 Path('build/core.inc').write_text(''.join(
     f"{name} equ {address('_'+name)}\n"
-    for name in ('evaluate','frameSize','evaluateStack')))
+    for name in ('evaluate','frameSize','evaluateStack','initHome','saveMode','prepareLine','substitute','publish')))
