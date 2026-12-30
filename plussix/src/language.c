@@ -108,6 +108,13 @@ static U numeric(void) {
 #include "glyphs.h"
 #ifdef NATIVE_MP
 #include "mp_input.h"
+static U printMode(void) __naked {
+    __asm
+        ld a,0x44(iy)
+        and #0x20
+        ret
+    __endasm;
+}
 #endif
 #include "prepare.h"
 static U toLine(void) {
@@ -257,7 +264,12 @@ static U action(Journal *j) {
         if(!r) kind=MESSAGE;
         if(r) {
             for(i=0;i<desk->edit.n;i++) VALUE(r)[i]=desk->edit.t[i];
-            if(kind==FORMAL) j->fingerprint[0]=255;
+            if(kind==FORMAL) {
+                j->fingerprint[0]=255;
+#ifdef NATIVE_MP
+                j->fingerprint[1]=printMode();
+#endif
+            }
             if(kind==NUMBER) for(i=0;i<9;i++) j->fingerprint[i]=desk->equation[i];
         }
     }
@@ -326,6 +338,15 @@ U entry(void) {
     U **arg=(U**)0x9890;
 #endif
     switch(REQUEST) {
+#ifdef NATIVE_MP
+    case 18:
+        /* A mode change resets TI history, even across two switches
+         * with no ENTER. Drop only the bare formal Ans overlay. */
+        j=journal();
+        if(j && j->fingerprint[0]==255 && j->fingerprint[1]!=printMode())
+            j->fingerprint[0]=254;
+        return 0;
+#endif
     case 10: return initHome();
     case 11: saveMode(MODE); return 0;
     case 12: *arg=substitute(*arg); return 0;

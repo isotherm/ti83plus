@@ -160,7 +160,12 @@ void nativeHistory(void) {
     __endasm;
     j=journal();
     if(!j) return;
+#ifdef NATIVE_MP
+    /* A program result can be real but have no journalable input. */
+    j->fingerprint[0]=254;
+#else
     j->fingerprint[0]=255;
+#endif
     scratch(j,0);
     p=submission();
     if(!p || !j->original || *p!=j->original) return;

@@ -185,6 +185,8 @@ busyMsg: db "Home hook busy",0
 ; Only handle full-screen results. The hook slot holds the live mode.
 hook:   db $83
         if defined NATIVE_MP
+        cp 3
+        jp z,onSubmit
         bit 0,(iy+20)
         jp nz,pass
         endif
@@ -629,6 +631,15 @@ saveSubmission:
         push de
         djnz saveSubmission
         ld a,c
+        if defined NATIVE_MP
+        cp 3
+        jr nz,mpSubmission
+        ld a,18
+        call smallGate
+        xor a
+        jp finishAction
+mpSubmission:
+        endif
         cp 1
         jp nz,submit
         ld hl,19
