@@ -21,3 +21,6 @@ program('limit',call('23','26 28 15 d 28 25 28 25 21'),b'1')
 program('series',call('1b','26 28 15 25 28 25 12'),b'X-X^3/6')
 program('partial',call('13','28 2d 30 22 25 30 22'),b'X^2')
 program('repeat',call('22','28 2d 25 28')+'9 '+call('1a','28 25 28 25 21 25 1a'),b'2')
+# A returned temporary string may immediately become the next operand.
+program('nested',real+'13 22 25 '+call('22','28 e 12 25 28')+'15',b'6X')
+program('fps','1a c '+call('22','28 25 28')+'a 12',b'5')
