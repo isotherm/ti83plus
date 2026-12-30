@@ -15,7 +15,7 @@ for n in (422,557,597,622,627,632,637,647,657):
     print('free',n,free)
     assert (b'17' in s[-6].text)==(free[0]>=2204)
     assert (b'.8095238095' in s[-6].text)==(free[0]<2204)
-    assert (s[-1].text[30:64:16]==b'1-3')==(free[1]>=593)
+    assert (s[-1].text[78:112:16]==b'1-3')==(free[1]>=593)
     assert (b'.3333333333' in s[-1].text)==(free[1]<593)
     assert s[-1].stacks==s[-6].stacks
 
@@ -24,7 +24,7 @@ for n in (422,557,597,622,627,632,637,647,657):
 s,_,_=run('pressure-command',home+dim(999,'22')+dim(999,'1a')+dim(557,'12')+
           'f 2f 3 3 22 28 2d 15 9 0 f '+third)
 assert b'No RAM' in s[-6].text and s[-6].stacks==s[-1].stacks
-assert s[-1].text[30:64:16]==b'1-3'
+assert s[-1].text[78:112:16]==b'1-3'
 
 # PRGM > NEW > A. Run it, then exercise the Home hook again.
 for name,body,want in [('frac','22 d 12',b'.3333333333'),('store','22 d 12 2a 28 9 28 c 12',b'1'),
@@ -34,9 +34,9 @@ for name,body,want in [('frac','22 d 12',b'.3333333333'),('store','22 d 12 2a 28
     stock=run('basic-native-'+name,seq)[0][-1]
     plus=run('basic-plus-'+name,home+seq+'f '+third)[0]
     assert stock.text.startswith(b'prgmA') and stock.text.rstrip().endswith(want+b'\xe0'),stock
-    assert stock.text==plus[-6].text,name
+    assert stock.text.strip()==plus[-6].text.strip(),name
     assert all(int(a,16)+13==int(b,16) for a,b in zip(plus[-6].stacks,stock.stacks)),name
-    assert plus[-1].text[30:64:16]==b'1-3'
+    assert plus[-1].text[78:112:16]==b'1-3'
 
 # Memory management > AppVars > ENTER. Reset destroys RAM, retaining Flash.
 archive='36 a 1a 4 4 9 9 0 0 '
@@ -47,7 +47,7 @@ for name,interruption in [('archive-history',''),('interrupted','36 37 1a a 12 1
     assert any(x.enabled for x in archived) and any(not x.enabled for x in archived)
     assert any(b' P6HIST' in x.text and not x.enabled for x in s)
     assert sum(x.text.startswith(b'PlusSix Exact') for x in s)>=2
-    assert s[-9].text.startswith(b'define(X\x12+1)') and s[-1].text.rstrip().endswith(b'17 \xe0')
+    assert s[-9].text.lstrip().startswith(b'define(X\x12+1)') and s[-1].text.rstrip().endswith(b'17 \xe0')
 print('TI-BASIC, pressure, archive and interrupted session passed')
 
 # The debugger image discovers a single externally supplied app reliably.

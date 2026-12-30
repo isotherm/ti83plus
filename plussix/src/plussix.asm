@@ -481,7 +481,8 @@ chars:  ld a,(hl)
         call glyph
         djnz chars
 newline:jp advance
-glyph:  push bc
+glyph:  jp drawCell
+oldCell:push bc
         push hl
         push ix
         bcall $4504
@@ -520,6 +521,14 @@ onKey:
         jp nz,pass
         bit 2,(iy+1)
         jp z,pass
+        push bc
+        push de
+        push hl
+        call ownKeys
+        pop hl
+        pop de
+        pop bc
+        jp nz,pass
         res 2,(iy+5)
         ld a,b
         cp 5
@@ -697,6 +706,9 @@ historyKey:
         ld de,$9872
         ld bc,768
         ldir
+        ld a,($9b8b)
+        cp $62
+        call z,field
         pop af
         jp finishAction
 submit:
@@ -1070,7 +1082,7 @@ makeRoom:
         ld de,($96f6)
         or a
         sbc hl,de
-        ld de,1792
+        ld de,1600
         or a
         sbc hl,de
         pop hl
@@ -1110,7 +1122,7 @@ noRoom: pop de
         include "src/entry.inc"
         include "src/menu.inc"
 fractionRule:
-        ld a,($9b8b)
+        call readState
         cp $60
         ret z
         cp $63
@@ -1137,6 +1149,27 @@ fractionRule:
         bcall $4d62
         pop ix
         ret
+drawCell:
+        push af
+        call readState
+        cp $63
+        jr nz,regularCell
+        pop af
+        push hl
+        ld hl,$844c
+        push af
+        ld a,(hl)
+        inc (hl)
+        add a,$78
+        ld l,a
+        ld h,$85
+        pop af
+        ld (hl),a
+        pop hl
+        ret
+regularCell:
+        pop af
+        jp oldCell
         include "src/scroll.asm"
         defs $8000-$,$ff
         incbin "build/desk.bin"

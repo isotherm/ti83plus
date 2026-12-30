@@ -1,21 +1,20 @@
 from emu import prepare, run, sym, home, launch, third, ans3, clear, Path
 
-def fraction(s, row=1):
+def fraction(s, row=4):
     assert s.enabled
     assert s.vector == 0x150000 + sym['hook']
     assert s.text[16*row+14:16*(row+3):16] == b'1-3'
-    # Decode the independent LCD scanout in column 14. Check all 144 bits.
-    pixels = [int.from_bytes(s.lcd[i+10:i+12], 'big') >> 6 & 63
-              for i in range(row*96, (row+3)*96, 12)]
-    assert pixels == [8,24,8,8,8,8,28,0, 0,0,0,63,0,0,0,0, 62,4,8,4,2,34,28,0]
-    assert s.text[16*(row+3)] == 0xe0
+    # The bottom-aligned result is a 15-pixel box on the math canvas.
+    pixels=[s.lcd[y*12+11] for y in range(41,56)]
+    assert pixels==[0,16,48,16,16,56,0,126,0,48,8,16,8,48,0],pixels
+    assert s.text[112]==0xe0
 
 
 prepare('PlusSix')
 screens, events, _ = run('first', home + third)
 first = screens[-1]
 assert screens[-6].text.startswith(b'PlusSix Auto')
-assert first.text.startswith(b'1/3') and b'.333' not in first.text
+assert first.text[48:].startswith(b'1/3') and b'.333' not in first.text
 fraction(first)
 assert [e[2] for e in events if int(e[1],16)==sym['hook']+1][-3:] == ['01','02','00']
 assert events[-3][-1] == 'op1=007f33333333333333'
@@ -30,7 +29,7 @@ for case, seq, result in [
     if case in ('ans','store'):
         assert actual.text.rstrip().endswith(result+b' \xe0')
     else:
-        assert actual.text == control.text and actual.text.rstrip().endswith(result+b'\xe0')
+        assert actual.text.strip() == control.text.strip() and actual.text.rstrip().endswith(result+b'\xe0')
     # The journal's VAT entry costs 13 bytes even with the editor open.
     assert all(int(a,16)+13==int(b,16) for a,b in zip(actual.stacks,control.stacks))
 
@@ -38,7 +37,7 @@ for case, seq, result in [
 for label,store,read in [('Ans','','36 11 '),('A','2a 30 2f ','30 2f '),('X','2a 28 ','28 ')]:
     seq=home+'22 d 12 '+store+'9 f '+read+'a 22 9 '
     s=run('reuse-'+label,seq)[0][-1]
-    assert s.text[30:64:16]==b'4-3'
+    assert s.text[78:112:16]==b'4-3'
     if store:
         s=run('overwrite-'+label,seq+'19 1b '+store+'9 f '+read+'a 22 9')[0][-1]
         assert s.text.rstrip().endswith(b'1.5\xe0')
@@ -50,7 +49,7 @@ for s in screens[-32:]:
 assert {e[3] for e in events if int(e[1],16)==sym['hook']+1 and e[2]=='00'} == {'sp=ffd5'}
 assert sum(int(e[1],16) == sym['render'] for e in events) == 33
 screens, _, _ = run('recall', home+third+'36 9 9')
-assert screens[-2].text[64:67] == b'1/3'
+assert screens[-2].text[112:115] == b'1/3'
 fraction(screens[-1], 4)
 
 for case, keys in [('mode','37 36 37 '), ('yequ','35 36 37 '),
@@ -99,9 +98,9 @@ answer('half','22 d 1a',[b'1',b'-',b'2'])
 answer('ordinary','1a a 12',[b'5'])
 example=answer('sum','1a d 12 a 22 d 24',[b'17',b'--',b'21'])
 # One infix entry, a right-aligned stacked answer and the next native prompt.
-assert example.text == (b'2/3+1/7'.ljust(16) +
+assert example.text == (b'2/3+1/7'.rjust(55).ljust(64) +
                         b''.join(row.rjust(15)+b' ' for row in (b'17',b'--',b'21')) +
-                        bytes([0xe0]).ljust(64))
+                        bytes([0xe0]).ljust(16))
 Path('build/sum.pbm').write_bytes(b'P4\n96 64\n'+example.lcd)
 answer('negative','22 d 12 b 22 d 1a',[b'-1',b'--',b'6'])
 answer('product','1d 1a a 12 15 c 1d 12 d 24 15',[b'15',b'--',b'7'])

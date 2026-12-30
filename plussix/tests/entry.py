@@ -14,7 +14,7 @@ def example(name,seq,want):
     r=[bytes.fromhex(x[1]) for x in e if x[0]=='history']
     return s[7:],r[-1]
 s,r=example('integral',integ+'28 2d 25 28 15 9',b'X^3/3+C')
-assert s[3].text.startswith(b'\x08(\xe0') and s[8].text.startswith(b'\x08(X\x12,X)\xe0')
+assert s[3].text[112:].startswith(b'\x08(\xe0') and s[8].text[112:].startswith(b'\x08(X\x12,X)\xe0')
 assert r[29:39]==bytes.fromhex('05 07 07 bb 6d 58 0d 2b 58 11')
 for i,name in [(8,'entry'),(-1,'integral')]:
     Path('build/call-'+name+'.pbm').write_bytes(b'P4\n96 64\n'+s[i].lcd)
@@ -28,7 +28,7 @@ example('recall',integ+'28 2d 25 28 15 9 4 9 0',b'\x08(X\x12,X)')
 example('entry',integ+'28 2d 25 28 15 9 36 9',b'\x08(X\x12,X)')
 print('Function insertion, full history, nested calls and native ENTRY passed')
 s,_=example('bounds',integ+'28 2d 25 28 25 21 25 12 15 9',b'9')
-assert all(any(s[-1].lcd[i:i+96]) for i in range(0,384,96))
+assert all(any(s[-1].lcd[i:i+96]) for i in range(348,660,96))
 Path('build/call-bounds.pbm').write_bytes(b'P4\n96 64\n'+s[-1].lcd)
 example('solve',alg+'12 28 2d b 14 36 2f 22 21 25 28 15 9',b'X=3,-3')
 example('chain',deriv+'26 28 2d 15 25 28 15 9',b'2Xcos(X^2)')
@@ -40,7 +40,7 @@ wide=factor+alg+'22 1d 28 a 22 15 2d 15 15 '
 s,_=example('wrap',wide+'9 0 4 9 0 9',b'(X+1)(X+1)')
 line=b'factor(expand((X+1)\x12))'
 for i in [13,18]:
-    assert s[i].text.replace(b' ',b'').rstrip(b'\xe0').endswith(line)
+    assert s[i].text[112:]==b'\xce'+line[-14:]+b'\xe0'
 print('Wrapped nested entry, recall, editing and chain rule passed')
 example('partial-y',deriv+'28 2d 30 22 a 28 30 22 2d 25 30 22 15 9',b'X^2+2XY')
 example('integral-y',integ+'28 30 22 d 1a 25 30 22 15 9',b'XY^2/4+C')

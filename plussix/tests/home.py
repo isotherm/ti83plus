@@ -82,66 +82,47 @@ def extent(first,last):
     for y in range(first,last+1):
         ink|=row(s[-1],y)>>87
     return 9-ink.bit_length(),9-(ink&-ink).bit_length()
-assert extent(1,5)==(3,5) and extent(9,13)==(1,7)
-assert row(s[-1],7)>>87==511
-assert not row(s[-1],6) and not row(s[-1],8)>>87
-# Both Xs occupy rows 18..22. The 2 is the full five-row TI glyph.
-assert [(row(s[-1],y)>>20)&15 for y in range(16,21)]==[12,2,4,8,14]
-for shift in (24,7):
-    assert [(row(s[-1],y)>>shift)&15 for y in range(18,23)]==[10,10,4,10,10]
-assert not row(s[-1],23)
+assert extent(33,37)==(3,5) and extent(41,45)==(1,7)
+assert row(s[-1],39)>>87==511
+assert not row(s[-1],38)>>87 and not row(s[-1],40)>>87
+# Both Xs occupy rows 50..54. The 2 is the full five-row TI glyph.
+assert [(row(s[-1],y)>>18)&15 for y in range(48,53)]==[12,2,4,8,14]
+for shift in (22,5):
+    assert [(row(s[-1],y)>>shift)&15 for y in range(50,55)]==[10,10,4,10,10]
+assert not row(s[-1],55)
 s=session('typeset-wrapped','2f 3 3 1b 28 e 12 25 28 25 1a 25 22 15 9 0')
 assert not any(s[-1].lcd[:96])
-assert row(s[-1],8).bit_count()==2 and row(s[-1],10).bit_count()>8
+assert row(s[-1],39).bit_count()==2 and row(s[-1],41).bit_count()>8
 
 s=session('bar','1a d 12 a 22 d 24 9 4 f 37 36 37')
 assert s[7].lcd==s[9].lcd
-assert row(s[7],19)==row(s[-1],19)==0xfff<<6
+assert row(s[7],48)==row(s[-1],48)==0x7fe
 picture('bar-home',s[7])
 s=session('root-native','36 2d 1c 15 9 4 f 36 11 9')
 assert compact(s[4]).endswith(b'2\x10(2)') and s[4].lcd==s[6].lcd
 assert compact(s[-1]).endswith(b'Ans2\x10(2)')
-assert row(s[4],8)==0xfc<<84 and row(s[4],24)==0x1f8  # both roofs
+assert row(s[4],35)==0xfc<<84 and row(s[4],48)==0x7e  # both roofs
 picture('root-home',s[4])
 s=session('series','2f 3 3 1b 26 28 15 25 28 25 1b 15 9 0 4 f')
 assert compact(s[13]).endswith(b'X-X^3/6+X^5/120')
 assert s[13].lcd==s[-1].lcd
-assert not any(s[13].lcd[:96]) and any(s[13].lcd[96:192])
+assert not any(s[13].lcd[:96]) and any(s[13].lcd[360:432])
 picture('series-home',s[13])
 picture('history-home',s[-2])
 s=session('antiderivative','2f 3 3 1a 28 2d 25 28 15 9 0 36 11 1d 22 15 9')
 assert compact(s[-1]).endswith(b'Ans(1)X^3/3+C')
 picture('integral-home',s[10])
 print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')
-assert [row(s[10],y)>>91 for y in range(8)]==[3,5,4,4,4,4,20,24]
-assert row(s[10],16)==0x3ff030 and row(s[10],18)==0x60740  # bar, clear column, plus and C
+assert [row(s[10],y)>>91 for y in range(30,38)]==[3,5,4,4,4,4,20,24]
+assert row(s[10],48)==0xffdd0 and row(s[10],50)==0x1800c  # bar, clear column, plus and C
 s=session('exponential','2f 3 3 22 36 2b 28 15 25 28 15 9 0')
-assert [row(s[-1],y)&255 for y in range(16,21)]==[80,80,32,80,80]
-assert row(s[-1],23)==0 and row(s[-1],20)==0x550
+assert [row(s[-1],y)&255 for y in range(48,53)]==[20,20,8,148,84]
+assert row(s[-1],55)==0 and row(s[-1],52)==0x154
 s=session('explicit-series','2f 3 3 1b 26 28 15 25 28 25 1b 25 21 15 9 0')
 assert compact(s[-1]).endswith(b'X-X^3/6+X^5/120')
 s=session("missing-series-variable","2f 3 3 1b 26 28 15 25 1b 15 9 0")
 assert compact(s[-1]).endswith(b"Unevaluated")
 
-# A full one-band result must survive repeated Home scrolls intact.
-s=session('scroll-powers','28 2d 9 '*5+'4 4 4 3 1 1 1')
-def band(screen,first,last):
-    return screen.lcd[first*96:last*96]
-power=band(s[2],1,2)
-assert any(power)
-for i in (8,11,14):
-    end=6 if i==8 else 7
-    for n in range(3):
-        assert band(s[i],end-1-2*n,end-2*n)==power
-    assert all(row(s[i],y)==0 for y in range(7,64,8))
-assert band(s[15],5,6)==bytes(x^255 for x in band(s[14],5,6))
-assert band(s[16],3,4)==bytes(x^255 for x in band(s[14],3,4))
-assert band(s[16],4,7)==band(s[14],4,7)
-assert band(s[17],2,3)==power
-assert band(s[18],2,3)==bytes(x^255 for x in power)
-assert band(s[-1],0,7)==band(s[14],0,7)
-picture('scroll-home',s[14])
-picture('history-home',s[16])
 s=session('down','28 2d 1 9')
 assert s[2].lcd==s[1].lcd and compact(s[-1]).endswith(b'X^2')
 s=session('cancel-math','28 2d 9 28 2d 2f 3 f')
@@ -149,8 +130,8 @@ assert s[-1].lcd==s[4].lcd
 picture('algebra-menu',s[6])
 s=session('integrate-x','2f 3 3 1a 28 2d 25 28 15 9 0 22 9 22 9 22 9')
 assert compact(s[10]).endswith(b'X^3/3+C')
-assert band(s[10],0,3)==band(s[14],0,3)
-assert band(s[10],2,3)==band(s[16],0,1)
+assert s[10].lcd[29*12:56*12]==s[12].lcd[15*12:42*12]
+assert s[10].lcd[30*12:56*12]==s[14].lcd[2*12:28*12]
 picture('calc-menu',s[2])
 s=session('limits-x','2f 3 3 1a 28 2d 25 28 25 21 25 1a 15 9 0')
 assert compact(s[-1]).endswith(b'8-3')

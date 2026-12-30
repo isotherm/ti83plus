@@ -396,7 +396,6 @@ which:  db "Y= number? 0-9",0
 ; Replay one translated key after the history callback has unwound.
 beforeScan:
         call pin
-replayScan:
         ld a,(state)
         cp $ff
         jr z,scan
@@ -412,8 +411,6 @@ replayScan:
 scan:   ld a,$1a
         or a
         ret
-
-
 
 ; Only CAS Home uses these extended character tokens as function keys.
 ; Token strings have a length byte. TI pages our code out on return.
@@ -487,6 +484,9 @@ spellings:
         db 2,"d(",2,8,"(",7,"defInt(",6,"limit(",7,"taylor(",8,"partial("
         include "src/basic.inc"
 
+; The monitor has reopened the native editor. $61 rebuilds from
+; journal tokens, $62 also restores a recalled field, and $63 moves
+; surviving pixels and appends one new pair. $60 awaits publication.
 pin:
         ld a,($859a)
         cp $40
@@ -547,11 +547,11 @@ reflow:
         ld de,($96f6)
         or a
         sbc hl,de
-        ld bc,1600
+        ld bc,1472
         or a
         sbc hl,bc
-        jr c,pinDone
-        ld hl,800
+        jr c,dropPaint
+        ld hl,704
         add hl,de
         push hl
         ex de,hl
@@ -564,6 +564,7 @@ reflow:
         ld de,$9872
         ld bc,768
         ldir
+dropPaint:
         xor a
         ld (state),a
 pinDone:

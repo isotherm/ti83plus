@@ -4,7 +4,6 @@ static unsigned callbacks,gate_clocks,gate_calls,active_sp,vat_ops;
 static void observe(unsigned pc,unsigned page,unsigned elapsed,unsigned sp,unsigned a) {
     if(page==21 && pc==HOOK+1 && (a==2 || !a)) active_sp=sp;
     if(sp>active_sp) active_sp=0;
-    if(!active_sp) return;
     /* A Home paint must return both graph buffers and the FP stack
      * untouched, including when the LCD enforces a long busy delay. */
     static unsigned paint_sp,paint_fps;
@@ -20,6 +19,7 @@ static void observe(unsigned pc,unsigned page,unsigned elapsed,unsigned sp,unsig
            || memcmp(save,&RAM(0x86ec),768)) exit(38);
         paint_sp=0;
     }
+    if(!active_sp) return;
     callbacks+=elapsed;
     if(pc>=0x9872 && pc<0x9872+GATE_LENGTH) {
         gate_clocks+=elapsed;
@@ -49,10 +49,22 @@ static void scroll_meter(unsigned pc,unsigned page) {
         else ++extra;
         low=entry=R(sp);
     }
+    /* In 4.9 the repaint runs inside the raw scan hook. Include its
+     * entire stack, including nested BCALLs, and check its RAM loan. */
+    static byte backup[768];
+    static int loan;
+    if(page==19 && pc==0x7101 && R(af)>>8==0x1a &&
+       RAM(0x9b8b)>=0x61 && RAM(0x9b8b)<=0x63) {
+        low=entry=R(sp);
+        memcpy(backup,&RAM(0x9872),768);
+        loan=1;
+    }
     if(entry) {
         if(R(sp)<low) low=R(sp);
         if(R(sp)>entry) {
             printf("depth %u\n",entry-low);
+            if(loan && memcmp(backup,&RAM(0x9872),768)) exit(39);
+            loan=0;
             entry=0;
         }
     }

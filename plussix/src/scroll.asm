@@ -1,14 +1,28 @@
 ; The scan hook paints the new pair from the journal. Keep the native
 ; text shadow for context changes without moving the upper LCD rows.
-noRecord:
+; Access the private byte only while PlusSix owns the scan slot.
+readState:
+        push hl
+        push de
+        push bc
+        call ownKeys
+        ld a,0
+        jr nz,notInstalled
         ld a,($9b8b)
+notInstalled:
+        pop bc
+        pop de
+        pop hl
+        ret
+noRecord:
+        call readState
         cp $60
         ret nz
         xor a
         ld ($9b8b),a
         ret
 incremental:
-        ld a,($9b8b)
+        call readState
         cp $61
         ret nz
         ld a,$63
@@ -19,7 +33,7 @@ advance:
         ld a,(curRow)
         cp 7
         jr nz,oldLine
-        ld a,($9b8b)
+        call readState
         cp $60
         jr c,oldLine
         cp $64

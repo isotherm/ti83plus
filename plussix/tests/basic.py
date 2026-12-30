@@ -8,7 +8,7 @@ def program(name,body,want):
     result=s[-6]
     assert result.text.replace(b' ',b'').rstrip(b'\xe0')==b'prgmA'+want,result.text
     assert result.stacks[0]==result.stacks[1] and result.sp=='ffe5'
-    assert s[-1].text[30:64:16]==b'1-3'
+    assert s[-1].text[78:112:16]==b'1-3'
 def call(key,args):
     return real+'13 '+key+' 25 '+quote+args+' '+quote+'15 '
 program('native',real+'24 15',b'7')

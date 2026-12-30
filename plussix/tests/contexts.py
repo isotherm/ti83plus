@@ -21,11 +21,11 @@ def picture(name,s):
 s,c=session('mode',mode+'1a f 0 36 37 '+third)
 assert s[0].lcd==s[5].lcd and s[2].lcd!=s[0].lcd
 assert s[0].text==s[2].text==s[3].text
-assert s[-1].text[30:64:16]==b'1-3'
+assert s[-1].text[78:112:16]==b'1-3'
 picture('cas-mode',s[2])
 s,c=session('switch',classic+third+cas+'f '+third)
 assert b'.3333333333' in s[8].text and c[8][1]=='40'
-assert s[-1].text[30:64:16]==b'1-3' and c[-1][1]=='00'
+assert s[-1].text[78:112:16]==b'1-3' and c[-1][1]=='00'
 s,c=session('ans','28 2d 9 '+classic+'24 9 '+cas+'36 11 a 22 9')
 assert compact(s[-1]).endswith(b'Ans+18'),compact(s[-1])
 s,c=session('persist',mode+'1a 23 9 '+launch+'23 9 '+home+third)
@@ -74,8 +74,8 @@ def shifted(a,b,lo,hi):
     for y in range(lo,hi):
         i=y*12
         assert a.lcd[i+1:i+12]==b.lcd[i:i+11],y
-shifted(s[31],s[32],38,47)
-shifted(s[35],s[36],47,56)
+shifted(s[31],s[32],42,49)
+shifted(s[35],s[36],49,56)
 assert s[32].lcd==s[34].lcd and s[36].lcd==s[38].lcd
 assert s[30].lcd==s[-1].lcd and s[30].text==s[-1].text
 assert all(x[5:9:2]==c[30][5:9:2] for x in c[31:])
@@ -104,8 +104,8 @@ assert s[3].lcd!=s[4].lcd
 
 # TI moves within a wrapped line, while 2nd ENTER recalls an expression.
 for name,seq in [('entry',third+'4 1 36 9'),('wrapped','22 '*20+'4 1')]:
-    stock=run('contexts-stock-'+name,seq)[0]
-    s,c=session('classic-'+name,classic+seq)
+    stock=run('contexts-stock-'+name,'f '+seq)[0]
+    s,c=session('classic-'+name,classic+'f '+seq)
     assert [x.text for x in s[-3:]]==[x.text for x in stock[-3:]]
     assert [x.lcd for x in s[-3:]]==[x.lcd for x in stock[-3:]]
 assert [x.text.find(b'\xe0') for x in s[-3:]]==[20,4,20]

@@ -1,13 +1,67 @@
 /* Coordinates are relative to a common horizontal axis. The editor
  * stays in the last eight scanlines, outside the clipped frame. */
-static void showFrame(U *p) __naked {
-    p;
+/* HL points into the open editor gap. DE=0 writes the history area.
+ * A nonzero E reads just the rows surviving an upward move. */
+static void lcdRows(U *frame,unsigned first) __naked {
+    frame;first;
     __asm
-        push ix
-        ld bc,#0x3800
-        rst 0x28
-        .dw 0x4870
-        pop ix
+        ld a,i
+        push af
+        di
+        call rows_ready
+        in a,(#0x10)
+        and #3
+        or #4
+        push af
+        ld a,#7
+        out (#0x10),a
+        ld d,e
+rows_next:
+        call rows_ready
+        ld a,d
+        or #0x80
+        out (#0x10),a
+        call rows_ready
+        ld a,#0x20
+        out (#0x10),a
+        ld bc,#0x0c11
+        ld a,e
+        or a
+        jr z,rows_write
+        call rows_ready
+        in a,(#0x11)
+rows_read:
+        in a,(#0x10)
+        rlca
+        jr c,rows_read
+        ini
+        jr nz,rows_read
+        jr rows_done
+rows_write:
+        in a,(#0x10)
+        rlca
+        jr c,rows_write
+        outi
+        jr nz,rows_write
+rows_done:
+        inc d
+        ld a,d
+        cp #56
+        jr c,rows_next
+        pop bc
+        call rows_ready
+        ld a,b
+        out (#0x10),a
+        call rows_ready
+        pop af
+        jp po,rows_return
+        ei
+rows_return:
+        ret
+rows_ready:
+        in a,(#0x10)
+        rlca
+        jr c,rows_ready
         ret
     __endasm;
 }
@@ -118,39 +172,16 @@ static void viewport(Journal *j,Record *sel) {
         if(!--age) break;
         r=record(j,age);
     }
-    showFrame(desk->frame);
+    lcdRows(desk->frame,0);
 }
 
-/* SaveDisp always reads 768 bytes. Move the surviving scanlines
- * inside that temporary frame without touching the live entry row. */
-static void shiftFrame(U *frame,unsigned bytes) __naked {
-    frame;bytes;
-    __asm
-        push hl
-        add hl,de
-        pop bc
-        push hl
-        ld hl,#672
-        or a
-        sbc hl,de
-        push bc
-        ld b,h
-        ld c,l
-        pop de
-        pop hl
-        ldir
-        ret
-    __endasm;
-}
 static void appendView(Record *r) {
     U h=pairHeight(r);
     int top=56-h;
-    if(top>0) {
-        savePixels(desk->frame);
-        shiftFrame(desk->frame,12*h);
-    } else top=0;
+    if(top>0) lcdRows(desk->frame,h);
+    else top=0;
     zero(desk->frame+12*top,672-12*top);
     top=viewLine(r,top,0,0);
     viewLine(r,top,0,1);
-    showFrame(desk->frame);
+    lcdRows(desk->frame,0);
 }

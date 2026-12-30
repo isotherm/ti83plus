@@ -1,53 +1,66 @@
-"""Compare complete LCD bands, including y=7+8n, across real Home keys."""
+"""Signed keypad, LCD and token-window regressions for the fixed editor."""
 from emu import prepare,run,home,Path
 prepare('PlusSix',measure=True)
 integ='2f 3 3 1a 28 2d 25 28 15 9 '
 deriv='2f 3 3 22 28 2d 25 28 15 9 '
-full='22 9 '*2+integ
-def band(s,start,count=1):
-    return s.lcd[start*96:(start+count)*96]
+power='28 2d 9 '
+digits='22 1a 12 23 1b 13 24 1c 14 21 '
+def picture(name,s):
+    Path('build/scroll-'+name+'.pbm').write_bytes(b'P4\n96 64\n'+s.lcd)
+def rows(s,a=0,b=56):
+    return s.lcd[a*12:b*12]
 def case(name,seq):
     s,e,_=run('scroll-'+name,home+seq,'scroll')
-    moves=[list(map(int,x[3:])) for x in e if x[0]=='scroll']
-    if name in ('derivative','integral'):
-        assert moves[-1]==[0,3,0]  # no OS scroll, three full moves
-    if name=='wrap': assert moves.count([1,0,1])==2
-    if name=='native-long': assert moves[-1]==[2,0,2]
     s=s[7:]
-    assert s[-1].sp=='ffe5' and s[-1].active and s[-1].stacks[0]==s[-1].stacks[1]
-    return s
-for cmd,name in [(integ,'integral'),(deriv,'derivative')]:
-    s=case(name,cmd*4)
-    pair=band(s[9],0,3)
-    assert any(pair[84:96])
-    assert band(s[19],0,3)==band(s[19],3,3)==pair
-    for i in (29,39):
-        assert band(s[i],0)==pair[-96:]
-        assert band(s[i],1,3)==band(s[i],4,3)==pair
-    Path('build/scroll-'+name+'.pbm').write_bytes(b'P4\n96 64\n'+s[-1].lcd)
+    assert s[-1].sp=='ffe5' and s[-1].active and s[-1].stacks[0]==s[-1].stacks[1],name
+    return s,[x for x in e if x[0]=='scroll']
 
-s=case('wrap',full+'22 '*35)
-original=band(s[13],4,3)
-assert any(original[84:96])
-for i in range(14,len(s)):
-    shifts=(i-13)//16
-    assert band(s[i],4-shifts,3)==original
-    for j in range(7):
-        if j!=4-shifts: assert not any(band(s[i],j)[84:])
-for name,keys,at in [('token','22 '*15+'26 ',3),('menu','22 '*13+'2f 3 1a ',3),
-                     ('mid','22 '*17+'2 '*4+'9 ',0),('repeat','9 ',2),
-                     ('native','26 1a 15 9 ',2),('store','22 2a 28 9 ',2),
-                     ('clear','22 '*16+'f 22 9 ',2),('entry','36 9 9 ',1)]:
-    s=case(name,full+keys)
-    assert band(s[-1],at,3)==original,name
-    if name=='repeat': assert band(s[-1],5,2)==original[96:]
-# One flag can cover multiple SCREENUP calls. Walk back through three
-# short inputs to the 34-cell line with both recall mechanisms.
-for name,keys in [('native-long','36 9 '*4),('history-long','4 '*4+'9 0')]:
-    s=case(name,'21 '*33+'22 9 f '+full+keys)
-    assert band(s[-1],2,3)==original,name
-    assert s[-1].text[80:114]==b'0'*33+b'1'
-# Printed width differs from token count for function names.
-s=case('wide-call','26 22 15 a '*5+'22 9 f '+full+'36 9 '*4)
-assert band(s[-1],2,3)==original and s[-1].text[80:116]==b'sin(1)+'*5+b'1'
-print('All eight scanlines survived native edits, recall and repeated scrolls')
+# Keep partial older formulas at the top. Each pair has independent
+# pixel height, with no alignment to multiples of eight.
+for cmd,name,h in [(integ,'integral',27),(deriv,'derivative',22),
+                   (power,'power',18),('22 9 ','integer',14),('22 d 12 9 ','fraction',30)]:
+    s,e=case(name,cmd*4)
+    hits=[x for x in s if x.key=='09']
+    assert len(hits)==4 and all(x[3]=='0' for x in e if x[1]=='05')
+    first=rows(hits[0],56-h)
+    assert any(first) and not any(rows(hits[0],0,56-h))
+    for older,newer in zip(hits,hits[1:]):
+        assert rows(newer)==rows(older,h)+first,name
+    picture(name,hits[-1])
+s,e=case('mixed',integ+deriv+'22 d 12 9 ')
+assert rows(s[19],0,34)==rows(s[9],22)
+assert rows(s[23],0,26)==rows(s[19],30)
+picture('mixed',s[-1])
+
+s,e=case('wide',integ+digits*3+'2 '*9+'38 1b 9 0')
+canvas=rows(s[9])
+assert all(rows(x)==canvas for x in s[10:-2])
+assert all(x[3]=='0' for x in e if x[1] in ('8f','01','02'))
+assert s[24].text[112:127]==b'123456789012345'
+assert s[25].text[112:127]==b'\xce34567890123456'
+assert s[39].text[112:127]==b'\xce78901234567890'
+assert s[48].text[112]==s[48].text[127]==0xce
+assert s[-1].text.replace(b' ',b'').rstrip(b'\xe0').endswith(b'12345678901234567890154567890')
+picture('horizontal',s[48])
+
+# Restore both sides of the native gap after browsing. A two-byte
+# function name is still a single edit unit.
+s,e=case('cancel',integ+digits*2+'2 2 4 f 0')
+assert s[-4].text[:112]==s[-1].text[:112]
+assert rows(s[-1])==rows(s[9])
+s,e=case('menu',integ+'22 '*13+'2f 3 1a 28 15 0')
+assert rows(s[-1])==rows(s[9])
+assert b'factor(X)' in s[-1].text[112:]
+s,e=case('repeat',integ+'9')
+assert rows(s[-1])==rows(s[9],27)+rows(s[9],29)
+
+# A multirow native ENTRY and a journal recall must converge on the
+# same one-line field, including when printed width exceeds token count.
+for name,entry,tail in [('long','21 '*33+'22 ',b'0'*13+b'1'),
+                        ('call','26 22 15 a '*5+'22 ',b'in(1)+sin(1)+1')]:
+    for which,keys in [('entry','36 9 '*2),('history','4 4 9 0')]:
+        s,e=case(name+which,entry+'9 '+integ+keys)
+        before=s[-len(keys.split())-1]
+        assert rows(s[-1])==rows(before),(name,which)
+        assert s[-1].text[112:127]==b'\xce'+tail,(name,which,s[-1].text)
+print('Fixed editor, mixed pixel heights, mid-line editing and recall passed')
