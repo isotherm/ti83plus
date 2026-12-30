@@ -41,6 +41,25 @@ static void run(unsigned ticks) {
     unsigned begin=calc->z80.clock;
     while ((unsigned)(calc->z80.clock-begin)<ticks) {
         unsigned pc=R(pc);
+        if(fixture && !strcmp(fixture,"tokens")) {
+            if(pc==START && calc->mempagemap[1]==21) {
+                // Run a throwaway Get_Tok_Strng caller in place of the
+                // installer. Keep the installed package on disk intact.
+                byte *bank=calc->mem+21*16384;
+                byte code[]={0x21,0x00,0xa0,0xef,0x94,0x45,0x00,0x18,0xfa};
+                memcpy(bank+START-0x4000,code,sizeof code);
+                bank[0x3ff0]=0x83; bank[0x3ff1]=0xc9;
+                RAM(0x9bc8)=0xf0; RAM(0x9bc9)=0x7f; RAM(0x9bca)=21;
+                RAM(0x8a25)|=1;
+                RAM(0xa000)=0xbb; RAM(0xa001)=0;
+            }
+            if(pc==0x7ff1 && calc->mempagemap[1]==21)
+                printf("token %02x %04x %04x %04x\n",RAM(0xa001),R(bc),R(de),R(hl));
+            if(pc==START+6 && calc->mempagemap[1]==21) {
+                printf("string %02x %02x %02x\n",RAM(0xa001),RAM(0x848e),R(bc));
+                if(++RAM(0xa001)==0) exit(0);
+            }
+        }
         if(peer && pc>=0x4000 && pc<0x8000 && calc->mempagemap[1]==21 &&
            (pc==0x4084 || pc==0x4088 || pc==0x408c || pc==0x47d1 || pc==0x5de7))
             ++peer_calls;

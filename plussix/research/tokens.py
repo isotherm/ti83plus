@@ -1,0 +1,16 @@
+"""Sweep every BB suffix through the real OS token decoder in TilEm."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tests'))
+from emu import prepare,run,launch
+prepare('PlusSix')
+_,rows,_=run('tokens',launch+'0 0','tokens')
+def table(tag):
+    return {int(s[1],16):tuple(int(x,16) for x in s[2:]) for s in rows if s[0]==tag}
+hooks=table('token')
+strings=table('string')
+assert len(hooks)==len(strings)==256
+for suffix,(bc,de,hl) in hooks.items():
+    assert (de if suffix<=0xce else bc)==0x3aa+2*suffix,(suffix,bc,de)
+    if suffix>0xce: assert de==12
+print('Question mark glyphs:',[hex(i) for i,s in strings.items() if s==(63,1)])
