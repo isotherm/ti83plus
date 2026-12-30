@@ -77,6 +77,11 @@ static void run(unsigned ticks) {
         if(active_math && R(sp)<low_sp)low_sp=R(sp);
         if(active_math && pc<0x4000)observe_math(pc);
         if (pc>=0x4000 && pc<0x8000 && !peer && calc->mempagemap[1]==21) {
+#ifdef ENTRY_RETURN
+            static unsigned key_start;
+            if(pc==HOOK+1 && (R(af)>>8)==1) key_start=calc->z80.clock;
+            if(pc==ENTRY_RETURN) printf("elapsed %u\n",calc->z80.clock-key_start);
+#endif
             // Check the entire borrowed appBackUpScreen, including the
             // bank trampoline, on return from an editor or a submission.
             if(pc==HOOK+1 && ((R(af)>>8)==2 ||
@@ -237,6 +242,9 @@ static void press(int k) {
                 break;
             }
     }
+#ifdef ENTRY_RETURN
+    printf("cursor %d %02x\n",RAM(0x8a24)>>7,RAM(0x859a));
+#endif
     printf("screen %02x %04x %04x %02x %02x%02x%02x ",k,R(pc),R(sp),
            RAM(0x8a24),RAM(0x9b8e),RAM(0x9b8d),RAM(0x9b8c));
     printf("%u %04x %04x ",calc->lcd.active,word_at(0x9822),word_at(0x9824));
