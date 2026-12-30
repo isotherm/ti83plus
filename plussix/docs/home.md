@@ -1,8 +1,8 @@
 # Native Home and symbolic Ans
 
 Open **APPS → PlusSix → ENTER** once. Type expressions on the normal
-flat Home line. TI-OS owns the cursor, insertion, deletion, menus and
-ENTRY. PlusSix typesets results automatically on full-screen Home.
+flat Home line. PlusSix handles [token editing](milestone-3.75.md) in the TI-OS
+edit buffer. TI supplies the blinking cursor, menus and ENTRY. PlusSix typesets results automatically on full-screen Home.
 There is no separate editor. A busy Home hook prevents installation.
 A busy Menu slot leaves the standard MATH columns unchanged. A busy
 cxRedisp slot allows TI to repaint the text shadow when MATH closes.
@@ -23,12 +23,12 @@ or GRAPH screen, repeat that key to open graph tools. See the
 | `√(8) ENTER` | 2√2 with the TI real in numeric Ans |
 | `(X+1)² ENTER` with unassigned X | X²+2X+1 |
 | `Ans−1 ENTER` | X²+2X |
-| `Ans`, **MATH → ALG 2** | (X+2)(X) |
-| `X²,X`, **MATH → CALC 2** | An antiderivative with a stacked fraction and +C |
-| `X²,X,0,2`, **MATH → CALC 2**, then `Ans+1 ENTER` | 8/3 then 11/3 |
+| `factor(Ans) ENTER` | (X+2)(X) |
+| `∫(X²,X) ENTER` | An antiderivative with a stacked fraction and +C |
+| `∫(X²,X,0,2) ENTER`, then `Ans+1 ENTER` | 8/3 then 11/3 |
 
 To reach CALC, press **MATH**, then **Right** twice. Select **2**
-with the arguments already on the Home line. For the usual TI numerical
+to insert `∫(` before typing the arguments. For the usual TI numerical
 integrator, press **MATH 9** and complete `fnInt(X²,X,0,2)`.
 
 Use **2nd (−)** for the native Ans token. Follow it with parentheses
@@ -47,7 +47,7 @@ explicit multiplication sign for `Ans × (2)`.
 | **+** or **−** | Scroll four pixels toward older or newer history. |
 | **↓** | Return to the working line from the newest pair. Outside recall, TI handles Down. |
 | **MATH** | Right cycles through ALG, CALC, GRAPH and ADV. See [commands](desk.md). |
-| **MATH → GRAPH 1** on an empty line | Recall a native Y equation. |
+| **MATH → GRAPH 9** on an empty line | Recall a native Y equation. |
 | **APPS → PlusSix** | Select Auto, Exact, Approx or Disable. |
 | **CLEAR** | Leave recall or close the native menu without submitting. |
 
@@ -133,7 +133,8 @@ and re-enable the hook to retry installation after freeing space.
 
 * Event 1 presents the OS editing gap at $96F4–$96FB. A selection from
   [the Menu hook](../src/menu.inc) returns a key to the Home hook.
-  The hook passes ENTER to the OS with both sides of the gap intact. History recall uses fDel and finsDisp. Clearing
+  The hook passes ENTER to the OS with both sides of the gap intact. History recall copies whole tokens to the right side of the gap and
+  uses JCursorLast to wrap the recalled line. Clearing
   bit 5 at IY+12 prevents automatic insertion of a second Ans.
 * The open gap needs at least 1,024 free bytes to borrow and restore
   appBackUpScreen. At 1,792 bytes the hook can also use SaveDisp and
@@ -177,14 +178,9 @@ and re-enable the hook to retry installation after freeing space.
 
 ## TilEm measurements
 
-The current unsigned image occupies 64,664 bytes across four Flash
-pages. The first holds assembly and 13,557 bytes of compiled arithmetic
-and history code. The Home bank uses 16,117 bytes, the polynomial and
-calculus bank uses 12,188 plus 976 bytes for context handling, and the
-submission and sparse algebra bank uses 15,512.
-The fourth page adds 16 KiB to installed Flash usage. It does not
-reserve persistent RAM. See [Milestone 3](milestone-3.md) for the
-workspace bounds. The preceding three-page build used 44,399 bytes.
+The [five-page build](milestone-3.75.md) uses 76,498 bytes before
+signing. The following kernel timings and pressure readings are baseline
+measurements from the previous four-page release.
 
 On the clean fixture, MemChk reported 24,276 bytes at 1/3. Its packed
 kernel reserved 81 FPS bytes and took 36,813 emulator clocks. Forcing

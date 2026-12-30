@@ -1,6 +1,6 @@
 # PlusSix · TI-83 Plus
 
-PlusSix is a four-page TI-83 Plus Flash app. Enter a flat expression
+PlusSix is a five-page TI-83 Plus Flash app. Enter a flat expression
 on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **MATH** to
 choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
@@ -14,9 +14,15 @@ vertical scrolling. See [Milestone 3.5](docs/milestone-3.5.md).
 ![Fraction on the native LCD](docs/images/bar-home.png)
 ![Series on the native LCD](docs/images/series-home.png)
 
-To factor `X²−9`, type it on Home and press **MATH → ALG 2**.
-For an integral, type `X²,X` or `X²,X,0,2` and press **MATH → → 2**
-(two Right presses to CALC, then 2). The results are X³/3+C and 8/3.
+Choose a function **first**. **MATH → ALG 2** inserts `factor(`.
+Type `X²−9)` and press ENTER. For an integral, press **MATH**, **Right**
+twice, then **2**. Finish `∫(X²,X)` or `∫(X²,X,0,2)` and press ENTER.
+The results are X³/3+C and 8/3. You can also enter `∫(X²,X,0,3)+5`.
+See [entry, recall and token limits](docs/milestone-3.75.md).
+
+![Integral entry](docs/images/call-entry.png)
+![Evaluated integral](docs/images/call-integral.png)
+
 **MATH 9** still inserts the native numerical fnInt token.
 Use the GRAPH tab for graph operations and ADV for advanced operations. Ordinary ENTER uses native X when assigned.
 Use [the command guide](docs/desk.md) for syntax and limits.
@@ -48,7 +54,7 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
 leave it alone. Disable the competing hook before enabling PlusSix.
-The app also installs Menu, cxRedisp and GetCSC
+The app also installs Menu, Token, cxRedisp and GetCSC
 hooks if their slots are available. A busy Menu slot leaves the stock
 menu in place. A busy GetCSC slot leaves the second pages unavailable. The new P6HIST AppVar stores mode,
 history, symbolic bindings and F(X). Older P6HOME and PLUS6H files are left untouched.
@@ -124,11 +130,12 @@ The assembly layer controls fixed addresses, register preservation
 and the hook's return flags. C lets the host tests run the same general
 parser and arithmetic as the calculator. The packed path calls the OS
 through inline assembly and is tested in TilEm. See the [packed evaluator measurements](docs/packed.md).
-The four pages need no C startup, heap or recursion. A versioned
+The five pages need no C startup, heap or recursion. A versioned
 P6HIST AppVar holds variable-length history, mode, symbolic bindings and F(X).
 [The Home hook](src/home.h) temporarily borrows appBackUpScreen
 and restores it on exit. The third bank holds symbolic commands. The fourth bank handles
-submission preparation, sparse polynomials and exact radical arithmetic.
+sparse polynomials and exact radical arithmetic. The fifth prepares
+submissions, evaluates nested calls and records their results.
 See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice says nothing about TI's ROM source language.
 
 1. Event 2 captures the input before TI replaces Ans. Explicit math
@@ -190,7 +197,7 @@ make
 make -B test
 ```
 
-The release image before signing is 64,664 bytes with this toolchain.
+The release image before signing is 76,498 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
