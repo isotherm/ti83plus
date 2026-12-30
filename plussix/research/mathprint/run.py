@@ -84,13 +84,24 @@ def session(name,keys,classic=False,app=False):
         i,k,gap,tokens,flags,lcd=line.split()
         (folder/(i+'.pbm')).write_bytes(b'P4\n96 64\n'+bytes.fromhex(lcd))
 
+def compile_trace():
+    out.mkdir(parents=True,exist_ok=True)
+    subprocess.run(['cc','-O2','-I'+str(emu.emu),'research/mathprint/trace.c',
+                    emu.emu/'libtilemcore.a','-lm','-o',out/'trace'],check=True)
+
+
+def prepare_app():
+    for ext,digest in [('8xk','db1a4ed45477cff38427e5d328c3f81b9c03c9fc6e5d3efaec0022df2446b18f'),
+                       ('sym','987ff69dfc2d0107642cc5c11da837ae3042b88b95a115bbfa247eeff6e67901')]:
+        assert sha256(Path('build/PlusSix.'+ext).read_bytes()).hexdigest()==digest, ext
+    emu.prepare('PlusSix')
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stock-only',action='store_true')
     args=parser.parse_args()
-    out.mkdir(parents=True,exist_ok=True)
-    subprocess.run(['cc','-O2','-I'+str(emu.emu),'research/mathprint/trace.c',
-                    emu.emu/'libtilemcore.a','-lm','-o',out/'trace'],check=True)
+    compile_trace()
     for classic in (False,True):
         session('cl' if classic else 'mp','1a -e -12 -3 -9 f 30 35 -9 -22 -1 -12 -9',classic)
 
@@ -102,10 +113,7 @@ if __name__=='__main__':
     if args.stock_only:
         check(image(),emu.cache,out,False)
         raise SystemExit
-    for ext,digest in [('8xk','db1a4ed45477cff38427e5d328c3f81b9c03c9fc6e5d3efaec0022df2446b18f'),
-                       ('sym','987ff69dfc2d0107642cc5c11da837ae3042b88b95a115bbfa247eeff6e67901')]:
-        assert sha256(Path('build/PlusSix.'+ext).read_bytes()).hexdigest()==digest, ext
-    emu.prepare('PlusSix')
+    prepare_app()
     for name in ('app','keys','keyall','submit','pass','native','result'):
         session(name,comparison,app=True)
     check(image(),emu.cache,out,True)

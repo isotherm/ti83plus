@@ -21,6 +21,11 @@ static int execute(TilemCalc *c,dword addr,void *data) {
         dump(c,0x96f4,8); putchar(' ');
         dump(c,peek(c,0x96f4)+256*peek(c,0x96f5),16); puts("");
     }
+    if(page==0x37 && (pc==0x6f36 || pc==0x7016 || pc==0x7164 || pc==0x7137)) {
+        printf("result %d %04x %04x %04x %04x %04x ",step,pc,R(af),R(bc),R(hl),R(sp));
+        dump(c,0x848e,30); putchar(' ');
+        dump(c,0x86f0,38); puts("");
+    }
     if(trace && page==0x34 && pc==0x61c4) {
         unsigned a=peek(c,0x8df2)+256*peek(c,0x8df3);
         printf("object %d %04x ",step,a);

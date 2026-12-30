@@ -1,6 +1,6 @@
 # MathPrint on the monochrome TI-84 Plus
 
-**Let TI own structured entry and ordinary native results when MathPrint is active. Keep PlusSix responsible for symbolic operations and exact results that TI would approximate.** The Home hook can yield to TI on OS 2.53MP. This study found no tested interface for supplying arbitrary CAS output to the native renderer.
+**Let TI own structured entry and ordinary native results when MathPrint is active. Keep PlusSix responsible for symbolic operations and exact results that TI would approximate.** The Home hook can yield to TI on OS 2.53MP. The [symbolic result experiment](results.md) verified a native Home result path for a bounded set of PlusSix expressions, including history recall.
 
 This is a TilEm model 4 study of selected paths through English OS 2.53MP. Addresses are hexadecimal physical Flash page and logical PC. In the update, page 14 maps to physical 34. Names below describe observed roles. They are not TI symbols or an ABI. The research changes no application source.
 
@@ -91,10 +91,10 @@ The halving helper at 6695 uses SRL H and RR L. The active field includes space 
 
 1. **Separate capability, mode and ownership.** Qualify the OS and check active mode at each Home transition. Keep Classic and 83 paths independent. In MathPrint yield editing, including arrows, deletion, shifted templates and ordinary insertion. Up and Down already navigate fields. Give explicit CAS commands a separate gesture or menu.
 2. **Keep ordinary submission and display native together.** The diagnostic retaining event 2 worked for the four numeric examples. It does not prove safe CAS interception. Verify the fully flattened input at a supported submission boundary, including nested precedence, before consuming an explicit command. Preserve native Ans, replay, scrolling and history on pass-through.
-3. **Keep exact semantics explicit.** In Exact mode, blindly yielding 1 ÷ 3 would lose a fraction. Preserve a CAS display path for exact or symbolic results, including unassigned variables and radicals. A future native result adapter needs independent checks of the value, formatting, Ans and recall. Do not call 34:6306 directly or inject private node records. The renderer needs the object graph, edit state, scratch memory, viewport and balanced traversal.
+3. **Keep exact semantics explicit.** In Exact mode, blindly yielding 1 ÷ 3 would lose a fraction. Preserve a CAS display path for exact or symbolic results, including unassigned variables and radicals. The result writer can preserve formatting and recall while numeric Ans remains separate. A production adapter needs an explicit policy for both. Do not call 34:6306 directly or inject private node records. The renderer needs the object graph, edit state, scratch memory, viewport and balanced traversal.
 4. **Borrow the layout algorithm on older models.** A compact token run plus references, measured child boxes and a separate paint pass are useful. Test cursor width, odd centering and over-wide children. Compare selective redraw against a full clear. Copying the observed metadata would cost at least 95 header bytes for five fields alone in the nested case.
 
-No production change is included. Untested areas include 2.55MP, other models, hardware timing, mode changes with the hook live, malformed or deep templates, low RAM, long scrolling, symbolic command handoff and native rendering of custom results. The Z80 traces establish behavior, not the original source language.
+No production change is included. Untested areas include 2.55MP, other models, hardware timing, mode changes with the hook live, malformed or deep templates, low RAM, long scrolling, end-to-end symbolic command handoff and custom results outside the [tested cases](results.md). The Z80 traces establish behavior, not the original source language.
 
 ## Replay
 
@@ -106,6 +106,6 @@ PYTHONPATH=tests python3 research/mathprint/run.py --stock-only
 PYTHONPATH=tests python3 research/mathprint/run.py
 ```
 
-[trace.c](trace.c) boots the assembled fixture in memory. Negative scan codes in the script enable tracing for that key. The traces use TilEm pre-execution callbacks, including prefix fetches, not clock counts. [check.py](check.py) generates `build/mp/annotated.asm` locally with physical addresses and visit counts for 24 selected blocks. Zero means unobserved in the sampled windows. It also verifies the editor, geometry, dispatch, LCD and comparison table. No ROM or generated listing belongs in Git.
+[trace.c](trace.c) boots the assembled fixture in memory. Negative scan codes in the script enable tracing for that key. The traces use TilEm pre-execution callbacks, including prefix fetches, not clock counts. [check.py](check.py) generates `build/mp/annotated.asm` locally with physical addresses and visit counts for 35 selected blocks. Zero means unobserved in the sampled windows. It also verifies the editor, geometry, dispatch, LCD and comparison table. No ROM or generated listing belongs in Git.
 
 Each session directory under `build/mp` contains numbered PBM screenshots, a log and selected binary traces (eight native-endian 16-bit words per row, page, PC, AF, BC, DE, HL, IX, SP). Log records include the key step, gap descriptor, preceding bytes and left|right halves, IY flags and LCD. Node and object rows capture headers and a short memory preview which may extend beyond the valid payload. Event rows give step, A, BC, OP1, gap pointers and a memory preview. The comparison prints one bit per table column, 1 for identical pixels.

@@ -8,6 +8,17 @@ import subprocess
 
 # Physical page, first PC, exclusive limit. Stop before inline data and tables.
 BLOCKS = """
+38 7b78 7b88 Home callback decision and formatting flags
+38 7b8c 7b9f Done decision, stop before inline selector
+37 6f36 6f84 Home result writer and scratch save
+37 6f86 6ff6 restore, classify and convert
+37 6ff6 706e result buffer and measure, stop before inline selector
+37 7070 70a0 width and height selection
+37 70db 7107 append metadata and history
+37 7164 716e RAM source descriptor and builder gate
+37 7170 718d layout and dimensions
+34 4dd7 4e0b build and release expression
+34 506f 509e select RAM source and load stream bounds
 06 7ca3 7caa cursor mode branch
 34 43c4 4405 translated keys
 34 4102 4152 down and field choice
