@@ -1,5 +1,4 @@
 """Cold signed-app graph sessions. Compare actual LCDs to native plots."""
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -16,7 +15,7 @@ trig=menu+'22 26 28 15 15 9 '+menu+'1a 26 28 15 15 9 35 1 31 0 0'
 
 def run(name,keys,package='current'):
     rom=bytearray(fixture)
-    init='29 0 29 f '+(mode(tag!='4c') if mp else '')
+    init='29 0 29 f '+(mode(not tag.endswith('c')) if mp else '')
     hook=0
     if package:
         app='PlusSixMP' if mp else 'PlusSix'
@@ -43,6 +42,10 @@ def run(name,keys,package='current'):
     return frames,texts,writes
 
 def suite():
+    common=menu+'1a 28 2d 15 9 0 31 0 0'
+    plot=run('direct',common)[0][-1]
+    if (Path('build/base5')/('PlusSixMP.8xk' if mp else 'PlusSix.8xk')).exists():
+        assert plot==run('old',common,'base')[0][-1]
     f,t,w=run('overlay',overlay)
     assert f[5]==run('square','35 28 2d 31 0 0',None)[0][-1]
     assert f[14]!=f[5] and f[14]==run('tangent','35 28 2d 1 23 28 b 23 31 0 0',None)[0][-1]
@@ -56,7 +59,14 @@ def suite():
     assert f[2]==f[4] and f[-3]==f[-1]
     f,t,w=run('zeros','35 28 2d b 14 35 12 22 0')
     if mp: assert w==['586a332cb033'],w
-    else: assert b'X=3,-3' in t[-1]
+    else:
+        assert b'X=3,-3' in t[-1] and any(f[-1][48*12:56*12])
+    f,t,w=run('roots','35 28 2d b 1a 35 12 22 0')
+    if mp: assert w==['586abc32112cb0bc3211'],w
+    else: assert b'X=\x10(2),-\x10(2)' in t[-1] and any(f[-1][48*12:56*12])
+    f,t,w=run('y0','35 '+'1 '*9+'28 2d 35 1a 21 0')
+    if mp: assert w==['3258'],w
+    else: assert b'2X' in t[-1]
     f,t,w=run('diff','35 28 2d 35 1a 22 0')
     if mp: assert w==['3258']
     else: assert b'2X' in t[-1]
@@ -65,8 +75,36 @@ def suite():
     f,t,w=run('parameter',parameter)
     assert f[19]!=f[-1] and f[-1]==run('double','35 1a 28 2d 31 0 0',None)[0][-1]
 
+    live=('35 30 2f 28 2d 35 24 22 0 35 35 23 22 0 35 1 31 0 0 '
+          '31 24 a 0 31 0 0 31 24 b 0 31 0 0')
+    f,t,w=run('live',live)
+    assert f[18]==f[32] and f[18]!=f[25]
+    assert f[25]==run('scaled','35 1a 28 2d 1 23 28 31 0 0',None)[0][-1]
+    if mp: assert w==['31','5932204f4b','32','31'],w
+    f,t,w=run('missing','35 35 1b 22 0 22 a 22 9')
+    if mp: assert w==['32'],w
+    else: assert b'1+1' in t[-1] and b'2' in t[-1]
+    slots='35 22 1 1a 1 12 1 23 1 1b 1 13 1 24 1 1c 1 14 1 21 36 37 '
+    f,t,w=run('full',slots+menu+'22 28 2d 15 9 0 31 0 0')
+    if mp: assert w==['5920534c4f54532046554c4c'],w
+    else: assert b'Y SLOTS FULL' in t[-4]
+    assert f[-1]==run('full-native',slots+'31 0 0',None)[0][-1]
+    f,t,w=run('negative','35 28 2d 35 1b 22 11 1a 15 9 0 31 0 0')
+    assert f[-1]==run('neg-line','35 28 2d 1 11 23 28 b 23 31 0 0',None)[0][-1]
+    f,t,w=run('bad',menu+'22 28 a 15 9 0 35 28 2d 31 0 0')
+    assert f[-1]==(out/(tag+'-square.lcd')).read_bytes()[-768:]
+    if mp: assert w==['554e4556414c5541544544'],w
+    def dim(n,k):
+        return n+' 2a 36 20 3 12 36 '+k+' 15 9 f '
+    pressure=dim('14 14 14','22')+dim('14 14 14','1a')+dim('1b 1b 24','12')
+    f,t,w=run('low','35 28 2d 36 37 '+pressure+menu+'1a 28 2d 15 9 0 f 1a a 12 9 0 35 1')
+    if mp: assert w[-2:]==['4e4f2052414d','35'],w
+    else: assert b'No RAM' in t[-9] and b'5' in t[-4]
+    assert f[-1]==run('low-control','35 28 2d 36 37 35 1',None)[0][-1]
+    print(tag,'graph checks passed',flush=True)
+
 if __name__=='__main__':
-    for tag in sys.argv[1:] or ['p','p119','4','4c','z']:
+    for tag in sys.argv[1:] or ['p','p119','4','4c','z','zc']:
         model=tag[0]
         mp=model!='p'
         fixture=image(model,'253' if mp else '119' if tag=='p119' else '116')

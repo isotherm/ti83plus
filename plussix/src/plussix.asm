@@ -929,6 +929,11 @@ restoreSubmission:
         ld ($9b8b),a
         jr consume
 enterKey:
+        if not defined NATIVE_MP
+        ; A graph tool can synthesize ENTER while a recalled line is
+        ; awaiting a repaint. Arm the same publication state as ENTER.
+        call makeRoom
+        endif
         ld b,5
 noAction:
         pop af

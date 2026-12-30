@@ -10,6 +10,13 @@ graphHome:
         jp c,normalKey
         ld a,($9b8b)
         endif
+        cp $6a
+        jr c,ordinaryY
+        cp $70
+        jp c,setParameter
+        cp $7a
+        jp nc,setParameter
+ordinaryY:
         ld c,a
         and $f0
         cp $10
@@ -150,3 +157,50 @@ ySpecial:
         ret
 yOps:   db 13,16,17,$70,$71,$82,$83,$b0,$bc,$be,$bf,$c2,$c4,$f0
 yEnd:
+
+; Enter an ordinary TI assignment through Home so native Ans and the
+; CAS binding follow exactly the same path as a hand-entered store.
+setParameter:
+        cp $80
+        jp nc,ignoreAction
+        push af
+        xor a
+        ld ($9b8b),a
+        pop af
+        cp $7e
+        jr nc,stepParameter
+        cp $7a
+        jr c,digitParameter
+        sub 10
+digitParameter:
+        sub $6a-'0'
+        jr assignA
+stepParameter:
+        push af
+        ld hl,$4100
+        ld (op1),hl
+        xor a
+        ld (op1+2),a
+        ld (op1+3),a
+        bcall $42f1
+        ld de,'A'
+        jr nc,haveA
+        ld e,'0'
+haveA:  call insertCall
+        pop af
+        ld de,$70
+        cp $7f
+        jr z,addA
+        inc e
+addA:   call insertCall
+        ld a,'1'
+assignA:ld d,0
+        ld e,a
+        call insertCall
+        ld de,4
+        call insertCall
+        ld de,'A'
+        call insertCall
+        call refreshCall
+        ld a,5
+        jp finishAction

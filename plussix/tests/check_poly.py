@@ -60,3 +60,14 @@ if '--linked' in sys.argv:
     from linked import check_bank
     check_bank('build/poly',0x4000,[r for r in linked if r[1]<7])
     check_bank('build/calculus',0x4000,[r for r in linked if r[1]>=7])
+
+# Parameters stay symbolic so one native store can redraw every overlay.
+linked.clear()
+for expr,op,want in [
+    ('AX^2',14,'A(2X)'),('B*(X^2+3X)',14,'B(2X+3)'),
+    ('AX^2,2',15,'A(4X-4)'),('AX^2,~2',15,'A(-4X-4)'),
+    ('AX^2,2',16,'A(X^2+4X+4)'),('AX^2,2',17,'A(4)'),
+    ('AX^2+X',14,''),('A*X^2+1,2',15,''),('AX^2,30000',15,'')]:
+    check(expr,op,want)
+if '--linked' in sys.argv:
+    check_bank('build/poly',0x4000,linked)

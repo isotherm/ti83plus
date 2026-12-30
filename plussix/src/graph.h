@@ -33,8 +33,9 @@ static void recallY(U k) {
     if(!p || p[1] || !p[0] || p[0]>CAP) return;
     for(i=0;i<p[0];i++) {
         U t=p[2+i];
-        if((t<'0'||t>'9') && t!='X' && t!=0x70 && t!=0x71 && t!=0x82 &&
-           t!=0x83 && t!=0xf0 && t!=16 && t!=17 && t!=13 && t!=0xb0) return;
+        if((t<'0'||t>'9') && (t<'A'||t>'Z') && t!=0x70 && t!=0x71 && t!=0x82 &&
+           t!=0x83 && t!=0xf0 && t!=16 && t!=17 && t!=13 && t!=0xb0 &&
+           t!=0xbc && t!=0xbe && t!=0xbf && t!=0xc2 && t!=0xc4) return;
         desk->edit.t[i]=t;
     }
     desk->cursor=desk->edit.n=p[0]; desk->status=0;

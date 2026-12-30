@@ -125,7 +125,23 @@ static U command(Arena *w) {
     }
     if(op>=13 && op<=17) {
         Z a,b;
+        U scale=0;
         k=find(s,n,0x2b);
+        /* A constant multiplier commutes with d/dX, a horizontal
+         * shift, and the tangent operator. Keep it live on the OS.
+         * Do not factor it out of an ungrouped sum. */
+        if(op!=13 && k>1 && s[0]>='A' && s[0]<='Z' && s[0]!='X') {
+            U i=1,depth=0;
+            scale=s[0];
+            if(s[1]==0x82) ++i;
+            if(i>=k) return 0;
+            s+=i; n-=i; k-=i;
+            for(i=0;i<k;i++) {
+                if(s[i]==16) ++depth;
+                else if(s[i]==17 && depth) --depth;
+                else if(!depth && (s[i]==0x70 || s[i]==0x71)) return 0;
+            }
+        }
         if(!parse(w,p,s,k)) {
 #ifdef __SDCC
             if(op==13 && k==n) {
@@ -135,6 +151,7 @@ static U command(Arena *w) {
 #endif
             return 0;
         }
+        if(scale) { out(scale); out('('); }
         if(op<=14) {
             if(k<n) return 0;
             if(op==14) diff(p);
@@ -147,12 +164,14 @@ static U command(Arena *w) {
                     for(j=i-1;j<deg(p);j++) p->c[j]=plus(p->c[j],times(a,p->c[j+1]));
             } else {
                 b=value(p,a); diff(p);
-                if(op==17) { num(value(p,a)); return 1; }
+                if(op==17) { num(value(p,a)); if(scale) out(')'); return 1; }
                 b=plus(b,-times(a,value(p,a)));
                 a=value(p,a); clear(p); p->c[0]=b; p->c[1]=a;
             }
         }
-        printPoly(p); return 1;
+        printPoly(p);
+        if(scale) out(')');
+        return 1;
     }
 #ifndef __SDCC
     if(op>=7) return calculus(w,s,n,op);

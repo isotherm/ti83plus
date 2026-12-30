@@ -1,6 +1,6 @@
 /* Native function export. Always allocate a new equation after the
  * algebra frame is released. No graph/editor hooks or existing Y slots
- * are taken. Return the selected Y token, zero on failure. */
+ * are taken. Return the Y token, FF for no slot, or zero on failure. */
 static U newEquation(U size) __naked {
     size;
     __asm
@@ -40,6 +40,10 @@ used_y:
         inc a
         cp #0x1a
         jr c,next_y
+        pop af
+        pop ix
+        ld a,#0xff
+        ret
 graph_fail:
         pop af
         pop ix
@@ -85,6 +89,12 @@ static U exportGraph(void) {
     }
     k=newEquation(desk->size);
     if(!k) return 0;
+    if(k==255) {
+        static const char full[]="Y SLOTS FULL";
+        for(k=0;k<sizeof(full)-1;k++) desk->answer[k]=full[k];
+        desk->length=k;
+        return 1;
+    }
     desk->answer[0]='Y'; desk->answer[1]=k==0x19?'0':'1'+k-0x10;
     desk->answer[2]=' '; desk->answer[3]='O'; desk->answer[4]='K'; desk->length=5;
     return 1;

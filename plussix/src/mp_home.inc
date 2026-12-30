@@ -49,7 +49,7 @@ mpWrite:
         ld b,0
         ld a,(ix+15)
         cp $ff
-        jr z,mpTokens
+        jp z,mpTokens
         ; Plain status messages have no mathematical representation.
         ld a,(hl)
         cp 'X'
@@ -68,7 +68,9 @@ mpRootCheck:
         jr z,mpRootNext
         cp '='
         jr z,mpRootNext
-        cp ','
+        cp $10                 ; shared radical glyph followed by '('
+        jr z,mpRootNext
+        cp '('
         jr c,mpRootOther
         cp '9'+1
         jr nc,mpRootOther
@@ -95,7 +97,20 @@ mpMessage:
         ld bc,11
 mpText: ld de,$848e
         push bc
-        ldir
+        ; The 2.53MP writer treats lowercase ASCII as command tokens.
+        ; Stay in the native uppercase alphabet for status messages.
+        ld b,c
+mpLetter:
+        ld a,(hl)
+        cp 'a'
+        jr c,mpCopy
+        cp 'z'+1
+        jr nc,mpCopy
+        sub 32
+mpCopy: ld (de),a
+        inc hl
+        inc de
+        djnz mpLetter
         xor a
         ld (de),a
         pop bc
@@ -204,6 +219,9 @@ mpFits: ld de,$848e
         xor a
         ld (de),a
         pop bc
+        ld a,e                  ; radical signs absorbed their '('
+        sub $8e
+        ld c,a
         ld a,$18
 mpShort:
         ld hl,$848e
@@ -226,8 +244,27 @@ mpEncode:
         ld a,$6a
         jr mpPut
 mpComma:cp ','
+        jr nz,mpRadical
+        ld a,b
+        or a
+        ld a,','
+        jr z,mpPut
+        dec a                   ; long writer takes the comma token
+        jr mpPut
+mpRadical:
+        cp $10
+        jr nz,mpClose
+        inc hl
+        dec c
+        ld a,$bc
+        jr mpPut
+mpClose:cp ')'
+        jr nz,mpPlus
+        ld a,17
+        jr mpPut
+mpPlus: cp '+'
         jr nz,mpSign
-        ld a,$2c
+        ld a,$70
         jr mpPut
 mpSign: cp '-'
         jr z,mpNeg

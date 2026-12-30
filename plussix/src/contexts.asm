@@ -103,7 +103,7 @@ tools:  ld a,($859a)
 openTools:
         xor a
 graphOption:
-        cp 6
+        cp 7
         jr c,optionOK
         xor a
 optionOK:
@@ -133,10 +133,12 @@ optionOK:
         cp 5
         jr z,choose
         sub $8f
-        cp 6
-        jr nc,cancel
+        cp 7
+        jp nc,cancel
         ld b,a
 choose: ld a,b
+        cp 6
+        jr z,parameter
         cp 5
         jr nz,encode
         inc a                   ; $60..$63 belong to the 83+ viewport
@@ -148,6 +150,7 @@ encode: inc a
         push af
         ld de,$0007
         ld (row),de
+        bcall $4552
         ld hl,which
         call header
         call readKey
@@ -165,13 +168,39 @@ previous:
         ld a,b
         or a
         jr nz,prior
-        ld a,6
+        ld a,7
 prior:  dec a
         jp graphOption
 following:
         ld a,b
         inc a
         jp graphOption
+; The unused low nibbles in the two high action ranges carry
+; a digit or step direction without allocating any persistent RAM.
+parameter:
+        ld de,7
+        ld (row),de
+        bcall $4552
+        ld hl,adjust
+        call header
+        call readKey
+        cp $80
+        jr z,raiseA
+        cp $81
+        jr z,lowerA
+        sub $8e
+        cp 10
+        jr nc,cancel
+        add a,$6a
+        cp $70
+        jr c,commitA
+        add a,10
+        jr commitA
+raiseA: ld a,$7f
+        jr commitA
+lowerA: ld a,$7e
+commitA:ld (state),a
+        jp quit
 cancel: ld a,($859a)
         cp $49
         jr nz,plot
@@ -408,8 +437,9 @@ exactText:db "Exact",0
 approxText:db "Apprx",0
         endif
 graphTitle: db "GRAPH   CAS     ",0
-options:db "1:Edit in Home",0,"2:Derivative",0,"3:Zeros",0,"4:Plot deriv",0,"5:Tangent at",0,"6:Slope at",0,0
-which:  db "Y= number? 0-9",0
+options:db "1:Edit in Home",0,"2:Derivative",0,"3:Zeros",0,"4:Plot deriv",0,"5:Tangent at",0,"6:Slope at",0,"7:Adjust A",0,0
+which:  db "Y= number? 0-9  ",0
+adjust: db "A: 0-9 or + / - ",0
 
 ; The monitor handles context keys before Home sees a translated key.
 ; Replay one translated key after the history callback has unwound.
