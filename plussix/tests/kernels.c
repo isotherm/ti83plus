@@ -32,12 +32,18 @@ static void check(int x,int y) {
     count++;
 }
 // Read length-prefixed token strings. Poison stale workspace between calls.
+static byte gate[46];
+static int calculus;
 static void expressions(unsigned pc) {
     int n;
     byte book[130]={0};
     while((n=getchar())!=EOF) {
         int mode=getchar(), core=pc!=0x4000;
         memset(calc->ram,0xa5,32768);
+        if(calculus) {
+            memcpy(&RAM(0x9872),gate,sizeof gate);
+            RAM(0x989f)=25;
+        }
         byte *work=&RAM(0xa000), *desk=&RAM(0x98a0);
         if(core) {
             work[0]=mode; work[1]=n; work[2]=0; work[3]=0x90;
@@ -62,12 +68,31 @@ int main(int argc,char **argv) {
     if(argc!=4 && argc!=3)return 1;
     calc=tilem_calc_new(TILEM_CALC_TI83P);
     tilem_calc_reset(calc);
+    calc->hw.z80_out(calc,4,0); calc->hw.z80_out(calc,6,20); calc->hw.z80_out(calc,7,0x41);
     calc->mempagemap[1]=20; calc->mempagemap[2]=33; calc->mempagemap[3]=32;
     if(argc==3) {
         FILE *bank=fopen(argv[1],"rb");
         unsigned pc=atoi(argv[2]),offset=pc==0x4000?0:0x400;
         if(!bank || !fread(calc->mem+20*16384+offset,1,16384-offset,bank))return 1;
         fclose(bank);
+        if(strstr(argv[1],"/calculus.bin")) {
+            /* Page 20 is calculus in this isolated fixture. The real
+             * trampoline must page in the algebra bank at 20+5-2. */
+            calculus=1;
+            FILE *f=fopen("build/PlusSix.sym","r");
+            char line[128]; unsigned address=0;
+            if(!f) return 1;
+            while(fgets(line,sizeof line,f))
+                if(sscanf(line,"gate EQU %x",&address)==1) break;
+            fclose(f);
+            f=fopen("build/PlusSix.bin","rb");
+            if(!address || !f || fseek(f,address-0x4000,SEEK_SET) ||
+               fread(gate,1,sizeof gate,f)!=sizeof gate) return 1;
+            fclose(f);
+            f=fopen("build/poly.bin","rb");
+            if(!f || !fread(calc->mem+23*16384,1,16384,f)) return 1;
+            fclose(f);
+        }
         expressions(pc);
         tilem_calc_free(calc);
         return 0;

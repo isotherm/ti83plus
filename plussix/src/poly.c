@@ -178,6 +178,14 @@ static U command(Arena *w) {
 }
 U symbolic(void *scratch) {
     Arena *w=scratch;
+#ifdef __SDCC
+    if(desk->command>=7 && desk->command<=12) {
+        Poly *a=*(Poly**)w->op;
+        U *s=*(U**)(w->op+2),n=w->op[4];
+        if(n==255) return multiply(w,a,(Poly*)s);
+        return parse(w,a,s,n);
+    }
+#endif
     desk->length=desk->split=desk->status=0;
     if(command(w) && !desk->status) return 1;
     desk->length=0; return 0;

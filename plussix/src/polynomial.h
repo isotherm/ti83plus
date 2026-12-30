@@ -33,6 +33,31 @@ static void printPoly(Poly *p) {
     }
     if(start==desk->length) out('0');
 }
+static U digit(U t) { return t>='0' && t<='9'; }
+#if defined(CALC_BANK) && defined(__SDCC)
+/* The shared parser owns v, tmp, r and op during parsing. Use the
+ * first bytes of its empty operator stack as the request descriptor. */
+static U kernel(Arena *w) __naked {
+    w;
+    __asm
+        ex de,hl
+        ld a,#2
+        jp 0x9872
+    __endasm;
+}
+static U parse(Arena *w,Poly *dest,const U *s,U len) {
+    *(Poly**)w->op=dest;
+    *(const U**)(w->op+2)=s;
+    w->op[4]=len;
+    return kernel(w);
+}
+static U multiply(Arena *w,Poly *a,const Poly *b) {
+    *(Poly**)w->op=a;
+    *(const Poly**)(w->op+2)=b;
+    w->op[4]=255;
+    return kernel(w);
+}
+#else
 static U multiply(Arena *w,Poly *a,const Poly *b) {
     U i,j,m=deg(a),n=deg(b);
     if(m+n>DEG) return 0;
@@ -80,7 +105,6 @@ static U push(Arena *w,U op) {
     w->op[w->top++]=op;
     return 1;
 }
-static U digit(U t) { return t>='0' && t<='9'; }
 static U parse(Arena *w,Poly *dest,const U *s,U len) {
     U i=0,need=1;
     w->n=w->top=0;
@@ -117,6 +141,7 @@ static U parse(Arena *w,Poly *dest,const U *s,U len) {
     if(w->n!=1 || desk->status) return 0;
     *dest=w->v[0]; return 1;
 }
+#endif
 static Z value(Poly *p,Z x) {
     U i=deg(p); Z v=p->c[i];
     while(i) v=plus(times(v,x),p->c[--i]);
