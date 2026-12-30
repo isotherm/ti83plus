@@ -6,6 +6,7 @@
 /* First page supplies current VAT pointers after reserving the FPS frame. */
 #define INPUT (*(U **)0x9898)
 #define STATE (*(U **)0x989a)
+#define BOUND_X (*(volatile U *)0x989c)
 #define LAST 0
 #define LIMIT CAP
 #define SIGN (LIMIT+1)
@@ -21,6 +22,7 @@ static U prepare(U *p,unsigned n,U saved) {
     for(i=0;i<n;i++) {
         U c=p[i];
         if(c==0xef && i+1<n && p[i+1]==0x2e) { ++i; c=0x83; }
+        if(c=='X' && !saved && BOUND_X) return 0;
         if(c==0x72 && !saved) { enabled=2; c='Z'; }
         else if(c=='X' || c==0xbc || c==0x83) enabled|=1;
         else if(!digit(c) && c!=16 && c!=17 && c!=0x70 && c!=0x71 &&

@@ -18,7 +18,8 @@ static int execute(TilemCalc *c,dword addr,void *data) {
     if(hook && page==40 && pc==0x4000) {
         printf("algebra %d %04x ",step,R(hl));
         dump(c,peek(c,0x9898)+256*peek(c,0x9899),36); putchar(32);
-        dump(c,peek(c,0x989a)+256*peek(c,0x989b),64); puts("");
+        dump(c,peek(c,0x989a)+256*peek(c,0x989b),64);
+        printf(" %02x\n",peek(c,0x989c));
     }
     if(leave && page==41 && pc==leave && R(af)>>8==1) {
         unsigned hash=0;
@@ -27,6 +28,9 @@ static int execute(TilemCalc *c,dword addr,void *data) {
         dump(c,0x9824,2); puts("");
     }
     if(page==41 && pc==hook) {
+        if (leave && R(af)>>8!=1)
+            printf("home %d %02x %s %d\n",step,R(af)>>8,
+                   peek(c,R(iy)+0x44)&32?"mp":"classic",!!(peek(c,R(iy))&32));
         if((R(af)>>8)==2 || !(R(af)>>8)) {
             unsigned hash=0;
             for(int i=0;i<768;i++) hash=hash*33+peek(c,0x9872+i);

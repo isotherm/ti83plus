@@ -20,3 +20,4 @@ $(B)/P6MP.8xk: $(D)/app.asm $(B)/adapter.bin
 .PHONY: test
 test: all
 	PYTHONPATH=tests python3 $(D)/test.py
+	PYTHONPATH=tests python3 $(D)/boundary.py
