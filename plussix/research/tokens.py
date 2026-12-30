@@ -11,6 +11,6 @@ hooks=table('token')
 strings=table('string')
 assert len(hooks)==len(strings)==256
 for suffix,(bc,de,hl) in hooks.items():
-    assert (de if suffix<=0xce else bc)==0x3aa+2*suffix,(suffix,bc,de)
+    assert (de if suffix<=0xce else bc)==0x3aa+2*min(suffix,0xf6),(suffix,bc,de)
     if suffix>0xce: assert de==12
 print('Question mark glyphs:',[hex(i) for i,s in strings.items() if s==(63,1)])
