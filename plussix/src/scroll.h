@@ -114,14 +114,14 @@ static void drawHistory(Journal *j,Record *sel) {
 /* A pair has a fixed pixel height independent of horizontal position.
  * Reserve a full band above and below each fraction for powers/roots. */
 static U bands(U *s,U n) {
-    U h=0,f=0;
+    U h=0,f=0,deep=deepBottom(s,n);
     while(n--) {
         U t=*s++;
         if(t==0xbb && n) { ++s; --n; continue; }
         if(t==0x83) f=1;
         if(t==13 || t==0xf0 || t==0xbf || t==0xbc) h=1;
     }
-    return f?(h?36:23):(h?17:9);
+    return f?(deep?32:h?24:17):(h?14:9);
 }
 static U pairHeight(Record *r) {
     return bands(r->t,r->in)+bands(VALUE(r),r->out);
@@ -137,7 +137,7 @@ static void viewLine(U *s,U n,int top,U selected,U result) {
         int saved=desk->xoff;
         if(!selected) desk->xoff=0;
         desk->yoff=top-16;
-        formula(s,n,result && w<94?95-w:1,16+(h==36?17:h==23?8:h==17?9:1));
+        formula(s,n,result && w<94?95-w:1,16+(h>=24?16:h==17?9:h==14?8:1));
         desk->xoff=saved;
         if(selected) {
             if(top<0) top=0;

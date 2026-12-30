@@ -110,10 +110,9 @@ static U baseline(U *s,U n,U y) {
 }
 /* y=0 is a measuring pass. Draw radical roofs across the radicand,
  * and move a complete literal exponent above its base. */
-static int span(U *s,U n,int x,U y) {
+static int runAt(U *s,U n,int x,U y,U base) {
     int origin=x,start[3];
     U i,up=0,roots=0,depth=0,level[3],roof[3];
-    U base=baseline(s,n,y);
     for(i=0;i<n;i++) {
         U c=s[i];
         const char *name=word(c);
@@ -167,17 +166,36 @@ static int span(U *s,U n,int x,U y) {
         if(c==0x70 || c==0x71) ++x;
         if(name) {
             while(*name) x+=letterAt(*name++,x,base);
-        } else x+=letterAt(character(c),x,up && y>=8?y-8:base);
+        } else if(up && y>=8) x+=script(character(c),x,y-8);
+        else x+=letterAt(character(c),x,base);
         if(x>94 && !BUFFERED) return 96;
         if(s[i]==13) up=0;
     }
     while(y && roots) { --roots; bar(start[roots],roof[roots],x-start[roots]); }
     return x-origin;
 }
+static int span(U *s,U n,int x,U y) {
+    return runAt(s,n,x,y,baseline(s,n,y));
+}
+/* A raised denominator needs its own clearance below the bar.
+ * Reserve the same depth across a sum to keep all bars level. */
+static U deepBottom(U *s,U n) {
+    U i,below=0,depth=0;
+    for(i=0;i<n;i++) {
+        U t=s[i];
+        if(t==0x83) below=1;
+        if(t==16) ++depth;
+        if(t==17 && depth) --depth;
+        if(!depth && (t==0x70 || t==0x71)) below=0;
+        if(below && (t==13 || t==0xf0 || t==0xbf || t==0xbc)) return 1;
+    }
+    return 0;
+}
 /* A top-level sum is a sequence of terms. Each term can carry its own
  * fraction. Parentheses and function arguments protect internal signs. */
 static int formula(U *s,U n,int x,U y) {
-    U i=0,a,b,depth;
+    /* One baseline for the whole sum, even across a fraction. */
+    U i=0,a,b,depth,base=baseline(s,n,y);
     int top,bottom,w,origin=x;
     while(i<n) {
         a=i; depth=b=0;
@@ -190,12 +208,12 @@ static int formula(U *s,U n,int x,U y) {
             ++i;
         } while(i<n && (depth || (s[i]!=0x70 && s[i]!=0x71)));
         if(!b || b+1==i) {
-            w=span(s+a,i-a,x,y);
+            w=runAt(s+a,i-a,x,y,base);
             if(x+w>94 && !BUFFERED) return 96;
             x+=w;
         } else {
             if(s[a]==0x70 || s[a]==0x71) {
-                x+=span(s+a,1,x,y); ++a;
+                x+=runAt(s+a,1,x,y,base); ++a;
             }
             top=span(s+a,b-a,0,0);
             bottom=span(s+b+1,i-b-1,0,0);
@@ -203,8 +221,9 @@ static int formula(U *s,U n,int x,U y) {
             if(x+w>94 && !BUFFERED) return 96;
             if(y) {
                 span(s+a,b-a,x+(w-top)/2,y-8);
-                bar(x,y+2,w);
-                span(s+b+1,i-b-1,x+(w-bottom)/2,y+8);
+                bar(x,y-1,w);
+                span(s+b+1,i-b-1,x+(w-bottom)/2,
+                     y+(deepBottom(s+b,i-b)?8:0));
             }
             x+=w;
         }
@@ -257,7 +276,8 @@ static U derivativeInput(Record *r) {
 static U inputCells(Record *r);
 static U inputRows(Record *r) {
     U lo,hi,end;
-    if(derivativeInput(r) || limits(r,&lo,&hi,&end)) return 3;
+    if(derivativeInput(r)) return 2;
+    if(limits(r,&lo,&hi,&end)) return 3;
     if(isCall(r)) {
         U i;
         for(i=2;i<r->in;i++) {
@@ -277,7 +297,10 @@ static U resultRows(Record *r) {
         if(t==0xf0 || t==13 || t==0xbf) power=1;
         if(t==0xbc) root=1;
     }
-    if(frac) return power?4:3;
+    if(frac) {
+        if(!ISFORMAL(r->kind) && !root && !isCall(r)) return 3;
+        return (power || root?3:2)+deepBottom(VALUE(r),r->out);
+    }
     return power || root || r->kind==INTEGRAL?2:1;
 }
 /* The two hooks and the stem fit in one seven-scanline band. */
@@ -290,9 +313,9 @@ static void inputMath(Record *r,U y) {
     if(derivativeInput(r)) {
         U v=r->t[r->in-2],d=pixels('d'),w=d+pixels(v)+1;
         /* Glyph advances include the blank column on their right. */
-        label((w-d+1)/2,y+1,"d");
-        rule(0,y+10,w);
-        label(1,y+15,"d"); put(v);
+        label((w-d+1)/2,y,"d");
+        rule(0,y+8,w);
+        label(1,y+9,"d"); put(v);
         U base=baseline(r->t+2,r->in-5,y+9);
         x=w+2;
         x+=letterAt('(',x,base);
@@ -329,7 +352,9 @@ static void inputMath(Record *r,U y) {
     } else span(r->t,r->in,1,y+9);
 }
 static void resultMath(Record *r,U end,U rows,U w) {
-    formula(VALUE(r),r->out,93-w,end*8-(rows>=3?15:7));
+    U y=end*8-7;
+    if(rows>=3 && deepBottom(VALUE(r),r->out)) y-=8;
+    formula(VALUE(r),r->out,93-w,y);
 }
 /* Count the cells the TI editor actually emitted, including multi-
  * character function names. Never clear an unrelated preceding row. */

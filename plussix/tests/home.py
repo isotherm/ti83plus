@@ -82,11 +82,15 @@ def extent(first,last):
     for y in range(first,last+1):
         ink|=row(s[-1],y)>>87
     return 9-ink.bit_length(),9-(ink&-ink).bit_length()
-assert extent(2,6)==(3,5) and extent(16,20)==(1,7)
-assert row(s[-1],10)>>87==511
+assert extent(1,5)==(3,5) and extent(10,14)==(1,7)
+assert row(s[-1],8)>>87==511
 assert row(s[-1],6) and not row(s[-1],7) and row(s[-1],8)
+# The two X glyphs must share all five rows, with a four-row power.
+assert [row(s[-1],y) for y in range(19,23)]==[0xc00000,0x200000,0x400000,0xe00000]
+assert all(((row(s[-1],y)>>24)&15)==((row(s[-1],y)>>7)&15) for y in range(24,29))
+assert not row(s[-1],29)
 s=session('typeset-wrapped','2f 3 3 1b 28 e 12 25 28 25 1a 25 22 15 9 0')
-assert row(s[-1],6) and row(s[-1],6).bit_count()==2
+assert row(s[-1],6) and row(s[-1],6).bit_count()==3
 assert not row(s[-1],7) and row(s[-1],8).bit_count()>8
 
 s=session('bar','1a d 12 a 22 d 24 9 4 f 37 36 37')
@@ -109,10 +113,10 @@ assert compact(s[-1]).endswith(b'Ans(1)X^3/3+C')
 picture('integral-home',s[10])
 print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')
 assert [row(s[10],y)>>91 for y in range(8,15)]==[3,5,4,4,4,20,24]
-assert row(s[10],35)==0x3ff240  # bar, clear column, plus and C
+assert row(s[10],32)==0x3ff030 and row(s[10],34)==0x60740  # bar, clear column, plus and C
 s=session('exponential','2f 3 3 22 36 2b 28 15 25 28 15 9 0')
-assert [row(s[-1],y) for y in range(26,31)]==[80,80,32,80,80]
-assert row(s[-1],31)==0 and row(s[-1],34)==0x500
+assert [row(s[-1],y) for y in range(18,23)]==[80,80,32,80,80]
+assert row(s[-1],23)==0 and row(s[-1],26)==0x500
 s=session('explicit-series','2f 3 3 1b 26 28 15 25 28 25 1b 25 21 15 9 0')
 assert compact(s[-1]).endswith(b'X-X^3/6+X^5/120')
 s=session("missing-series-variable","2f 3 3 1b 26 28 15 25 1b 15 9 0")
@@ -141,9 +145,10 @@ assert s[2].lcd==s[1].lcd and compact(s[-1]).endswith(b'X^2')
 s=session('cancel-math','28 2d 9 28 2d 2f 3 f')
 assert s[-1].lcd==s[4].lcd
 picture('algebra-menu',s[6])
-s=session('integrate-x','2f 3 3 1a 28 2d 25 28 15 9 0 22 9')
+s=session('integrate-x','2f 3 3 1a 28 2d 25 28 15 9 0 22 9 22 9')
 assert compact(s[10]).endswith(b'X^3/3+C')
-assert band(s[10],1,6)==band(s[12],0,5)
+assert band(s[10],0,5)==band(s[12],0,5)
+assert band(s[10],2,5)==band(s[14],0,3)
 picture('calc-menu',s[2])
 s=session('limits-x','2f 3 3 1a 28 2d 25 28 25 21 25 1a 15 9 0')
 assert compact(s[-1]).endswith(b'8-3')
