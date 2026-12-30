@@ -11,11 +11,47 @@ static void ink(unsigned from,unsigned to) __naked {
         ret
     __endasm;
 }
+/* Temporary gate words, covered by smallGate's save. Reserve at most
+ * four bands on the FPS after TI has closed the editor. Keep the
+ * direct path for editor callbacks, MODE repair and low memory. */
+#define STRIP (*(U**)0x9892)
+#define BIAS (*(U**)0x9894)
+static void reserveStrip(void) __naked {
+    __asm
+        push ix
+        rst 0x28
+        .dw 0x42e5
+        ld de,#899
+        or a
+        sbc hl,de
+        jr c,strip_none
+        ld hl,(0x9824)
+        ld (0x9892),hl
+        ld hl,#387
+        rst 0x28
+        .dw 0x43a8
+strip_none:
+        pop ix
+        ret
+    __endasm;
+}
+static void freeStrip(void) __naked {
+    __asm
+        push ix
+        ld de,#387
+        rst 0x28
+        .dw 0x43a2
+        pop ix
+        ret
+    __endasm;
+}
 /* Whole scanlines only. TI uses eight-bit transfers. Preserve the
  * controller's increment direction and the caller's interrupt state. */
-static void blank(unsigned from,unsigned to) __naked {
+static void transfer(unsigned from,unsigned to) __naked {
     from;to;
     __asm
+        push ix
+        ld ix,(0x9892)
         ld a,i
         push af
         di
@@ -35,13 +71,26 @@ lcd_row:
         ld a,#0x20
         out (#0x10),a
         ld b,#12
+        ld a,(0x9893)
+        or a
+        jr nz,lcd_byte
+lcd_clear:
+        in a,(#0x10)
+        rlca
+        jr c,lcd_clear
+        xor a
+        out (#0x11),a
+        djnz lcd_clear
+        jr lcd_next
 lcd_byte:
         in a,(#0x10)
         rlca
         jr c,lcd_byte
-        xor a
+        ld a,0(ix)
         out (#0x11),a
+        inc ix
         djnz lcd_byte
+lcd_next:
         inc h
         ld a,d
         cp h
@@ -49,6 +98,7 @@ lcd_byte:
 lcd_done:
         pop de
         pop bc
+        pop ix
 lcd_exit:
         call lcd_ready
         ld a,d
@@ -67,6 +117,11 @@ lcd_ready:
         ret
     __endasm;
 }
+static void blank(unsigned from,unsigned to) {
+    if(!STRIP) { transfer(from,to); return; }
+    BIAS=STRIP-12*(from>>8);
+    zero(STRIP,12*(1+(to>>8)-(from>>8)));
+}
 static void nextRow(void) __naked {
     __asm
         push ix
@@ -78,7 +133,17 @@ static void nextRow(void) __naked {
 }
 static void rule(U x,U y,U width) {
     unsigned a=((unsigned)y<<8)+x;
-    if(width && x+width<=96) ink(a,a+width-1);
+    if(!width || x+width>96) return;
+    if(!STRIP) ink(a,a+width-1);
+    else {
+        U *p=BIAS+12*y;
+        while(width--) {
+            U mask=128>>(x&7);
+            volatile U *dst=p+(x>>3);
+            *dst|=mask;
+            ++x;
+        }
+    }
 }
 #include "viewport.h"
 #include "names.h"
@@ -308,14 +373,19 @@ static void integralSign(U y) {
     static const U sign[]={5,3,5,4,4,4,20,24};
     stamp((unsigned)y<<8,sign);
 }
+static void mathPut(U c) { COL+=letterAt(c,COL,ROW); }
+static void mathLabel(U x,U y,const char *s) {
+    at(x,y);
+    while(*s) mathPut(*s++);
+}
 static void inputMath(Record *r,U y) {
     U i=0,x,lo,hi,end;
     if(derivativeInput(r)) {
         U v=r->t[r->in-2],d=pixels('d'),w=d+pixels(v)+1;
         /* Glyph advances include the blank column on their right. */
-        label((w-d+1)/2,y,"d");
+        mathLabel((w-d+1)/2,y+1,"d");
         rule(0,y+8,w);
-        label(1,y+9,"d"); put(v);
+        mathLabel(1,y+9,"d"); mathPut(v);
         U base=baseline(r->t+2,r->in-5,y+9);
         x=w+2;
         x+=letterAt('(',x,base);
@@ -330,7 +400,7 @@ static void inputMath(Record *r,U y) {
         integralSign(y+8);
         x=7+(a>b?a:b);
         x+=span(t+2,lo-5,x,y+9);
-        label(x+2,baseline(t+2,lo-5,y+9),"dX");
+        mathLabel(x+2,baseline(t+2,lo-5,y+9),"dX");
         if(end+1<r->in) span(t+end+1,r->in-end-1,COL+2,y+9);
         return;
     }
@@ -343,12 +413,12 @@ static void inputMath(Record *r,U y) {
         integralSign(y+8);
         x=isCall(r)?2:0;
         x=7+span(r->t+x,i-x-(x && i==r->in),7,y+9);
-        at(x+3,baseline(r->t,i,y+9)); put('d');
-        put(i+1<r->in && letter(r->t[i+1])?r->t[i+1]:'X');
+        at(x+3,baseline(r->t,i,y+9)); mathPut('d');
+        mathPut(i+1<r->in && letter(r->t[i+1])?r->t[i+1]:'X');
     } else if(r->kind==TAYLOR) {
-        label(0,y+1,"taylor(");
+        mathLabel(0,y+1,"taylor(");
         x=COL; x+=span(r->t,r->in,x,y+1);
-        at(x,y+1); put(')');
+        at(x,y+1); mathPut(')');
     } else span(r->t,r->in,1,y+9);
 }
 static void resultMath(Record *r,U end,U rows,U w) {
@@ -384,6 +454,7 @@ static void pretty(void) {
     if(rows>3) return;
     while(rows<need) { nextRow(); ++rows; }
     if(CUR<rows) return;
+    reserveStrip();
     cells=inputCells(r);
     if(decorate && (cells<=15 || (cells>16 && cells<=30 && in>=2)) &&
        CUR>=rows+(cells>16?2:1) &&
@@ -394,10 +465,14 @@ static void pretty(void) {
         y=(CUR-rows-in)*8;
         blank((unsigned)y<<8,((unsigned)((CUR-rows)*8-1)<<8)+95);
         inputMath(r,y);
+        if(STRIP) transfer((unsigned)y<<8,((unsigned)((CUR-rows)*8-1)<<8)+95);
     }
-    if(need==1 && (!decorate || in==1)) return;
+    if(need==1 && (!decorate || in==1)) goto done;
     blank((unsigned)(CUR-rows)<<11,((unsigned)(CUR*8-1)<<8)+95);
     resultMath(r,CUR,need,w);
+    if(STRIP) transfer((unsigned)(CUR-rows)<<11,((unsigned)(CUR*8-1)<<8)+95);
+done:
+    if(STRIP) freeStrip();
 }
 /* TI restores the character shadow after leaving MODE. Reconnect visible
  * fraction bars whose shadow consists of a right-aligned dash run. */

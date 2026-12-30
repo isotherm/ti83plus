@@ -82,7 +82,7 @@ def extent(first,last):
     for y in range(first,last+1):
         ink|=row(s[-1],y)>>87
     return 9-ink.bit_length(),9-(ink&-ink).bit_length()
-assert extent(1,5)==(3,5) and extent(10,14)==(1,7)
+assert extent(2,6)==(3,5) and extent(10,14)==(1,7)
 assert row(s[-1],8)>>87==511
 assert row(s[-1],6) and not row(s[-1],7) and row(s[-1],8)
 # The two X glyphs must share all five rows, with a four-row power.

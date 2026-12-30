@@ -60,6 +60,39 @@ stamp_test:
         rrca
         rrca
         and #15
+        ld e,a
+        ld a,(0x9893)
+        or a
+        jr z,stamp_lcd
+        ld d,#0
+        ld l,h
+        ld h,#0
+        add hl,hl
+        add hl,hl
+        ld b,h
+        ld c,l
+        add hl,hl
+        add hl,bc
+        add hl,de
+        ld de,(0x9894)
+        add hl,de
+        ld de,#11
+        ld b,#7
+stamp_row:
+        ld a,1(ix)
+        or (hl)
+        ld (hl),a
+        inc hl
+        ld a,0(ix)
+        or (hl)
+        ld (hl),a
+        add hl,de
+        inc ix
+        inc ix
+        djnz stamp_row
+        jr stamp_pop
+stamp_lcd:
+        ld a,e
         or #0x20
         ld l,a
         ld a,i
@@ -84,6 +117,7 @@ stamp_finish:
         pop de
         pop bc
         call lcd_exit
+stamp_pop:
         ld hl,#16
         add hl,sp
         ld sp,hl
@@ -182,5 +216,7 @@ static void bar(int x,U y,int length) {
 static void stem(int x,U top,U bottom) {
     if(BUFFERED) {
         while(top<=bottom) dot(x-desk->xoff,desk->yoff+top++);
+    } else if(STRIP) {
+        while(top<=bottom) rule(x,top++,1);
     } else if((unsigned)x<96) ink(((unsigned)top<<8)+x,((unsigned)bottom<<8)+x);
 }
