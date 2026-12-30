@@ -95,15 +95,39 @@ tools:  ld a,($859a)
         call pixels
         bcall $4c7b
 openTools:
+        xor a
+graphOption:
+        and 3
+        push af
         call clear
         ld hl,graphTitle
         call header
         ld hl,options
         call lines
+        pop af
+        push af
+        inc a
+        ld (row),a
+        xor a
+        ld (row+1),a
+        ld a,(row)
+        add a,'0'
+        set 3,(iy+5)
+        bcall $4501
+        res 3,(iy+5)
         call readKey
+        pop bc
+        cp 3
+        jr z,previous
+        cp 4
+        jr z,following
+        cp 5
+        jr z,choose
         sub $8f
         cp 4
         jr nc,cancel
+        ld b,a
+choose: ld a,b
         inc a
         rlca
         rlca
@@ -125,6 +149,14 @@ openTools:
         or b
         ld (state),a
         jr quit
+previous:
+        ld a,b
+        dec a
+        jp graphOption
+following:
+        ld a,b
+        inc a
+        jp graphOption
 cancel: ld a,($859a)
         cp $49
         jr nz,plot
@@ -180,10 +212,30 @@ homeChosen:
         ld de,$0b03
 chosen: ld (row),de
         call header
+        pop af
+        push af
+        bit 5,a
+        ld hl,$0e02
+        jr z,marker
+        ld hl,$0e04
+marker: ld (row),hl
+        ld a,'<'
+        bcall $4501
         call readKey
         pop bc
         cp 5
         jr z,accept
+        cp 3
+        jr z,focus
+        cp 4
+        jr z,focus
+        bit 5,b
+        jr z,chooseHome
+        cp 1
+        jr z,nextMode
+        cp 2
+        jr z,prevMode
+chooseHome:
         cp 1
         jr z,classic
         cp 2
@@ -198,17 +250,39 @@ chosen: ld (row),de
         ld c,a
         ld a,b
         and $40
+        or $20
         or c
-        jr select
+        jp select
+focus:  ld a,b
+        xor $20
+        jp select
+nextMode:
+        ld a,b
+        inc a
+        bit 0,a
+        jp z,select
+        bit 1,a
+        jp z,select
+        and $60
+        jp select
+prevMode:
+        ld a,b
+        and 3
+        ld a,b
+        jr nz,decMode
+        add a,3
+decMode:dec a
+        jp select
 back:   ld a,$37
         ret
 cas:    ld a,b
         res 6,a
-        jr select
+        jp select
 classic:ld a,b
         set 6,a
-        jr select
+        jp select
 accept: ld a,b
+        and $43
         ld (mode),a
         call persist
         jp quit

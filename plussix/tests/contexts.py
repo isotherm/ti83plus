@@ -85,3 +85,30 @@ for a,b in [(10,11),(11,12)]:
 assert s[10].lcd==s[14].lcd and s[8].lcd==s[-1].lcd
 picture('cas-scroll',s[11])
 print('Shadow repair, context keys, horizontal and vertical pixel shifts passed')
+
+s,e,_=run('contexts-busy',home+third+launch+'23 9 '+third,'foreignKeys')
+owners=[r[1:] for r in e if r[0]=='owner']
+assert owners and all(x[1:]==['7f80','13','63'] and int(x[0],16)&1 for x in owners)
+assert s[10].text[30:64:16]==b'1-3' and not s[-1].enabled
+assert b'.3333333333' in s[-1].text and owners[-1][0]=='01'
+print('Retained a foreign GetCSC handler through install and disable')
+
+s,c=session('arrows',mode+'1 3 9 19 1b 9')
+assert compact(s[-1]).endswith(b'1-2') and c[-1][1]=='01'
+s,c=session('navigate','35 28 2d 35 1 9 22 0')
+assert compact(s[-1]).endswith(b'X\x122X')
+assert s[3].lcd!=s[4].lcd
+
+# TI moves within a wrapped line, while 2nd ENTER recalls an expression.
+for name,seq in [('entry',third+'4 1 36 9'),('wrapped','22 '*20+'4 1')]:
+    stock=run('contexts-stock-'+name,seq)[0]
+    s,c=session('classic-'+name,classic+seq)
+    assert [x.text for x in s[-3:]]==[x.text for x in stock[-3:]]
+    assert [x.lcd for x in s[-3:]]==[x.lcd for x in stock[-3:]]
+assert [x.text.find(b'\xe0') for x in s[-3:]]==[20,4,20]
+s,c=session('power',classic+'36 29 '+'0 '*7+'29 0 f '+third)
+assert any(not x.active for x in s) and s[-1].active and c[-1][1]=='40'
+assert b'.3333333333' in s[-1].text
+s,c=session('resume','35 28 2d 35 1 9 f a 22 36 37 35 1')
+assert b'\x81\x7fX\x12+1' in s[-1].text
+print('Classic matches stock editing and ENTRY, survives power off, and Y= resumes')

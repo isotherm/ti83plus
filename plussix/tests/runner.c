@@ -79,6 +79,16 @@ static void run(unsigned ticks) {
                     continue;
                 }
             }
+            // Foreign address in executable page padding. Pass scans through
+            // and keep its private byte live through PlusSix uninstall.
+            if(pc==START && fixture && !strcmp(fixture,"foreignKeys") &&
+                    !(RAM(0x8a24)&16)) {
+                static const byte handler[]={0x83,0xfe,0x1b,0xc0,0x78,0xfe,0xff,0xc9};
+                memcpy(calc->mem+19*16384+0x3f80,handler,sizeof handler);
+                RAM(0x9b88)=0x80; RAM(0x9b89)=0x7f;
+                RAM(0x9b8a)=19; RAM(0x9b8b)=0x63;
+                RAM(0x8a24)|=1;
+            }
             // Synthetic contention fixtures stop at the status screen.
             if (pc==START && fixture && (*fixture=='a' || *fixture=='p')) {
                 RAM(0x8a24)|=0x10;
@@ -192,6 +202,10 @@ static void press(int k) {
     putchar(' ');
     for(int i=0;i<768;i++)printf("%02x",lcd[i]);
     puts("");
+    if(fixture && !strcmp(fixture,"foreignKeys") && RAM(0x9b89)==0x7f) {
+        printf("owner %02x %04x %02x %02x\n",RAM(0x8a24),word_at(0x9b88),
+               RAM(0x9b8a),RAM(0x9b8b));
+    }
     if(fixture && !strcmp(fixture,"contexts")) {
         printf("context %02x %02x %02x %04x %02x", RAM(0x859a),RAM(0x9b8f),
                RAM(0x8a24),word_at(0x9b88),RAM(0x9b8a));

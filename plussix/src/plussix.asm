@@ -615,7 +615,13 @@ openView:
         ld de,1024
         or a
         sbc hl,de
-        jp c,ignoreAction
+        jr nc,spaceForView
+        call ownKeys
+        jp nz,ignoreAction
+        xor a
+        ld ($9b8b),a
+        jp ignoreAction
+spaceForView:
         ld hl,($96f8)
         ld de,768
         or a
