@@ -133,7 +133,7 @@ static U calculus(Arena *w,U *s,U n,U op) {
         return constant(w,s+k+3,end-k-3,&x) && series(w,s,k,x);
     }
     if(k<n && !constant(w,s+k+1,n-k-1,&x)) return 0;
-    if(op==11) return k<n && series(w,s,k,x);
+    if(op==11) return 0;
     if(op==10 && k==n) return 0;
     if(op==8 && k<n) return 0;
     if(j<k) {

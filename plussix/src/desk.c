@@ -213,7 +213,7 @@ static U calcMenu(void) {
            "2 Integral\0"
            "3 Definite P,a,b\0"
            "4 Limit P,x\0"
-           "5 Maclaurin P,n\0"
+           "5 Taylor P,X,n[,0]\0"
            "6 Partial d/dX\0"
            "CLEAR cancel\0");
     return k>=0x8f && k<=0x94 ? k-0x8f+7 : 255;

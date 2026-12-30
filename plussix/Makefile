@@ -31,6 +31,7 @@ test: all build/Probe.8xk
 	python3 tests/test.py
 	python3 tests/desk.py
 	python3 tests/home.py
+	python3 tests/algebra.py
 	python3 tests/history.py
 
 build/core.bin: build/arithmetic.rel build/journal.rel tools/pack.py
@@ -48,6 +49,8 @@ build/%.rel: src/%.c src/desk.h
 	sdcc $(ZFLAGS) -c -o $@ $<
 
 build/poly.rel: src/calculus.h src/advanced.h
+# Bound SDCC register allocation time on the Home submission parser.
+build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
 build/desk.rel: src/graph.h src/prepare.h src/typeset.h src/journal.h src/home.h
 build/poly.rel build/surds.rel: src/checked.h
 build/desk.bin build/poly.bin build/surds.bin: build/%.bin: build/%.rel tools/bank.py
@@ -63,6 +66,7 @@ test-119: all build/Probe.8xk
 	PLUS_OS=119 python3 tests/test.py
 	PLUS_OS=119 python3 tests/desk.py
 	PLUS_OS=119 python3 tests/home.py
+	PLUS_OS=119 python3 tests/algebra.py
 	PLUS_OS=119 python3 tests/history.py
 	PLUS_OS=119 python3 tests/compat.py
 

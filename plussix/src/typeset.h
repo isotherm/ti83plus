@@ -47,29 +47,42 @@ static const char *word(U t) {
 /* y=0 is a measuring pass. Draw radical roofs across the radicand,
  * and move a complete literal exponent above its base. */
 static U span(U *s,U n,U x,U y) {
-    U i,origin=x,up=0,root=0,depth=0;
+    U i,origin=x,up=0,roots=0,depth=0,start[3],level[3],roof[3];
     for(i=0;i<n;i++) {
         U c=s[i];
         const char *name=word(c);
         if(c==0xf0 && i+1<n && s[i+1]>='0' && s[i+1]<='9') { up=1; continue; }
         if(c<'0'||c>'9') up=0;
         if(c==13) up=1;
-        if(c==0xbc && !root) {
-            /* Draw the check and overbar as one connected path. */
+        if(c==0xbc) {
+            U j=i+1,h=1,d=1;
+            if(roots==3) return 96;
+            /* Reserve two pixels per nested bar and clear superscripts. */
+            while(j<n && d) {
+                U t=s[j++];
+                if(t==0xbc || t==16 || word(t)) ++d;
+                if(t==17) --d;
+                if(t==0xbc && h<5) h+=2;
+                if(t==13 || t==0xf0) h=7;
+            }
             if(y) {
+                if(h>y) h=1;
                 rule(x,y+3,2);
                 rule(x+1,y+4,2);
-                rule(x+2,y+5,1);
-                ink(((unsigned)(y-1)<<8)+x+3,((unsigned)(y+4)<<8)+x+3);
+                ink(((unsigned)(y-h)<<8)+x+3,((unsigned)(y+4)<<8)+x+3);
                 rule(x+2,y+5,2);
             }
-            root=x+3; depth=1; x+=5;
+            roof[roots]=y-h; start[roots]=x+3; level[roots++]=++depth;
+            x+=5;
             continue;
-        } else if(root && (name || c==16 || c==0xbc)) ++depth;
-        else if(root && c==17 && !--depth) {
-            if(y && x>root) rule(root,y-1,x-root);
-            root=0;
-            continue;
+        } else if(c==16 || word(c)) ++depth;
+        else if(c==17 && depth) {
+            if(roots && depth==level[roots-1]) {
+                --depth; --roots;
+                if(y) rule(start[roots],roof[roots],x-start[roots]);
+                continue;
+            }
+            --depth;
         }
         if(c==0x70 || c==0x71) ++x;
         if(y) at(x,up?y-5:y);
@@ -86,7 +99,7 @@ static U span(U *s,U n,U x,U y) {
         if(x>94) return 96;
         if(s[i]==13) up=0;
     }
-    if(root && y && x>root) rule(root,y-1,x-root);
+    while(y && roots) { --roots; rule(start[roots],roof[roots],x-start[roots]); }
     return x-origin;
 }
 /* A top-level sum is a sequence of terms. Each term can carry its own
@@ -124,15 +137,20 @@ static U formula(U *s,U n,U x,U y) {
     }
     return x-origin;
 }
+static U hasRoot(Record *r) {
+    U i;
+    for(i=0;i<r->in;i++) if(r->t[i]==0xbc) return 1;
+    return 0;
+}
 /* Augment the completed input on the LCD only. ENTRY remains the
  * exact flat token sequence the user typed. */
 static void operation(Record *r,U cmd,U rows) {
     U i=0,w,y;
     if(!r->in || r->in>12 || CUR<=rows) return;
-    if(cmd!=8 && cmd!=11 && r->t[0]!=0xbc) return;
+    if(cmd!=8 && cmd!=11 && !hasRoot(r)) return;
     while(i<r->in && r->t[i]!=0x2b) ++i;
     w=span(r->t,i,0,0);
-    if(w>47) return;
+    if(w>(cmd==11?44:cmd==8?73:92)) return;
     y=(CUR-rows-1)*8;
     if(cmd!=11) {
         U x;
@@ -156,7 +174,6 @@ static void operation(Record *r,U cmd,U rows) {
         blank((unsigned)y<<8,((unsigned)(y+7)<<8)+95);
         label(0,y+1,"taylor(");
         x=COL; x+=span(r->t,i,x,y+1);
-        if(r->t[i+1]!='X') { label(x,y+1,",X"); x=COL; }
         x+=span(r->t+i,r->in-i,x,y+1);
         at(x,y+1); put(')');
     }
@@ -165,14 +182,17 @@ static void pretty(void) {
     Journal *j=journal();
     Record *r;
     U *s,i,w,rows,need=2,shape=0;
-    if(!j || j->handled!=FORMAL || !(r=record(j,1)) || r->kind!=FORMAL) return;
+    if(!j || (j->handled!=FORMAL && j->handled!=NUMBER) ||
+       !(r=record(j,1)) || r->kind!=j->handled) return;
+    if(hasRoot(r) || j->prepared==8) shape=1;
+    if(!shape && j->handled==NUMBER) return;
     s=VALUE(r);
     for(i=0;i<r->out;i++) {
         if(s[i]==0x83) { need=3; shape=1; }
         if(s[i]==0xf0 || s[i]==0xbc) shape=1;
     }
     if(!(w=formula(s,r->out,0,0)) || w>93) return;
-    rows=(END(j)[0]+14)/15;
+    rows=END(j)[1]?3:(END(j)[0]+14)/15;
     if(rows>3) return;
     if(!shape) { operation(r,j->prepared,rows); return; }
     while(rows<need) { nextRow(); ++rows; }

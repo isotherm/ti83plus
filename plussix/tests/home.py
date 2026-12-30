@@ -81,11 +81,12 @@ picture('bar-home',s[7])
 s=session('root-native','36 2d 1c 15 9 4 f 36 11 9')
 assert compact(s[4]).endswith(b'2\x10(2)') and s[4].lcd==s[6].lcd
 assert compact(s[-1]).endswith(b'Ans2\x10(2)')
+assert row(s[4],6)==0xfc<<84 and row(s[4],22)==0x1f8  # both roofs
 picture('root-home',s[4])
-s=session('series','26 28 15 25 1b 1 17 1b 0 4 f')
-assert compact(s[8]).endswith(b'X-X^3/6+X^5/120')
-assert s[8].lcd==s[-1].lcd
-picture('series-home',s[8])
+s=session('series','26 28 15 25 28 25 1b 1 17 1b 0 4 f')
+assert compact(s[10]).endswith(b'X-X^3/6+X^5/120')
+assert s[10].lcd==s[-1].lcd
+picture('series-home',s[10])
 picture('history-home',s[-2])
 s=session('antiderivative','28 2d 1 17 1a 36 11 1d 22 15 9')
 assert compact(s[-1]).endswith(b'Ans(1)X^3/3+C')
@@ -94,6 +95,7 @@ print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')
 assert row(s[4],1)>>89==7 and row(s[4],13)>>93==7
 assert all(row(s[4],y)&(1<<92) for y in range(3,12))
 assert row(s[4],29)==0x3ff240  # bar, clear column, plus and C
-s=session('explicit-series','26 28 15 25 28 25 1b 1 17 1b 0')
+s=session('explicit-series','26 28 15 25 28 25 1b 25 21 1 17 1b 0')
 assert compact(s[-1]).endswith(b'X-X^3/6+X^5/120')
-assert s[-1].lcd==Path('build/series-home.pbm').read_bytes()[-768:]
+s=session("missing-series-variable","26 28 15 25 1b 1 17 1b 0")
+assert compact(s[-1]).endswith(b"Unevaluated")
