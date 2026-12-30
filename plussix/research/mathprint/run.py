@@ -19,12 +19,16 @@ def records(rows):
         yield r[3],int.from_bytes(r[1:3],'big'),r[4:-1]
     raise ValueError('Missing end record')
 
-def image():
+def image(old=False):
     pages=64
     rom=bytearray(b'\xff'*(pages*PAGE))
-    update=subprocess.check_output(['7z','e','-so','../../TI-83_TI-84Plus_Family_1.5.iso',
-                                    'software/TI84_253MP.8XU'])
-    assert sha256(update).hexdigest()=='6f73c1168512d1720f202428e0505657306451a77e594c67e5d37e31c575e8a0'
+    if old:
+        update=Path('build/243.8xu').read_bytes()
+        assert sha256(update).hexdigest()=='ba91572e15e4eddacc27ca24244370b42f1f4caaf29151099006810934a067d2'
+    else:
+        update=subprocess.check_output(['7z','e','-so','../../TI-83_TI-84Plus_Family_1.5.iso',
+                                        'software/TI84_253MP.8XU'])
+        assert sha256(update).hexdigest()=='6f73c1168512d1720f202428e0505657306451a77e594c67e5d37e31c575e8a0'
     rows=iter(update[78:].splitlines())
     header=b''.join(d for _,_,d in records(rows))
     for kind,addr,data in records(rows):

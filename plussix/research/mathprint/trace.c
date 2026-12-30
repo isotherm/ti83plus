@@ -57,6 +57,12 @@ static int execute(TilemCalc *c,dword addr,void *data) {
         dump(c,a,19); putchar(' ');
         dump(c,a+19,9); puts("");
     }
+    // Token dispatch on the two hash-checked model 4 fixtures.
+    unsigned scan = !memcmp(c->mem+0x64,"2.43 ",5) ? 0x5a87 : 0x59cb;
+    if(trace && page==0x38 && pc==scan && R(hl)==R(bc)) {
+        printf("parser %d %04x %02x ",step,R(hl),R(af)>>8);
+        dump(c,R(hl),24); puts("");
+    }
     if(trace && !c->z80.halted) {
         unsigned short row[]={page,pc,R(af),R(bc),R(de),R(hl),R(ix),R(sp)};
         fwrite(row,sizeof row,1,trace);
