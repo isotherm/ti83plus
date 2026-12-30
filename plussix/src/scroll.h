@@ -119,7 +119,7 @@ static U bands(U *s,U n) {
         U t=*s++;
         if(t==0xbb && n) { ++s; --n; continue; }
         if(t==0x83) f=1;
-        if(t==13 || t==0xf0 || t==0xbc) h=1;
+        if(t==13 || t==0xf0 || t==0xbf || t==0xbc) h=1;
     }
     return f?(h?36:23):(h?17:9);
 }

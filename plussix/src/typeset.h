@@ -104,7 +104,7 @@ static U baseline(U *s,U n,U y) {
      * Root roofs already occupy that space. */
     if(y>=8) for(i=0;i<n;i++) {
         if(s[i]==0xbc) { base=y; break; }
-        if(s[i]==13 || s[i]==0xf0) base=y-2;
+        if(s[i]==13 || s[i]==0xf0 || s[i]==0xbf) base=y-2;
     }
     return base;
 }
@@ -118,6 +118,19 @@ static int span(U *s,U n,int x,U y) {
         U c=s[i];
         const char *name=word(c);
         if(c==0xbb && i+1<n) name=callName(s[++i]);
+        /* A single level of exponents fits Home. Keep parentheses
+         * when the argument itself needs another level of layout. */
+        if(c==0xbf && (!y || y>=8)) {
+            U j=i+1;
+            while(j<n && (letter(s[j]) || (s[j]>='0' && s[j]<='9') ||
+                          s[j]==0xb0 || s[j]==0x70 || s[j]==0x71)) ++j;
+            if(j>i+1 && j<n && s[j]==17) {
+                x+=letterAt('e',x,base);
+                while(++i<j) x+=letterAt(character(s[i]),x,y?y-8:0);
+                up=0;
+                continue;
+            }
+        }
         if(c==0xf0 && i+1<n && s[i+1]>='0' && s[i+1]<='9') { up=1; continue; }
         if(c<'0'||c>'9') up=0;
         if(c==13) up=1;
@@ -130,7 +143,7 @@ static int span(U *s,U n,int x,U y) {
                 if(t==0xbc || t==16 || word(t)) ++d;
                 if(t==17) --d;
                 if(t==0xbc && h<5) h+=2;
-                if(t==13 || t==0xf0) h=7;
+                if(t==13 || t==0xf0 || t==0xbf) h=7;
             }
             if(y) {
                 if(h>y) h=1;
@@ -241,6 +254,7 @@ static U derivativeInput(Record *r) {
     }
     return !depth;
 }
+static U inputCells(Record *r);
 static U inputRows(Record *r) {
     U lo,hi,end;
     if(derivativeInput(r) || limits(r,&lo,&hi,&end)) return 3;
@@ -248,8 +262,9 @@ static U inputRows(Record *r) {
         U i;
         for(i=2;i<r->in;i++) {
             if(r->t[i]==0xbb) { ++i; continue; }
-            if(r->t[i]==13 || r->t[i]==0xf0 || r->t[i]==0xbc) return 2;
+            if(r->t[i]==13 || r->t[i]==0xf0 || r->t[i]==0xbf || r->t[i]==0xbc) return 2;
         }
+        if(inputCells(r)>16) return 2;
     }
     if(r->kind==INTEGRAL || hasRoot(r)) return 2;
     return 1;
@@ -259,7 +274,7 @@ static U resultRows(Record *r) {
     for(i=0;i<r->out;i++) {
         U t=VALUE(r)[i];
         if(t==0x83) frac=1;
-        if(t==0xf0 || t==13) power=1;
+        if(t==0xf0 || t==13 || t==0xbf) power=1;
         if(t==0xbc) root=1;
     }
     if(frac) return power?4:3;
@@ -382,6 +397,7 @@ static U matches(U *s,U n,U *row,U result,U width) {
         U c=s[i++];
         const char *p=word(c);
         if(c==0xbb && i<n) p=callName(s[i++]);
+        if(c==0xbf && !result) p="\xdb^(";
         if(c==0xbc) p="\x10(";
         if(p) {
             while(*p) if(col>=width || row[col++]!=*p++) return 0;

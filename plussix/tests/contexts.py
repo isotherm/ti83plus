@@ -54,6 +54,7 @@ print('MODE persistence, Classic Ans, Y= handoff and GRAPH round trip passed')
 for name,keys in [('power','28 2d 9 '),('root','36 2d 1c 15 9 '),
                   ('integral','2f 3 3 1a 28 2d 25 28 15 9 '),
                   ('derivative','2f 3 3 22 28 2d 25 28 15 9 '),
+                  ('exp','2f 3 3 22 36 2b 28 15 25 28 15 9 '),
                   ('wrapped-taylor','2f 3 3 1b 28 e 12 25 28 25 1a 25 22 15 9 '),
                   ('two','28 2d 9 28 2d 9 ')]:
     s,c=session('return-'+name,keys+'37 0 36 37')

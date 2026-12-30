@@ -136,7 +136,7 @@ static U letterAt(U c,int x,U y) {
     U w,i,shift;
     int row;
     if(!y || !BUFFERED) {
-        if(y && y<=57 && (unsigned)x<=90) {
+        if(y && y<=57 && (unsigned)x<96) {
             w=font(c);
             if(w && w<=8 && x+w<=96) stamp(((unsigned)y<<8)+x,(U*)0x8462);
             return w;

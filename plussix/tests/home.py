@@ -101,6 +101,7 @@ picture('root-home',s[4])
 s=session('series','2f 3 3 1b 26 28 15 25 28 25 1b 15 9 0 4 f')
 assert compact(s[13]).endswith(b'X-X^3/6+X^5/120')
 assert s[13].lcd==s[-1].lcd
+assert not any(s[13].lcd[:96]) and any(s[13].lcd[96:192])
 picture('series-home',s[13])
 picture('history-home',s[-2])
 s=session('antiderivative','2f 3 3 1a 28 2d 25 28 15 9 0 36 11 1d 22 15 9')
@@ -109,6 +110,9 @@ picture('integral-home',s[10])
 print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')
 assert [row(s[10],y)>>91 for y in range(8,15)]==[3,5,4,4,4,20,24]
 assert row(s[10],35)==0x3ff240  # bar, clear column, plus and C
+s=session('exponential','2f 3 3 22 36 2b 28 15 25 28 15 9 0')
+assert [row(s[-1],y) for y in range(26,31)]==[80,80,32,80,80]
+assert row(s[-1],31)==0 and row(s[-1],34)==0x500
 s=session('explicit-series','2f 3 3 1b 26 28 15 25 28 25 1b 25 21 15 9 0')
 assert compact(s[-1]).endswith(b'X-X^3/6+X^5/120')
 s=session("missing-series-variable","2f 3 3 1b 26 28 15 25 1b 15 9 0")
