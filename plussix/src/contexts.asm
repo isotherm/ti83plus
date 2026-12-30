@@ -8,7 +8,6 @@ bcall   macro selector
 state   equ $9b8b
 mode    equ $9b8f
 row     equ $844b
-        if not defined NATIVE_MP
         db $83
         cp $1b
         jp nz,beforeScan
@@ -17,8 +16,12 @@ row     equ $844b
         jr z,consider
         cp $35
         jr z,consider
+        if defined NATIVE_MP
+        jr normal
+        else
         cp $37
         jr nz,normal
+        endif
 consider:
         ld a,(state)
         cp $ff
@@ -55,9 +58,11 @@ handle: ld a,($85de)
         ld a,(iy+18)
         and $78
         jr nz,pass
+        if not defined NATIVE_MP
         ld a,($859a)
         cp $45
         jp z,settings
+        endif
         ld a,(mode)
         bit 6,a
         jr nz,pass
@@ -98,7 +103,10 @@ tools:  ld a,($859a)
 openTools:
         xor a
 graphOption:
-        and 3
+        cp 6
+        jr c,optionOK
+        xor a
+optionOK:
         push af
         call clear
         ld hl,graphTitle
@@ -125,17 +133,20 @@ graphOption:
         cp 5
         jr z,choose
         sub $8f
-        cp 4
+        cp 6
         jr nc,cancel
         ld b,a
 choose: ld a,b
-        inc a
+        cp 5
+        jr nz,encode
+        inc a                   ; $60..$63 belong to the 83+ viewport
+encode: inc a
         rlca
         rlca
         rlca
         rlca
         push af
-        ld de,$0006
+        ld de,$0007
         ld (row),de
         ld hl,which
         call header
@@ -152,7 +163,10 @@ choose: ld a,b
         jr quit
 previous:
         ld a,b
-        dec a
+        or a
+        jr nz,prior
+        ld a,6
+prior:  dec a
         jp graphOption
 following:
         ld a,b
@@ -176,6 +190,7 @@ pixels: ld hl,($96f6)
 quit:   set 3,(iy+18)
         ld a,$37
         ret
+        if not defined NATIVE_MP
 settings:
         ld a,b
         cp $37
@@ -342,6 +357,7 @@ load:   pop de
         dec hl
         djnz load
         ret
+        endif
 readKey:
         ld a,$ff
         ld (state),a
@@ -380,6 +396,7 @@ text:   ld a,(hl)
         inc a
         ld (row+1),a
         jr text
+        if not defined NATIVE_MP
 name:   db $15,"P6HIST",0,0
 magic:  db "P6J",3
 title:  db "MODE       2/2  ",0
@@ -389,13 +406,15 @@ classicText:db "Classic",0
 autoText:db "Auto",0
 exactText:db "Exact",0
 approxText:db "Apprx",0
+        endif
 graphTitle: db "GRAPH   CAS     ",0
-options:db "1:Edit in Home",0,"2:Derivative",0,"3:Zeros",0,"4:Plot deriv",0,0
+options:db "1:Edit in Home",0,"2:Derivative",0,"3:Zeros",0,"4:Plot deriv",0,"5:Tangent at",0,"6:Slope at",0,0
 which:  db "Y= number? 0-9",0
 
 ; The monitor handles context keys before Home sees a translated key.
 ; Replay one translated key after the history callback has unwound.
 beforeScan:
+        if not defined NATIVE_MP
         call pin
         ld a,(state)
         cp $ff
@@ -409,13 +428,13 @@ beforeScan:
         pop hl
         cp a
         ret
+        endif
 scan:   ld a,$1a
         or a
         ret
 
 ; Only CAS Home uses these extended character tokens as function keys.
 ; Token strings have a length byte. TI pages our code out on return.
-        endif
         defs $7600-$,$ff
         db $83
         ld a,($859a)

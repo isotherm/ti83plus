@@ -7,7 +7,7 @@ build/contexts.bin: src/contexts.asm src/field.inc src/basic.inc src/gate.inc bu
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
-build/PlusSix.bin: src/plussix.asm src/scroll.asm tools/append.py build/contexts.bin src/entry.inc src/field.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin build/core.bin
+build/PlusSix.bin: src/plussix.asm src/graph.inc src/scroll.asm tools/append.py build/contexts.bin src/entry.inc src/field.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
 	python3 tools/append.py $@
@@ -16,7 +16,7 @@ build/PlusSix.8xk: build/PlusSix.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
 
-build/Probe.bin: src/plussix.asm src/scroll.asm tools/append.py build/contexts.bin src/entry.inc src/field.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
+build/Probe.bin: src/plussix.asm src/graph.inc src/scroll.asm tools/append.py build/contexts.bin src/entry.inc src/field.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
 	pasmo --bin --equ PROBE=1 $< $@ build/Probe.sym
 	python3 tools/append.py $@
 
@@ -62,7 +62,7 @@ build/%.rel: src/%.c src/desk.h
 
 build/calculus.rel: src/polynomial.h src/calculus.h src/checked.h src/methods.h src/quotients.h src/endpoints.h
 build/calculus.rel: ZFLAGS += --max-allocs-per-node 1600
-build/poly.rel: src/polynomial.h src/calculus.h src/advanced.h
+build/poly.rel: src/graph_expr.h src/polynomial.h src/calculus.h src/advanced.h
 # Bound SDCC register allocation time on the Home submission parser.
 build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
 build/desk.rel: src/glyphs.h src/names.h src/graph.h src/typeset.h src/viewport.h src/scroll.h src/journal.h src/home.h
@@ -155,7 +155,7 @@ build/mp-language.bin: src/language.c src/mp_input.h src/journal.c src/desk.h sr
 build/mp-contexts.bin: src/contexts.asm src/basic.inc src/gate.inc build/core.bin
 	pasmo --bin --equ NATIVE_MP=1 $< $@ build/mp-contexts.sym
 
-build/PlusSixMP.bin: src/plussix.asm src/mp_home.inc src/menu.inc src/gate.inc tools/append.py build/mp-contexts.bin build/surds.bin build/mp-language.bin build/calculus.bin build/poly.bin build/core.bin
+build/PlusSixMP.bin: src/plussix.asm src/graph.inc src/mp_home.inc src/menu.inc src/gate.inc tools/append.py build/mp-contexts.bin build/surds.bin build/mp-language.bin build/calculus.bin build/poly.bin build/core.bin
 	pasmo --bin --equ NATIVE_MP=1 $< $@ build/PlusSixMP.sym
 	python3 tools/append.py $@ build/mp-language.bin
 
@@ -174,3 +174,10 @@ build/mp-runner: tests/mp_runner.c
 .PHONY: run-mp
 run-mp: mp build/mp-runner
 	python3 tools/launch_mp.py
+
+.PHONY: test-graph graph-demo
+test-graph: all mp build/mp-runner
+	python3 tests/graph.py
+
+graph-demo: test-graph
+	python3 tests/graph_demo.py final

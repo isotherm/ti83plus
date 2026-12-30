@@ -26,13 +26,13 @@ static Record *stored(Journal *j,U name,U *real) {
  * Decode only outside strings and require the opening parenthesis. */
 static U nameAt(U *s,U n,U *width) {
     static const char *const names[]={"plot","plotD","tangent","shift","slope",
-        "det","inv","linear","prod","quot","deSol","mirror","even"};
+        "det","inv","linear","prod","quot","deSol","mirror","even","d","solve"};
     U i,j,c;
     if(n<2 || *s!=0xbb) return 0;
     c=shortCode(s[1]);
     if(c) { *width=2; return c; }
     if(!lowerLetter(s[1])) return 0;
-    for(i=0;i<13;i++) {
+    for(i=0;i<15;i++) {
         const char *p=names[i];
         j=0;
         while(j<n && *p) {
@@ -41,7 +41,7 @@ static U nameAt(U *s,U n,U *width) {
             if(c!=*p) break;
             ++p;
         }
-        if(!*p && j<n && s[j]==16) { *width=j+1; return 14+i; }
+        if(!*p && j<n && s[j]==16) { *width=j+1; return i==13?8:i==14?3:14+i; }
     }
     return 0;
 }

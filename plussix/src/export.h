@@ -74,18 +74,16 @@ free_y:
         ret
     __endasm;
 }
+static U toLine(void);
 static U exportGraph(void) {
-    U i,k;
-    if(!desk->length || desk->length>105) return 0;
-    for(i=0;i<desk->length;i++) {
-        U t=desk->answer[i];
-        if(t=='-') t=i?0x71:0xb0;
-        else if(t=='+') t=0x70;
-        else if(t=='^') t=0xf0;
-        else if(t!='X' && (t<'0'||t>'9')) return 0;
-        desk->equation[i]=t;
+    U k;
+    /* Graphable symbolic output uses the same token converter as Ans.
+     * A validated native formula already occupies equation[]. */
+    if(!desk->size) {
+        if(!toLine()) return 0;
+        desk->size=desk->edit.n;
     }
-    k=newEquation(desk->length);
+    k=newEquation(desk->size);
     if(!k) return 0;
     desk->answer[0]='Y'; desk->answer[1]=k==0x19?'0':'1'+k-0x10;
     desk->answer[2]=' '; desk->answer[3]='O'; desk->answer[4]='K'; desk->length=5;

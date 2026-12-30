@@ -52,6 +52,37 @@ mpWrite:
         jr z,mpTokens
         ; Plain status messages have no mathematical representation.
         ld a,(hl)
+        cp 'X'
+        jr nz,mpStatus
+        ; A solution is mathematical text. TI reads ASCII '=' as xor.
+        ; Recognize real root lists before sending them to the writer.
+        ld a,(ix+17)
+        cp '='
+        jr nz,mpMessage
+        push hl
+        push bc
+        ld b,c
+mpRootCheck:
+        ld a,(hl)
+        cp 'X'
+        jr z,mpRootNext
+        cp '='
+        jr z,mpRootNext
+        cp ','
+        jr c,mpRootOther
+        cp '9'+1
+        jr nc,mpRootOther
+mpRootNext:
+        inc hl
+        djnz mpRootCheck
+        pop bc
+        pop hl
+        jr mpTokens
+mpRootOther:
+        pop bc
+        pop hl
+        jr mpMessage
+mpStatus:
         cp 'A'
         jr c,mpTokens
         cp 'Z'+1
@@ -190,7 +221,15 @@ mpEncode:
         cp $ff
         ld a,(hl)
         jr z,mpDivide
-        cp '-'
+        cp '='
+        jr nz,mpComma
+        ld a,$6a
+        jr mpPut
+mpComma:cp ','
+        jr nz,mpSign
+        ld a,$2c
+        jr mpPut
+mpSign: cp '-'
         jr z,mpNeg
         cp $1a
         jr z,mpNeg

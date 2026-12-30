@@ -25,6 +25,7 @@ static int observe(TilemCalc *c,dword addr,void *data) {
     if(page==top && pc==hook) {
         printf("event %u %02x ",step,a);
         dump(c,0x8478,9);
+        printf(" %04x %02x",R(bc),peek(c,0x9b8b));
         puts("");
         if(a==2) {
             start=c->z80.clock;
@@ -69,7 +70,7 @@ int main(int argc,char **argv) {
     if(argc<4) return 2;
     TilemCalc *c=tilem_calc_new(argv[1][0]);
     if(!c || fread(c->mem,1,c->hw.romsize,stdin)!=c->hw.romsize || getchar()!=EOF) return 2;
-    top=c->hw.romsize/16384-23;
+    top=argv[1][0]=='p'?21:c->hw.romsize/16384-23;
     tilem_calc_reset(c);
     memset(c->ram,0,c->hw.ramsize);
     c->hw.stateloaded(c,0);
@@ -87,6 +88,8 @@ int main(int argc,char **argv) {
         for(int n=0;n<500 && !c->z80.halted;n++) run(c,10000);
         byte lcd[768];
         tilem_lcd_t6a04_get_data(c,lcd);
+        printf("context %u %02x %02x %04x %u ",step,peek(c,0x859a),peek(c,0x9b8b),word_at(c,0x844b),c->z80.clock);
+        dump(c,0x8508,128); puts("");
         printf("state %u %u %u %u\n",step,!!(peek(c,0x8a24)&16),
                word_at(c,0x9822),word_at(c,0x9824));
         printf("%02d %02x ",step++,k);

@@ -85,6 +85,7 @@ static U numeric(void) {
         U t=desk->edit.t[i];
         if(t=='X' || t=='Y' || t==0xbc) size=360;
     }
+    desk->size=0;
     w=reserve(size);
     if (!w) return 0;
     w[0]=desk->book.mode; w[1]=desk->edit.n;
@@ -95,6 +96,11 @@ static U numeric(void) {
         for (i=0;i<desk->length;i++) desk->answer[i]=w[16+i];
     }
     if(!ok) ok=(desk->command>=7 && desk->command<=12)?differentiate(w):symbolic(w);
+    if(!ok && desk->command==14) {
+        desk->command=7;
+        ok=differentiate(w);
+        desk->command=14;
+    }
     release(size);
     if(!ok && (desk->command<=8 || desk->command==12)) {
         w=reserve(1692);

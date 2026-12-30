@@ -68,9 +68,7 @@ install:
         bcall $5083
         xor a
         ld ($9bc3),a
-        if defined NATIVE_MP
-noMenu: call initTokens
-        else
+        if not defined NATIVE_MP
         bit 5,(iy+$36)
         jr nz,noMenu
         in a,(6)
@@ -78,6 +76,7 @@ noMenu: call initTokens
         bcall $506b
         xor a
         ld ($9bbf),a
+        endif
 noMenu: call initTokens
         bit 0,(iy+$34)
         jr nz,initSettings
@@ -87,7 +86,6 @@ noMenu: call initTokens
         bcall $4f7b
         xor a
         ld ($9b8b),a
-        endif
 initSettings: call initHome
         endif
         if defined NATIVE_MP
@@ -566,6 +564,8 @@ onKey:
         jp z,pass
         if defined NATIVE_MP
         ld a,b
+        cp $40
+        jr z,overlay
         else
         push bc
         push de
@@ -645,6 +645,8 @@ mpSubmission:
         ld hl,19
         add hl,sp
         ld a,(hl)
+        cp $40
+        jp z,graphHome
         cp $9a
         jp c,normalKey
         ld a,($9bc3)
@@ -661,6 +663,9 @@ mpSubmission:
         call insertCall
         jr named
 longName:
+        call spellName
+        jr named
+spellName:
         dec a
         ld b,a
         ld hl,menuStrings
@@ -674,7 +679,7 @@ nextChar:
         ld a,(hl)
         inc hl
         or a
-        jr z,named
+        ret z
         ld d,0
         cp '('
         jr nz,notOpen
@@ -694,7 +699,10 @@ single: ld e,a
         jr nextChar
 unusedCodes:
         db $5c,$5d,$5e,$5f,$60,$61,$62,$63,$6d,$7e,$aa,$ef,$bb
-named:
+named:  call refreshCall
+        ld a,1
+        jp finishAction
+refreshCall:
         xor a
         ld ($9bc3),a
         ; Menu calls wrap the following expression. Never overwrite
@@ -708,8 +716,7 @@ refreshed:
         call field
         endif
         res 5,(iy+12)
-        ld a,1
-        jp finishAction
+        ret
 insertCall:
         bcall $4909
         if defined NATIVE_MP
@@ -1272,6 +1279,7 @@ regularCell:
         jp oldCell
         include "src/scroll.asm"
         endif
+        include "src/graph.inc"
         defs $8000-$,$ff
         if defined NATIVE_MP
         incbin "build/poly.bin"

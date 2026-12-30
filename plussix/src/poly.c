@@ -109,6 +109,9 @@ static U factor(Arena *w,Poly *p) {
     else if(p->c[0]!=1) num(p->c[0]);
     return 1;
 }
+#ifdef __SDCC
+#include "graph_expr.h"
+#endif
 static U command(Arena *w) {
     U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command;
     Poly *p=&w->p;
@@ -123,7 +126,15 @@ static U command(Arena *w) {
     if(op>=13 && op<=17) {
         Z a,b;
         k=find(s,n,0x2b);
-        if(!parse(w,p,s,k)) return 0;
+        if(!parse(w,p,s,k)) {
+#ifdef __SDCC
+            if(op==13 && k==n) {
+                desk->status=0;
+                return graphExpression(s,n);
+            }
+#endif
+            return 0;
+        }
         if(op<=14) {
             if(k<n) return 0;
             if(op==14) diff(p);
