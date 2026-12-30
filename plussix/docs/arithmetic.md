@@ -206,3 +206,79 @@ table would still need decimal carry handling and conversion.
 
 Only the last bank changes the padded file length. The first three
 banks have fixed boundaries. These sizes exclude the signing wrapper.
+
+## Caching three 14-digit routines with one Flash read
+
+The [shared-cache experiment](../research/bcd/cache14.py) starts with
+the current linked ES evaluator. The control rebuild must match the
+release core byte for byte. Neither general Big arithmetic (which has a
+different byte order) nor the compact multiplier changes.
+
+On the TI-83 Plus ROMs tested, one [_FlashToRam](../../bcall-reference/calls/50.md#s5017)
+call copies 30 bytes from page $1B, $41E9 through $4206 inclusive.
+The [wrapper](../research/bcd/cache14.asm) reads the following offsets
+from that temporary stack buffer.
+
+| Routine | Selector | Offset | OS 1.16 target | OS 1.19 target |
+|---|---:|---:|---:|---:|
+| SHL14 | $41E9 | 0 | $1374 | $1308 |
+| ADD14D | $41FE | 21 | $142D | $13C1 |
+| SUB14D | $4204 | 27 | $14A2 | $1436 |
+
+The wrapper verifies page zero and addresses below $4000. It saves ten
+bytes of appBackUpScreen, installs three JP instructions there and
+restores the original bytes on exit. CALL to a JP preserves A, carry
+and both pointers. The cache lasts one expression and assumes the
+descriptor layout of the tested ROMs. It declines evaluation if the
+targets are banked. No absolute ROM routine address is built in.
+
+The [direct runner](../research/bcd/cache14.c) masks timer sources,
+checks exact integer or reduced-fraction output and measures from ES
+entry to return. Both ROMs produced the same numbers. Setup takes 4,882
+T-states and cleanup another 303. Each cached block saves 56 relative
+to the current loop. With k block operations the net saving is
+56k − 5,185. Break-even is 93 calls. For comparison, repeating the
+seven byte operations inline saves 93 per block without setup.
+The script checks the cycle equations for each of 157 inputs per build,
+including the GCD loop separately. Core sizes are 14,621 bytes for
+current, 14,742 cached and 14,701 locally unrolled.
+
+Mean whole-expression T-states for 12 seeded operand pairs per width,
+including all setup, reduction, native conversion and output preparation
+
+| Both operands | Current | Cached | Unrolled |
+|---|---:|---:|---:|
+| 40-digit addition | 94,168 | 99,016 | 93,610 |
+| 40-digit subtraction | 95,438 | 100,286 | 94,880 |
+| 6-digit division | 201,168 | 202,377 | 194,565 |
+| 14-digit division | 746,398 | 731,548 | 713,127 |
+| 28-digit division | 1,921,015 | 1,858,953 | 1,809,337 |
+| 40-digit division | 3,152,794 | 3,018,194 | 2,920,651 |
+
+Isolated timings with setup already paid. GCD covers the Euclid loop
+through its exit. Quotient division sums calls to divmodCells outside
+Euclid, including any used for native conversion. A reduction by unity
+can skip both exact divisions.
+
+| Timed region | Current | Cached | Unrolled |
+|---|---:|---:|---:|
+| Combine, 40-digit addition | 3,124 | 2,788 | 2,566 |
+| Combine, 40-digit subtraction | 3,082 | 2,746 | 2,524 |
+| GCD, 832040 and 514229 | 205,611 | 202,979 | 201,240 |
+| GCD, 40-digit pair mean | 2,691,570 | 2,568,953 | 2,487,938 |
+| Quotient division, 40-digit pair mean | 151,590 | 147,637 | 145,025 |
+
+For 832040/514229 the 47 cached calls save 2,632 clocks in Euclid,
+less than the cost of filling the cache. Longer fractions reuse the
+addresses enough to win. Unrolling uses 41 fewer bytes than this cache
+and wins even if the cache is already populated.
+
+Run sequentially after `make all` with the normal reference assets.
+The signed runs boot from reset with interrupts enabled, verify native
+answers for 13 expressions per build, and compare the observed ROM
+entry counts with the direct runner's cached calls.
+
+```sh
+python3 -B research/bcd/cache14.py --home
+PLUS_OS=119 python3 -B research/bcd/cache14.py --home
+```
