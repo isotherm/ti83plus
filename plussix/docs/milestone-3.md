@@ -1,7 +1,7 @@
 # Milestone 3 · Algebra on native Home
 
 Type a normal, flat expression. ENTER simplifies expressions involving
-unassigned letters and supported radicals. **↓ MATH** applies a named
+unassigned letters and supported radicals. The **MATH** tabs apply a named
 operation to the current line. The OS keeps the cursor, editing keys,
 store arrow and ENTRY.
 
@@ -22,23 +22,23 @@ for a negative operand.
 | `1/(1+√(2))` | ENTER | −1+√2 |
 | `(√(2)+√(3))²` | ENTER | 5+2√6 |
 | `√(3+2√(2))` | ENTER | 1+√2 |
-| `(X+√(2))²` | ↓ MATH 1 | X²+2X√2+2 |
-| `X²−2` | ↓ MATH 2 | (X−√2)(X+√2) |
-| `√(2)X−3` | ↓ MATH 3 | X=3√2/2 |
-| `X²−2,X−√(2)` | ↓ MATH 4 | X+√2 with remainder zero |
-| `X²+1,√(2)` | ↓ MATH 5 | 3 |
-| `AX,A,√(8)` | ↓ MATH 5 | 2X√2 |
+| `(X+√(2))²` | MATH → ALG 1 | X²+2X√2+2 |
+| `X²−2` | MATH → ALG 2 | (X−√2)(X+√2) |
+| `√(2)X−3` | MATH → ALG 3 | X=3√2/2 |
+| `X²−2,X−√(2)` | MATH → ALG 4 | X+√2 with remainder zero |
+| `X²+1,√(2)` | MATH → ALG 5 | 3 |
+| `AX,A,√(8)` | MATH → ALG 5 | 2X√2 |
 
 Value takes an expression, an optional letter and a replacement
 expression. The default letter is X. It substitutes a polynomial value
 during evaluation, so replacing X with Y+1 in X² squares the entire sum.
 Use the menu to work formally in X even if native X has a value.
 
-To define a function, enter `X²+1` and press **↓ MATH 6**. Type
+To define a function, enter `X²+1` and press **MATH → ALG 6**. Type
 `F(√(2))` and press ENTER to get 3. One persistent function slot is
 available. Defining another replaces it. Direct calls must occupy the
 whole input line. If a native F exists, TI's implicit multiplication
-takes precedence. **↓ MATH 7** still evaluates the saved function on
+takes precedence. **MATH → ALG 7** still evaluates the saved function on
 the current argument.
 
 ![Collect square roots on Home](images/alg-sum.png)
@@ -83,10 +83,10 @@ underlying TI text shadow stays flat for OS redraws. Very wide lines
 keep the text display. Solution lists and quotient/remainder messages
 are also text and do not become symbolic Ans.
 
-For a fifth-order expansion use `sin(X),X,5` **↓ VARS 5**. This follows
+For a fifth-order expansion use `sin(X),X,5` **MATH → CALC 5**. This follows
 the argument order of TI's
 [Taylor command](https://education.ti.com/html/eguides/graphing/89-Titanium/PDFs/TI-89-Guidebook_EN.pdf#page=269).
-The menu supplies the function name. The old two-argument shortcut is
+The CALC tab supplies the function name. The old two-argument shortcut is
 rejected. Only X, orders 0 through 6 and expansion at zero are
 implemented. A fourth argument of zero is accepted.
 

@@ -3,7 +3,9 @@
 Open **APPS → PlusSix → ENTER** once. Type expressions on the normal
 flat Home line. TI-OS owns the cursor, insertion, deletion, menus and
 ENTRY. PlusSix typesets results automatically on full-screen Home.
-There is no separate editor. A busy hook slot prevents installation.
+There is no separate editor. A busy Home hook prevents installation.
+A busy Menu slot leaves the standard MATH columns unchanged. A busy
+cxRedisp slot allows TI to repaint the text shadow when MATH closes.
 
 ![Continuous fraction bar on Home](images/bar-home.png)
 ![Simplified square root on Home](images/root-home.png)
@@ -17,9 +19,13 @@ There is no separate editor. A busy hook slot prevents installation.
 | `√(8) ENTER` | 2√2 with the TI real in numeric Ans |
 | `(X+1)² ENTER` with unassigned X | X²+2X+1 |
 | `Ans−1 ENTER` | X²+2X |
-| `Ans`, **↓ MATH 2** | (X+2)(X) |
-| `X²`, **↓ VARS 2** | An antiderivative with a stacked fraction and +C |
-| `X²,0,2`, **↓ VARS 3**, then `Ans+1 ENTER` | 8/3 then 11/3 |
+| `Ans`, **MATH → ALG 2** | (X+2)(X) |
+| `X²,X`, **MATH → CALC 2** | An antiderivative with a stacked fraction and +C |
+| `X²,X,0,2`, **MATH → CALC 2**, then `Ans+1 ENTER` | 8/3 then 11/3 |
+
+To reach CALC, press **MATH**, then **Right** twice. Select **2**
+with the arguments already on the Home line. For the usual TI numerical
+integrator, press **MATH 9** and complete `fnInt(X²,X,0,2)`.
 
 Use **2nd (−)** for the native Ans token. Follow it with parentheses
 and a literal index from 1 to 99. Inside PlusSix this reserves syntax
@@ -31,15 +37,17 @@ explicit multiplication sign for `Ans × (2)`.
 
 | Key | Action |
 |---|---|
-| **↑** | Open the newest input/result pair. Up moves older and Down newer. |
+| **↑** | Highlight the latest input on Home. Up moves older, Down newer. |
 | **←** or **→** | Select input or result. ENTER copies it to the OS line for editing. |
 | **TRACE** | Pan a long history result. |
-| **↓** | Choose MATH, VARS, Y= or ZOOM for the current input. See [commands](desk.md). |
-| **↓ Y=** on an empty line | Recall a native Y equation. |
-| **↓ MODE** | Cycle Auto, Exact and Approx. CLEAR returns to Home. |
-| **CLEAR** | Cancel a view. In a submenu it returns to the command list. |
+| **↓** | Return to the working line from the newest pair. Outside recall, TI handles Down. |
+| **MATH** | Right cycles through ALG, CALC, GRAPH and ADV. See [commands](desk.md). |
+| **MATH → GRAPH 1** on an empty line | Recall a native Y equation. |
+| **APPS → PlusSix** | Select Auto, Exact, Approx or Disable. |
+| **CLEAR** | Leave recall or close the native menu without submitting. |
 
-![Home command list](images/editor-home.png)
+![Native MATH tabs](images/preview-home.png)
+![Scrolling powers on Home](images/scroll-home.png)
 ![Token history](images/history-home.png)
 
 ## What Ans means
@@ -118,17 +126,31 @@ and re-enable the hook to retry installation after freeing space.
 
 ## Implementation notes
 
-* Event 1 presents the OS editing gap at $96F4–$96FB. Down reads the
-  two lengths and leaves both sides untouched. The command returns
-  ENTER to the OS. History recall uses fDel and finsDisp. Clearing
+* Event 1 presents the OS editing gap at $96F4–$96FB. A selection from
+  [the Menu hook](../src/menu.inc) returns a key to the Home hook.
+  The hook passes ENTER to the OS with both sides of the gap intact. History recall uses fDel and finsDisp. Clearing
   bit 5 at IY+12 prevents automatic insertion of a second Ans.
 * The open gap needs at least 1,024 free bytes to borrow and restore
   appBackUpScreen. At 1,792 bytes the hook can also use SaveDisp and
-  RestoreDisp to preserve all 768 LCD bytes across menu cancellation.
+  RestoreDisp to preserve all 768 LCD bytes across history cancellation.
   With less space the fallback repaints the OS shadow. TI screens can
   also restore their own plain-text shadow. On return via QUIT the
   hook repairs fraction bars. Other typesetting can revert to flat
   text after an OS redraw.
+* The [TI scroll routine](../../bcall-reference/calls/4A.md#s4A5F)
+  moves only the first seven scanlines of each eight-line band. Typeset
+  math now keeps raised digits and fraction strokes inside those bands.
+  Up highlights the existing LCD rows and preserves the native editor.
+  [Older pairs](../src/scroll.h) are laid out again from their tokens
+  as they enter the screen. No per-entry bitmap is stored. Entries too
+  wide for one screen or too tall for the remaining space may reflow.
+* On Home, [Menu hook](https://wikiti.brandonw.net/index.php?title=83Plus:Hooks:9BC0)
+  events supply a temporary menu table in the editor gap. TI still
+  handles key navigation, digits, scrolling and cancellation. When the
+  cxRedisp slot is available, opening MATH saves the LCD and cursor
+  beyond the table in that same gap. Returning to Home restores both
+  before accepting the next key. With less than 1,024 bytes in the gap
+  PlusSix leaves the menu alone. The hooks do not alter program menus.
 * Event 2 reads the completed temporary program #. Symbolic and indexed
   requests run before TI can evaluate X or multiply by the index.
   For ordinary numeric input TI evaluates first. The display hook
@@ -149,10 +171,10 @@ and re-enable the hook to retry installation after freeing space.
 
 ## TilEm measurements
 
-The current unsigned image occupies 59,038 bytes across four Flash
-pages. The first holds assembly and 13,731 bytes of compiled arithmetic
-and history code. The Home bank uses 15,762 bytes, the polynomial and
-calculus bank uses 12,002, and the sparse algebra bank uses 9,886.
+The current unsigned image occupies 64,662 bytes across four Flash
+pages. The first holds assembly and 13,538 bytes of compiled arithmetic
+and history code. The Home bank uses 11,936 bytes, the polynomial and
+calculus bank uses 12,188, and the submission and sparse algebra bank uses 15,510.
 The fourth page adds 16 KiB to installed Flash usage. It does not
 reserve persistent RAM. See [Milestone 3](milestone-3.md) for the
 workspace bounds. The preceding three-page build used 44,399 bytes.

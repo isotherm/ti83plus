@@ -1,14 +1,18 @@
 # Home math commands
 
-Enter the expression on the normal Home line. Press **↓** to open
-the command list. CLEAR backs out without changing the native line.
+Enter the expression on the normal Home line. Press **MATH**. Use Right
+to move from MATH to ALG, CALC, GRAPH and ADV in that order. Use
+Left from MATH to reach PRB, CPX and NUM. The tab names in this guide
+refer to these columns. Choose a numbered command after typing its
+arguments, before pressing ENTER. CLEAR backs out without changing the native line.
 [Home controls](home.md) covers history, symbolic Ans and settings.
 
-![Home commands](images/editor-home.png)
+![Algebra tab](images/algebra-menu.png)
+![Calculus tab](images/calc-menu.png)
 
 ## Algebra
 
-**MATH 1** expands and collects polynomials in the formal variable X,
+**MATH → ALG 1** expands and collects polynomials in the formal variable X,
 regardless of the value of native X. Ordinary ENTER uses an assigned X numerically and expands supported
 polynomials in unassigned letters A through Z. See the
 [algebra guide](milestone-3.md) for worked examples.
@@ -38,17 +42,25 @@ multiply. The bank packer rejects the offending helper at link time.
 
 ## Calculus
 
-Enter the problem, then press VARS. Results are exact within the
+Type the arguments, press **MATH**, press **Right twice** to
+select CALC and choose a number. Results are exact within the
 algebra bounds above. Trigonometric formulas assume radians.
 
 | Key | Example | Scope |
 |---|---|---|
 | 1 | X^4,2 → 12X² | Polynomial derivative of order 1–9, default 1. First derivative of sin and cos with affine arguments, ln(X). |
-| 2 | sin(2X) → −cos(2X)/2+C | Polynomials, sin and cos with affine arguments, ln(X), Xsin(X), Xcos(X), constant divided by a linear polynomial. |
+| 2 | sin(2X),X → −cos(2X)/2+C | Polynomials, sin and cos with affine arguments, ln(X), Xsin(X), Xcos(X), constant divided by a linear polynomial. |
 | 3 | X²,0,2 → 8/3 | Polynomial definite integral at integer endpoints |
 | 4 | (X²−1)/(X−1),1 → 2 | Polynomial or rational limit at an integer. Repeated differentiation resolves removable zeros. Group compound sides of a quotient. |
 | 5 | sin(X),X,5 → X−X³/6+X⁵/120 | Taylor polynomial at zero, with optional fourth argument 0, through order 0–6 for polynomials, sin(X) and cos(X) |
 | 6 | X²Y → (2X)Y | Partial derivative in X of a product P(X)Y^m, with one digit m |
+
+CALC 2 accepts either `X²,X` for an antiderivative or `X²,X,0,2`
+for an exact definite integral. The argument order follows the
+[TI-89 integral](https://education.ti.com/html/eguides/graphing/89-Titanium/PDFs/TI-89-Guidebook_EN.pdf#page=267).
+Only X is supported. The original single expression for CALC 2
+and the three arguments for CALC 3 still work. For a numerical result
+use **MATH 9** and complete `fnInt(X²,X,0,2)` with ENTER.
 
 The comma separates arguments. Close parentheses explicitly. A rejected
 problem displays Unevaluated. Use native ENTRY to recall the input. No numerical
@@ -56,9 +68,9 @@ sampling is used to guess a limit or a symbolic identity.
 
 ## Native graph workflow
 
-With an empty line press Y= and choose a digit to recall a short
-polynomial from the native function editor. With a nonempty line Y=
-opens the graph commands. Choose 1 to send a polynomial or 2 to add
+Open **MATH → GRAPH** with three Right presses. With an empty line,
+choose 1 and a digit to recall a short polynomial from the native
+function editor. With a nonempty line, the same tab exports equations. Choose 1 to send a polynomial or 2 to add
 its derivative. For commands 3–5 enter P,a. They give the tangent at
 a, horizontal shift P(X+a) and slope at a. Command 6 solves P=0.
 After export, press GRAPH from Home.
@@ -81,7 +93,7 @@ independent equations. They do not update earlier exports automatically.
 
 ## Advanced menu
 
-Use ZOOM after entering comma-separated integers. Negative operands
+Use **MATH → ADV** after entering comma-separated integers. Negative operands
 use the negation key. Standard coefficient and intermediate limits apply.
 
 | Key | Argument order | Operation |

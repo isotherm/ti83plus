@@ -2,15 +2,17 @@
 
 PlusSix is a four-page TI-83 Plus Flash app. Enter a flat expression
 on native Home. Results use continuous fraction bars, superscripts and
-radical roofs. Press **↑** to recall an input or result and **↓** to
-choose a command. See [Home controls and persistence](docs/home.md).
+radical roofs. Press **↑** to recall an input or result and **MATH** to
+choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
 
 ![Fraction on the native LCD](docs/images/bar-home.png)
 ![Series on the native LCD](docs/images/series-home.png)
 
-To factor `X²−9`, type it on Home and press **↓ MATH 2**.
-Use **↓ VARS** for calculus, **↓ Y=** for graph operations and
-**↓ ZOOM** for advanced operations. Ordinary ENTER uses native X when assigned.
+To factor `X²−9`, type it on Home and press **MATH → ALG 2**.
+For an integral, type `X²,X` or `X²,X,0,2` and press **MATH → → 2**
+(two Right presses to CALC, then 2). The results are X³/3+C and 8/3.
+**MATH 9** still inserts the native numerical fnInt token.
+Use the GRAPH tab for graph operations and ADV for advanced operations. Ordinary ENTER uses native X when assigned.
 Use [the command guide](docs/desk.md) for syntax and limits.
 See the [current compatibility and RAM measurements](docs/home.md#tilem-measurements).
 
@@ -36,11 +38,13 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 | 1 | Auto | Use exact arithmetic for supported integer and symbolic expressions. Decimal literals select TI-OS evaluation. |
 | 2 | Exact | Also interpret decimal literals as fractions, so `.5+1/3` becomes 5/6. |
 | 3 | Approx | Use TI-OS display for ordinary real answers. Explicit CAS commands remain available. |
-| 4 | Disable | Release the Home hook. Do this before removal or replacement. |
+| 4 | Disable | Release the PlusSix hooks. Do this before removal or replacement. |
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
 leave it alone. Disable the competing hook before enabling PlusSix.
-There is no standalone fallback. The new P6HIST AppVar stores mode,
+The app also installs Menu and cxRedisp
+hooks if their slots are available. A busy Menu slot leaves the stock
+menu in place. There is no standalone fallback. The new P6HIST AppVar stores mode,
 history, symbolic bindings and F(X). Older P6HOME and PLUS6H files are left untouched.
 
 ### What works on Home
@@ -118,7 +122,7 @@ The four pages need no C startup, heap or recursion. A versioned
 P6HIST AppVar holds variable-length history, mode, symbolic bindings and F(X).
 [The Home hook](src/home.h) temporarily borrows appBackUpScreen
 and restores it on exit. The third bank holds symbolic commands. The fourth bank handles
-sparse polynomials and exact radical arithmetic.
+submission preparation, sparse polynomials and exact radical arithmetic.
 See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice says nothing about TI's ROM source language.
 
 1. Event 2 captures the input before TI replaces Ans. Explicit math
@@ -180,7 +184,7 @@ make
 make -B test
 ```
 
-The release image before signing is 59,038 bytes with this toolchain.
+The release image before signing is 64,662 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
