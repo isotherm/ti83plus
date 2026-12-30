@@ -5,36 +5,41 @@ The same graph workflow runs on TI-83 Plus and Silver Edition with
 2.53MP in MathPrint or Classic. These are TilEm results. Use the
 six-page PlusSix build on the 83+ and five-page PlusSixMP on 2.53MP.
 
-![TI-83 Plus and TI-84 Plus LCDs during graph analysis](images/graph5.gif)
+![TI-83 Plus and TI-84 Plus LCDs during graph analysis](images/graph5-entry.gif)
 
 [First iteration](images/graph5-tools.gif) ·
-[Final iteration including exact roots and Adjust A](images/graph5.gif)
+[Second iteration including exact roots and Adjust A](images/graph5.gif)
 
 ## Try it
 
+Type directly into TI’s Y= editor. The 83+ and Classic keep their compact
+rows. MathPrint uses TI’s taller rows. Ordinary typing, moving between
+rows and plotting require no PlusSix menu.
+
 1. In full-screen **Func** mode, press **Y=** and put X² in Y₁.
    Press **GRAPH**. Wait for TI to finish plotting.
-2. Press **GRAPH** again, choose **5** and then **1**. Home opens
+2. Press **GRAPH** again, choose **5**. Home opens
    `tangent(X²,`. Finish with `2)` and ENTER. If Y₂ is free, the
-   confirmation reads **Y2 OK**. GRAPH now shows X² and 4X−4.
-3. Press **GRAPH** again, choose **6**, **1**, then finish with
+   confirmation reads **Y2=4X−4**. GRAPH now shows X² and 4X−4.
+3. Press **GRAPH** again, choose **6**, then finish with
    `2)` and ENTER. The exact slope is 4.
 4. To try live parameters, clear the example curves and put AX² in
    Y₁. Press **Y=** again, **7**, **1** to store 1 in A. Return to
-   Y=, repeat **Y=**, choose **4**, **1**, and press GRAPH. The
+   Y=, repeat **Y=**, choose **4**, and press GRAPH. The
    derivative A(2X) occupies the next empty slot. On the completed
    graph press **GRAPH**, **7**, **+** and then **GRAPH** again.
    Both curves update to 2X² and 4X. Repeat with **−** to undo the step.
 
-Use the numbers directly or move with Up/Down and press ENTER. Choices
-1–6 ask for a source digit, with 0 selecting Y₀. CLEAR cancels. A
+The header shows the active Y= row, or Y₁ when opened from GRAPH.
+Use **← / →** to change the source, wrapping between Y₀ and Y₁.
+Press the action number or use Up/Down and ENTER. CLEAR cancels. A
 second Y= operates on the equation TI closes as it leaves the editor.
 Cancelling restores the draft. A missing or unsupported source leaves
 the editor without a partial call.
 
 | Choice | Result |
 |---|---|
-| 1 Edit in Home | Copy the Y formula to the Home editor |
+| 1 Copy to Home | Copy the Y formula to the Home editor |
 | 2 Derivative | Evaluate the derivative using the shared CAS |
 | 3 Zeros | Solve the expression equal to zero, including supported radical roots |
 | 4 Plot deriv | Export the derivative to an empty Y slot |
@@ -52,7 +57,7 @@ under TI control.
 
 The Home **MATH → GRAPH** tab still accepts `plot(P)`, `plotD(P)`,
 `tangent(P,a)`, `shift(P,a)`, `slope(P,a)`, `solve(P,X)`, `mirror(P)`
-and `even(P)`. The 83+ also offers Recall Y. Use Edit in Home on
+and `even(P)`. The 83+ also offers Recall Y. Use Copy to Home on
 either family. The following bounds matter.
 
 * Ordinary integer polynomials use the checked degree-six engine.
@@ -88,6 +93,11 @@ is occupied, the repeated-key tools are unavailable. Home commands
 remain accessible when their own slots are free. This is not a claim
 of simultaneous Graph3 operation.
 
+The menu reads the active equation name from the VAT entry referenced
+by editSym ($9706). It checks the Y prefix and suffix, falling back to
+Y₁ if they are unrecognized. This works independently of row height.
+The source stays on the CPU stack while the menu is open.
+
 The existing fourth hook byte carries one selection through QUIT.
 Home consumes it once, using the OS editor for insertion. On the
 83+, a generated ENTER must arm the same display state as a physical
@@ -102,6 +112,10 @@ Exports finish the algebra work before resizing a Y record. The app
 requires Function mode, checks for 650 bytes of headroom and scans Y₁
 through Y₀ for an empty RAM equation. It inserts the tokens, selects
 the slot and calls SetTblGraphDraw. A full set reports Y SLOTS FULL.
+Short calculated exports display the destination and formula. The 84+
+uses the saved tokens and the 83+ uses the computed expression text.
+Longer results (over 13 tokens or characters respectively) and raw
+83+ copies show SAVED followed by the slot. Confirmations leave Ans alone.
 The tests compare an occupied ten-curve graph against a stock session
 and check recovery after a refused export under list pressure.
 
@@ -114,11 +128,11 @@ least 16 FF padding bytes in each 16 KiB bank, as in 4.95.
 |---|---:|---:|
 | Home and arithmetic | 14,937 → 15,329 | 14,653 → 15,149 |
 | Viewport | 9,454 → 9,484 | absent |
-| Contexts and polynomial algebra | 10,053 → 10,911 | 8,648 → 9,986 |
+| Contexts and polynomial algebra | 10,053 → 10,952 | 8,648 → 10,027 |
 | Sparse algebra | 10,617 unchanged | 10,617 unchanged |
-| Language and state | 15,329 → 15,361 | 15,749 → 15,781 |
+| Language and state | 15,329 → 15,472 | 15,749 → 15,886 |
 | Calculus | 12,305 unchanged | 12,305 unchanged |
-| **Total** | **72,695 → 74,007 (+1,312)** | **61,972 → 63,838 (+1,866)** |
+| **Total** | **72,695 → 74,159 (+1,464)** | **61,972 → 63,984 (+2,012)** |
 | Installed Flash | 96 KiB unchanged | 80 KiB unchanged |
 
 No new resident allocation or AppVar. The hook descriptor is OS RAM.
@@ -140,14 +154,16 @@ graph work and variable allocation.
 | Input to Home | 83+ 1.16 | 84+ Classic | 84+ MathPrint |
 |---|---:|---:|---:|
 | Direct plotD(X²), previous | 109.5 ms | 84.5 ms | 149.6 ms |
-| Direct plotD(X²), current | 110.3 ms | 86.0 ms | 151.1 ms |
-| Tangent at 2 from Y₁ | 114.8 ms | 92.1 ms | 159.2 ms |
-| Slope at 2 after overlay | 134.1 ms | 80.4 ms | 155.2 ms |
+| Direct plotD(X²), current | 110.4 ms | 86.4 ms | 194.7 ms |
+| Tangent at 2 from Y₁ | 116.6 ms | 97.1 ms | 225.1 ms |
+| Slope at 2 after overlay | 135.0 ms | 79.7 ms | 155.3 ms |
 | Increase A in the live demo | 133.9 ms | 92.5 ms | 517.0 ms |
 
 Timing starts at Home event 2 and ends at the first HALT after event
 0. It includes redrawing Home at 6 MHz and excludes menu navigation
-and the subsequent GRAPH key. The same direct-export GRAPH key
+and the subsequent GRAPH key. Showing the formula in place of Y2 OK adds 0.1, 0.4 and 43.6 ms
+respectively to direct export compared with the first graph UI.
+In that earlier run the direct-export GRAPH key
 interval changed by under 0.04% on the three systems above. That
 coarser sample includes key debounce and polling to idle. MathPrint
 redrawing populated history remains expensive.
@@ -166,11 +182,13 @@ make verify
 make graph-demo
 ```
 
-The graph suite ran 26 reset sessions per configuration including the
-previous package and stock controls, **208 sessions** in total. It
+The graph suite ran 30 reset sessions per configuration including the
+previous package and stock controls, **240 sessions** in total. It
 compares all 768 LCD bytes for the tangent, negative tangent, derivative,
 trigonometric overlay, parameter changes and the full-slot control.
-It also checks Y₀, empty slots, cancellation, exact zeros, failed
+It compares every input frame while editing X² in Y₁ and 3X in Y₂
+against stock TI, then checks Y₂ selection, left/right wraparound and
+switching from GRAPH. It also checks Y₀, empty slots, cancellation, exact zeros, failed
 syntax, and native editor recovery after allocating 999, 999 and 557
 list entries. Nine additional parameter and range cases run against
 both host C and the linked Z80 polynomial bank.

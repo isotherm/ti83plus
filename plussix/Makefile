@@ -180,4 +180,4 @@ test-graph: all mp build/mp-runner
 	python3 tests/graph.py
 
 graph-demo: test-graph
-	python3 tests/graph_demo.py final
+	python3 tests/graph_demo.py

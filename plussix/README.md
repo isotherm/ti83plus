@@ -10,11 +10,12 @@ On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
 TI's native Classic or MathPrint editor. Use **↑** then **ENTER** to
 edit a result. Use **2nd ENTER** to retrieve the original input.
 
-**On both builds**, press **Y=** again in the equation editor or
-**GRAPH** again after plotting. Choose an equation to differentiate,
+**On both builds**, type directly into a native **Y=** row. Press **Y=**
+again to use that row, or **GRAPH** again after plotting to start on Y₁.
+Use **← / →** to switch equations. Choose a tool to differentiate,
 find zeros, draw a tangent or calculate its slope. Adjust A changes a
 native parameter across curves. See the [graph guide](docs/milestone-5.md)
-and [side-by-side TilEm demo](docs/images/graph5.gif).
+and [side-by-side TilEm demo](docs/images/graph5-entry.gif).
 
 **On the 83+**, press **MODE** again on the MODE screen to choose CAS
 Home or Classic. In history,

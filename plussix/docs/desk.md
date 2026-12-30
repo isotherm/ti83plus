@@ -83,7 +83,8 @@ and curves. The graph test compares all 768 LCD bytes to a run that
 enters X^2 and 2X by hand.
 
 From the Y= editor or a completed graph, press the same key again
-to choose an operation and a source equation. See [CAS graph
+to use the current row or Y₁ respectively. Left and Right change the
+source before you choose an operation. See [CAS graph
 controls](milestone-5.md).
 
 [Graph3's registrations](../../bcall-reference/applications.md) use
