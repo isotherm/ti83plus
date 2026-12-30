@@ -7,6 +7,7 @@ from subprocess import run,check_output
 import re,sys
 
 work=Path('build/bcd')
+work.mkdir(parents=True,exist_ok=True)
 emu=Path('../bcall-reference/.cache/tilem-2.0/emu')
 run(['cc','-O2','-I'+str(emu),'research/bcd/runner.c',emu/'libtilemcore.a',
      '-lm','-o',work/'runner'],check=True)
@@ -64,12 +65,17 @@ if '--aligned' in sys.argv:
     variants=('short','dense','planes','linear')
 if "--fast" in sys.argv:
     variants=("planes","linear","mainb","mainc","shadowb","shadowc")
+if '--release' in sys.argv:
+    variants=('release',)
 for variant in variants:
-    d=work/str(variant)/'build'
+    d=Path('build') if variant=='release' else work/str(variant)/'build'
     listing=(d/'arithmetic.lst').read_text()
+    # The release links the table and the column loop ahead of arithmetic.c.
+    entry=int((d/'core.inc').read_text().splitlines()[0].split()[-1])
+    origin=entry-int(re.search(r'^\s*([0-9A-F]{6})\s+\d+ _evaluate::',listing,re.M)[1],16)
     def address(name):
         offset=int(re.search(r'^\s*([0-9A-F]{6})\s+\d+ _'+name+':',listing,re.M)[1],16)
-        return str(0x4400+offset)
+        return str(origin+offset)
     args=[work/'runner',d/'core.bin',address('mul'),address('multiplyCells')]
     rows=check_output(args,input=data).decode().splitlines()
     assert len(rows)==len(cases)

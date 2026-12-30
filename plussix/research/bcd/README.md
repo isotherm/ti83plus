@@ -1,5 +1,11 @@
 # BCD quarter-square multiplication on PlusSix
 
+The worktree now uses the compact primary-register loop with the three
+general arithmetic shortcuts. Run `make test` for the linked multiplier
+checks. See [current measurements](../../docs/arithmetic.md) for the signed
+TI-OS comparison and combined results. The historical prototype generators
+below operate on the pre-integration sources at commit `cb28655`.
+
 **Base 100 works well for balanced products.** On the
 signed Home evaluator compact indexing reduced the 15 × 14 digit example from 238,688
 to 101,630 clocks and the 50 × 50 example from 1,330,983 to 414,384.

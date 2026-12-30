@@ -187,9 +187,10 @@ through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
 Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 
-The host suites check 3,031 numeric, 1,808 polynomial and calculus,
+The host suites check 3,046 numeric, 1,808 polynomial and calculus,
 and 787 sparse algebra cases. The default test target replays these
-cases against the linked Z80 banks in TilEm. It also exercises 90 OS calls on 1.16, the signed app
+cases against the linked Z80 banks in TilEm. It checks 21,869 direct
+multiplications, then exercises 90 OS calls on 1.16, the signed app
 and the temporary-storage probe. [The emulator driver](tests/emu.py)
 decodes and checks the signed package, loads pages in descending
 order and boots TilEm. [The recorder](tests/runner.c) observes key

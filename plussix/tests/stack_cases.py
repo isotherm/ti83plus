@@ -51,7 +51,8 @@ def corpus():
 
     # Shorter multiplier on either side, full-cell carry chains, and
     # equal-width Euclid steps through all three scratch positions.
-    yield from [(0,'*',10**15+3),(10**15+3,'*',0),
+    yield from [(int('8'*50),'*',10**50-1),(10**49+1,'*',10**49+1),
+                (0,'*',10**15+3),(10**15+3,'*',0),
                 (10**14-1,'*',10**14-1),(9,'*',10**28-1),
                 (10**15+7,'/',10**15+7),(832040,'/',514229),
                 (832040*37,'/',514229*37),(10**28-1,'/',10**14-1)]
