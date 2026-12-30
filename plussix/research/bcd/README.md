@@ -1,10 +1,12 @@
 # BCD quarter-square multiplication on PlusSix
 
-**Compact base 100 is the best candidate for balanced products.** On the
-signed Home evaluator it reduced the 15 × 14 digit example from 238,688
+**Base 100 works well for balanced products.** On the
+signed Home evaluator compact indexing reduced the 15 × 14 digit example from 238,688
 to 101,630 clocks and the 50 × 50 example from 1,330,983 to 414,384.
 Cabamap-style indexing bought another 1% on the shorter example but
-left only 92 bytes free on page one. Keep the current loop available
+left only 92 bytes free on page one with zero padding. [Reusing the
+gaps](#reusing-the-gaps) raises that to 506 bytes with shorter helpers
+and reduces stack use compared with compact indexing. Keep the current loop available
 for long operands times a single digit. The experiments below build
 separate images and leave the release unchanged.
 
@@ -146,3 +148,72 @@ single digits, 100 for compact indices and 256 for padded byte indices.
 The last two both multiply in base 100. Use `bench.py --quick` to omit
 the exhaustive small inputs. The compiler was SDCC 4.2 with IY reserved
 and size optimization, as in the release Makefile.
+
+
+## Reusing the gaps
+
+Every packed sum and absolute difference is valid BCD. A lookup can
+therefore never read slots 0x0A–0x0F or their equivalents after other
+decades. The 409-word table has 210 unused words. The range 0x9A–0xFF
+holds 204 consecutive bytes, and 18 smaller gaps hold 12 bytes each.
+All offsets here are word indices. Zero **values** at valid indices
+such as Q(0) and Q(1) must remain intact.
+
+[The layout experiment](gaps.py) moves functions in SDCC's assembly
+output before assembly and linking. This keeps calls symbolic. The
+script checks symbol placement, core size and all 199 reachable words
+in the linked binary. It leaves the lookup instructions unchanged.
+
+| Configuration | Core bytes | First page free | Max multiplier stack, general / ES |
+|---|---:|---:|---:|
+| Original padded | 14,769 | 92 | 101 / 50 |
+| Relocate seven routines only (moved) | 14,536 | 325 | 101 / 50 |
+| Relocate and shorten six helpers (short) | 14,355 | 506 | 101 / 50 |
+| Compact table with identical short helpers (dense) | 14,369 | 492 | 167 / 116 |
+
+The large gap holds qs, finishQS, flatten and scatter in 202 bytes.
+Three smaller gaps hold copy, widthFor and zeroPairs. This recovers
+233 bytes with identical direct multiplication timings across the
+entire corpus. Rewriting number, isDigit, small, one, get and set
+reduces those six routines from 181 to 105 bytes and lets them fit in
+the smaller gaps. In total, **338 bytes come from relocation and 76
+from shorter instructions**. That leaves 82 of the 420 gap bytes unused.
+
+For a controlled comparison, dense keeps the same helper instructions
+and branches together after the compact table. The 14-byte advantage
+for short is specific to these builds. A compact implementation could
+remove some jumps between adjacent fragments. The larger difference
+is the 66 bytes of stack saved by avoiding the conversion buffer.
+
+| Signed evaluator clocks | Padded with code in gaps (short) | Compact with same helpers (dense) |
+|---|---:|---:|
+| ES 15 × 14 | 100,256 | 101,286 |
+| ES 28 × 28 | 193,150 | 192,481 |
+| ES 50 × 50 | 421,232 | 413,270 |
+| General 15 × 14 | 107,836 | 108,866 |
+| General 28 × 28 | 213,256 | 212,587 |
+| General 50 × 50 | 473,262 | 465,300 |
+
+I would favor the gap layout when stack space matters. The compact
+table still wins on long balanced products and is simpler to maintain.
+The experimental packing step depends on SDCC 4.2 symbol names,
+function boundaries and calling conventions. A release port should
+keep explicit assembly sections and the post-link checks.
+
+To reproduce after the original build, run these commands from plussix.
+The last loop uses the linked-bank runner built by check_kernels.py.
+
+```sh
+python3 -B research/bcd/gaps.py
+python3 research/bcd/bench.py --gaps
+python3 research/bcd/home.py --gaps
+python3 tests/check_kernels.py
+for v in moved short dense; do
+    cp build/kernels "build/bcd/$v/build/"
+    (cd "build/bcd/$v" && python3 ../../../tests/check_math.py --linked)
+done
+```
+
+Each additional build passed 21,869 direct calls, 3,031 general numeric
+cases and the signed multiplication samples on OS 1.16 in TilEm.
+These are research builds. The release and its build process are unchanged.

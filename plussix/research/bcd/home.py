@@ -18,7 +18,8 @@ samples=[(7,8),(1234,5678),(123456789012345,98765432109876),
 seq=emu.home+''.join(sequence(f'{a}*{b}') for a,b in samples)
 ref=base/'build/bcd/bcall-reference'
 if not ref.exists(): ref.symlink_to((base/'../bcall-reference').resolve(),target_is_directory=True)
-for variant in (0,10,100,256):
+variants=(0,10,100,256,'moved','short','dense') if '--gaps' in sys.argv else (0,10,100,256)
+for variant in variants:
     os.chdir(base/'build/bcd'/str(variant))
     Path('tests').mkdir(exist_ok=True)
     for file in ['probe.inc','runner.c']:

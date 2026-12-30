@@ -58,7 +58,8 @@ for engine,label,n,a,b in cases:
     data.extend(x+y)
 
 results={}
-for variant in (0,10,100,256):
+variants=(0,10,100,256,'moved','short','dense') if '--gaps' in sys.argv else (0,10,100,256)
+for variant in variants:
     d=work/str(variant)/'build'
     listing=(d/'arithmetic.lst').read_text()
     def address(name):
@@ -79,9 +80,10 @@ for variant in (0,10,100,256):
         assert want==product,(variant,case,want,product)
         stack[engine]=max(stack[engine],int(depth))
         groups[engine,label].append(int(cycles))
+    if variant=='moved': assert groups==results[256]
     results[variant]=groups
     print(variant,len(rows),'passed, core', (d/'core.bin').stat().st_size,'stack',dict(stack),flush=True)
-print('engine group count current digit compact padded')
+print('engine group count current digit compact padded',*variants[4:])
 for key,items in results[0].items():
     if key==('big','63'): continue  # overflow rejection, no multiplication
     if key[1] in ('mixed','edges','exhaustive'): continue
