@@ -1,0 +1,750 @@
+{
+  "40D8": {
+    "name": "AngleWithIncomingD",
+    "summary": "**Caller dependency missing from the SDK input list.** Set D=0 for the tested atan2(OP1, OP2) convention. The shared path at 02:75E6 adjusts D for operand signs, then carries its initial bits into the mode byte via the stack. With identical positive operands 1 and 2, changing D alone from $00 to $80 changes the radian result from about 0.463648 to 0.549306. The latter agrees with atanh(1/2) for this case. $40D8 forces radians while $40E7 observes trigDeg."
+  },
+  "40E7": {
+    "name": "AngleWithIncomingD",
+    "summary": "**Caller dependency missing from the SDK input list.** Set D=0 for the tested atan2(OP1, OP2) convention. The shared path at 02:75E6 adjusts D for operand signs, then carries its initial bits into the mode byte via the stack. With identical positive operands 1 and 2, changing D alone from $00 to $80 changes the radian result from about 0.463648 to 0.549306. The latter agrees with atanh(1/2) for this case. $40D8 forces radians while $40E7 observes trigDeg."
+  },
+  "4243": {
+    "name": "PiOver2Data",
+    "summary": "**Data, not a routine.** Index 1 of the $15B0 table. Exponent $80 and packed digits 1570796326794897 encode π/2. Read via $423D or $4240 with A=1."
+  },
+  "4246": {
+    "name": "PiOver4Data",
+    "summary": "**Data, not a routine.** Index 2 of the $15B0 table. Exponent $7F and digits 7853981633974483 encode π/4. Read via $423D or $4240 with A=2."
+  },
+  "4249": {
+    "name": "TwoPiDigits",
+    "summary": "**Data, not a routine.** Seven packed BCD bytes at $15EF hold 62831853071796, the significand of 2π. At 02:720D the code loads this address into HL and calls $123F to copy seven bytes to OP3+2. Another reader at 1A:6BD2 uses the seven-byte copy tail directly. The exponent is external."
+  },
+  "424C": {
+    "name": "PiDigits",
+    "summary": "**Data candidate.** The seven bytes at $15F6 read 31415926535898 in packed decimal. They follow the 2π significand and precede the π/4 and π/2 digit sequences. No aligned exponent byte is included. Treating these bytes as instructions would load SP with $5941. A consumer of this exact pointer remains to be confirmed."
+  },
+  "45E2": {
+    "name": "ClassifyMenuKey",
+    "summary": "Called from the menu editor and catalog paths. Converts $FF from the first helper to $FE. The second test can accept $40 or $5A with Z set. The alternate path tests for zero. Character-set interpretation remains open."
+  },
+  "45E8": {
+    "name": "SaveContextFlags",
+    "summary": "Copies appFlags, curFlags, curGStyle and the flag byte at IY+3 into $85E3–$85E6. The restore path at 19:5C08 restores the last two and falls through into [$45EE](45.md#s45EE) for the first two. Calling $45EE alone restores only half the snapshot."
+  },
+  "470E": {
+    "name": "CopyOP1ToES4",
+    "summary": "The shifted Wilson address $470D lies inside a descriptor. The aligned selector loads C=$2D and reaches $23AF with DE=OP1. It stores nine bytes at the pointer in $9302 minus 45. Both the source and the pointer remain unchanged."
+  },
+  "4741": {
+    "name": "EvaluateStackEquation",
+    "summary": "Pops a real argument, checks the equation length and selects X, T or θ from name bits. The scalar Y₁ test uses X, evaluates the expression at the supplied argument and restores X. The list path remains untested."
+  },
+  "4756": {
+    "name": "CallCommonPreserveAF",
+    "summary": "Pushes AF, calls the common handler at 03:481D, restores AF and returns. The handler can still change other registers or memory."
+  },
+  "47E6": {
+    "name": "ProcessSlotPair",
+    "summary": "Call $47E9 on FPS + DE. If Z, process the preceding nine-byte slot too."
+  },
+  "47E9": {
+    "name": "ProcessSlot",
+    "summary": "Bit 5 at HL skips the operation when set. Otherwise load the slot through RST $20 and call $3E59. Exponents below $E4 take the writeback path. The other branch sets bit 5 and increments H. The numeric transformation still needs verification."
+  },
+  "48BB": {
+    "name": "DrawTangentAtPoint",
+    "summary": "The equation name on FPS supplies the slope. X and OP1 supply the point. Changing OP1 from 1 to 4 moved the plotted line while X and the equation stayed fixed. See [the graph tests](../analysis.md#tangent-tests)."
+  },
+  "48D6": {
+    "name": "EvaluateEditEquation",
+    "summary": "Closes the edit context and evaluates the equation named @. Real expressions were returned in OP1. A missing @ triggers $8D. The final type check can also transfer to an error path."
+  },
+  "4A05": {
+    "name": "KeyFCIndexToToken",
+    "summary": "The $FC branch of $4A02 fetches keyExtend into A and falls through here. Direct callers supply A. DE receives the two bytes at 07:422C + 2×A in big-endian order. HL points at the second byte."
+  },
+  "4A08": {
+    "name": "KeyFEIndexToToken",
+    "summary": "The $FE branch of $4A02 enters here with A=keyExtend. Below $69, E comes from 07:4099+A and D is zero. Otherwise subtract $69 and index two-byte big-endian entries at 07:4102. No upper-bound check is visible."
+  },
+  "4A86": {
+    "name": "IntegrateGraphInterval",
+    "summary": "Calls [$4A83](4A.md#s4A83) directly at 07:6C44. With Y₁=X−2, X=3 and b on top of the stack, OP1 agrees with the signed integral from b to 3 for b=2 and b=4. The first stack slot survives. The graph loop changes X."
+  },
+  "4A89": {
+    "name": "RequireTwoRealStackValues",
+    "summary": "Sets B=2 and falls into [$4A8C](4A.md#s4A8C). Starting at FPS−9, checks the low five bits of each nine-byte object tag, walking downward. A nonzero type takes error $89. FPS is unchanged."
+  },
+  "4AF8": {
+    "name": "ScanExpressionSpan",
+    "summary": "Saves DE and the cursor at $965D. Repeatedly calls 18:725C and updates the cursor from BC, continuing on NC or token $11. With odd E and Y₁ as input, copies the token span into a length-prefixed temporary string and returns its name in OP1. A comma within the tested expression survived the copy."
+  },
+  "4AFB": {
+    "name": "CheckParserLineEnd",
+    "summary": "Preserves HL and BC before calling the end-of-line predicate. Additional validation can branch to a syntax error. Used in the program-name parsing path."
+  },
+  "4AFE": {
+    "name": "DispatchParserToken",
+    "summary": "Process a name or Ans at the current position in an expression, then continue evaluation. This path handles assignment targets as well as values. TI-OS jumps here from the parser shared with [$4AF8](4A.md#s4AF8). A holds the current token, BC points to it and HL counts the following bytes in the captured expressions. For prgmABC, token $5F and the letters ABC become a type-5 program name in OP1. The expression and operator stacks determine what happens next."
+  },
+  "4B01": {
+    "name": "InitializeThenParse",
+    "summary": "Calls [$4AAA](4A.md#s4AAA) to reset parser flags, then falls into [$4B04](4B.md#s4B04). Evaluating Y₁ respects multiplication precedence and restores the operand and floating-point stacks."
+  },
+  "4B04": {
+    "name": "ResumeFormulaParser",
+    "summary": "Evaluates the named Y₁ expression into OP1. On 2+3×4 the result is 14, $965D ends two bytes beyond the last token and the byte at $9305 survives."
+  },
+  "4B07": {
+    "name": "EvaluateScratchProgram",
+    "summary": "Uses the program named # even with Y₁ in OP1. The tested program begins at $9DB3 with a two-byte length. Sets the parser bounds to its body, evaluates the expression into OP1 and clears $9305."
+  },
+  "4B8E": {
+    "name": "SolveInWindow",
+    "summary": "Recalls X into OP6 and loads the window bounds from $8F50 and $8F59. Joins [$4B91](4B.md#s4B91) at 19:4699. The tested stack holds the Y₁ name followed by the X name. A missing X produced $8D."
+  },
+  "4B91": {
+    "name": "SolveInInterval",
+    "summary": "Reads two bounds from the floating-point stack. Saves the equation name from OP1 and constructs the X name before joining the [window solver](4B.md#s4B8E). The checked root lies strictly inside the supplied interval."
+  },
+  "4B9D": {
+    "name": "DispatchByByteOffset",
+    "summary": "Select a statistical calculation by byte offset. TI-OS uses this entry for normal and Student’s t probability densities. Zero-extends A into DE, adds it to 1A:5EED, loads a little-endian destination through $0033 and jumps via HL. A is a byte offset. No doubling or bounds check occurs here. The first three words point to 1A:480F, 1A:43C6 and 1A:46CC."
+  },
+  "4BFA": {
+    "name": "DrawSelectedTangent",
+    "summary": "The tested function-mode path gets the equation index from $8D1B and recalls Y before falling into [$48BB](48.md#s48BB) at 04:7C14. A missing Y causes $8D. Other graph modes follow a different branch."
+  },
+  "4C12": {
+    "name": "CheckInclusiveBounds",
+    "summary": "Check OP2 ≤ OP1 ≤ OP3. Carry from the first comparison transfers to ErrArgument. Copy OP3 into OP2 and compare again. Z or C now returns normally, otherwise jump to ErrArgument. OP2 no longer holds the lower bound on success."
+  },
+  "4C51": {
+    "name": "LaunchInstalledApplication",
+    "summary": "Looks up a Flash application by name and hands control to its entry point. A successful launch changes the active context and starts the app through the bank-switching code. A missing name raises error $28."
+  },
+  "4C57": {
+    "name": "ClearParserSourceType",
+    "summary": "Preserves AF and clears only the first byte of the [source descriptor](../analysis.md#parser-source). It branches to the store shared with [$4C5A](4C.md#s4C5A). The remaining eight bytes are outside this store."
+  },
+  "4C5A": {
+    "name": "SetProtectedProgramSourceType",
+    "summary": "Preserves AF and writes 6 to [the source type byte](../analysis.md#parser-source). TI assigns 6 to ProtProgObj. There is no VAT lookup or object conversion on this path."
+  },
+  "4C5D": {
+    "name": "MatchDialogByte",
+    "summary": "Search 18 bytes at 1B:5750 for A using CPIR. Reports equality in Z while preserving HL and BC. The table is distinct from the one at $4603."
+  },
+  "4C8A": {
+    "name": "EnterKeyLoop",
+    "summary": "Both stubs jump to [00:05F7](../rom.md#p0005F7), zero A and B there, replace SP from ($85BC), clear IY+12 bit 6 and enter key handling. The caller’s original stack is discarded. The purpose of the two separate stubs is unresolved."
+  },
+  "4C9F": {
+    "name": "EnterKeyLoop",
+    "summary": "Both stubs jump to [00:05F7](../rom.md#p0005F7), zero A and B there, replace SP from ($85BC), clear IY+12 bit 6 and enter key handling. The caller’s original stack is discarded. The purpose of the two separate stubs is unresolved."
+  },
+  "4CAB": {
+    "name": "RouteEditorKey",
+    "summary": "With IY+43 bit 6 set and A below 6, stores A in kbdKey, calls [$4E25](4E.md#s4E25) then [$4E22](4E.md#s4E22) and checks for $28. Other paths enter edit-buffer and expression processing."
+  },
+  "4CB7": {
+    "name": "RestorePenColumn",
+    "summary": "Copy the saved column at $817B to penCol ($86D7), preserving AF. Called through the bank gate at 00:36F1."
+  },
+  "4CBA": {
+    "name": "RestoreEditorDisplay",
+    "summary": "Selects 64 rows from appBackUpScreen, preserves the split-screen flag byte around the display helper and reloads penCol/penRow from $819B. The later continuation depends on editor state."
+  },
+  "4CC0": {
+    "name": "RestoreEditorFrame",
+    "summary": "Shared nonlocal return. Clears A, replaces SP from ($9D88), pushes words at $818F, $818D and $818B in that order, and returns through the last word pushed. Requires a saved frame. An ordinary CALL return address is abandoned."
+  },
+  "4CC3": {
+    "name": "SaveEditorDisplay",
+    "summary": "Shared entry. Saves penCol/penRow to $819B, disables two editor flags and passes appBackUpScreen to a display capture helper. The paired entry at [$4CBA](4C.md#s4CBA) reloads those coordinates."
+  },
+  "4CC6": {
+    "name": "EnterSmallEditor",
+    "summary": "Runs 1B:588E and sets IY+42 bit 1. Calls a bank gate and jumps to the editor path at 1B:63EE. Shares setup with [$4CEA](4C.md#s4CEA). In a one-cell editor, refreshed the selected record and both editor status bytes. The inline bank gate at $3829 reaches 03:4C95, also exposed as [$4780](47.md#s4780)."
+  },
+  "4CC9": {
+    "name": "InitializeEditorZero",
+    "summary": "Clears A and falls into [$4CF6](4C.md#s4CF6). The shared code records DE at $81B1 before preparing pen coordinates. Further field meanings remain uncertain."
+  },
+  "4CCC": {
+    "name": "RenderEditorTail",
+    "summary": "Saves penCol and starts from editTail. Peeks tokens and follows the small-font conversion and rendering paths, including blank filling. The exact clipping policy needs a live display fixture. For tail 34 the routine draws both digits, records the end, intermediate and initial pen columns in descending order at $819D and restores penCol."
+  },
+  "4CCF": {
+    "name": "BlankToEditorEdge",
+    "summary": "Computes the remaining width from ($8179)+1 minus penCol. Skips filling when the pen is already past the edge. Otherwise uses small-font output and blank drawing. Preserves the caller’s register pairs and horizontal position."
+  },
+  "4CD2": {
+    "name": "RenderBeforeCursor",
+    "summary": "Saves the pen position and appFlags, disables auto-scroll and checks editCursor against editTop before scanning previous tokens. The alternate entry [$4CF0](4C.md#s4CF0) starts one token farther back."
+  },
+  "4CD5": {
+    "name": "MeasureEditorToken",
+    "summary": "Preserves BC, sets B=1 and enters the same text processing loop as [$4CF9](4C.md#s4CF9). The loop reads length-prefixed data and tracks pen position. With DE=$35 it records a width of four at $81B0 and leaves the pen and LCD unchanged."
+  },
+  "4CD8": {
+    "name": "SeekErrorOffset",
+    "summary": "Moves the gap to the beginning via [$4927](49.md#s4927), then advances by whole tokens using [$4906](49.md#s4906) until the cursor reaches the byte offset derived from errOffset or runs out of text. A zero offset stops immediately."
+  },
+  "4CDE": {
+    "name": "RestoreEditorDisplay",
+    "summary": "Selects 64 rows from appBackUpScreen, preserves the split-screen flag byte around the display helper and reloads penCol/penRow from $819B. The later continuation depends on editor state."
+  },
+  "4CE4": {
+    "name": "RestoreEditorFrame",
+    "summary": "Shared nonlocal return. Clears A, replaces SP from ($9D88), pushes words at $818F, $818D and $818B in that order, and returns through the last word pushed. Requires a saved frame. An ordinary CALL return address is abandoned."
+  },
+  "4CE7": {
+    "name": "SaveEditorDisplay",
+    "summary": "Shared entry. Saves penCol/penRow to $819B, disables two editor flags and passes appBackUpScreen to a display capture helper. The paired entry at [$4CBA](4C.md#s4CBA) reloads those coordinates."
+  },
+  "4CEA": {
+    "name": "InitializeEquationEditor",
+    "summary": "Calls the shared initialization helper, sets IY+42 bit 1, zeroes line index $8198 and enters equation edit setup. A later flag selects the cursor path. After an empty $4CA5 session, all three lower edit pointers end at $9DB9 and the last at $9DCD. The resulting span is 20 bytes."
+  },
+  "4CF0": {
+    "name": "LocatePreviousEditorToken",
+    "summary": "Checks editCursor against editTop and tests the preceding byte for a two-byte token prefix. Shares the processing tail of [$4CD2](4C.md#s4CD2). This is a look-back operation. Its output convention remains uncertain."
+  },
+  "4CF3": {
+    "name": "PrepareEditorCursor",
+    "summary": "Uses a blank and width 1 as defaults. A nonempty buffer selects a token-dependent path. Stores the resulting width at $81A0 and $81A8 and updates the byte at $844E."
+  },
+  "4CF6": {
+    "name": "InitializeEditorWithMode",
+    "summary": "Stores DE at $81B1, saves caller AF and calls two setup helpers. The neighboring entry [$4CC9](4C.md#s4CC9) forces A=0. Later processing uses the edit buffer and pen position."
+  },
+  "4CF9": {
+    "name": "DrawEditorTokenBackward",
+    "summary": "Preserves BC, clears A and B and joins the [$4CD5](4C.md#s4CD5) loop at 1B:5DED. Both paths call a string conversion helper before reading the length byte. With DE=$35 it moves left by four pixels before drawing 5 and records both the new and old pen columns."
+  },
+  "4CFC": {
+    "name": "SeekEditorStart",
+    "summary": "Uses editTop and penCol+1 when moving the gap backward. Checks for changes to penRow or the scroll flag. In a single line of six digits it leaves the cursor at the start."
+  },
+  "4CFF": {
+    "name": "SeekEditorEnd",
+    "summary": "Uses editBtm and the current pen coordinates when moving the gap forward. Checks for changes to penRow or the scroll flag. In the single-line fixture it moves all six digits before the gap."
+  },
+  "4D02": {
+    "name": "CursorLeftRedraw",
+    "summary": "Called by the cursor-left path. Saves pen coordinates, sets IY+42 bit 7 around helper 1B:5F8D and uses the resulting flag to choose $8177 or $817B. Shares redraw logic with [$4D05](4D.md#s4D05)."
+  },
+  "4D05": {
+    "name": "RedrawFollowingText",
+    "summary": "Saves the line index and pen coordinates, starts at editTail and temporarily disables auto-scroll. Peeks tokens, renders strings and reaches the remaining-lines helper. With $8198=0 the first digit after the gap is drawn and the original pen is restored."
+  },
+  "4D08": {
+    "name": "RenderSmallTokenString",
+    "summary": "Converts a token through SGetTokString then calls the length-prefixed renderer at 1B:6048. Both the edit-tail and token-output paths use it. For DE=$35 the five ink rows start one pixel below penRow. The pen advances by four."
+  },
+  "4D0B": {
+    "name": "RedrawAfterInsert",
+    "summary": "Starts at editCursor and moves back twice using GetPrevTok. Measures the converted token, adjusts the pen and invokes the length-prefixed renderer. Can redraw following text when the scroll flag is set."
+  },
+  "4D0E": {
+    "name": "WalkCountedField",
+    "summary": "B receives the count at HL. Return on zero, otherwise pass bytes to $4D11 until the two positions at $8198 and $81B7 match or B runs out. With bit 5 of IY+$2A set the same input is retried."
+  },
+  "4D11": {
+    "name": "HandleEditorCharacter",
+    "summary": "A=$D6 takes the line-advance path directly. Other bytes pass through a glyph-width check and can request a line advance. Saves and restores AF, BC, DE and HL."
+  },
+  "4D14": {
+    "name": "AdvanceEditorLine",
+    "summary": "Loads penCol from $8177 and advances the line index at $8198. With auto-scroll off, adds six pixels to penRow. At the height limit with auto-scroll enabled a separate path prepares a scrolling region via [$4D17](4D.md#s4D17)."
+  },
+  "4D17": {
+    "name": "PrepareEditorScroll",
+    "summary": "Stages two words in OP1 from $81B5 and $81B3, in that order. B is initialized to the line count minus one. For a single line E gets the row command ($8178)+$80 and C holds a six-pixel step."
+  },
+  "4D1A": {
+    "name": "RetreatEditorLine",
+    "summary": "Decrements the line index at $8198. Without auto-scroll a zero index wraps to $FF. On this path penRow decreases by six. Underflow with auto-scroll takes a separate redraw path."
+  },
+  "4D1D": {
+    "name": "ScrollEditorUpOrDown",
+    "summary": "Preserves AF, BC, DE, HL and IX. Turns off the run indicator before scrolling, uses the configured line count and calls AppScreenUpDown. Reached from the underflow branch of [$4D1A](4D.md#s4D1A)."
+  },
+  "4D20": {
+    "name": "RenderTailToBottom",
+    "summary": "Takes the interval from editTail to editBtm, disables auto-scroll temporarily and peeks tokens with BUFPEEK2. The loop can render text or blank the line remainder. With $8198=0 the first digit after the gap is drawn and the pen stays four pixels to the right."
+  },
+  "4D23": {
+    "name": "FinishEditorLines",
+    "summary": "Compares the line index at $8198 with the limit at $81B7 and advances through remaining lines. Restores the original pen position and line index on exit. The equal case exits without drawing."
+  },
+  "4D2C": {
+    "name": "CheckEditorRestore",
+    "summary": "Carry on entry jumps directly to [$4CDE](4C.md#s4CDE). Otherwise calls 1B:5A2C and returns early for penRow below 51. Larger rows enter additional display processing."
+  },
+  "4D3B": {
+    "name": "ResetAndQueueEditorText",
+    "summary": "Clears the gap buffer through [$4936](49.md#s4936), temporarily sets IY+12 bit 0 and calls the editor loop. A carry exit skips the final assignment of rclQueue to editCursor."
+  },
+  "4D3E": {
+    "name": "StartDialogWithIndex",
+    "summary": "Alternate entry to StartDialog. $4C03 zeroes A at 1B:5396, then falls into this entry at 1B:5397. The alternate entry preserves the initial A long enough to store it at $8033, calls $4C18 to disable key override, resets $8006 and the text cursor, and consults $8033 during item traversal. This fits the RestartDialog description more closely than the unaligned $4C3E. The original spelling remains a hypothesis."
+  },
+  "4D4A": {
+    "name": "PrepareThenWaitForKey",
+    "summary": "Calls [$4D50](4D.md#s4D50) and falls into [$4D4D](4D.md#s4D4D). Entry at the latter skips display preparation."
+  },
+  "4D4D": {
+    "name": "WaitForEditorKey",
+    "summary": "Sets IY+44 bit 0, enables interrupts, halts and checks for a key. A zero key repeats. A nonzero key disables interrupts, saves the word at $986D to $8122 and clears the wait flag. Several key paths reenter this loop."
+  },
+  "4D50": {
+    "name": "PrepareEditorMasks",
+    "summary": "Sets bit 1 and clears bit 2 at IY+44, then tests mask data at $8102 and $8117. Nonempty masks enter the LCD processing helper at 1B:73F2. The empty-mask fixture takes the early return."
+  },
+  "4D56": {
+    "name": "InitializeMouseState",
+    "summary": "Disables the cursor and run indicator, writes row 31 and column 48 at $986D and copies 26 bytes of template state to $8100. AppStartMouse calls it before drawing and waiting for keys."
+  },
+  "4D59": {
+    "name": "IndexTimesTwelve",
+    "summary": "Mask A with $7F. Two doublings produce 4×index, transferred to DE via the stack. Adding DE twice yields 12×index in HL."
+  },
+  "4D68": {
+    "name": "ProcessEditorMasks",
+    "summary": "When IY+44 bit 7 is clear, passes two mask pointers ($8102 and $810E) and two work buffers ($811A and $811E) to the same helper, using adjacent LCD columns. The alternate path requires further review."
+  },
+  "4D6B": {
+    "name": "RestoreTextState",
+    "summary": "Load the row and column from textShadCur, restore $8A02 from $858B, then OR the saved byte at $858C into textFlags with bit 4 excluded. Existing textFlags bits are retained."
+  },
+  "4D74": {
+    "name": "DrawCellFromB",
+    "summary": "Copies B to A before entering [$4DA1](4D.md#s4DA1). Selects a cell record and temporarily uses its relocated pen coordinates. The caller’s pen position is restored."
+  },
+  "4D8F": {
+    "name": "WaitWithAlternateMask",
+    "summary": "Sets IY+44 bit 7 to select the alternate branch in [$4D68](4D.md#s4D68), then jumps into the wait loop at [$4D4D](4D.md#s4D4D)."
+  },
+  "4D92": {
+    "name": "StyledPointStep",
+    "summary": "Called on the graph-style branch of IPoint. Uses the state byte at $9668 to select a path and $966C as a step counter. Tests $9775 when choosing the sign of the vertical adjustment. In style zero, the default divisor is 2. It selects odd columns and fills vertically from C up to but excluding the limit at $966D. Other style paths remain under review."
+  },
+  "4D9E": {
+    "name": "MergeMaskedPixels",
+    "summary": "Computes (A AND mask) OR (old AND NOT mask), where mask is the byte at HL. A branch selects a buffer byte through ($8661) or the LCD read path. C holds the combined byte. The buffer-only path skips the final data-port write."
+  },
+  "4DA1": {
+    "name": "PreservePenAroundDraw",
+    "summary": "Saves the penCol/penRow word on the processor stack, calls 1B:6C38 and restores that word. The contents drawn depend on the helper and caller state."
+  },
+  "4DA4": {
+    "name": "AdjustThenRestore",
+    "summary": "Calls [$4DBF](4D.md#s4DBF) and falls through to [$4DCE](4D.md#s4DCE). The coordinate adjustment therefore uses the old flags."
+  },
+  "4DA7": {
+    "name": "ShiftPairedRowsLeft",
+    "summary": "For each byte pair, double (DE), rotate (HL) left through its carry, and increment both pointers. Each pair is independent. B controls DJNZ, so zero means 256 pairs."
+  },
+  "4DAA": {
+    "name": "ShiftSavedMouseBytesUp",
+    "summary": "At rows below 61 writes outgoing bytes through [$4DB3](4D.md#s4DB3). LDDR shifts seven bytes from $811A–$8120 up one address. Mode bits 3 and 4 control refills. Compare [$4DAD](4D.md#s4DAD)."
+  },
+  "4DAD": {
+    "name": "ShiftSavedDisplayBytes",
+    "summary": "Writes the leading byte of each four-byte block and shifts seven bytes from $811B down to $811A. IY+44 bits 3 and 4 independently suppress refilling the blocks."
+  },
+  "4DB0": {
+    "name": "AdvanceClippedPointer",
+    "summary": "Returns HL advanced by up to three bytes. Subtracts the byte at $986D from 63 in eight bits, then clamps the unsigned result to three. Out-of-range inputs above 63 wrap before clipping. [$4DB3](4D.md#s4DB3) reads from the resulting pointer."
+  },
+  "4DB3": {
+    "name": "WriteClippedDisplayByte",
+    "summary": "Advances HL via [$4DB0](4D.md#s4DB0), loads A from the new address and falls into [$4DB6](4D.md#s4DB6)."
+  },
+  "4DB6": {
+    "name": "WriteDisplayByte",
+    "summary": "Saves A in B, returns Z when ($8101)+C equals $2C, otherwise prepares two LCD commands and outputs B to port $11. The second command clamps ($8100)+D to $BF."
+  },
+  "4DB9": {
+    "name": "ReadDisplayByte",
+    "summary": "Returns Z when ($8101)+C equals $2C. Otherwise sets the LCD address, performs a dummy read and stores the second port $11 read at HL."
+  },
+  "4DBC": {
+    "name": "ReadClippedDisplayByte",
+    "summary": "Advances HL via [$4DB0](4D.md#s4DB0) before entering the read path at [$4DB9](4D.md#s4DB9). The early return still leaves HL advanced."
+  },
+  "4DBF": {
+    "name": "AdjustCoordinate",
+    "summary": "Updates $8100 in place. IY+44 bit 5 requests decrement and bit 6 requests increment. Both operations can occur and cancel. [$4DA4](4D.md#s4DA4) invokes this before the shared restore tail."
+  },
+  "4DC2": {
+    "name": "ProcessMouseColumns",
+    "summary": "Sets the LCD auto-increment mode and tests mask bytes at $8102 and $8117 to select columns. The empty case can return before drawing. Both draw and erase paths share this tail."
+  },
+  "4DC5": {
+    "name": "ApplyMouseColumnMask",
+    "summary": "Sets the LCD command, then branches on IY+45 bit 2 and IY+44 bit 2. Combines mask data at HL with saved bytes at DE. Some paths temporarily exchange HL with a stack word and should be treated as internal continuations. With the two bits clear it reads four LCD rows into DE, processes a three-byte mask per row, and replaces each saved byte by its AND with the first mask byte."
+  },
+  "4DCE": {
+    "name": "RestoreCoordinatePair",
+    "summary": "Copies the word at $8122 to $986D and conditionally calls $73AF before clearing IY+44 and IY+45. The fixture sets IY+45 bit 4 to skip that helper."
+  },
+  "4DDD": {
+    "name": "LoadCurrentCell",
+    "summary": "Reads the active cell index at $8162 and falls into [$4E49](4E.md#s4E49). The one-cell test verifies the entire staged record including its relocated coordinate word."
+  },
+  "4DE6": {
+    "name": "PrepareCellCursor",
+    "summary": "Disables interrupts and loads the current cell. A clear bit 0 of $812B returns immediately. Otherwise installs the cursor hook for 1B:6AE6 and adjusts cursor flags before turning it on."
+  },
+  "4DEC": {
+    "name": "DispatchCellDraw",
+    "summary": "Moves the cell index from A to B and supplies the operation in D to the override callback. A nonzero return exits. Otherwise the normal renderer at [$4D74](4D.md#s4D74) receives B."
+  },
+  "4DEF": {
+    "name": "InvokeCellOverride",
+    "summary": "Counterpart to [$4D7A](4D.md#s4D7A). When IY+43 bit 1 is clear, returns Z immediately. Otherwise copies three bytes from $2BBD to $815A, forming a bank gate with the installed descriptor at $815D, then invokes it. Tested with the ROM row conversion routine."
+  },
+  "4E19": {
+    "name": "CurrentCellBitmapByte",
+    "summary": "Uses the current index at $8162 in the same bitmap lookup as [$4DDA](4D.md#s4DDA). B receives the adjusted index, C the MSB-first mask, HL the byte address and A the entire byte. The byte boundary was checked at 7, 8 and 9."
+  },
+  "4E1C": {
+    "name": "RunCellSelectionLoop",
+    "summary": "Reads the current index and enters CellBoxManager. A=$04 exits. A=$29 enters the key translation path. Other results run a handler with interrupts disabled and repeat."
+  },
+  "4E22": {
+    "name": "TranslateCellAction",
+    "summary": "A=$29 dispatches on D and E to populate kbdKey and keyExtend. Other values enter the cell-key handler with interrupts disabled and return $28 after EI."
+  },
+  "4E25": {
+    "name": "ResolveCellNeighbor",
+    "summary": "Disables the cursor, clears its hook and loads the current record. Keys 1–4 select bytes $812E–$8131 into $816C and return $28. Key 5 returns $29 with DE from $8132. Larger keys return $04."
+  },
+  "4E2E": {
+    "name": "RebuildCellBox",
+    "summary": "Loads the stored corners from $8160 and $8172 and calls [$4E37](4E.md#s4E37), preserving and restoring the active index at $8162."
+  },
+  "4E31": {
+    "name": "ReadTableHeaderOrRecord",
+    "summary": "With A=1, reads the header byte at the pointer in $8157 (page $8156) into $812B. Other indices take a loop through [$4E46](4E.md#s4E46). The table format beyond the first record remains provisional."
+  },
+  "4E34": {
+    "name": "DrawCellsDescending",
+    "summary": "Stores A as the count at $8170, clears the selected index at $8162 and draws in descending order with B as the DJNZ counter. Callers should distinguish the stored count from the loop counter."
+  },
+  "4E37": {
+    "name": "DrawCellBox",
+    "summary": "Saves HL and DE as the corners, clears the rectangle and optionally draws its border when $8174 is zero. Reads the group header and enters [$4E34](4E.md#s4E34) with the count."
+  },
+  "4E40": {
+    "name": "LoadIndexedStringWindow",
+    "summary": "Uses A as a one-based string index after a two-byte table header. $1960 skips NUL-terminated strings using CPIR. $1951 then copies exactly 43 bytes into $812B, including bytes after a terminator. Both helpers temporarily map the page at $8156."
+  },
+  "4E46": {
+    "name": "LoadRelocatedRecord",
+    "summary": "Reads the second header byte as a string count, skips those strings, then locates a record. For A=1 the first 43 bytes are copied to $812B and the base at $8160 is added to the word at $812C. Later records use tag-dependent strides."
+  },
+  "4E49": {
+    "name": "LoadCellRecord",
+    "summary": "Takes the index in A. IY+43 bit 3 permits an override with operation $2B. The default path handles group offsets and jumps to [$4E46](4E.md#s4E46) to stage and relocate the record."
+  },
+  "4E55": {
+    "name": "DispatchMouseKey",
+    "summary": "Saves the previous coordinates in $8122 and clears the waiting flag. Key 9 clears shift bit 3 and returns $0C. Direction keys enter movement paths. Several other codes jump back to waiting."
+  },
+  "4E58": {
+    "name": "PositionMouseFromHL",
+    "summary": "Initializes at row 31, column 48. Compares the requested H and L against the center, issuing direction steps through [$4E5B](4E.md#s4E5B) until each coordinate matches. The centered case returns immediately."
+  },
+  "4E5B": {
+    "name": "StepMouse",
+    "summary": "Saves AF and HL, calls [$4E55](4E.md#s4E55), sets two movement flags and calls [$4D68](4D.md#s4D68). Pops the saved AF word into BC so B receives the original key."
+  },
+  "4E5E": {
+    "name": "ReadProgramString",
+    "summary": "Read text for a TI-BASIC string variable. Input Str1 calls this entry from 18:4473. It clears bit 1 of $89F9 and opens the shared input editor at 18:7EFF. Typing 2+3 stores the three characters. Compare [$4E61](4E.md#s4E61)."
+  },
+  "4E61": {
+    "name": "ReadProgramExpression",
+    "summary": "Read an expression for a TI-BASIC variable. Input X and Prompt X both call this entry from 18:44D7. It sets bit 1 of $89F9 before entering the editor shared with [$4E5E](4E.md#s4E5E). Typing 2+3 assigns the TI real 5 to X."
+  },
+  "4E64": {
+    "name": "WaitAfterResult",
+    "summary": "Sets the Done flag and enters a result-display path. Sets $8477 to $AA before entering the GetKey loop. Some keys repeat after display adjustments. With OP1 containing 7 or 24, right-aligns the digits on the first row. Pressing ENTER returns A=$F0, clears $8445 and restores $8477 to $F0."
+  },
+  "4E9A": {
+    "name": "SquaredMagnitude",
+    "summary": "OP1 ← x² + y² for x in OP1 and y in OP2. The code squares twice through $0D1B, adds with RST $30, then masks the OP1 tag with $E0. [Complex magnitude](4E.md#s4E97) calls this at 02:6AF3 after preparing its operands. The helper alone does not perform the final square root."
+  },
+  "4EAF": {
+    "name": "ComplexPowerContinuation",
+    "summary": "Pops AF before preparing operands. Tests IY+30 bit 1 for a reciprocal step, stages a zero imaginary component and joins the complex-power path at 02:6C04. Its entry stack consumption makes an ordinary public-call fixture unsuitable. With a prepared stack word, equal real operands 1, 2 and 3 returned complex 1, 4 and approximately 27 with zero imaginary parts. FPS fell by 18 bytes."
+  },
+  "4F1E": {
+    "name": "CompactReceivedElements",
+    "summary": "Gets a symbol and its leading count, advances past the two-byte count and calls [$4F27](4F.md#s4F27) once per element. Each conversion consumes ten bytes and produces nine. The final pointer difference supplies the deletion length for DelMem. Called by GetVarCmd."
+  },
+  "4F27": {
+    "name": "RepackTenBytes",
+    "summary": "Read ten bytes at HL, copy the first, add $80 modulo 256 to the second, omit the third and copy the remaining seven to DE. $4009 reads the intervening word. Ends at the seven-LDI tail."
+  },
+  "4F2A": {
+    "name": "ConditionalLinkTransfer",
+    "summary": "Calls a bank gate and returns immediately on NZ. The alternate path writes $73 to the packet header, sets a $0100 word at ioData, reads paged bytes and reaches the transfer path. This is active code despite the WikiTI grouping with empty entries. No peer transfer was asserted."
+  },
+  "4F2D": {
+    "name": "TransferFieldSequence",
+    "summary": "Starts with the certificate location and reads field sizes through boot routines. Computes a span before entering the link-transfer path. Exact packet semantics require a connected peer. Before calling the link helper on this image, stages $73 as device ID, $E8 as length and $25 as type."
+  },
+  "4F42": {
+    "name": "StageOSPacket",
+    "summary": "Called on the SendOS path. Starts a buffer at $8000 with bytes $02 and $0D and copies 254 bytes after them from logical page $7A at $4100. Later code handles link acknowledgements. A GrayLink peer accepted this block. The data frame and sum matched the prefix and all 254 ROM bytes."
+  },
+  "4F5A": {
+    "name": "TryLibraryHook",
+    "summary": "Pass the Library descriptor to $4F51. Its comparison with $83 controls transfer to the shared hook dispatch path. An invalid descriptor disables the hook. Only the invalid path has a dedicated test."
+  },
+  "4F5D": {
+    "name": "TryRawKeyHook",
+    "summary": "Pass the RawKey descriptor to $4F51. Its comparison with $83 controls transfer to the shared hook dispatch path. An invalid descriptor disables the hook. Only the invalid path has a dedicated test."
+  },
+  "4F6C": {
+    "name": "ClearLibraryHook",
+    "summary": "Clears the enable bit set by the paired Library hook installer. The pointer remains in RAM."
+  },
+  "4F81": {
+    "name": "TryLinkActivityHook",
+    "summary": "Pass the LinkActivity descriptor to $4F51. Its comparison with $83 controls transfer to the shared hook dispatch path. An invalid descriptor disables the hook. Only the invalid path has a dedicated test."
+  },
+  "4F87": {
+    "name": "ClearLinkActivityHook",
+    "summary": "Clears the enable bit set by the paired LinkActivity hook installer. The pointer remains in RAM."
+  },
+  "4F8A": {
+    "name": "ReceiveShortVariableData",
+    "summary": "Initializes the destination pointer at $84DB to $867C. A length of 15 or greater at $8676 branches to error handling. Smaller lengths enter the [$5092](50.md#s5092) receive path. No transfer with a peer has been verified."
+  },
+  "4F90": {
+    "name": "ClearCatalog2Hook",
+    "summary": "Clears the enable bit set by the paired Catalog2 hook installer. The pointer remains in RAM."
+  },
+  "4F96": {
+    "name": "ClearLocalizeHook",
+    "summary": "Clears the enable bit set by the paired Localize hook installer. The pointer remains in RAM. Also writes $0109 to localLanguage."
+  },
+  "4F9F": {
+    "name": "CompareMasked92C5",
+    "summary": "Compare ($92C5) AND $FB with ($92C6). HL points at the latter byte on return. A retains the masked value. Z and C reflect equality and unsigned less-than."
+  },
+  "4FA2": {
+    "name": "ComparePlotType2",
+    "summary": "Indexes a 17-byte record array at $92C9 using the byte at $92FC. Returns its low nibble in A with Z when the nibble equals 2. Checked indices 0 through 2."
+  },
+  "4FA5": {
+    "name": "EmitDecimalByte",
+    "summary": "Sets B=$30, zero-extends A into HL and calls 05:554E. The helper compares against decimal place values, subtracts repeatedly and adds B to each digit. The output destination depends on display state."
+  },
+  "4FB4": {
+    "name": "ClearWindowHook",
+    "summary": "Clears the enable bit set by the paired Window hook installer. The pointer remains in RAM."
+  },
+  "4FBA": {
+    "name": "ClearGraphHook",
+    "summary": "Clears the enable bit set by the paired Graph hook installer. The pointer remains in RAM."
+  },
+  "4FBD": {
+    "name": "CommitWindowEdit",
+    "summary": "Closes the window editor. In the captured Xmin session the field was unchanged. With bit 5 of $89F5 clear, the branch at 03:4AC5 skips the store, releases the edit gap and preserves −10."
+  },
+  "4FC0": {
+    "name": "RenderWindowValue",
+    "summary": "Loads IX from $9700, tests a field predicate and can call a localization hook. Later branches recall statistics or system values, format numbers and emit window text. The field layout is provisional."
+  },
+  "4FC3": {
+    "name": "InitializeWindowContext",
+    "summary": "Open WINDOW and display the graph window settings. AppInit receives 03:5814. With the default window the selected field is Xmin and the TI floating-point value in OP1 is −10."
+  },
+  "4FD2": {
+    "name": "ClearYEquHook",
+    "summary": "Clears the enable bit set by the paired YEqu hook installer. The pointer remains in RAM."
+  },
+  "4FD8": {
+    "name": "SetFlagAndToggleArchive",
+    "summary": "Sets bit 0 of $8A14 and falls through into [$50B9](50.md#s50B9). The bit remained set after both directions of the [Q round trip](../analysis.md#archive-q)."
+  },
+  "4FDB": {
+    "name": "StoreRealInArchive",
+    "summary": "At 07:65B6, with HL at the Q VAT entry and DE at its data, moved the nine-byte real into a new record in page $0C. The [archive test](../analysis.md#archive-q) checks the entire record and released RAM."
+  },
+  "4FDE": {
+    "name": "RestoreRealFromArchive",
+    "summary": "With A=$0C, DE=$4001 and HL=$FD3D, restored the nine-byte real Q and marked the old record inactive. The [archive test](../analysis.md#archive-q) checks the exact Flash change."
+  },
+  "4FED": {
+    "name": "ClearRegraphHook",
+    "summary": "Clears the enable bit set by the paired Regraph hook installer. The pointer remains in RAM."
+  },
+  "4FF6": {
+    "name": "ClearTraceHook",
+    "summary": "Clears the enable bit set by the paired Trace hook installer. The pointer remains in RAM."
+  },
+  "4FFC": {
+    "name": "EvaluateNumericalDerivative",
+    "summary": "Takes an expression from the floating-point stack and a variable name in OP1. Recalls the evaluation point and calls 02:5FD9 with A=$25. For X² the result in OP1 tracks 2X and FPS drops nine bytes. A non-real result branches to ErrDomain. Missing Q unwinds with $8D and empty Y₁ with $89."
+  },
+  "4FFF": {
+    "name": "PolarDerivativeComponents",
+    "summary": "Given the radial expression in OP1, reads θ and R. In radians OP1 receives R′ sin θ + R cos θ and OP2 receives R′ cos θ − R sin θ. R′ comes from the expression, R from the stored variable. The degree-mode adjustment remains untested. Missing θ unwinds with $8D."
+  },
+  "5035": {
+    "name": "ClearGraphicsHook",
+    "summary": "Clears the enable bit set by the paired Graphics hook installer. The pointer remains in RAM."
+  },
+  "5038": {
+    "name": "PointWithoutHook",
+    "summary": "Enters IPoint immediately after the hook check, preserving AF on the stack and then following the same styling, bounds and pixel paths. Compare [$47E3](47.md#s47E3)."
+  },
+  "503E": {
+    "name": "WindowCoordinateCalculation",
+    "summary": "Saves caller registers and establishes an IX-relative frame. Calls a graph helper with DE=−27 and uses floating-point stack values, differences and window variables including Xmin. The complete input layout is unknown. With 1,2,3,4 on the floating-point stack the routine removed 36 bytes while preserving AF, BC, DE and HL."
+  },
+  "5047": {
+    "name": "ClearCatalog1Hook",
+    "summary": "Clears the enable bit set by the paired Catalog1 hook installer. The pointer remains in RAM."
+  },
+  "504D": {
+    "name": "ClearHelpHook",
+    "summary": "Clears the enable bit set by the paired Help hook installer. The pointer remains in RAM."
+  },
+  "5053": {
+    "name": "CheckIndexedEntry",
+    "summary": "Compares A against the count at $85E2 and returns NC if out of bounds. Otherwise calls $538C and reads an entry at offset 1 + 2×A from the returned HL. The meaning of the entry still needs verification."
+  },
+  "5056": {
+    "name": "ReadCatalogWord",
+    "summary": "Loads the pointer at $85DA and permits two hook paths to modify it. Reads a little-endian word into BC, returns the low byte in A and sets Z only if both bytes are zero. HL points to the low byte."
+  },
+  "5059": {
+    "name": "TryCatalog2Hook",
+    "summary": "Pass the Catalog2 descriptor to $4F51. Its comparison with $83 controls transfer to the shared hook dispatch path. An invalid descriptor disables the hook. Only the invalid path has a dedicated test."
+  },
+  "505F": {
+    "name": "RedrawMenuAtCursor",
+    "summary": "Subtracts the top-row byte at $984A from curRow and uses that displacement in the menu selection calculation. Joins the menu redraw code used by [$5062](50.md#s5062). For menus 1 and 2 with the cursor on the top row, the returned HL matches the corresponding menu entry from $5062. The cursor is restored."
+  },
+  "5062": {
+    "name": "PrepareMenuRows",
+    "summary": "Selects a top row from the menu identifier at $85DE. Value $20 selects two instead of one. The subsequent path computes display state and calls screen and title helpers. Native comparisons show timing-dependent keyboard state differences."
+  },
+  "5068": {
+    "name": "ConditionalGraphRestore",
+    "summary": "Tests IY+21 bit 3, IY+30 bit 0 and IY+21 bit 4 in order. All clear gives an early Z return. Other paths preserve cursor coordinates or check the recall handler and copy the graph buffer."
+  },
+  "506E": {
+    "name": "ClearcxRedispHook",
+    "summary": "Clears the enable bit set by the paired cxRedisp hook installer. The pointer remains in RAM."
+  },
+  "5077": {
+    "name": "UnaryOperandDispatch",
+    "summary": "Interior entry of UnOPExec. Saves the opcode in A, checks OP1 type and rejects tag $0E via error $8F. Dispatches on the opcode with separate real and non-real paths. With real OP1 the tested operations are $C0 log base 10, $C1 ten raised to the operand, and $C2 sine in radians."
+  },
+  "507A": {
+    "name": "BinaryOperandDispatch",
+    "summary": "Interior entry of BinOPExec. Reads a stack operand into OP3, checks its type and the type in OP1, and rejects $0E through error $8F. Used by list operations as well as the public evaluator. For $D3 and $D4, put the period count in OP1 and the annual percentage rate on FPS. $D3 converts effective to nominal and $D4 nominal to effective. Each consumes one nine-byte stack entry and returns the converted percentage in OP1."
+  },
+  "507D": {
+    "name": "SaveLinkDisplayState",
+    "summary": "Clears appTextSave, saves the display shadow, pops the saved BC word into AF and calls 1C:5B50. Used by the variable-receive paths. The final helper’s argument convention needs further testing. With B=1 or 2 and C=2, the helper returns B’s original value in A and sets bit 5 of $8A06. The two tests end at columns 5 and 10 respectively."
+  },
+  "508C": {
+    "name": "ReadIXPlusBC",
+    "summary": "Push IX, add BC, fetch A at the resulting address and restore IX. Same operation as $5089 at a distinct ROM location. The 16-bit offset wraps."
+  },
+  "50A7": {
+    "name": "ImmediateReturn",
+    "summary": "The first opcode is RET. The body performs no work on OS 1.16. This conclusion concerns the target itself. The dispatcher still has its own bank and stack operations."
+  },
+  "50AD": {
+    "name": "FormatBaseContinuation",
+    "summary": "Requires an existing IX frame from FormBase. Stores A at IX−20. On the zero path reads IX−21, calls 06:58EA, resets SP to IX and restores the prior IX. The nonzero path enters formatting logic."
+  },
+  "50B6": {
+    "name": "DelayedBatteryCheck",
+    "summary": "Performs 10,000 read/write iterations at $8000 before falling into [$50B3](50.md#s50B3). The delay preserves the byte and leaves BC zero. The observed battery status is specific to TilEm."
+  },
+  "50B9": {
+    "name": "ToggleArchiveLocation",
+    "summary": "Looks up the symbol in OP1. A zero VAT page branches to the archive call at 07:671A. A nonzero page takes the recall path at 07:6712 for real Q. Unlike entry $4FD8, it leaves a clear $8A14 bit 0 clear in both tests."
+  },
+  "50C2": {
+    "name": "RestorePromptDisplayState",
+    "summary": "Restore the screen context after a prompt, including the cursor and eight bytes of edit pointers. Call the restored [cxSizeWind vector](40.md#s403F) at $8597 with both operand registers saved on the stack. The callback changed the first byte of OP1 and the last byte of OP2. All 22 bytes were back in place on return. The same routine also merges saved text and shift flags from $85C2 and $85C3."
+  },
+  "50CB": {
+    "name": "PrepareFlashOperation",
+    "summary": "Start a link operation with the option in C, a buffer at $8000 and length $0100. Save C at $8437, clear $843B and errNo, and install a temporary error handler. With no sender the link error $9F becomes status $23 in A and errNo. The successful Flash operation remains unverified."
+  },
+  "50D7": {
+    "name": "DispatchParserTable",
+    "summary": "Dispatch a TI-BASIC command, including Disp and the first stage of Z-Test. Selects a word table at 18:46BA for C=2 or 18:6EDD for C=3. Otherwise selects 18:4000 and sets C=1. After the optional hook the code indexes by twice the original A and calls the selected handler via JP (HL). The tested indices are 1 and 2 for C=1 or 3, and $93 and $94 for C=2. Do not assume every index from zero is a valid pointer."
+  },
+  "50DA": {
+    "name": "DispatchParserSubtable",
+    "summary": "Run the next stage of a parsed command. For Z-Test this dispatch passes the argument count to the statistics handler. With the hook disabled, reads a pointer from 18:4E2A + 2×A. Reloads A from $9661 before JP (HL). The first 21 entries were tested through the jump, including repeated destinations. The code has no explicit range check here."
+  },
+  "50E6": {
+    "name": "BranchOnVariableRequest",
+    "summary": "Stores HL at $8437. With A=0 reads ($8439) and returns carry if its high byte is below $80. With nonzero A uses D bit 0 to update $8689 bit 7 and calls the symbol lookup path."
+  },
+  "8036": {
+    "name": "ImmediateReturn",
+    "summary": "The first opcode is RET. The body performs no work on OS 1.16. This conclusion concerns the target itself. The dispatcher still has its own bank and stack operations."
+  },
+  "8039": {
+    "name": "ImmediateReturn",
+    "summary": "The first opcode is RET. The body performs no work on OS 1.16. This conclusion concerns the target itself. The dispatcher still has its own bank and stack operations."
+  },
+  "803C": {
+    "name": "ImmediateReturn",
+    "summary": "The first opcode is RET. The body performs no work on OS 1.16. This conclusion concerns the target itself. The dispatcher still has its own bank and stack operations."
+  },
+  "803F": {
+    "name": "ImmediateReturn",
+    "summary": "The first opcode is RET. The body performs no work on OS 1.16. This conclusion concerns the target itself. The dispatcher still has its own bank and stack operations."
+  },
+  "804E": {
+    "name": "InspectBootFields",
+    "summary": "Preserves HL, DE and BC on entry, calls a boot predicate and follows a path through certificate location and field-reading routines. The exact high-level decision is unverified. The first field query in the predicate used DE=$0A00 at HL=$6000."
+  },
+  "8066": {
+    "name": "FindNestedField0310",
+    "summary": "Saves BC, DE and IX and supplies $0310 to the field search at 1F:4C90. The not-found branch skips subsequent subfield processing. Called by [$8069](80.md#s8069)."
+  },
+  "8069": {
+    "name": "InspectField0300",
+    "summary": "Saves DE, HL and BC, initializes IX=0 and selects page $1E with a $0300 field identifier. The subsequent code includes a call to [$8066](80.md#s8066)."
+  },
+  "8081": {
+    "name": "ReceiveOSContinuation",
+    "summary": "Internal path reached by ReceiveOS. Locates the certificate area, reads from page $1E and branches on a zero byte before loading a word from $867D. Requires transfer state. No successful update is asserted. The debugger fixture returned $FF on the initial read. TilEm reports reads from a protected sector, so this result is emulator-specific."
+  },
+  "8096": {
+    "name": "ReadOSHeaderField8010",
+    "summary": "Uses HL=$4000 and DE=$8010 for an OS-header subfield lookup. Later paths query the field size and copy from Flash. Called by the application key setup path. Pages 0 and 1 both returned NZ. They left HL at $42BF and $44B5 respectively, preserving DE and BC."
+  },
+  "80AE": {
+    "name": "ProcessBootFieldRange",
+    "summary": "Saves DE and BC and calls 1F:642A. Subsequent code performs field lookup and invokes digest routines. The purpose of the returned status is unresolved. At the first $0A20 lookup the MD5 initialization vector and zero bit count were present in RAM."
+  },
+  "80B4": {
+    "name": "ScanTaggedFields",
+    "summary": "Reads a paged byte and compares it to D. When equal, compares the upper nibble of the next byte to E. A nonmatching subtag invokes a size helper to advance. A match returns HL at the first byte and sets Z."
+  },
+  "80C3": {
+    "name": "ReadBootWord",
+    "summary": "Reads two bytes at 1F:6001 in big-endian order into DE, leaving HL on the second byte. The meaning of the word is unresolved."
+  }
+}

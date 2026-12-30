@@ -1,0 +1,572 @@
+{
+  "symbolic": {
+    "dispatch": {
+      "508F": {
+        "15:40B0": 1
+      },
+      "486A": {
+        "15:40C9": 1
+      },
+      "455E": {
+        "15:422F": 177
+      },
+      "4018": {
+        "15:40DB": 4166,
+        "15:432D": 1964,
+        "15:42FA": 3874
+      },
+      "4D62": {
+        "15:41EE": 3,
+        "15:41F7": 3,
+        "15:4200": 3,
+        "15:4209": 3
+      },
+      "4D5C": {
+        "15:4212": 3
+      },
+      "4F66": {
+        "15:4190": 1
+      },
+      "4F99": {
+        "15:4198": 1
+      },
+      "5026": {
+        "15:41A0": 1
+      },
+      "42F1": {
+        "15:4839": 1
+      },
+      "4A32": {
+        "15:483E": 1
+      },
+      "42A3": {
+        "15:4864": 3,
+        "15:48DD": 3
+      },
+      "4A35": {
+        "15:48EF": 1
+      }
+    },
+    "keys": [
+      "9",
+      "9",
+      "9",
+      "f",
+      "f",
+      "1a",
+      "a",
+      "12",
+      "9"
+    ],
+    "hooks": {
+      "4F66": {
+        "trace": {
+          "stack_word": "43B8",
+          "sp_before_ret": "FFDB",
+          "sp_at_entry": "FFDD",
+          "opcode": "FE",
+          "next_pc": "15:43BA",
+          "af_in": "0901",
+          "af_out": "098B"
+        },
+        "site": "15:4190",
+        "pointer": "9B84",
+        "stored": "15:43B7",
+        "callback": "15:43B8",
+        "count": 5,
+        "flag": "8A24.5"
+      },
+      "4F99": {
+        "trace": {
+          "stack_word": "43E2",
+          "sp_before_ret": "FFC5",
+          "sp_at_entry": "FFC7",
+          "opcode": "E5",
+          "next_pc": "15:43E3",
+          "af_in": "8300",
+          "af_out": "8300"
+        },
+        "site": "15:4198",
+        "pointer": "9BC8",
+        "stored": "15:43E1",
+        "callback": "15:43E2",
+        "count": 3,
+        "flag": "8A25.0"
+      },
+      "5026": {
+        "trace": {
+          "stack_word": "47D1",
+          "sp_before_ret": "FFD7",
+          "sp_at_entry": "FFD9",
+          "opcode": "B7",
+          "next_pc": "15:47D2",
+          "af_in": "0000",
+          "af_out": "0044"
+        },
+        "site": "15:41A0",
+        "pointer": "9BAC",
+        "stored": "15:47D0",
+        "callback": "15:47D1",
+        "count": 2,
+        "flag": "8A26.1"
+      }
+    },
+    "name": "Symbolic",
+    "sha256": "defd9a4ab4e53c16d2c798e607796c2d9bb6dee5ccbfa9f52dedf80560481b00",
+    "source": "https://www.ticalc.org/pub/83plus/flash/programs/symbolic.zip",
+    "found": "15:4070",
+    "launched": "15:4070",
+    "descriptor": "843C",
+    "flags": "50",
+    "pages": 1,
+    "free": 147456,
+    "version_warning": false
+  },
+  "omnicalc": {
+    "dispatch": {
+      "42F1": {
+        "15:4090": 1,
+        "15:40AB": 1,
+        "15:446B": 10
+      },
+      "4E6A": {
+        "15:4098": 1,
+        "15:40B3": 1
+      },
+      "4540": {
+        "15:40C8": 1
+      },
+      "4D9B": {
+        "15:40E3": 1,
+        "15:40F7": 1
+      },
+      "455E": {
+        "15:470A": 238,
+        "15:4555": 2,
+        "15:455D": 2,
+        "15:4562": 2
+      },
+      "4018": {
+        "15:4119": 39
+      },
+      "4546": {
+        "15:417C": 2,
+        "15:420F": 1
+      },
+      "4BD0": {
+        "15:417F": 2,
+        "15:420C": 1
+      },
+      "4D62": {
+        "15:4188": 2
+      },
+      "47E0": {
+        "15:4579": 2
+      },
+      "4972": {
+        "15:41C7": 2,
+        "15:4271": 1
+      },
+      "4C6F": {
+        "15:4212": 1
+      },
+      "47DD": {
+        "15:443A": 1,
+        "15:4443": 1,
+        "15:444C": 1,
+        "15:4455": 1,
+        "15:445A": 1,
+        "15:4463": 1
+      },
+      "4F66": {
+        "15:44C4": 2
+      },
+      "5026": {
+        "15:44CC": 2
+      },
+      "4F7B": {
+        "15:44D4": 2
+      },
+      "4FAB": {
+        "15:44DC": 2
+      },
+      "4C00": {
+        "15:41F3": 1
+      },
+      "4183": {
+        "15:60A5": 1
+      }
+    },
+    "keys": [
+      "9",
+      "22",
+      "f",
+      "f",
+      "1a",
+      "a",
+      "12",
+      "9"
+    ],
+    "hooks": {
+      "4F66": {
+        "trace": {
+          "stack_word": "6271",
+          "sp_before_ret": "FFDB",
+          "sp_at_entry": "FFDD",
+          "opcode": "5F",
+          "next_pc": "15:6272",
+          "af_in": "9001",
+          "af_out": "9001"
+        },
+        "site": "15:44C4",
+        "pointer": "9B84",
+        "stored": "15:6270",
+        "callback": "15:6271",
+        "count": 4,
+        "flag": "8A24.5"
+      },
+      "5026": {
+        "trace": {
+          "stack_word": "4D11",
+          "sp_before_ret": "FFD7",
+          "sp_at_entry": "FFD9",
+          "opcode": "F5",
+          "next_pc": "15:4D12",
+          "af_in": "0000",
+          "af_out": "0000"
+        },
+        "site": "15:44CC",
+        "pointer": "9BAC",
+        "stored": "15:4D10",
+        "callback": "15:4D11",
+        "count": 2,
+        "flag": "8A26.1"
+      },
+      "4F7B": {
+        "trace": {
+          "stack_word": "7931",
+          "sp_before_ret": "FFCB",
+          "sp_at_entry": "FFCD",
+          "opcode": "FE",
+          "next_pc": "15:7933",
+          "af_in": "1A00",
+          "af_out": "1A42"
+        },
+        "site": "15:44D4",
+        "pointer": "9B88",
+        "stored": "15:7930",
+        "callback": "15:7931",
+        "count": 272,
+        "flag": "8A24.0"
+      },
+      "4FAB": {
+        "trace": {
+          "stack_word": "5DE7",
+          "sp_before_ret": "FFD1",
+          "sp_at_entry": "FFD3",
+          "opcode": "B7",
+          "next_pc": "15:5DE8",
+          "af_in": "0301",
+          "af_out": "0304"
+        },
+        "site": "15:44DC",
+        "pointer": "9B8C",
+        "stored": "15:5DE6",
+        "callback": "15:5DE7",
+        "count": 8,
+        "flag": "8A24.4"
+      }
+    },
+    "name": "Omnicalc",
+    "sha256": "aa36acc9bea25f883a8e7cee6a1444962155ff4b23ef71e5411e2ecf38a5f7c7",
+    "source": "https://www.ticalc.org/pub/83plus/flash/programs/omnicalc.zip",
+    "found": "15:4070",
+    "launched": "15:4070",
+    "descriptor": "843C",
+    "flags": "50",
+    "pages": 1,
+    "free": 147456,
+    "version_warning": false
+  },
+  "cramers": {
+    "dispatch": {
+      "4C6F": {
+        "15:4070": 1
+      },
+      "50BF": {
+        "15:4082": 1
+      },
+      "448C": {
+        "15:409F": 1
+      },
+      "42F1": {
+        "15:42EB": 2,
+        "15:42B8": 1
+      },
+      "4E6D": {
+        "15:4300": 2
+      },
+      "404B": {
+        "15:40EC": 1
+      },
+      "4FAB": {
+        "15:40F4": 1
+      },
+      "4F66": {
+        "15:40FA": 1
+      },
+      "5026": {
+        "15:4100": 1
+      },
+      "4558": {
+        "15:4103": 1
+      },
+      "4549": {
+        "15:4106": 1
+      },
+      "4A9B": {
+        "15:411B": 1,
+        "15:42D2": 1
+      },
+      "501D": {
+        "15:4258": 20
+      },
+      "4579": {
+        "15:41E4": 1
+      },
+      "4B73": {
+        "15:427A": 1
+      },
+      "4576": {
+        "15:41E0": 1
+      },
+      "4C36": {
+        "15:420D": 1
+      }
+    },
+    "keys": [
+      "f",
+      "1a",
+      "a",
+      "12",
+      "9"
+    ],
+    "hooks": {
+      "4FAB": {
+        "trace": {},
+        "site": "15:40F4",
+        "pointer": "9B8C",
+        "stored": "15:41A9",
+        "callback": null,
+        "count": 0,
+        "flag": "8A24.4"
+      },
+      "4F66": {
+        "trace": {
+          "stack_word": "419C",
+          "sp_before_ret": "FFAB",
+          "sp_at_entry": "FFAD",
+          "opcode": "FD",
+          "next_pc": "15:41A0",
+          "af_in": "8001",
+          "af_out": "8019"
+        },
+        "site": "15:40FA",
+        "pointer": "9B84",
+        "stored": "15:419B",
+        "callback": "15:419C",
+        "count": 3,
+        "flag": "8A24.5"
+      },
+      "5026": {
+        "trace": {
+          "stack_word": "4231",
+          "sp_before_ret": "FFC7",
+          "sp_at_entry": "FFC9",
+          "opcode": "B7",
+          "next_pc": "15:4232",
+          "af_in": "0000",
+          "af_out": "0044"
+        },
+        "site": "15:4100",
+        "pointer": "9BAC",
+        "stored": "15:4230",
+        "callback": "15:4231",
+        "count": 13,
+        "flag": "8A26.1"
+      }
+    },
+    "name": "Cramer's",
+    "sha256": "fd2c9ee1958e650ea15dfb07895fb504b95ca65ef9488c638e688576ae4b5a90",
+    "source": "https://www.ticalc.org/pub/83plus/flash/math/cramers.zip",
+    "found": "15:4070",
+    "launched": "15:4070",
+    "descriptor": "843C",
+    "flags": "50",
+    "pages": 1,
+    "free": 147456,
+    "version_warning": false
+  },
+  "graph3": {
+    "dispatch": {
+      "45F7": {
+        "15:40B2": 1
+      },
+      "4CB4": {
+        "15:4523": 5
+      },
+      "4561": {
+        "15:452F": 5
+      },
+      "42F1": {
+        "15:4129": 1
+      },
+      "4FCF": {
+        "15:413A": 1
+      },
+      "4FB1": {
+        "15:4140": 1
+      },
+      "4FB7": {
+        "15:4146": 1
+      },
+      "502C": {
+        "15:414C": 1
+      },
+      "4C7B": {
+        "15:44C9": 1
+      },
+      "4870": {
+        "15:4500": 1
+      },
+      "4570": {
+        "15:44BE": 1
+      },
+      "4972": {
+        "15:44C1": 1
+      },
+      "4C6F": {
+        "15:43B9": 77
+      },
+      "50BF": {
+        "15:43CB": 77
+      }
+    },
+    "keys": [
+      "9",
+      "35",
+      "1",
+      "34",
+      "1",
+      "31",
+      "1",
+      "36",
+      "37"
+    ],
+    "hooks": {
+      "4FCF": {
+        "trace": {
+          "stack_word": "4084",
+          "sp_before_ret": "FFD1",
+          "sp_at_entry": "FFD3",
+          "opcode": "C3",
+          "next_pc": "15:43D1",
+          "af_in": "0000",
+          "af_out": "0000"
+        },
+        "site": "15:413A",
+        "pointer": "9B98",
+        "stored": "15:4083",
+        "callback": "15:4084",
+        "count": 32,
+        "flag": "8A25.4"
+      },
+      "4FB1": {
+        "trace": {
+          "stack_word": "4088",
+          "sp_before_ret": "FFD5",
+          "sp_at_entry": "FFD7",
+          "opcode": "C3",
+          "next_pc": "15:4452",
+          "af_in": "0401",
+          "af_out": "0401"
+        },
+        "site": "15:4140",
+        "pointer": "9B90",
+        "stored": "15:4087",
+        "callback": "15:4088",
+        "count": 24,
+        "flag": "8A25.2"
+      },
+      "4FB7": {
+        "trace": {
+          "stack_word": "408C",
+          "sp_before_ret": "FFD1",
+          "sp_at_entry": "FFD3",
+          "opcode": "C3",
+          "next_pc": "15:446E",
+          "af_in": "0001",
+          "af_out": "0001"
+        },
+        "site": "15:4146",
+        "pointer": "9B94",
+        "stored": "15:408B",
+        "callback": "15:408C",
+        "count": 16,
+        "flag": "8A25.3"
+      },
+      "502C": {
+        "trace": {
+          "stack_word": "4090",
+          "sp_before_ret": "FFD9",
+          "sp_at_entry": "FFDB",
+          "opcode": "C3",
+          "next_pc": "15:447F",
+          "af_in": "0000",
+          "af_out": "0000"
+        },
+        "site": "15:414C",
+        "pointer": "9BB0",
+        "stored": "15:408F",
+        "callback": "15:4090",
+        "count": 5,
+        "flag": "8A26.2"
+      }
+    },
+    "name": "Graph3",
+    "sha256": "291c245cfbe606d2c424e9efd612cbb0c5a5ec1852b96940be81e896882bedac",
+    "source": "https://www.ticalc.org/pub/83plus/flash/math/graph3.zip",
+    "found": "15:4073",
+    "launched": "15:4073",
+    "descriptor": "843C",
+    "flags": "50",
+    "pages": 1,
+    "free": 147456,
+    "version_warning": false
+  },
+  "eea": {
+    "dispatch": {
+      "4C6F": {
+        "15:4A1F": 1
+      },
+      "4504": {
+        "15:49B1": 95
+      },
+      "4972": {
+        "15:4A37": 1
+      }
+    },
+    "keys": [],
+    "hooks": {},
+    "name": "EEA",
+    "sha256": "f61f73d7e0e4ed4606be0c8c17544d2ca2847a2c68d7229c8e8a723f336483e9",
+    "source": "https://www.ticalc.org/pub/83plus/flash/math/eea.zip",
+    "found": "15:4070",
+    "launched": "15:4070",
+    "descriptor": "843C",
+    "flags": "50",
+    "pages": 1,
+    "free": 147456,
+    "version_warning": true
+  }
+}

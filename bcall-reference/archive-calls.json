@@ -1,0 +1,224 @@
+{
+  "4FD8-store": [
+    {
+      "selector": "8021",
+      "dest": "4000",
+      "source": "F0",
+      "count": 1,
+      "sp": "FEEC",
+      "ix": "0000",
+      "end_de": "4001",
+      "end_hl": "8479"
+    },
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "FE",
+      "count": 1,
+      "sp": "FEEC",
+      "ix": "0000",
+      "end_de": "4002",
+      "end_hl": "8479"
+    },
+    {
+      "selector": "8087",
+      "dest": "4002",
+      "source": "83F9",
+      "count": 2,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "4004",
+      "end_hl": "83FB"
+    },
+    {
+      "selector": "8087",
+      "dest": "4004",
+      "source": "8478",
+      "count": 9,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "400D",
+      "end_hl": "8481"
+    },
+    {
+      "selector": "8087",
+      "dest": "400D",
+      "source": "9DB7",
+      "count": 9,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "4016",
+      "end_hl": "9DC0"
+    },
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "FC",
+      "count": 1,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "4002",
+      "end_hl": "8479"
+    }
+  ],
+  "50B9-store": [
+    {
+      "selector": "8021",
+      "dest": "4000",
+      "source": "F0",
+      "count": 1,
+      "sp": "FEEC",
+      "ix": "0000",
+      "end_de": "4001",
+      "end_hl": "8479"
+    },
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "FE",
+      "count": 1,
+      "sp": "FEEC",
+      "ix": "0000",
+      "end_de": "4002",
+      "end_hl": "8479"
+    },
+    {
+      "selector": "8087",
+      "dest": "4002",
+      "source": "83F9",
+      "count": 2,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "4004",
+      "end_hl": "83FB"
+    },
+    {
+      "selector": "8087",
+      "dest": "4004",
+      "source": "8478",
+      "count": 9,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "400D",
+      "end_hl": "8481"
+    },
+    {
+      "selector": "8087",
+      "dest": "400D",
+      "source": "9DB7",
+      "count": 9,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "4016",
+      "end_hl": "9DC0"
+    },
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "FC",
+      "count": 1,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "4002",
+      "end_hl": "8479"
+    }
+  ],
+  "4FDB-store": [
+    {
+      "selector": "8021",
+      "dest": "4000",
+      "source": "F0",
+      "count": 1,
+      "sp": "FEEE",
+      "ix": "0000",
+      "end_de": "4001",
+      "end_hl": "8479"
+    },
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "FE",
+      "count": 1,
+      "sp": "FEEE",
+      "ix": "0000",
+      "end_de": "4002",
+      "end_hl": "8479"
+    },
+    {
+      "selector": "8087",
+      "dest": "4002",
+      "source": "83F9",
+      "count": 2,
+      "sp": "FEEE",
+      "ix": "8251",
+      "end_de": "4004",
+      "end_hl": "83FB"
+    },
+    {
+      "selector": "8087",
+      "dest": "4004",
+      "source": "8478",
+      "count": 9,
+      "sp": "FEEE",
+      "ix": "8251",
+      "end_de": "400D",
+      "end_hl": "8481"
+    },
+    {
+      "selector": "8087",
+      "dest": "400D",
+      "source": "9DB7",
+      "count": 9,
+      "sp": "FEEE",
+      "ix": "8251",
+      "end_de": "4016",
+      "end_hl": "9DC0"
+    },
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "FC",
+      "count": 1,
+      "sp": "FEEE",
+      "ix": "8251",
+      "end_de": "4002",
+      "end_hl": "8479"
+    }
+  ],
+  "4FD8-recall": [
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "F0",
+      "count": 1,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "4002",
+      "end_hl": "8479"
+    }
+  ],
+  "50B9-recall": [
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "F0",
+      "count": 1,
+      "sp": "FEEC",
+      "ix": "8251",
+      "end_de": "4002",
+      "end_hl": "8479"
+    }
+  ],
+  "4FDE-recall": [
+    {
+      "selector": "8021",
+      "dest": "4001",
+      "source": "F0",
+      "count": 1,
+      "sp": "FEEE",
+      "ix": "8251",
+      "end_de": "4002",
+      "end_hl": "8479"
+    }
+  ]
+}

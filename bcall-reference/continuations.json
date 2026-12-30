@@ -1,0 +1,43 @@
+{
+  "removed": {
+    "handler": "A234",
+    "sp": "FF00",
+    "fps": "A012",
+    "ops": "B006"
+  },
+  "caught": {
+    "handler": "A234",
+    "sp": "FF00",
+    "fps": "A012",
+    "ops": "B006"
+  },
+  "09": {
+    "lcd_sha256": "99b9f776b841a0cbf83240577632608ee9e1a61ac21603e780a55a730f6bb12a",
+    "scans": 1,
+    "halt_pc": "00:0AA8",
+    "sp": "FFC5"
+  },
+  "0F": {
+    "lcd_sha256": "99b9f776b841a0cbf83240577632608ee9e1a61ac21603e780a55a730f6bb12a",
+    "scans": 1,
+    "halt_pc": "00:0AA8",
+    "sp": "FFC5"
+  },
+  "00": {
+    "lcd_sha256": "99b9f776b841a0cbf83240577632608ee9e1a61ac21603e780a55a730f6bb12a",
+    "scans": 100,
+    "halt_pc": "00:0AA8",
+    "sp": "FFC5"
+  },
+  "8072": {
+    "lcd_sha256": "451eaa1b2d79d74ae9896f97498f6fc1c30323e8a13e68dfab582b6f4b408d60",
+    "key": "09",
+    "halt_pc": "00:0AA8",
+    "sp": "FFC5"
+  },
+  "50CB": {
+    "a": "23",
+    "errNo": "23",
+    "sp": "FF00"
+  }
+}

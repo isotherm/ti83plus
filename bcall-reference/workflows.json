@@ -1,0 +1,726 @@
+{
+  "401B": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "The monitor accepted a new calculation after clearing the pending key. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": ".                               ",
+        "sp": "FFD7"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFD7"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:03C5"
+  },
+  "401E": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "The monitor waited for new keys and evaluated the expression. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": ".                               ",
+        "sp": "FFD7"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFD7"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:03CF"
+  },
+  "4021": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "The supplied key $28 inserted prgm before CLEAR. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "prgm.                           ",
+        "sp": "FFD7"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFD7"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:0412"
+  },
+  "4024": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "The main handler inserted prgm for key $28 before CLEAR. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "prgm.                           ",
+        "sp": "FFD7"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFD7"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:051A"
+  },
+  "4027": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "The command screen opened without forwarding $28. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "                                ",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:05F7"
+  },
+  "402A": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "The command screen opened with prgm already inserted for $28. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "prgm                            ",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:05F8"
+  },
+  "402D": {
+    "a": "28",
+    "err": "BB",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Entered the error context ($52). CLEAR returned to the command screen. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "52",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": ".                               ",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:061D"
+  },
+  "4048": {
+    "a": "28",
+    "err": "BB",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Entered the error context ($52) with a new error frame. CLEAR returned to the command screen. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "52",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": ".                               ",
+        "sp": "FFCD"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:07B5"
+  },
+  "404E": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Initialized RAM, discarded the caller and returned to an interactive command screen. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": ".                               ",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:09C5"
+  },
+  "4C03": {
+    "a": "00",
+    "err": "00",
+    "fps": "9DF5",
+    "hit": "1",
+    "item": "00",
+    "note": "ENTER accepted item 0 in the two-item dialog. A returned zero.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": " NE             TWO             ",
+        "sp": "FFD5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": " NE             TWO             ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "000000000000000000",
+    "override": "00",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "00",
+    "target": "1B:5396"
+  },
+  "4C21": {
+    "a": "01",
+    "err": "00",
+    "fps": "9DF5",
+    "hit": "1",
+    "item": "00",
+    "note": "The installed key override received ENTER ($05). The callback recorded it and returned to the caller with A=$05.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": " NE             TWO             ",
+        "sp": "FFD5"
+      },
+      {
+        "a": "05",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": " NE             TWO             ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "000000000000000000",
+    "override": "05",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "00",
+    "target": "1B:5391"
+  },
+  "4C3C": {
+    "a": "06",
+    "err": "00",
+    "fps": "FCE8",
+    "hit": "1",
+    "note": "Created and ran prgmABC containing 3+2. Its result was 5. The monitor then accepted another calculation. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "prgmABC                        5",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:199C"
+  },
+  "4C8A": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Reached the command screen without forwarding $28. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "                                ",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "1B:709B"
+  },
+  "4C90": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Returned to the caller in command context $40 with the original stack pointer.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": ".                               ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "00",
+    "target": "00:0A54"
+  },
+  "4C9F": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Reached the command screen without forwarding $28. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "                                ",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "1B:709E"
+  },
+  "4CA8": {
+    "a": "00",
+    "err": "00",
+    "fps": "9DFA",
+    "hit": "1",
+    "note": "After InitSmallEditLine, entering 2+3 and pressing ENTER returned through the dispatcher with A=$05 and OP1 holding the real 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": ".                               ",
+        "sp": "FFDB"
+      },
+      {
+        "a": "05",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": ".                               ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "008050000000000000",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "00",
+    "target": "1B:57F0"
+  },
+  "4D3E": {
+    "a": "01",
+    "err": "00",
+    "fps": "9DF5",
+    "hit": "1",
+    "item": "01",
+    "note": "With A=1, ENTER accepted item 1 in the same two-item dialog. A returned zero.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": " NE             TWO             ",
+        "sp": "FFD5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": " NE             TWO             ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "000000000000000000",
+    "override": "00",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "00",
+    "target": "1B:5397"
+  },
+  "4E5E": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCE9",
+    "hit": "1",
+    "note": "Accepted 2+3 in the program input context ($50), restored $9653 and returned to the caller in context $40. OP1 contained zero.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "50",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "                                ",
+        "sp": "FFD3"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": "2+3                             ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "000000000000000000",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "58",
+    "target": "18:7EF5"
+  },
+  "4E61": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCE9",
+    "hit": "1",
+    "note": "Accepted 2+3 in the program input context ($50), restored $9653 and returned to the caller in context $40. OP1 contained zero.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "50",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "                                ",
+        "sp": "FFD3"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": "2+3                             ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "000000000000000000",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "58",
+    "target": "18:7EFB"
+  },
+  "4FC3": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCE9",
+    "hit": "1",
+    "note": "Displayed WINDOW with Xmin set to −10. OP1 contained the matching TI real on return.",
+    "observations": [
+      {
+        "a": "06",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": "WINDOW           Xmin=.10       ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "808110000000000000",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "00",
+    "target": "03:571C"
+  },
+  "4FD5": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Rendered the Y= editor heading and returned with A=$10 and OP1 starting with the equation descriptor 03 5E 16.",
+    "observations": [
+      {
+        "a": "10",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": ".               .Y.=            ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "035E16000000000000",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "00",
+    "target": "06:6ABA"
+  },
+  "5002": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCE9",
+    "hit": "1",
+    "note": "Entered graph context $44. CLEAR returned to the command screen. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "44",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": ".                               ",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "01:663C"
+  },
+  "5005": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Forwarding key $28 led to the command screen displaying prgm. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "prgm                            ",
+        "sp": "FFE5"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "01:663E"
+  },
+  "5008": {
+    "a": "28",
+    "err": "00",
+    "fps": "FCF2",
+    "hit": "1",
+    "note": "Halted at 00:08E9. ON woke the calculator and it accepted a fresh expression. The next expression, 2+3, displayed 5.",
+    "observations": [
+      {
+        "a": "0F",
+        "context": "40",
+        "pc": "00:08E9",
+        "returned": false,
+        "screen": "                                ",
+        "sp": "FFDF"
+      },
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "00:02A3",
+        "returned": false,
+        "screen": "2+3                            5",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "052100000000000000",
+    "prev": "02A3",
+    "returned": false,
+    "saved": "00",
+    "target": "00:0876"
+  },
+  "50C5": {
+    "a": "28",
+    "err": "00",
+    "fps": "9DFE",
+    "hit": "1",
+    "note": "With group name ABC, displayed Copying Variables to and returned. The test does not check the contents of a resulting group.",
+    "observations": [
+      {
+        "a": "00",
+        "context": "40",
+        "pc": "21:9D8D",
+        "returned": true,
+        "screen": "Copying         Variables to    ",
+        "sp": "FFE5"
+      }
+    ],
+    "op": "FC0CFF000000000000",
+    "prev": "2BA5",
+    "returned": true,
+    "saved": "00",
+    "target": "19:72C7"
+  }
+}

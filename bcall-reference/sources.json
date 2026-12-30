@@ -1,0 +1,9569 @@
+{
+  "4000": {
+    "sdk": 95,
+    "ti": [
+      "_JErrorNo"
+    ],
+    "topic": "Error",
+    "wiki": "JErrorNo",
+    "wilson": [
+      "_JErrorNo"
+    ]
+  },
+  "4003": {
+    "wiki": "FontHook",
+    "wilson": [
+      "_FontHook"
+    ]
+  },
+  "4006": {
+    "wiki": "LocalizeHook",
+    "wilson": [
+      "_call_character_hook"
+    ]
+  },
+  "4009": {
+    "sdk": 395,
+    "ti": [
+      "_LdHLind"
+    ],
+    "topic": "Memory",
+    "wiki": "LdHLInd",
+    "wilson": [
+      "_ldHLind"
+    ]
+  },
+  "400C": {
+    "sdk": 448,
+    "ti": [
+      "_CpHLDE"
+    ],
+    "topic": "Utility",
+    "wiki": "CpHLDE",
+    "wilson": [
+      "_CpHLDE"
+    ]
+  },
+  "400F": {
+    "sdk": 193,
+    "ti": [
+      "_DivHLBy10"
+    ],
+    "topic": "Interrupt",
+    "wiki": "DivHLBy10",
+    "wilson": [
+      "_DivHLBy10"
+    ]
+  },
+  "4012": {
+    "sdk": 194,
+    "ti": [
+      "_DivHLByA"
+    ],
+    "topic": "Interrupt",
+    "wiki": "DivHLByA",
+    "wilson": [
+      "_DivHLByA"
+    ]
+  },
+  "4015": {
+    "wiki": "KbdScan",
+    "wilson": [
+      "_kdbScan"
+    ]
+  },
+  "4018": {
+    "sdk": 206,
+    "ti": [
+      "_GetCSC"
+    ],
+    "topic": "Keyboard",
+    "wiki": "GetCSC",
+    "wilson": [
+      "_GetCSC"
+    ]
+  },
+  "401B": {
+    "wiki": "coorMon",
+    "wilson": [
+      "_coorMon"
+    ]
+  },
+  "401E": {
+    "wiki": "Mon",
+    "wilson": [
+      "_Mon"
+    ]
+  },
+  "4021": {
+    "wiki": "MonForceKey",
+    "wilson": [
+      "_monForceKey"
+    ]
+  },
+  "4024": {
+    "wiki": "SendKPress",
+    "wilson": [
+      "_sendKPress"
+    ]
+  },
+  "4027": {
+    "sdk": 459,
+    "ti": [
+      "_JForceCmdNoChar"
+    ],
+    "topic": "Utility",
+    "wiki": "JForceCmdNoChar",
+    "wilson": [
+      "_JForceCmdNoChar"
+    ]
+  },
+  "402A": {
+    "wiki": "JForceCmd",
+    "wilson": [
+      "_JForceCmd"
+    ]
+  },
+  "402D": {
+    "wiki": "sysErrHandler",
+    "wilson": [
+      "_sysErrHandler"
+    ]
+  },
+  "4030": {
+    "wiki": "NewContext",
+    "wilson": [
+      "_newContext"
+    ]
+  },
+  "4033": {
+    "wiki": "NewContext0",
+    "wilson": [
+      "_newContext0"
+    ]
+  },
+  "4036": {
+    "wiki": "PPutAwayPrompt",
+    "wilson": [
+      "_cxPutAway"
+    ]
+  },
+  "4039": {
+    "wiki": "PPutAway",
+    "wilson": [
+      "_cxPutAway2"
+    ]
+  },
+  "403C": {
+    "sdk": 474,
+    "ti": [
+      "_PutAway"
+    ],
+    "topic": "Utility",
+    "wiki": "PutAway",
+    "wilson": [
+      "_cxPPutAway"
+    ]
+  },
+  "403F": {
+    "wiki": "SizeWind",
+    "wilson": [
+      "_cxSizeWind"
+    ]
+  },
+  "4042": {
+    "wiki": "ErrorEP",
+    "wilson": [
+      "_cxErrEP"
+    ]
+  },
+  "4045": {
+    "wiki": "callMain",
+    "wilson": [
+      "_cxMain"
+    ]
+  },
+  "4048": {
+    "wiki": "monErrHand",
+    "wilson": [
+      "_monErrHand"
+    ]
+  },
+  "404B": {
+    "sdk": 444,
+    "ti": [
+      "_AppInit"
+    ],
+    "topic": "Utility",
+    "wiki": "AppInit",
+    "wilson": [
+      "_AppInit"
+    ]
+  },
+  "404E": {
+    "wiki": "Initialize",
+    "wilson": [
+      "_resetRam"
+    ]
+  },
+  "4051": {
+    "ti": [
+      "_LCD_BUSY"
+    ],
+    "wiki": "LCD_BUSY",
+    "wilson": [
+      "_lcd_busy"
+    ]
+  },
+  "4054": {
+    "sdk": 304,
+    "ti": [
+      "_Min"
+    ],
+    "topic": "Math",
+    "wiki": "Min",
+    "wilson": [
+      "_Min"
+    ]
+  },
+  "4057": {
+    "sdk": 303,
+    "ti": [
+      "_Max"
+    ],
+    "topic": "Math",
+    "wiki": "Max",
+    "wilson": [
+      "_Max"
+    ]
+  },
+  "405A": {
+    "sdk": 228,
+    "ti": [
+      "_AbsO1PAbsO2"
+    ],
+    "topic": "Math",
+    "wiki": "AbsO1PAbsO2"
+  },
+  "405D": {
+    "sdk": 296,
+    "ti": [
+      "_Intgr"
+    ],
+    "topic": "Math",
+    "wiki": "Intgr"
+  },
+  "4060": {
+    "sdk": 333,
+    "ti": [
+      "_Trunc"
+    ],
+    "topic": "Math",
+    "wiki": "Trunc",
+    "wilson": [
+      "_Trunc"
+    ]
+  },
+  "4063": {
+    "sdk": 300,
+    "ti": [
+      "_InvSub"
+    ],
+    "topic": "Math",
+    "wiki": "InvSub",
+    "wilson": [
+      "_InvSub"
+    ]
+  },
+  "4066": {
+    "sdk": 329,
+    "ti": [
+      "_Times2"
+    ],
+    "topic": "Math",
+    "wiki": "Times2",
+    "wilson": [
+      "_Times2"
+    ]
+  },
+  "4069": {
+    "sdk": 310,
+    "ti": [
+      "_Plus1"
+    ],
+    "topic": "Math",
+    "wiki": "Plus1",
+    "wilson": [
+      "_Plus1"
+    ]
+  },
+  "406C": {
+    "sdk": 305,
+    "ti": [
+      "_Minus1"
+    ],
+    "topic": "Math",
+    "wiki": "Minus1",
+    "wilson": [
+      "_Minus1"
+    ]
+  },
+  "406F": {
+    "sdk": 291,
+    "ti": [
+      "_FPSub"
+    ],
+    "topic": "Math",
+    "wiki": "FPSub",
+    "wilson": [
+      "_FPSub"
+    ]
+  },
+  "4072": {
+    "sdk": 286,
+    "ti": [
+      "_FPAdd"
+    ],
+    "topic": "Math",
+    "wiki": "FPAdd",
+    "wilson": [
+      "_FPAdd"
+    ]
+  },
+  "4075": {
+    "sdk": 282,
+    "ti": [
+      "_DToR"
+    ],
+    "topic": "Math",
+    "wiki": "DToR",
+    "wilson": [
+      "_DToR"
+    ]
+  },
+  "4078": {
+    "sdk": 318,
+    "ti": [
+      "_RToD"
+    ],
+    "topic": "Math",
+    "wiki": "RToD",
+    "wilson": [
+      "_RToD"
+    ]
+  },
+  "407B": {
+    "sdk": 278,
+    "ti": [
+      "_Cube"
+    ],
+    "topic": "Math",
+    "wiki": "Cube",
+    "wilson": [
+      "_Cube"
+    ]
+  },
+  "407E": {
+    "sdk": 330,
+    "ti": [
+      "_TimesPt5"
+    ],
+    "topic": "Math",
+    "wiki": "TimesPt5",
+    "wilson": [
+      "_TimesPt5"
+    ]
+  },
+  "4081": {
+    "sdk": 290,
+    "ti": [
+      "_FPSquare"
+    ],
+    "topic": "Math",
+    "wiki": "FPSquare",
+    "wilson": [
+      "_FPSquare"
+    ]
+  },
+  "4084": {
+    "sdk": 288,
+    "ti": [
+      "_FPMult"
+    ],
+    "topic": "Math",
+    "wiki": "FPMult",
+    "wilson": [
+      "_FPMult"
+    ]
+  },
+  "4087": {
+    "wiki": "LJRND",
+    "wilson": [
+      "_LJRND"
+    ]
+  },
+  "408A": {
+    "sdk": 298,
+    "ti": [
+      "_InvOP1SC"
+    ],
+    "topic": "Math",
+    "wiki": "InvOP1SC",
+    "wilson": [
+      "_InvOP1SC"
+    ]
+  },
+  "408D": {
+    "sdk": 297,
+    "ti": [
+      "_InvOP1S"
+    ],
+    "topic": "Math",
+    "wiki": "InvOP1S",
+    "wilson": [
+      "_InvOP1S"
+    ]
+  },
+  "4090": {
+    "sdk": 299,
+    "ti": [
+      "_InvOP2S"
+    ],
+    "topic": "Math",
+    "wiki": "InvOP2S",
+    "wilson": [
+      "_InvOP2S"
+    ]
+  },
+  "4093": {
+    "sdk": 292,
+    "ti": [
+      "_Frac"
+    ],
+    "topic": "Math",
+    "wiki": "Frac",
+    "wilson": [
+      "_frac"
+    ]
+  },
+  "4096": {
+    "sdk": 289,
+    "ti": [
+      "_FPRecip"
+    ],
+    "topic": "Math",
+    "wiki": "FPRecip",
+    "wilson": [
+      "_fprecip"
+    ]
+  },
+  "4099": {
+    "sdk": 287,
+    "ti": [
+      "_FPDiv"
+    ],
+    "topic": "Math",
+    "wiki": "FPDiv",
+    "wilson": [
+      "_fpdiv"
+    ]
+  },
+  "409C": {
+    "sdk": 324,
+    "ti": [
+      "_SqRoot"
+    ],
+    "topic": "Math",
+    "wiki": "SqRoot",
+    "wilson": [
+      "_SqRoot"
+    ]
+  },
+  "409F": {
+    "sdk": 315,
+    "ti": [
+      "_RndGuard"
+    ],
+    "topic": "Math",
+    "wiki": "RndGuard",
+    "wilson": [
+      "_RndGuard"
+    ]
+  },
+  "40A2": {
+    "sdk": 316,
+    "ti": [
+      "_RnFx"
+    ],
+    "topic": "Math",
+    "wiki": "RnFx",
+    "wilson": [
+      "_RnFx"
+    ]
+  },
+  "40A5": {
+    "sdk": 295,
+    "ti": [
+      "_Int"
+    ],
+    "topic": "Math",
+    "wiki": "Int",
+    "wilson": [
+      "_int"
+    ]
+  },
+  "40A8": {
+    "sdk": 317,
+    "ti": [
+      "_Round"
+    ],
+    "topic": "Math",
+    "wiki": "Round",
+    "wilson": [
+      "_Round"
+    ]
+  },
+  "40AB": {
+    "sdk": 301,
+    "ti": [
+      "_LnX"
+    ],
+    "topic": "Math",
+    "wiki": "LnX",
+    "wilson": [
+      "_LnX"
+    ]
+  },
+  "40AE": {
+    "sdk": 302,
+    "ti": [
+      "_LogX"
+    ],
+    "topic": "Math",
+    "wiki": "LogX",
+    "wilson": [
+      "_LogX"
+    ]
+  },
+  "40B1": {
+    "wiki": "LJNORND",
+    "wilson": [
+      "_LJNORND"
+    ]
+  },
+  "40B4": {
+    "sdk": 283,
+    "ti": [
+      "_EToX"
+    ],
+    "topic": "Math",
+    "wiki": "eToX",
+    "wilson": [
+      "_EToX"
+    ]
+  },
+  "40B7": {
+    "sdk": 327,
+    "ti": [
+      "_TenX"
+    ],
+    "topic": "Math",
+    "wiki": "TenX",
+    "wilson": [
+      "_TenX"
+    ]
+  },
+  "40BA": {
+    "sdk": 321,
+    "ti": [
+      "_SinCosRad"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_SinCosRad"
+    ]
+  },
+  "40BD": {
+    "sdk": 320,
+    "ti": [
+      "_Sin"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_Sin"
+    ]
+  },
+  "40C0": {
+    "sdk": 268,
+    "ti": [
+      "_Cos"
+    ],
+    "topic": "Math",
+    "wiki": "Cos",
+    "wilson": [
+      "_cos"
+    ]
+  },
+  "40C3": {
+    "sdk": 325,
+    "ti": [
+      "_Tan"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_Tan"
+    ]
+  },
+  "40C6": {
+    "sdk": 323,
+    "ti": [
+      "_SinHCosH"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_SinHCosH"
+    ]
+  },
+  "40C9": {
+    "sdk": 326,
+    "ti": [
+      "_TanH"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_TanH"
+    ]
+  },
+  "40CC": {
+    "sdk": 269,
+    "ti": [
+      "_CosH"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_cosh"
+    ]
+  },
+  "40CF": {
+    "sdk": 322,
+    "ti": [
+      "_SinH"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_SinH"
+    ]
+  },
+  "40D2": {
+    "sdk": 231,
+    "ti": [
+      "_ACosRad"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ACosRad"
+    ]
+  },
+  "40D5": {
+    "sdk": 240,
+    "ti": [
+      "_ATanRad"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ATanRad"
+    ]
+  },
+  "40D8": {
+    "sdk": 238,
+    "ti": [
+      "_ATan2Rad"
+    ],
+    "topic": "Math",
+    "wiki": "ATan2Rad",
+    "wilson": [
+      "_ATan2Rad"
+    ]
+  },
+  "40DB": {
+    "sdk": 235,
+    "ti": [
+      "_ASinRad"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ASinRad"
+    ]
+  },
+  "40DE": {
+    "sdk": 229,
+    "ti": [
+      "_ACos"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ACos"
+    ]
+  },
+  "40E1": {
+    "sdk": 236,
+    "ti": [
+      "_ATan"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ATan"
+    ]
+  },
+  "40E4": {
+    "sdk": 233,
+    "ti": [
+      "_ASin"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ASin"
+    ]
+  },
+  "40E7": {
+    "sdk": 237,
+    "ti": [
+      "_ATan2"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ATan2"
+    ]
+  },
+  "40EA": {
+    "sdk": 239,
+    "ti": [
+      "_ATanH"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ATanH"
+    ]
+  },
+  "40ED": {
+    "sdk": 234,
+    "ti": [
+      "_ASinH"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ASinH"
+    ]
+  },
+  "40F0": {
+    "sdk": 230,
+    "ti": [
+      "_ACosH"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ACosH"
+    ]
+  },
+  "40F3": {
+    "sdk": 311,
+    "ti": [
+      "_PToR"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_PtoR"
+    ]
+  },
+  "40F6": {
+    "sdk": 319,
+    "ti": [
+      "_RToP"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_RToP"
+    ]
+  },
+  "40F9": {
+    "sdk": 293,
+    "ti": [
+      "_HLTimes9"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_HLTimes9"
+    ]
+  },
+  "40FC": {
+    "sdk": 251,
+    "ti": [
+      "_CkOP1Cplx"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CkOP1Cplx"
+    ]
+  },
+  "40FF": {
+    "sdk": 254,
+    "ti": [
+      "_CkOP1Real"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CkOP1Real"
+    ]
+  },
+  "4102": {
+    "sdk": 232,
+    "ti": [
+      "_Angle"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_Angle"
+    ]
+  },
+  "4105": {
+    "sdk": 267,
+    "ti": [
+      "_COP1Set0"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_COP1Set0"
+    ]
+  },
+  "4108": {
+    "sdk": 271,
+    "ti": [
+      "_CpOP4OP3"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CpOP4OP3"
+    ]
+  },
+  "410B": {
+    "sdk": 466,
+    "ti": [
+      "_Mov9OP2Cp"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_Mov9OP2Cp"
+    ]
+  },
+  "410E": {
+    "sdk": 227,
+    "ti": [
+      "_AbsO1O2Cp"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_AbsO1O2Cp"
+    ]
+  },
+  "4111": {
+    "sdk": 270,
+    "ti": [
+      "_CpOP1OP2"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_cpop1op2"
+    ]
+  },
+  "4114": {
+    "sdk": 472,
+    "ti": [
+      "_OP3ToOP4"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP3ToOP4"
+    ]
+  },
+  "4117": {
+    "sdk": 472,
+    "ti": [
+      "_OP1ToOP4"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ToOP4"
+    ]
+  },
+  "411A": {
+    "sdk": 472,
+    "ti": [
+      "_OP2ToOP4"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP2ToOP4"
+    ]
+  },
+  "411D": {
+    "sdk": 472,
+    "ti": [
+      "_OP4ToOP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP4ToOP2"
+    ]
+  },
+  "4120": {
+    "sdk": 472,
+    "ti": [
+      "_OP3ToOP2"
+    ],
+    "topic": "Utility"
+  },
+  "4123": {
+    "sdk": 472,
+    "ti": [
+      "_OP1ToOP3"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ToOP3"
+    ]
+  },
+  "4126": {
+    "sdk": 472,
+    "ti": [
+      "_OP5ToOP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP5ToOP2"
+    ]
+  },
+  "4129": {
+    "sdk": 472,
+    "ti": [
+      "_OP5ToOP6"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP5ToOP6"
+    ]
+  },
+  "412C": {
+    "sdk": 472,
+    "ti": [
+      "_OP5ToOP4"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP5ToOP4"
+    ]
+  },
+  "412F": {
+    "sdk": 472,
+    "ti": [
+      "_OP1ToOP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ToOP2"
+    ]
+  },
+  "4132": {
+    "sdk": 472,
+    "ti": [
+      "_OP6ToOP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP6ToOP2"
+    ]
+  },
+  "4135": {
+    "sdk": 472,
+    "ti": [
+      "_OP6ToOP1"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP6ToOP1"
+    ]
+  },
+  "4138": {
+    "sdk": 472,
+    "ti": [
+      "_OP4ToOP1"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP4ToOP1"
+    ]
+  },
+  "413B": {
+    "sdk": 472,
+    "ti": [
+      "_OP5ToOP1"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP5ToOP1"
+    ]
+  },
+  "413E": {
+    "sdk": 472,
+    "ti": [
+      "_OP3ToOP1"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP3ToOP1"
+    ]
+  },
+  "4141": {
+    "sdk": 472,
+    "ti": [
+      "_OP6ToOP5"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP6ToOP5"
+    ]
+  },
+  "4144": {
+    "sdk": 472,
+    "ti": [
+      "_OP4ToOP5"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP4ToOP5"
+    ]
+  },
+  "4147": {
+    "sdk": 472,
+    "ti": [
+      "_OP3ToOP5"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP3ToOP5"
+    ]
+  },
+  "414A": {
+    "sdk": 472,
+    "ti": [
+      "_OP2ToOP5"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP2ToOP5"
+    ]
+  },
+  "414D": {
+    "sdk": 472,
+    "ti": [
+      "_OP2ToOP6"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP2ToOP6"
+    ]
+  },
+  "4150": {
+    "sdk": 472,
+    "ti": [
+      "_OP1ToOP6"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ToOP6"
+    ]
+  },
+  "4153": {
+    "sdk": 472,
+    "ti": [
+      "_OP1ToOP5"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ToOP5"
+    ]
+  },
+  "4156": {
+    "sdk": 472,
+    "ti": [
+      "_OP2ToOP1"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP2ToOP1"
+    ]
+  },
+  "4159": {
+    "wiki": "Mov11B",
+    "wilson": [
+      "_Mov11B"
+    ]
+  },
+  "415C": {
+    "sdk": 464,
+    "ti": [
+      "_Mov10B"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_Mov10B"
+    ]
+  },
+  "415F": {
+    "sdk": 464,
+    "ti": [
+      "_Mov9B"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_Mov9B"
+    ]
+  },
+  "4162": {
+    "wilson": [
+      "_mov9B2"
+    ]
+  },
+  "4165": {
+    "sdk": 464,
+    "ti": [
+      "_Mov8B"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_Mov8B"
+    ]
+  },
+  "4168": {
+    "sdk": 464,
+    "ti": [
+      "_Mov7B"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_Mov7B"
+    ]
+  },
+  "416B": {
+    "wilson": [
+      "_Mov7B2"
+    ]
+  },
+  "416E": {
+    "sdk": 472,
+    "ti": [
+      "_OP2ToOP3"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP2ToOP3"
+    ]
+  },
+  "4171": {
+    "sdk": 472,
+    "ti": [
+      "_OP4ToOP3"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP4ToOP3"
+    ]
+  },
+  "4174": {
+    "sdk": 472,
+    "ti": [
+      "_OP5ToOP3"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP5ToOP3"
+    ]
+  },
+  "4177": {
+    "sdk": 472,
+    "ti": [
+      "_OP4ToOP6"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP4ToOP6"
+    ]
+  },
+  "417A": {
+    "sdk": 467,
+    "ti": [
+      "_Mov9ToOP1"
+    ],
+    "topic": "Utility",
+    "wiki": "Mov9toOp1",
+    "wilson": [
+      "_Mov9ToOP1"
+    ]
+  },
+  "417D": {
+    "sdk": 465,
+    "ti": [
+      "_Mov9OP1OP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_Mov9OP1OP2"
+    ]
+  },
+  "4180": {
+    "sdk": 468,
+    "ti": [
+      "_Mov9ToOP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_Mov9ToOP2"
+    ]
+  },
+  "4183": {
+    "sdk": 469,
+    "ti": [
+      "_MovFrOP1"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_MovFrOP1"
+    ]
+  },
+  "4186": {
+    "sdk": 307,
+    "ti": [
+      "_OP4Set1"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP4Set1"
+    ]
+  },
+  "4189": {
+    "sdk": 307,
+    "ti": [
+      "_OP3Set1"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP3Set1"
+    ]
+  },
+  "418C": {
+    "sdk": 308,
+    "ti": [
+      "_OP2Set8"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_OP2Set8"
+    ]
+  },
+  "418F": {
+    "sdk": 307,
+    "ti": [
+      "_OP2Set5"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP2Set5"
+    ]
+  },
+  "4192": {
+    "sdk": 309,
+    "ti": [
+      "_OP2SetA"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_OP2SetA"
+    ]
+  },
+  "4195": {
+    "sdk": 307,
+    "ti": [
+      "_OP2Set4"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP2Set4"
+    ]
+  },
+  "4198": {
+    "sdk": 307,
+    "ti": [
+      "_OP2Set3"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP2Set3"
+    ]
+  },
+  "419B": {
+    "sdk": 307,
+    "ti": [
+      "_OP1Set1"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP1Set1"
+    ]
+  },
+  "419E": {
+    "sdk": 307,
+    "ti": [
+      "_OP1Set4"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP1Set4"
+    ]
+  },
+  "41A1": {
+    "sdk": 307,
+    "ti": [
+      "_OP1Set3"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP1Set3"
+    ]
+  },
+  "41A4": {
+    "sdk": 307,
+    "ti": [
+      "_OP3Set2"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP3Set2"
+    ]
+  },
+  "41A7": {
+    "sdk": 307,
+    "ti": [
+      "_OP1Set2"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP1Set2"
+    ]
+  },
+  "41AA": {
+    "sdk": 307,
+    "ti": [
+      "_OP2Set2"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP2Set2"
+    ]
+  },
+  "41AD": {
+    "sdk": 307,
+    "ti": [
+      "_OP2Set1"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP2Set1"
+    ]
+  },
+  "41B0": {
+    "sdk": 338,
+    "ti": [
+      "_Zero16D"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_Zero16D"
+    ]
+  },
+  "41B3": {
+    "sdk": 307,
+    "ti": [
+      "_OP5Set0"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP5Set0"
+    ]
+  },
+  "41B6": {
+    "sdk": 307,
+    "ti": [
+      "_OP4Set0"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP4Set0"
+    ]
+  },
+  "41B9": {
+    "sdk": 307,
+    "ti": [
+      "_OP3Set0"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP3Set0"
+    ]
+  },
+  "41BC": {
+    "sdk": 307,
+    "ti": [
+      "_OP2Set0"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP2Set0"
+    ]
+  },
+  "41BF": {
+    "sdk": 307,
+    "ti": [
+      "_OP1Set0"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP1Set0"
+    ]
+  },
+  "41C2": {
+    "wiki": "SetNum0",
+    "wilson": [
+      "_OPSet0"
+    ]
+  },
+  "41C5": {
+    "sdk": 340,
+    "ti": [
+      "_ZeroOP1"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ZeroOP1"
+    ]
+  },
+  "41C8": {
+    "sdk": 340,
+    "ti": [
+      "_ZeroOP2"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ZeroOP2"
+    ]
+  },
+  "41CB": {
+    "sdk": 340,
+    "ti": [
+      "_ZeroOP3"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ZeroOP3"
+    ]
+  },
+  "41CE": {
+    "sdk": 339,
+    "ti": [
+      "_ZeroOP"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ZeroOP"
+    ]
+  },
+  "41D1": {
+    "sdk": 262,
+    "ti": [
+      "_ClrLp"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ClrLp"
+    ]
+  },
+  "41D4": {
+    "ti": [
+      "_ShRAcc"
+    ],
+    "wiki": "ShRAcc",
+    "wilson": [
+      "_ShRAcc"
+    ]
+  },
+  "41D7": {
+    "wiki": "ShLAcc",
+    "wilson": [
+      "_ShLAcc"
+    ]
+  },
+  "41DA": {
+    "wilson": [
+      "_ShR18"
+    ]
+  },
+  "41DD": {
+    "wilson": [
+      "_SHR18A"
+    ]
+  },
+  "41E0": {
+    "wilson": [
+      "_SHR16"
+    ]
+  },
+  "41E3": {
+    "wilson": [
+      "_SHR14"
+    ]
+  },
+  "41E6": {
+    "wilson": [
+      "_SHL16"
+    ]
+  },
+  "41E9": {
+    "wilson": [
+      "_SHL14"
+    ]
+  },
+  "41EC": {
+    "wilson": [
+      "_SRDO1"
+    ]
+  },
+  "41EF": {
+    "wilson": [
+      "_SHRDRND"
+    ]
+  },
+  "41F2": {
+    "wilson": [
+      "_MANTPA"
+    ]
+  },
+  "41F5": {
+    "wilson": [
+      "_ADDPROP"
+    ]
+  },
+  "41F8": {
+    "wilson": [
+      "_ADDPROPLP"
+    ]
+  },
+  "41FB": {
+    "wilson": [
+      "_ADD16D"
+    ]
+  },
+  "41FE": {
+    "wilson": [
+      "_ADD14D"
+    ]
+  },
+  "4201": {
+    "wilson": [
+      "_SUB16D"
+    ]
+  },
+  "4204": {
+    "wilson": [
+      "_SUB14D"
+    ]
+  },
+  "4207": {
+    "sdk": 471,
+    "ti": [
+      "_OP2ExOP6"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP2ExOP6"
+    ]
+  },
+  "420A": {
+    "sdk": 471,
+    "ti": [
+      "_OP5ExOP6"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP5ExOP6"
+    ]
+  },
+  "420D": {
+    "sdk": 471,
+    "ti": [
+      "_OP1ExOP5"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ExOP5"
+    ]
+  },
+  "4210": {
+    "sdk": 471,
+    "ti": [
+      "_OP1ExOP6"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ExOP6"
+    ]
+  },
+  "4213": {
+    "sdk": 471,
+    "ti": [
+      "_OP2ExOP4"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP2ExOP4"
+    ]
+  },
+  "4216": {
+    "sdk": 471,
+    "ti": [
+      "_OP2ExOP5"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP2ExOP5"
+    ]
+  },
+  "4219": {
+    "sdk": 471,
+    "ti": [
+      "_OP1ExOP3"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ExOP3"
+    ]
+  },
+  "421C": {
+    "sdk": 471,
+    "ti": [
+      "_OP1ExOP4"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ExOP4"
+    ]
+  },
+  "421F": {
+    "sdk": 471,
+    "ti": [
+      "_OP1ExOP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_OP1ExOP2"
+    ]
+  },
+  "4222": {
+    "sdk": 380,
+    "ti": [
+      "_ExLp"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_ExLp"
+    ]
+  },
+  "4225": {
+    "sdk": 250,
+    "ti": [
+      "_CkOP1C0"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CkOP1C0"
+    ]
+  },
+  "4228": {
+    "sdk": 252,
+    "ti": [
+      "_CkOP1FP0"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CkOP1FP0"
+    ]
+  },
+  "422B": {
+    "sdk": 255,
+    "ti": [
+      "_CkOP2FP0"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CkOP2FP0"
+    ]
+  },
+  "422E": {
+    "sdk": 473,
+    "ti": [
+      "_PosNo0Int"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_PosNo0Int"
+    ]
+  },
+  "4231": {
+    "sdk": 258,
+    "ti": [
+      "_CkPosInt"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CKPosInt"
+    ]
+  },
+  "4234": {
+    "sdk": 248,
+    "ti": [
+      "_CkInt"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CKInt"
+    ]
+  },
+  "4237": {
+    "sdk": 249,
+    "ti": [
+      "_CkOdd"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CKOdd"
+    ]
+  },
+  "423A": {
+    "wilson": [
+      "_CKOP1M"
+    ]
+  },
+  "423D": {
+    "wiki": "GETCONOP1",
+    "wilson": [
+      "_GETCONOP1"
+    ]
+  },
+  "4240": {
+    "wiki": "GETCONOP2",
+    "wilson": [
+      "_GETCONOP2"
+    ]
+  },
+  "4243": {
+    "wilson": [
+      "_PIDIV2"
+    ]
+  },
+  "4246": {
+    "wilson": [
+      "_PIDIV4"
+    ]
+  },
+  "424F": {
+    "sdk": 284,
+    "ti": [
+      "_ExpToHex"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ExpToHex"
+    ]
+  },
+  "4252": {
+    "sdk": 306,
+    "ti": [
+      "_OP1ExpToDec"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_OP1ExpToDec"
+    ]
+  },
+  "4255": {
+    "sdk": 256,
+    "ti": [
+      "_CkOP2Pos"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ckop2pos"
+    ]
+  },
+  "4258": {
+    "sdk": 253,
+    "ti": [
+      "_CkOP1Pos"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CkOP1Pos"
+    ]
+  },
+  "425B": {
+    "sdk": 13,
+    "ti": [
+      "_ClrOP2S"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_ClrOP2S"
+    ]
+  },
+  "425E": {
+    "sdk": 263,
+    "ti": [
+      "_ClrOP1S"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ClrOP1S"
+    ]
+  },
+  "4261": {
+    "wiki": "FDiv100",
+    "wilson": [
+      "_FDIV100"
+    ]
+  },
+  "4264": {
+    "wiki": "FDiv10",
+    "wilson": [
+      "_FDIV10"
+    ]
+  },
+  "4267": {
+    "sdk": 281,
+    "ti": [
+      "_DecO1Exp"
+    ],
+    "topic": "Math",
+    "wiki": "DecO1Exp",
+    "wilson": [
+      "_DecO1Exp"
+    ]
+  },
+  "426A": {
+    "wiki": "IncO1Exp",
+    "wilson": [
+      "_INCO1EXP"
+    ]
+  },
+  "426D": {
+    "wilson": [
+      "_INCEXP"
+    ]
+  },
+  "4270": {
+    "sdk": 259,
+    "ti": [
+      "_CkValidNum"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CkValidNum"
+    ]
+  },
+  "4273": {
+    "wilson": [
+      "_GETEXP"
+    ]
+  },
+  "4276": {
+    "sdk": 294,
+    "ti": [
+      "_HTimesL"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_HTimesL"
+    ]
+  },
+  "4279": {
+    "sdk": 451,
+    "ti": [
+      "_EOP1NotReal"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_EOP1NotReal"
+    ]
+  },
+  "427C": {
+    "sdk": 328,
+    "ti": [
+      "_ThetaName"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ThetaName"
+    ]
+  },
+  "427F": {
+    "sdk": 314,
+    "ti": [
+      "_RName"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_RName"
+    ]
+  },
+  "4282": {
+    "wiki": "RegEqName",
+    "wilson": [
+      "_REGEQNAME"
+    ]
+  },
+  "4285": {
+    "wiki": "nName",
+    "wilson": [
+      "_RECURNNAME"
+    ]
+  },
+  "4288": {
+    "sdk": 334,
+    "ti": [
+      "_XName"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_XName"
+    ]
+  },
+  "428B": {
+    "sdk": 336,
+    "ti": [
+      "_YName"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_YName"
+    ]
+  },
+  "428E": {
+    "sdk": 331,
+    "ti": [
+      "_TName"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_TName"
+    ]
+  },
+  "4291": {
+    "wiki": "RealName",
+    "wilson": [
+      "_REALNAME"
+    ]
+  },
+  "4294": {
+    "wilson": [
+      "_SETesTOfps"
+    ]
+  },
+  "4297": {
+    "wiki": "MarkTempDirty",
+    "wilson": [
+      "_markTableDirty"
+    ]
+  },
+  "429A": {
+    "wilson": [
+      "_OP1MOP2EXP"
+    ]
+  },
+  "429D": {
+    "wilson": [
+      "_OP1EXPMinusE"
+    ]
+  },
+  "42A0": {
+    "wilson": [
+      "_CHKERRBREAK"
+    ]
+  },
+  "42A3": {
+    "sdk": 458,
+    "ti": [
+      "_IsA2ByteTok"
+    ],
+    "topic": "Utility",
+    "wiki": "IsA2ByteTok",
+    "wilson": [
+      "_isA2ByteTok"
+    ]
+  },
+  "42A6": {
+    "wilson": [
+      "_GETLASTENTRY"
+    ]
+  },
+  "42A9": {
+    "wilson": [
+      "_GETLASTENTRYPTR"
+    ]
+  },
+  "42AC": {
+    "wilson": [
+      "_REGCLRCHNG"
+    ]
+  },
+  "42AF": {
+    "wilson": [
+      "_RESETWINTOP"
+    ]
+  },
+  "42B2": {
+    "wiki": "LCDSetYAutoInc",
+    "wilson": [
+      "_SetYUp"
+    ]
+  },
+  "42B5": {
+    "wiki": "LCDSetXAutoInc",
+    "wilson": [
+      "_SetXUp"
+    ]
+  },
+  "42B8": {
+    "wilson": [
+      "_ISO1NONTLSTorPROG"
+    ]
+  },
+  "42BB": {
+    "wilson": [
+      "_ISO1NONTEMPLST"
+    ]
+  },
+  "42BE": {
+    "wilson": [
+      "_IS_A_LSTorCLST"
+    ]
+  },
+  "42C1": {
+    "wilson": [
+      "_CHK_HL_999"
+    ]
+  },
+  "42C4": {
+    "sdk": 452,
+    "ti": [
+      "_Equ_or_NewEqu"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_equ_or_newequ"
+    ]
+  },
+  "42C7": {
+    "sdk": 71,
+    "ti": [
+      "_ErrD_OP1NotPos"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_errd_op1notpos"
+    ]
+  },
+  "42CA": {
+    "sdk": 70,
+    "ti": [
+      "_ErrD_OP1Not_R"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrD_OP1Not_R"
+    ]
+  },
+  "42CD": {
+    "sdk": 72,
+    "ti": [
+      "_ErrD_OP1NotPosInt"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrD_OP1NotPosInt"
+    ]
+  },
+  "42D0": {
+    "sdk": 69,
+    "ti": [
+      "_ErrD_OP1_LE_0"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrD_OP1_LE_0"
+    ]
+  },
+  "42D3": {
+    "sdk": 68,
+    "ti": [
+      "_ErrD_OP1_0"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrD_OP1_0"
+    ]
+  },
+  "42D6": {
+    "wilson": [
+      "_FINDSYM_GET_SIZE"
+    ]
+  },
+  "42D9": {
+    "wilson": [
+      "_STO_STATVAR"
+    ]
+  },
+  "42DC": {
+    "sdk": 439,
+    "ti": [
+      "_Rcl_StatVar"
+    ],
+    "topic": "Statistics",
+    "wilson": [
+      "_Rcl_StatVar"
+    ]
+  },
+  "42DF": {
+    "sdk": 257,
+    "ti": [
+      "_CkOP2Real"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_CkOP2Real"
+    ]
+  },
+  "42E2": {
+    "wilson": [
+      "_GET_X_INDIRECT"
+    ]
+  },
+  "42E5": {
+    "sdk": 398,
+    "ti": [
+      "_MemChk"
+    ],
+    "topic": "Memory",
+    "wiki": "MemChk",
+    "wilson": [
+      "_MemChk"
+    ]
+  },
+  "42E8": {
+    "wilson": [
+      "_CMPPRGNAMLEN1"
+    ]
+  },
+  "42EB": {
+    "wilson": [
+      "_CMPPRGNAMLEN"
+    ]
+  },
+  "42EE": {
+    "wilson": [
+      "_FINDPROGSYM"
+    ]
+  },
+  "42F1": {
+    "sdk": 350,
+    "ti": [
+      "_ChkFindSym"
+    ],
+    "topic": "Memory",
+    "wiki": "ChkFindSym",
+    "wilson": [
+      "_ChkFindSym"
+    ]
+  },
+  "42F4": {
+    "sdk": 389,
+    "ti": [
+      "_FindSym"
+    ],
+    "topic": "Memory",
+    "wiki": "FindSym",
+    "wilson": [
+      "_FindSym"
+    ]
+  },
+  "42F7": {
+    "sdk": 393,
+    "ti": [
+      "_InsertMem"
+    ],
+    "topic": "Memory",
+    "wiki": "InsertMem",
+    "wilson": [
+      "_InsertMem"
+    ]
+  },
+  "42FA": {
+    "wiki": "InsertMemNoUpdateVAT",
+    "wilson": [
+      "_INSERTMEMA"
+    ]
+  },
+  "42FD": {
+    "sdk": 378,
+    "ti": [
+      "_EnoughMem"
+    ],
+    "topic": "Memory",
+    "wiki": "EnoughMem",
+    "wilson": [
+      "_EnoughMem"
+    ]
+  },
+  "4300": {
+    "wilson": [
+      "_CMPMEMNEED"
+    ]
+  },
+  "4303": {
+    "wilson": [
+      "_CREATEPVAR4"
+    ]
+  },
+  "4306": {
+    "wilson": [
+      "_CREATEPVAR3"
+    ]
+  },
+  "4309": {
+    "wilson": [
+      "_CREATEVAR3"
+    ]
+  },
+  "430C": {
+    "sdk": 358,
+    "ti": [
+      "_CreateCplx"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateCplx",
+    "wilson": [
+      "_CreateCplx"
+    ]
+  },
+  "430F": {
+    "sdk": 364,
+    "ti": [
+      "_CreateReal"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateReal",
+    "wilson": [
+      "_CreateReal"
+    ]
+  },
+  "4312": {
+    "wiki": "CreateTempRList",
+    "wilson": [
+      "_CreateTempRList"
+    ]
+  },
+  "4315": {
+    "sdk": 365,
+    "ti": [
+      "_CreateRList"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateRList",
+    "wilson": [
+      "_CreateRList"
+    ]
+  },
+  "4318": {
+    "wiki": "CreateTempCList",
+    "wilson": [
+      "_CREATETCLIST"
+    ]
+  },
+  "431B": {
+    "sdk": 357,
+    "ti": [
+      "_CreateCList"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateCList",
+    "wilson": [
+      "_CreateCList"
+    ]
+  },
+  "431E": {
+    "wiki": "CreateTempRMat"
+  },
+  "4321": {
+    "sdk": 366,
+    "ti": [
+      "_CreateRMat"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateRMat",
+    "wilson": [
+      "_CreateRMat"
+    ]
+  },
+  "4324": {
+    "wiki": "CreateTempString",
+    "wilson": [
+      "_CreateTempString"
+    ]
+  },
+  "4327": {
+    "sdk": 367,
+    "ti": [
+      "_CreateStrng"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateString",
+    "wilson": [
+      "_CreateStrng"
+    ]
+  },
+  "432A": {
+    "sdk": 355,
+    "ti": [
+      "_Create0Equ"
+    ],
+    "topic": "Memory",
+    "wiki": "Create0Equ",
+    "wilson": [
+      "_Create0Equ"
+    ]
+  },
+  "432D": {
+    "wiki": "CreateTempEqu",
+    "wilson": [
+      "_CreateTempEqu"
+    ]
+  },
+  "4330": {
+    "sdk": 359,
+    "ti": [
+      "_CreateEqu"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateEqu",
+    "wilson": [
+      "_CreateEqu"
+    ]
+  },
+  "4333": {
+    "sdk": 361,
+    "ti": [
+      "_CreatePict"
+    ],
+    "topic": "Memory",
+    "wiki": "CreatePict",
+    "wilson": [
+      "_CreatePict"
+    ]
+  },
+  "4336": {
+    "wiki": "CreateGDB",
+    "wilson": [
+      "_CreateGDB"
+    ]
+  },
+  "4339": {
+    "sdk": 362,
+    "ti": [
+      "_CreateProg"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateProg",
+    "wilson": [
+      "_CreateProg"
+    ]
+  },
+  "433C": {
+    "wilson": [
+      "_CHKDEL"
+    ]
+  },
+  "433F": {
+    "wilson": [
+      "_CHKDELA"
+    ]
+  },
+  "4342": {
+    "wilson": [
+      "_ADJPARSER"
+    ]
+  },
+  "4345": {
+    "wiki": "AdjMath",
+    "wilson": [
+      "_ADJMATH"
+    ]
+  },
+  "4348": {
+    "wilson": [
+      "_ADJM7"
+    ]
+  },
+  "434B": {
+    "wilson": [
+      "_DELMEMA"
+    ]
+  },
+  "434E": {
+    "wilson": [
+      "_GET_FORM_NUM"
+    ]
+  },
+  "4351": {
+    "sdk": 374,
+    "ti": [
+      "_DelVar"
+    ],
+    "topic": "Memory",
+    "wiki": "DelVar",
+    "wilson": [
+      "_DelVar"
+    ]
+  },
+  "4354": {
+    "wilson": [
+      "_DELVARIO"
+    ]
+  },
+  "4357": {
+    "sdk": 372,
+    "ti": [
+      "_DelMem"
+    ],
+    "topic": "Memory",
+    "wiki": "DelMem",
+    "wilson": [
+      "_DelMem"
+    ]
+  },
+  "435A": {
+    "wilson": [
+      "_DELVAR3D"
+    ]
+  },
+  "435D": {
+    "wilson": [
+      "_DELVAR3C"
+    ]
+  },
+  "4360": {
+    "wiki": "DelVar3DC",
+    "wilson": [
+      "_DELVAR3DC"
+    ]
+  },
+  "4363": {
+    "wiki": "IsFixedName"
+  },
+  "4366": {
+    "wiki": "DelVarEntry"
+  },
+  "4369": {
+    "sdk": 369,
+    "ti": [
+      "_DataSizeA"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_DataSizeA"
+    ]
+  },
+  "436C": {
+    "sdk": 368,
+    "ti": [
+      "_DataSize"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_DataSize"
+    ]
+  },
+  "436F": {
+    "sdk": 107,
+    "ti": [
+      "_PopMCplxO1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_POPMCPLXO1"
+    ]
+  },
+  "4372": {
+    "wilson": [
+      "_POPMCPLX"
+    ]
+  },
+  "4375": {
+    "wilson": [
+      "_MOVCPLX"
+    ]
+  },
+  "4378": {
+    "sdk": 108,
+    "ti": [
+      "_PopOP5"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_popOP5"
+    ]
+  },
+  "437B": {
+    "sdk": 108,
+    "ti": [
+      "_PopOP3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_popOP3"
+    ]
+  },
+  "437E": {
+    "sdk": 108,
+    "ti": [
+      "_PopOP1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_popOP1"
+    ]
+  },
+  "4381": {
+    "sdk": 110,
+    "ti": [
+      "_PopRealO6"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PopRealO6"
+    ]
+  },
+  "4384": {
+    "sdk": 110,
+    "ti": [
+      "_PopRealO5"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PopRealO5"
+    ]
+  },
+  "4387": {
+    "sdk": 110,
+    "ti": [
+      "_PopRealO4"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PopRealO4"
+    ]
+  },
+  "438A": {
+    "sdk": 110,
+    "ti": [
+      "_PopRealO3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PopRealO3"
+    ]
+  },
+  "438D": {
+    "sdk": 110,
+    "ti": [
+      "_PopRealO2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PopRealO2"
+    ]
+  },
+  "4390": {
+    "sdk": 110,
+    "ti": [
+      "_PopRealO1"
+    ],
+    "topic": "Floating Point Stack",
+    "wiki": "PopRealO1",
+    "wilson": [
+      "_PopRealO1"
+    ]
+  },
+  "4393": {
+    "sdk": 109,
+    "ti": [
+      "_PopReal"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PopReal"
+    ]
+  },
+  "4396": {
+    "wilson": [
+      "_FPOPCPLX"
+    ]
+  },
+  "4399": {
+    "wilson": [
+      "_FPOPREAL"
+    ]
+  },
+  "439C": {
+    "wilson": [
+      "_FPOPFPS"
+    ]
+  },
+  "439F": {
+    "sdk": 370,
+    "ti": [
+      "_DeallocFPS"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_DeallocFPS"
+    ]
+  },
+  "43A2": {
+    "sdk": 371,
+    "ti": [
+      "_DeallocFPS1"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_DeallocFPS1"
+    ]
+  },
+  "43A5": {
+    "sdk": 97,
+    "ti": [
+      "_AllocFPS"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_AllocFPS"
+    ]
+  },
+  "43A8": {
+    "sdk": 98,
+    "ti": [
+      "_AllocFPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_AllocFPS1"
+    ]
+  },
+  "43AB": {
+    "sdk": 114,
+    "ti": [
+      "_PushRealO6"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushRealO6"
+    ]
+  },
+  "43AE": {
+    "sdk": 114,
+    "ti": [
+      "_PushRealO5"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushRealO5"
+    ]
+  },
+  "43B1": {
+    "sdk": 114,
+    "ti": [
+      "_PushRealO4"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushRealO4"
+    ]
+  },
+  "43B4": {
+    "sdk": 114,
+    "ti": [
+      "_PushRealO3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushRealO3"
+    ]
+  },
+  "43B7": {
+    "sdk": 114,
+    "ti": [
+      "_PushRealO2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushRealO2"
+    ]
+  },
+  "43BA": {
+    "sdk": 114,
+    "ti": [
+      "_PushRealO1"
+    ],
+    "topic": "Floating Point Stack",
+    "wiki": "PushRealO1",
+    "wilson": [
+      "_PushRealO1"
+    ]
+  },
+  "43BD": {
+    "sdk": 113,
+    "ti": [
+      "_PushReal"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushReal"
+    ]
+  },
+  "43C0": {
+    "sdk": 112,
+    "ti": [
+      "_PushOP5"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushOP5"
+    ]
+  },
+  "43C3": {
+    "sdk": 112,
+    "ti": [
+      "_PushOP3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushOP3"
+    ]
+  },
+  "43C6": {
+    "sdk": 111,
+    "ti": [
+      "_PushMCplxO3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PUSHMCPLXO3"
+    ]
+  },
+  "43C9": {
+    "sdk": 112,
+    "ti": [
+      "_PushOP1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_PushOP1"
+    ]
+  },
+  "43CC": {
+    "sdk": 111,
+    "ti": [
+      "_PushMCplxO1"
+    ],
+    "topic": "Floating Point Stack",
+    "wiki": "PushMCplxOP1",
+    "wilson": [
+      "_PUSHMCPLXO1"
+    ]
+  },
+  "43CF": {
+    "wiki": "PushMCplx",
+    "wilson": [
+      "_PUSHMCPLX"
+    ]
+  },
+  "43D2": {
+    "wilson": [
+      "_ExMCplxO1"
+    ]
+  },
+  "43D5": {
+    "sdk": 379,
+    "ti": [
+      "_Exch9"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_Exch9"
+    ]
+  },
+  "43D8": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS11"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS11"
+    ]
+  },
+  "43DB": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPS5"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPS5"
+    ]
+  },
+  "43DE": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS5"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS5"
+    ]
+  },
+  "43E1": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPS6"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPS6"
+    ]
+  },
+  "43E4": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS6"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS6"
+    ]
+  },
+  "43E7": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPS7"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPS7"
+    ]
+  },
+  "43EA": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS7"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS7"
+    ]
+  },
+  "43ED": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS8"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS8"
+    ]
+  },
+  "43F0": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPS8"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPS8"
+    ]
+  },
+  "43F3": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS10"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS10"
+    ]
+  },
+  "43F6": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS9"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS9"
+    ]
+  },
+  "43F9": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPS4"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPS4"
+    ]
+  },
+  "43FC": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo6FPS3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo6FPS3"
+    ]
+  },
+  "43FF": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo6FPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo6FPS2"
+    ]
+  },
+  "4402": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPS3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPS3"
+    ]
+  },
+  "4405": {
+    "wilson": [
+      "_CPYCTO1FPS3"
+    ]
+  },
+  "4408": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS3"
+    ]
+  },
+  "440B": {
+    "wilson": [
+      "_CPYFPS3"
+    ]
+  },
+  "440E": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS4"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS4"
+    ]
+  },
+  "4411": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo3FPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo3FPS2"
+    ]
+  },
+  "4414": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo5FPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo5FPST"
+    ]
+  },
+  "4417": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo6FPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo6FPST"
+    ]
+  },
+  "441A": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo4FPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo4FPST"
+    ]
+  },
+  "441D": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo3FPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo3FPST"
+    ]
+  },
+  "4420": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPST"
+    ]
+  },
+  "4423": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPST"
+    ]
+  },
+  "4426": {
+    "wilson": [
+      "_CPYFPST"
+    ]
+  },
+  "4429": {
+    "sdk": 99,
+    "ti": [
+      "_CpyStack"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyStack"
+    ]
+  },
+  "442C": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo3FPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo3FPS1"
+    ]
+  },
+  "442F": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPS1"
+    ]
+  },
+  "4432": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS1"
+    ]
+  },
+  "4435": {
+    "wilson": [
+      "_CPYFPS1"
+    ]
+  },
+  "4438": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo2FPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo2FPS2"
+    ]
+  },
+  "443B": {
+    "sdk": 101,
+    "ti": [
+      "_CpyTo1FPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyTo1FPS2"
+    ]
+  },
+  "443E": {
+    "wilson": [
+      "_CPYFPS2"
+    ]
+  },
+  "4441": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO3ToFPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO3ToFPST"
+    ]
+  },
+  "4444": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO2ToFPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO2ToFPST"
+    ]
+  },
+  "4447": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO6ToFPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO6ToFPST"
+    ]
+  },
+  "444A": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO1ToFPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO1ToFPST"
+    ]
+  },
+  "444D": {
+    "sdk": 102,
+    "ti": [
+      "_CpyToFPST"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyToFPST"
+    ]
+  },
+  "4450": {
+    "sdk": 106,
+    "ti": [
+      "_CpyToStack"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyToStack"
+    ]
+  },
+  "4453": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO3ToFPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO3ToFPS1"
+    ]
+  },
+  "4456": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO5ToFPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO5ToFPS1"
+    ]
+  },
+  "4459": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO2ToFPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO2ToFPS1"
+    ]
+  },
+  "445C": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO1ToFPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO1ToFPS1"
+    ]
+  },
+  "445F": {
+    "sdk": 103,
+    "ti": [
+      "_CpyToFPS1"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyToFPS1"
+    ]
+  },
+  "4462": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO2ToFPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO2ToFPS2"
+    ]
+  },
+  "4465": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO3ToFPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO3ToFPS2"
+    ]
+  },
+  "4468": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO6ToFPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO6ToFPS2"
+    ]
+  },
+  "446B": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO1ToFPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO1ToFPS2"
+    ]
+  },
+  "446E": {
+    "sdk": 104,
+    "ti": [
+      "_CpyToFPS2"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyToFPS2"
+    ]
+  },
+  "4471": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO5ToFPS3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO5ToFPS3"
+    ]
+  },
+  "4474": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO2ToFPS3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO2ToFPS3"
+    ]
+  },
+  "4477": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO1ToFPS3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO1ToFPS3"
+    ]
+  },
+  "447A": {
+    "sdk": 105,
+    "ti": [
+      "_CpyToFPS3"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyToFPS3"
+    ]
+  },
+  "447D": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO1ToFPS6"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO1ToFPS6"
+    ]
+  },
+  "4480": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO1ToFPS7"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO1ToFPS7"
+    ]
+  },
+  "4483": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO1ToFPS5"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO1ToFPS5"
+    ]
+  },
+  "4486": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO2ToFPS4"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO2ToFPS4"
+    ]
+  },
+  "4489": {
+    "sdk": 100,
+    "ti": [
+      "_CpyO1ToFPS4"
+    ],
+    "topic": "Floating Point Stack",
+    "wilson": [
+      "_CpyO1ToFPS4"
+    ]
+  },
+  "448C": {
+    "sdk": 85,
+    "ti": [
+      "_ErrNotEnoughMem"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrNotEnoughMem"
+    ]
+  },
+  "448F": {
+    "wilson": [
+      "_FPSMINUS9"
+    ]
+  },
+  "4492": {
+    "wiki": "HLMinus9",
+    "wilson": [
+      "_HLMINUS9"
+    ]
+  },
+  "4495": {
+    "sdk": 86,
+    "ti": [
+      "_ErrOverflow"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrOverflow"
+    ]
+  },
+  "4498": {
+    "sdk": 76,
+    "ti": [
+      "_ErrDivBy0"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrDivBy0"
+    ]
+  },
+  "449B": {
+    "sdk": 88,
+    "ti": [
+      "_ErrSingularMat"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrSingularMat"
+    ]
+  },
+  "449E": {
+    "sdk": 77,
+    "ti": [
+      "_ErrDomain"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrDomain"
+    ]
+  },
+  "44A1": {
+    "sdk": 78,
+    "ti": [
+      "_ErrIncrement"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrIncrement"
+    ]
+  },
+  "44A4": {
+    "sdk": 83,
+    "ti": [
+      "_ErrNon_Real"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrNon_Real"
+    ]
+  },
+  "44A7": {
+    "sdk": 91,
+    "ti": [
+      "_ErrSyntax"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrSyntax"
+    ]
+  },
+  "44AA": {
+    "sdk": 73,
+    "ti": [
+      "_ErrDataType"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrDataType"
+    ]
+  },
+  "44AD": {
+    "sdk": 65,
+    "ti": [
+      "_ErrArgument"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrArgument"
+    ]
+  },
+  "44B0": {
+    "sdk": 75,
+    "ti": [
+      "_ErrDimMismatch"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrDimMismatch"
+    ]
+  },
+  "44B3": {
+    "sdk": 74,
+    "ti": [
+      "_ErrDimension"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrDimension"
+    ]
+  },
+  "44B6": {
+    "sdk": 93,
+    "ti": [
+      "_ErrUndefined"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrUndefined"
+    ]
+  },
+  "44B9": {
+    "sdk": 82,
+    "ti": [
+      "_ErrMemory"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrMemory"
+    ]
+  },
+  "44BC": {
+    "sdk": 79,
+    "ti": [
+      "_ErrInvalid"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrInvalid"
+    ]
+  },
+  "44BF": {
+    "sdk": 67,
+    "ti": [
+      "_ErrBreak"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrBreak"
+    ]
+  },
+  "44C2": {
+    "sdk": 89,
+    "ti": [
+      "_ErrStat"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrStat"
+    ]
+  },
+  "44C5": {
+    "sdk": 87,
+    "ti": [
+      "_ErrSignChange"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrSignChange"
+    ]
+  },
+  "44C8": {
+    "sdk": 80,
+    "ti": [
+      "_ErrIterations"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrIterations"
+    ]
+  },
+  "44CB": {
+    "sdk": 66,
+    "ti": [
+      "_ErrBadGuess"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrBadGuess"
+    ]
+  },
+  "44CE": {
+    "sdk": 92,
+    "ti": [
+      "_ErrTolTooSmall"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrTolTooSmall"
+    ]
+  },
+  "44D1": {
+    "sdk": 90,
+    "ti": [
+      "_ErrStatPlot"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrStatPlot"
+    ]
+  },
+  "44D4": {
+    "sdk": 81,
+    "ti": [
+      "_ErrLinkXmit"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrLinkXmit"
+    ]
+  },
+  "44D7": {
+    "sdk": 94,
+    "ti": [
+      "_JError"
+    ],
+    "topic": "Error",
+    "wiki": "JError",
+    "wilson": [
+      "_JError"
+    ]
+  },
+  "44DA": {
+    "wilson": [
+      "_noErrorEntry"
+    ]
+  },
+  "44DD": {
+    "wilson": [
+      "_pushErrorHandleR"
+    ]
+  },
+  "44E0": {
+    "wilson": [
+      "_popErrorHandleR"
+    ]
+  },
+  "44E3": {
+    "sdk": 484,
+    "ti": [
+      "_StrCopy"
+    ],
+    "topic": "Utility",
+    "wiki": "StrCpy",
+    "wilson": [
+      "_strcopy"
+    ]
+  },
+  "44E6": {
+    "wiki": "StrCat",
+    "wilson": [
+      "_strCat"
+    ]
+  },
+  "44E9": {
+    "wilson": [
+      "_isInSet"
+    ]
+  },
+  "44EC": {
+    "wilson": [
+      "_sDone"
+    ]
+  },
+  "44EF": {
+    "wilson": [
+      "_serrort"
+    ]
+  },
+  "44F2": {
+    "wiki": "OffPageJump",
+    "wilson": [
+      "_sNameEq"
+    ]
+  },
+  "44F5": {
+    "wilson": [
+      "_sUnderScr"
+    ]
+  },
+  "44F8": {
+    "wilson": [
+      "_sFAIL"
+    ]
+  },
+  "44FB": {
+    "wilson": [
+      "_sName"
+    ]
+  },
+  "44FE": {
+    "wilson": [
+      "_sOK"
+    ]
+  },
+  "4501": {
+    "sdk": 34,
+    "ti": [
+      "_PutMap"
+    ],
+    "topic": "Display",
+    "wiki": "PutMap",
+    "wilson": [
+      "_PutMap"
+    ]
+  },
+  "4504": {
+    "sdk": 33,
+    "ti": [
+      "_PutC"
+    ],
+    "topic": "Display",
+    "wiki": "PutC",
+    "wilson": [
+      "_PutC"
+    ]
+  },
+  "4507": {
+    "sdk": 18,
+    "ti": [
+      "_DispHL"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_DispHL"
+    ]
+  },
+  "450A": {
+    "sdk": 39,
+    "ti": [
+      "_PutS"
+    ],
+    "topic": "Display",
+    "wiki": "PutS",
+    "wilson": [
+      "_PutS"
+    ]
+  },
+  "450D": {
+    "sdk": 37,
+    "ti": [
+      "_PutPSB"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_putpsb"
+    ]
+  },
+  "4510": {
+    "sdk": 35,
+    "ti": [
+      "_PutPS"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_PutPS"
+    ]
+  },
+  "4513": {
+    "wilson": [
+      "_wputps"
+    ]
+  },
+  "4516": {
+    "wilson": [
+      "_putbuf"
+    ]
+  },
+  "4519": {
+    "wilson": [
+      "_putbuf1"
+    ]
+  },
+  "451C": {
+    "wilson": [
+      "_wputc"
+    ]
+  },
+  "451F": {
+    "wilson": [
+      "_wputs"
+    ]
+  },
+  "4522": {
+    "wiki": "WPutSEOL",
+    "wilson": [
+      "_wputsEOL"
+    ]
+  },
+  "4525": {
+    "wilson": [
+      "_wdispEOL"
+    ]
+  },
+  "4528": {
+    "wilson": [
+      "_whomeup"
+    ]
+  },
+  "452B": {
+    "wilson": [
+      "_setNumWindow"
+    ]
+  },
+  "452E": {
+    "sdk": 31,
+    "ti": [
+      "_NewLine"
+    ],
+    "topic": "Display",
+    "wiki": "NewLine",
+    "wilson": [
+      "_newline"
+    ]
+  },
+  "4531": {
+    "wilson": [
+      "_moveDown"
+    ]
+  },
+  "4534": {
+    "wilson": [
+      "_scrollUp"
+    ]
+  },
+  "4537": {
+    "wilson": [
+      "_shrinkWindow"
+    ]
+  },
+  "453A": {
+    "wilson": [
+      "_moveUp"
+    ]
+  },
+  "453D": {
+    "wilson": [
+      "_scrollDown"
+    ]
+  },
+  "4540": {
+    "sdk": 12,
+    "ti": [
+      "_ClrLCDFull"
+    ],
+    "topic": "Display",
+    "wiki": "ClrLCDFull",
+    "wilson": [
+      "_ClrLCDFull"
+    ]
+  },
+  "4543": {
+    "sdk": 11,
+    "ti": [
+      "_ClrLCD"
+    ],
+    "topic": "Display",
+    "wiki": "ClrLCD",
+    "wilson": [
+      "_ClrLCD"
+    ]
+  },
+  "4546": {
+    "sdk": 15,
+    "ti": [
+      "_ClrScrnFull"
+    ],
+    "topic": "Display",
+    "wiki": "ClrScrnFull",
+    "wilson": [
+      "_ClrScrnFull"
+    ]
+  },
+  "4549": {
+    "sdk": 14,
+    "ti": [
+      "_ClrScrn"
+    ],
+    "topic": "Display",
+    "wiki": "ClrScrn",
+    "wilson": [
+      "_ClrScrn"
+    ]
+  },
+  "454C": {
+    "sdk": 16,
+    "ti": [
+      "_ClrTxtShd"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_ClrTxtShd"
+    ]
+  },
+  "454F": {
+    "wiki": "ClrWindow",
+    "wilson": [
+      "_ClrWindow"
+    ]
+  },
+  "4552": {
+    "sdk": 22,
+    "ti": [
+      "_EraseEOL"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_EraseEOL"
+    ]
+  },
+  "4555": {
+    "wiki": "EraseEOW",
+    "wilson": [
+      "_EraseEOW"
+    ]
+  },
+  "4558": {
+    "wiki": "HomeUp",
+    "wilson": [
+      "_HomeUp"
+    ]
+  },
+  "455B": {
+    "wilson": [
+      "_getcurloc"
+    ]
+  },
+  "455E": {
+    "sdk": 49,
+    "ti": [
+      "_VPutMap"
+    ],
+    "topic": "Display",
+    "wiki": "VPutMap",
+    "wilson": [
+      "_VPutMap"
+    ]
+  },
+  "4561": {
+    "sdk": 50,
+    "ti": [
+      "_VPutS"
+    ],
+    "topic": "Display",
+    "wiki": "VPutS",
+    "wilson": [
+      "_VPutS"
+    ]
+  },
+  "4564": {
+    "sdk": 52,
+    "ti": [
+      "_VPutSN"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_VPutSN"
+    ]
+  },
+  "4567": {
+    "wilson": [
+      "_vputsnG"
+    ]
+  },
+  "456A": {
+    "wilson": [
+      "_vputsnT"
+    ]
+  },
+  "456D": {
+    "sdk": 44,
+    "ti": [
+      "_RunIndicOn"
+    ],
+    "topic": "Display",
+    "wiki": "RunIndicOn",
+    "wilson": [
+      "_RunIndicOn"
+    ]
+  },
+  "4570": {
+    "sdk": 43,
+    "ti": [
+      "_RunIndicOff"
+    ],
+    "topic": "Display",
+    "wiki": "RunIndicOff",
+    "wilson": [
+      "_RunIndicOff"
+    ]
+  },
+  "4573": {
+    "wilson": [
+      "_saveCmdShadow"
+    ]
+  },
+  "4576": {
+    "wilson": [
+      "_saveShadow"
+    ]
+  },
+  "4579": {
+    "wilson": [
+      "_rstrShadow"
+    ]
+  },
+  "457C": {
+    "wilson": [
+      "_rstrpartial"
+    ]
+  },
+  "457F": {
+    "wilson": [
+      "_rstrCurRow"
+    ]
+  },
+  "4582": {
+    "wilson": [
+      "_rstrUnderMenu"
+    ]
+  },
+  "4585": {
+    "wilson": [
+      "_rstrbotrow"
+    ]
+  },
+  "4588": {
+    "wilson": [
+      "_saveTR"
+    ]
+  },
+  "458B": {
+    "wilson": [
+      "_restoreTR"
+    ]
+  },
+  "458E": {
+    "wilson": [
+      "_GetKeyPress"
+    ]
+  },
+  "4591": {
+    "sdk": 456,
+    "ti": [
+      "_GetTokLen"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_GetTokLen"
+    ]
+  },
+  "4594": {
+    "sdk": 457,
+    "ti": [
+      "_Get_Tok_Strng"
+    ],
+    "topic": "Utility",
+    "wiki": "Get_Tok_Strng",
+    "wilson": [
+      "_GET_TOK_STRNG"
+    ]
+  },
+  "4597": {
+    "wilson": [
+      "_GETTOKSTRING"
+    ]
+  },
+  "459A": {
+    "wilson": [
+      "_PUTBPATBUF2"
+    ]
+  },
+  "459D": {
+    "wilson": [
+      "_PUTBPATBUF"
+    ]
+  },
+  "45A0": {
+    "wilson": [
+      "_putbPAT"
+    ]
+  },
+  "45A3": {
+    "wilson": [
+      "_putcCheckScrolL"
+    ]
+  },
+  "45A6": {
+    "sdk": 60,
+    "ti": [
+      "_DispEOL"
+    ],
+    "topic": "Edit",
+    "wilson": [
+      "_DispEOL"
+    ]
+  },
+  "45A9": {
+    "wilson": [
+      "_fdispEOL"
+    ]
+  },
+  "45AC": {
+    "wilson": [
+      "_MAKEROWCMD"
+    ]
+  },
+  "45AF": {
+    "wilson": [
+      "_TOTOSTRP"
+    ]
+  },
+  "45B2": {
+    "wilson": [
+      "_SETVARNAME"
+    ]
+  },
+  "45B5": {
+    "sdk": 17,
+    "ti": [
+      "_DispDone"
+    ],
+    "topic": "Display",
+    "wiki": "DispDone",
+    "wilson": [
+      "_DispDone"
+    ]
+  },
+  "45B8": {
+    "wilson": [
+      "_finishoutput"
+    ]
+  },
+  "45BB": {
+    "wilson": [
+      "_curBlink"
+    ]
+  },
+  "45BE": {
+    "sdk": 58,
+    "ti": [
+      "_CursorOff"
+    ],
+    "topic": "Edit",
+    "wiki": "CursorOff",
+    "wilson": [
+      "_CursorOff"
+    ]
+  },
+  "45C1": {
+    "wilson": [
+      "_hideCursor"
+    ]
+  },
+  "45C4": {
+    "sdk": 59,
+    "ti": [
+      "_CursorOn"
+    ],
+    "topic": "Edit",
+    "wiki": "CursorOn",
+    "wilson": [
+      "_CursorOn"
+    ]
+  },
+  "45C7": {
+    "wilson": [
+      "_showCursor"
+    ]
+  },
+  "45CA": {
+    "sdk": 62,
+    "ti": [
+      "_KeyToString"
+    ],
+    "topic": "Edit",
+    "wilson": [
+      "_KeyToString"
+    ]
+  },
+  "45CD": {
+    "wiki": "PullDownChk",
+    "wilson": [
+      "_PULLDOWNCHK"
+    ]
+  },
+  "45D0": {
+    "wilson": [
+      "_MenuCatCommon"
+    ]
+  },
+  "45D3": {
+    "wilson": [
+      "_ZIfCatalog"
+    ]
+  },
+  "45D6": {
+    "wilson": [
+      "_ZIfMatrixMenu"
+    ]
+  },
+  "45D9": {
+    "wilson": [
+      "_LoadMenuNum"
+    ]
+  },
+  "45DC": {
+    "wilson": [
+      "_LoadMenuNumL"
+    ]
+  },
+  "45DF": {
+    "wilson": [
+      "_MenCatRet"
+    ]
+  },
+  "45E5": {
+    "wilson": [
+      "_MenuEdKey"
+    ]
+  },
+  "45EB": {
+    "wilson": [
+      "_notalphnum"
+    ]
+  },
+  "45EE": {
+    "wilson": [
+      "_SaveSavedFlags"
+    ]
+  },
+  "45F1": {
+    "wilson": [
+      "_SetMenuFlags"
+    ]
+  },
+  "45F4": {
+    "wilson": [
+      "_RstrSomeFlags"
+    ]
+  },
+  "45F7": {
+    "wilson": [
+      "_RstrOScreen"
+    ]
+  },
+  "45FA": {
+    "wilson": [
+      "_SaveOScreen"
+    ]
+  },
+  "45FD": {
+    "wilson": [
+      "_dispListName"
+    ]
+  },
+  "4600": {
+    "wiki": "PrevContext"
+  },
+  "4603": {
+    "wiki": "CompareContext"
+  },
+  "4606": {
+    "sdk": 343,
+    "ti": [
+      "_AdrMRow"
+    ],
+    "topic": "Matrix",
+    "wilson": [
+      "_AdrMRow"
+    ]
+  },
+  "4609": {
+    "sdk": 342,
+    "ti": [
+      "_AdrMEle"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_AdrMEle"
+    ]
+  },
+  "460C": {
+    "wilson": [
+      "_GETMATOP1A"
+    ]
+  },
+  "460F": {
+    "wilson": [
+      "_GETM1TOOP1"
+    ]
+  },
+  "4612": {
+    "wilson": [
+      "_GETM1TOP1A"
+    ]
+  },
+  "4615": {
+    "sdk": 344,
+    "ti": [
+      "_GetMToOP1"
+    ],
+    "topic": "Matrix",
+    "wilson": [
+      "_GetMToOP1"
+    ]
+  },
+  "4618": {
+    "wilson": [
+      "_PUTTOM1A"
+    ]
+  },
+  "461B": {
+    "wilson": [
+      "_PUTTOMA1"
+    ]
+  },
+  "461E": {
+    "sdk": 345,
+    "ti": [
+      "_PutToMat"
+    ],
+    "topic": "Matrix",
+    "wilson": [
+      "_PutToMat"
+    ]
+  },
+  "4621": {
+    "wilson": [
+      "_MAT_EL_DIV"
+    ]
+  },
+  "4624": {
+    "wilson": [
+      "_CMATFUN"
+    ]
+  },
+  "4627": {
+    "wilson": [
+      "_ROWECH_POLY"
+    ]
+  },
+  "462A": {
+    "wilson": [
+      "_ROWECHELON"
+    ]
+  },
+  "462D": {
+    "sdk": 211,
+    "ti": [
+      "_AdrLEle"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_AdrLEle"
+    ]
+  },
+  "4630": {
+    "wilson": [
+      "_GETL1TOOP1"
+    ]
+  },
+  "4633": {
+    "wilson": [
+      "_GETL1TOP1A"
+    ]
+  },
+  "4636": {
+    "sdk": 217,
+    "ti": [
+      "_GetLToOP1"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_GetLToOP1"
+    ]
+  },
+  "4639": {
+    "wilson": [
+      "_GETL1TOOP2"
+    ]
+  },
+  "463C": {
+    "wilson": [
+      "_GETL1TOP2A"
+    ]
+  },
+  "463F": {
+    "wilson": [
+      "_GETL2TOP1A"
+    ]
+  },
+  "4642": {
+    "wilson": [
+      "_PUTTOLA1"
+    ]
+  },
+  "4645": {
+    "sdk": 222,
+    "ti": [
+      "_PutToL"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_PutToL"
+    ]
+  },
+  "4648": {
+    "wilson": [
+      "_MAXMINLST"
+    ]
+  },
+  "464B": {
+    "wilson": [
+      "_LLOW"
+    ]
+  },
+  "464E": {
+    "wilson": [
+      "_LHIGH"
+    ]
+  },
+  "4651": {
+    "wilson": [
+      "_LSUM"
+    ]
+  },
+  "4654": {
+    "wilson": [
+      "CUMSUM"
+    ]
+  },
+  "4657": {
+    "sdk": 332,
+    "ti": [
+      "_ToFrac"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_ToFrac"
+    ]
+  },
+  "465A": {
+    "wilson": [
+      "_SEQSET"
+    ]
+  },
+  "465D": {
+    "wilson": [
+      "_SEQSOLVE"
+    ]
+  },
+  "4660": {
+    "wilson": [
+      "_CMP_NUM_INIT"
+    ]
+  },
+  "4663": {
+    "sdk": 421,
+    "ti": [
+      "_BinOPExec"
+    ],
+    "topic": "Parser",
+    "wilson": [
+      "_BinOPExec"
+    ]
+  },
+  "4666": {
+    "wilson": [
+      "_EXMEAN1"
+    ]
+  },
+  "4669": {
+    "wilson": [
+      "_SET2MVLPTRS"
+    ]
+  },
+  "466C": {
+    "wilson": [
+      "_SETMAT1"
+    ]
+  },
+  "466F": {
+    "wilson": [
+      "_CREATETLIST"
+    ]
+  },
+  "4672": {
+    "sdk": 432,
+    "ti": [
+      "_UnOPExec"
+    ],
+    "topic": "Parser",
+    "wilson": [
+      "_UnOPExec"
+    ]
+  },
+  "4675": {
+    "sdk": 430,
+    "ti": [
+      "_ThreeExec"
+    ],
+    "topic": "Parser",
+    "wilson": [
+      "_ThreeExec"
+    ]
+  },
+  "4678": {
+    "wilson": [
+      "_RESTOREERRNO"
+    ]
+  },
+  "467B": {
+    "sdk": 425,
+    "ti": [
+      "_FourExec"
+    ],
+    "topic": "Parser",
+    "wilson": [
+      "_FourExec"
+    ]
+  },
+  "467E": {
+    "sdk": 423,
+    "ti": [
+      "_FiveExec"
+    ],
+    "topic": "Parser",
+    "wilson": [
+      "_FiveExec"
+    ]
+  },
+  "4681": {
+    "wilson": [
+      "_CPYTO2ES1"
+    ]
+  },
+  "4684": {
+    "wilson": [
+      "_CPYTO6ES1"
+    ]
+  },
+  "4687": {
+    "wilson": [
+      "_CPYTO1ES1"
+    ]
+  },
+  "468A": {
+    "wilson": [
+      "_CPYTO3ES1"
+    ]
+  },
+  "468D": {
+    "wilson": [
+      "_CPYTO3ES2"
+    ]
+  },
+  "4690": {
+    "wilson": [
+      "_CPYTO2ES2"
+    ]
+  },
+  "4693": {
+    "wilson": [
+      "_CPYTO1ES2"
+    ]
+  },
+  "4696": {
+    "wilson": [
+      "_CPYTO2ES3"
+    ]
+  },
+  "4699": {
+    "wilson": [
+      "_CPYTO1ES3"
+    ]
+  },
+  "469C": {
+    "wilson": [
+      "_CPYTO3ES4"
+    ]
+  },
+  "469F": {
+    "wilson": [
+      "_CPYTO6ES3"
+    ]
+  },
+  "46A2": {
+    "wilson": [
+      "_CPYTO2ES4"
+    ]
+  },
+  "46A5": {
+    "wilson": [
+      "_CPYTO1ES4"
+    ]
+  },
+  "46A8": {
+    "wilson": [
+      "_CPYTO2ES5"
+    ]
+  },
+  "46AB": {
+    "wilson": [
+      "_CPYTO1ES5"
+    ]
+  },
+  "46AE": {
+    "wilson": [
+      "_CPYTO4EST"
+    ]
+  },
+  "46B1": {
+    "wilson": [
+      "_CPYTO2EST"
+    ]
+  },
+  "46B4": {
+    "wilson": [
+      "_CPYTO1EST"
+    ]
+  },
+  "46B7": {
+    "wilson": [
+      "_CPYTO2ES6"
+    ]
+  },
+  "46BA": {
+    "wilson": [
+      "_CPYTO1ES6"
+    ]
+  },
+  "46BD": {
+    "wilson": [
+      "_CPYTO2ES7"
+    ]
+  },
+  "46C0": {
+    "wilson": [
+      "_CPYTO1ES7"
+    ]
+  },
+  "46C3": {
+    "wilson": [
+      "_CPYTO2ES8"
+    ]
+  },
+  "46C6": {
+    "wilson": [
+      "_CPYTO1ES8"
+    ]
+  },
+  "46C9": {
+    "wilson": [
+      "_CPYTO1ES9"
+    ]
+  },
+  "46CC": {
+    "wilson": [
+      "_CPYTO2ES9"
+    ]
+  },
+  "46CF": {
+    "wilson": [
+      "_CPYTO2ES10"
+    ]
+  },
+  "46D2": {
+    "wilson": [
+      "_CPYTO1ES10"
+    ]
+  },
+  "46D5": {
+    "wilson": [
+      "_CPYTO2ES11"
+    ]
+  },
+  "46D8": {
+    "wilson": [
+      "_CPYTO1ES11"
+    ]
+  },
+  "46DB": {
+    "wilson": [
+      "_CPYTO2ES12"
+    ]
+  },
+  "46DE": {
+    "wilson": [
+      "_CPYTO1ES12"
+    ]
+  },
+  "46E1": {
+    "wilson": [
+      "_CPYTO2ES13"
+    ]
+  },
+  "46E4": {
+    "wilson": [
+      "_CPYTO1ES13"
+    ]
+  },
+  "46E7": {
+    "wilson": [
+      "_CPYTO1ES14"
+    ]
+  },
+  "46EA": {
+    "wilson": [
+      "_CPYTO1ES16"
+    ]
+  },
+  "46ED": {
+    "wilson": [
+      "_CPYTO1ES17"
+    ]
+  },
+  "46F0": {
+    "wilson": [
+      "_CPYTO1ES18",
+      "_setCursorHook"
+    ]
+  },
+  "46F3": {
+    "wilson": [
+      "_CPYTO1ES15"
+    ]
+  },
+  "46F6": {
+    "wilson": [
+      "_CPYTO2ES15"
+    ]
+  },
+  "46F9": {
+    "wilson": [
+      "_CPYO1TOEST"
+    ]
+  },
+  "46FC": {
+    "wilson": [
+      "_CPYO1TOES1"
+    ]
+  },
+  "46FF": {
+    "wilson": [
+      "_CPYO6TOES1"
+    ]
+  },
+  "4702": {
+    "wilson": [
+      "_CPYO6TOES3"
+    ]
+  },
+  "4705": {
+    "wilson": [
+      "_CPYO1TOES2"
+    ]
+  },
+  "4708": {
+    "wilson": [
+      "_CPYO2TOES2"
+    ]
+  },
+  "470B": {
+    "wilson": [
+      "_CPYO1TOES3"
+    ]
+  },
+  "470D": {
+    "wilson": [
+      "_CPYO1TOES4"
+    ]
+  },
+  "4711": {
+    "wilson": [
+      "_CPYO1TOES5"
+    ]
+  },
+  "4714": {
+    "wilson": [
+      "_CPYO1TOES6"
+    ]
+  },
+  "4717": {
+    "wilson": [
+      "_CPYO1TOES7"
+    ]
+  },
+  "471A": {
+    "wilson": [
+      "_CPYO2TOES4"
+    ]
+  },
+  "471D": {
+    "wilson": [
+      "_CPYO2TOES5"
+    ]
+  },
+  "4720": {
+    "wilson": [
+      "_CPYO2TOES6"
+    ]
+  },
+  "4723": {
+    "wilson": [
+      "_CPYO2TOES7"
+    ]
+  },
+  "4726": {
+    "wilson": [
+      "_CPYO2TOES8"
+    ]
+  },
+  "4729": {
+    "wilson": [
+      "_CPYO2TOES9"
+    ]
+  },
+  "472C": {
+    "wilson": [
+      "_CPYO1TOES8"
+    ]
+  },
+  "472F": {
+    "wilson": [
+      "_CPYO1TOES9"
+    ]
+  },
+  "4732": {
+    "wilson": [
+      "_CPYO1TOES10"
+    ]
+  },
+  "4735": {
+    "wilson": [
+      "_CPYO1TOES11"
+    ]
+  },
+  "4738": {
+    "wilson": [
+      "_CPYO1TOES12"
+    ]
+  },
+  "473B": {
+    "wilson": [
+      "_CPYO1TOES13"
+    ]
+  },
+  "473E": {
+    "wilson": [
+      "_CPYO1TOES14"
+    ]
+  },
+  "4741": {
+    "wilson": [
+      "_CPYO1TOES15"
+    ]
+  },
+  "4744": {
+    "wilson": [
+      "_EVALF3A"
+    ]
+  },
+  "4747": {
+    "wilson": [
+      "_GetK"
+    ]
+  },
+  "474A": {
+    "wilson": [
+      "_setTitlE"
+    ]
+  },
+  "474D": {
+    "wilson": [
+      "_dispVarVal"
+    ]
+  },
+  "4750": {
+    "wilson": [
+      "_RecallEd"
+    ]
+  },
+  "4753": {
+    "wilson": [
+      "_createNumEditBuf"
+    ]
+  },
+  "4759": {
+    "wilson": [
+      "_CallCommon"
+    ]
+  },
+  "475C": {
+    "wilson": [
+      "_CommonKeys"
+    ]
+  },
+  "475F": {
+    "wilson": [
+      "_Leftmore"
+    ]
+  },
+  "4762": {
+    "wilson": [
+      "_fDel"
+    ]
+  },
+  "4765": {
+    "wilson": [
+      "_fClear"
+    ]
+  },
+  "4768": {
+    "wilson": [
+      "_finsDisp"
+    ]
+  },
+  "476B": {
+    "wilson": [
+      "_FinsDisp02"
+    ]
+  },
+  "476E": {
+    "sdk": 56,
+    "ti": [
+      "_CloseEditBufNoR"
+    ],
+    "topic": "Edit",
+    "wilson": [
+      "_closeeditbufnor"
+    ]
+  },
+  "4771": {
+    "sdk": 63,
+    "ti": [
+      "_ReleaseBuffer"
+    ],
+    "topic": "Edit",
+    "wilson": [
+      "_releaseBuffer"
+    ]
+  },
+  "4774": {
+    "wilson": [
+      "_varnameToOP1hl"
+    ]
+  },
+  "4777": {
+    "wilson": [
+      "_nameToOP1"
+    ]
+  },
+  "477A": {
+    "wilson": [
+      "_numPPutAway"
+    ]
+  },
+  "477D": {
+    "wilson": [
+      "_numRedisp"
+    ]
+  },
+  "4780": {
+    "wilson": [
+      "_numError02"
+    ]
+  },
+  "4783": {
+    "sdk": 30,
+    "ti": [
+      "_Load_SFont"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_Load_SFont"
+    ]
+  },
+  "4786": {
+    "sdk": 47,
+    "ti": [
+      "_SFont_Len"
+    ],
+    "topic": "Display",
+    "wiki": "SFont_Len",
+    "wilson": [
+      "_SFont_Len"
+    ]
+  },
+  "4789": {
+    "wilson": [
+      "_InitNumVec"
+    ]
+  },
+  "478C": {
+    "sdk": 480,
+    "ti": [
+      "_SetXXOP1"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_SetXXOP1"
+    ]
+  },
+  "478F": {
+    "sdk": 481,
+    "ti": [
+      "_SetXXOP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_SetXXOP2"
+    ]
+  },
+  "4792": {
+    "sdk": 482,
+    "ti": [
+      "_SetXXXXOP2"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_SetXXXXOP2"
+    ]
+  },
+  "4795": {
+    "sdk": 176,
+    "ti": [
+      "_UCLineS"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_UCLineS"
+    ]
+  },
+  "4798": {
+    "sdk": 124,
+    "ti": [
+      "_CLine"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_CLine"
+    ]
+  },
+  "479B": {
+    "sdk": 126,
+    "ti": [
+      "_CLineS"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_CLineS"
+    ]
+  },
+  "479E": {
+    "sdk": 335,
+    "ti": [
+      "_XRootY"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_XRootY"
+    ]
+  },
+  "47A1": {
+    "sdk": 337,
+    "ti": [
+      "_YToX"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_YToX"
+    ]
+  },
+  "47A4": {
+    "sdk": 188,
+    "ti": [
+      "_ZmStats"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZmStats"
+    ]
+  },
+  "47A7": {
+    "wilson": [
+      "_POINT_STAT_HLP"
+    ]
+  },
+  "47AA": {
+    "wilson": [
+      "_DRAWSPLOT"
+    ]
+  },
+  "47AD": {
+    "wilson": [
+      "_INITNEWTRACEP"
+    ]
+  },
+  "47B0": {
+    "wilson": [
+      "_SPLOTCOORD"
+    ]
+  },
+  "47B3": {
+    "wilson": [
+      "_SPLOTRIGHT"
+    ]
+  },
+  "47B6": {
+    "wilson": [
+      "_SPLOTLEFT"
+    ]
+  },
+  "47B9": {
+    "wilson": [
+      "_CMPBOXINFO"
+    ]
+  },
+  "47BC": {
+    "wilson": [
+      "_NEXTPLOT"
+    ]
+  },
+  "47BF": {
+    "wilson": [
+      "_PREVPLOT"
+    ]
+  },
+  "47C2": {
+    "wilson": [
+      "_CLRPREVPLOT"
+    ]
+  },
+  "47C5": {
+    "wilson": [
+      "_PUT_INDEX_LST"
+    ]
+  },
+  "47C8": {
+    "wilson": [
+      "_GET_INDEX_LST"
+    ]
+  },
+  "47CB": {
+    "wilson": [
+      "_HEAP_SORT"
+    ]
+  },
+  "47CE": {
+    "sdk": 410,
+    "ti": [
+      "_StoGDB2"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoGDB2"
+    ]
+  },
+  "47D1": {
+    "sdk": 400,
+    "ti": [
+      "_RclGDB2"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_RclGDB2"
+    ]
+  },
+  "47D4": {
+    "sdk": 121,
+    "ti": [
+      "_CircCmd"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_CircCmd"
+    ]
+  },
+  "47D7": {
+    "sdk": 150,
+    "ti": [
+      "_GrphCirc"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_GrphCirc"
+    ]
+  },
+  "47DA": {
+    "sdk": 464,
+    "ti": [
+      "_Mov18B"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_Mov18B"
+    ]
+  },
+  "47DD": {
+    "sdk": 133,
+    "ti": [
+      "_DarkLine"
+    ],
+    "topic": "Graphing and Drawing",
+    "wiki": "DarkLine",
+    "wilson": [
+      "_DarkLine"
+    ]
+  },
+  "47E0": {
+    "sdk": 154,
+    "ti": [
+      "_ILine"
+    ],
+    "topic": "Graphing and Drawing",
+    "wiki": "ILine",
+    "wilson": [
+      "_ILine"
+    ]
+  },
+  "47E3": {
+    "sdk": 159,
+    "ti": [
+      "_IPoint"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_IPoint"
+    ]
+  },
+  "47E5": {
+    "wilson": [
+      "_XYRNDBOTH"
+    ]
+  },
+  "47E8": {
+    "wilson": [
+      "_XYRND"
+    ]
+  },
+  "47EC": {
+    "wilson": [
+      "_CheckTOP"
+    ]
+  },
+  "47EF": {
+    "wilson": [
+      "_CheckXY"
+    ]
+  },
+  "47F2": {
+    "sdk": 135,
+    "ti": [
+      "_DarkPnt"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_DarkPnt"
+    ]
+  },
+  "47F5": {
+    "sdk": 131,
+    "ti": [
+      "_CPointS"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_CPointS"
+    ]
+  },
+  "47F8": {
+    "wilson": [
+      "_WTOV"
+    ]
+  },
+  "47FB": {
+    "sdk": 179,
+    "ti": [
+      "_VtoWHLDE"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_VtoWHLDE"
+    ]
+  },
+  "47FE": {
+    "sdk": 181,
+    "ti": [
+      "_Xitof"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_Xitof"
+    ]
+  },
+  "4801": {
+    "sdk": 182,
+    "ti": [
+      "_YftoI"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_YftoI"
+    ]
+  },
+  "4804": {
+    "sdk": 180,
+    "ti": [
+      "_XftoI"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_XftoI"
+    ]
+  },
+  "4807": {
+    "wilson": [
+      "_TraceOff"
+    ]
+  },
+  "480A": {
+    "wilson": [
+      "_GrRedisp"
+    ]
+  },
+  "480D": {
+    "wilson": [
+      "_GDISPTOKEN"
+    ]
+  },
+  "4810": {
+    "wilson": [
+      "_GRDECODA"
+    ]
+  },
+  "4813": {
+    "wilson": [
+      "_LABCOOR"
+    ]
+  },
+  "4816": {
+    "wilson": [
+      "_COORDISP"
+    ]
+  },
+  "4819": {
+    "wilson": [
+      "_TMPEQUNOSRC"
+    ]
+  },
+  "481C": {
+    "wilson": [
+      "_GRLABELS"
+    ]
+  },
+  "481F": {
+    "wilson": [
+      "_YPIXSET"
+    ]
+  },
+  "4822": {
+    "wilson": [
+      "_XPIXSET"
+    ]
+  },
+  "4825": {
+    "wilson": [
+      "_COPYRNG"
+    ]
+  },
+  "4828": {
+    "wilson": [
+      "_VALCUR"
+    ]
+  },
+  "482B": {
+    "wilson": [
+      "_GRPUTAWAY"
+    ]
+  },
+  "482E": {
+    "wilson": [
+      "_RSTGFLAGS"
+    ]
+  },
+  "4831": {
+    "wilson": [
+      "_GRReset"
+    ]
+  },
+  "4834": {
+    "wilson": [
+      "_XYCENT"
+    ]
+  },
+  "4837": {
+    "wilson": [
+      "_ZOOMXYCMD"
+    ]
+  },
+  "483A": {
+    "wilson": [
+      "_CPTDELY"
+    ]
+  },
+  "483D": {
+    "wilson": [
+      "_CPTDELX"
+    ]
+  },
+  "4840": {
+    "sdk": 170,
+    "ti": [
+      "_SetFuncM"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_SetFuncM"
+    ]
+  },
+  "4843": {
+    "sdk": 173,
+    "ti": [
+      "_SetSeqM"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_SetSeqM"
+    ]
+  },
+  "4846": {
+    "sdk": 172,
+    "ti": [
+      "_SetPolM"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_SetPolM"
+    ]
+  },
+  "4849": {
+    "sdk": 171,
+    "ti": [
+      "_SetParM"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_SetParM"
+    ]
+  },
+  "484C": {
+    "sdk": 185,
+    "ti": [
+      "_ZmInt"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZmInt"
+    ]
+  },
+  "484F": {
+    "sdk": 183,
+    "ti": [
+      "_ZmDecml"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZmDecml"
+    ]
+  },
+  "4852": {
+    "sdk": 186,
+    "ti": [
+      "_ZmPrev"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZmPrev"
+    ]
+  },
+  "4855": {
+    "sdk": 190,
+    "ti": [
+      "_ZmUsr"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZmUsr"
+    ]
+  },
+  "4858": {
+    "wilson": [
+      "_SETUZM"
+    ]
+  },
+  "485B": {
+    "sdk": 184,
+    "ti": [
+      "_ZmFit"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZmFit"
+    ]
+  },
+  "485E": {
+    "sdk": 187,
+    "ti": [
+      "_ZmSquare"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZmSquare"
+    ]
+  },
+  "4861": {
+    "sdk": 189,
+    "ti": [
+      "_ZmTrig"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZmTrig"
+    ]
+  },
+  "4864": {
+    "wilson": [
+      "_SetXMinMax"
+    ]
+  },
+  "4867": {
+    "sdk": 191,
+    "ti": [
+      "_ZooDefault"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ZooDefault"
+    ]
+  },
+  "486A": {
+    "sdk": 149,
+    "ti": [
+      "_GrBufCpy"
+    ],
+    "topic": "Graphing and Drawing",
+    "wiki": "GrBufCpy",
+    "wilson": [
+      "_GrBufCpy"
+    ]
+  },
+  "486D": {
+    "wilson": [
+      "_DRAWSPLITLINE"
+    ]
+  },
+  "4870": {
+    "sdk": 42,
+    "ti": [
+      "_RestoreDisp"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_RestoreDisp"
+    ]
+  },
+  "4873": {
+    "wilson": [
+      "_FNDDB"
+    ]
+  },
+  "4876": {
+    "sdk": 118,
+    "ti": [
+      "_AllEq"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_AllEq"
+    ]
+  },
+  "4879": {
+    "wilson": [
+      "_fndallseleq"
+    ]
+  },
+  "487C": {
+    "wilson": [
+      "_NEXTEQ"
+    ]
+  },
+  "487F": {
+    "wilson": [
+      "_PREVEQ"
+    ]
+  },
+  "4882": {
+    "wilson": [
+      "_BLINKGCUR"
+    ]
+  },
+  "4885": {
+    "wilson": [
+      "_NBCURSOR"
+    ]
+  },
+  "4888": {
+    "wilson": [
+      "_STATMARK"
+    ]
+  },
+  "488B": {
+    "wilson": [
+      "_CHKTEXTCURS"
+    ]
+  },
+  "488E": {
+    "sdk": 168,
+    "ti": [
+      "_Regraph"
+    ],
+    "topic": "Graphing and Drawing",
+    "wiki": "ReGraph",
+    "wilson": [
+      "_Regraph"
+    ]
+  },
+  "4891": {
+    "wilson": [
+      "_DOREFFLAGS02"
+    ]
+  },
+  "4894": {
+    "wilson": [
+      "INITNSEQ"
+    ]
+  },
+  "4897": {
+    "wilson": [
+      "_YRES"
+    ]
+  },
+  "489A": {
+    "wilson": [
+      "_Ceiling"
+    ]
+  },
+  "489D": {
+    "wiki": "PutXY",
+    "wilson": [
+      "_PutXY"
+    ]
+  },
+  "48A0": {
+    "wilson": [
+      "_PUTEQUNO"
+    ]
+  },
+  "48A3": {
+    "sdk": 163,
+    "ti": [
+      "_PDspGrph"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_PDspGrph"
+    ]
+  },
+  "48A6": {
+    "sdk": 151,
+    "ti": [
+      "_HorizCmd"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_HorizCmd"
+    ]
+  },
+  "48A9": {
+    "sdk": 178,
+    "ti": [
+      "_VertCmd"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_VertCmd"
+    ]
+  },
+  "48AC": {
+    "sdk": 161,
+    "ti": [
+      "_LineCmd"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_LineCmd"
+    ]
+  },
+  "48AF": {
+    "sdk": 177,
+    "ti": [
+      "_UnLineCmd"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_UnLineCmd"
+    ]
+  },
+  "48B2": {
+    "sdk": 165,
+    "ti": [
+      "_PointCmd"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_PointCmd"
+    ]
+  },
+  "48B5": {
+    "sdk": 164,
+    "ti": [
+      "_PixelTest"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_PixelTest"
+    ]
+  },
+  "48B8": {
+    "wilson": [
+      "_PixelCmd"
+    ]
+  },
+  "48BB": {
+    "sdk": 175,
+    "ti": [
+      "_TanLnF"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_TanLnF"
+    ]
+  },
+  "48BE": {
+    "wilson": [
+      "_DRAWCMD_INIT"
+    ]
+  },
+  "48C1": {
+    "sdk": 140,
+    "ti": [
+      "_DrawCmd"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_DrawCmd"
+    ]
+  },
+  "48C4": {
+    "wilson": [
+      "_SHADECMD"
+    ]
+  },
+  "48C7": {
+    "sdk": 156,
+    "ti": [
+      "_InvCmd"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_InvCmd"
+    ]
+  },
+  "48CA": {
+    "wilson": [
+      "_STATSHADE"
+    ]
+  },
+  "48CD": {
+    "wilson": [
+      "_dspmattable"
+    ]
+  },
+  "48D0": {
+    "wilson": [
+      "_dsplsts"
+    ]
+  },
+  "48D3": {
+    "sdk": 55,
+    "ti": [
+      "_CloseEditBuf"
+    ],
+    "topic": "Edit",
+    "wilson": [
+      "_closeEditBuf"
+    ]
+  },
+  "48D6": {
+    "wilson": [
+      "_parseEditBuf"
+    ]
+  },
+  "48D9": {
+    "wiki": "PutSM",
+    "wilson": [
+      "_putsm"
+    ]
+  },
+  "48DC": {
+    "wilson": [
+      "_DspCurTbl"
+    ]
+  },
+  "48DF": {
+    "wilson": [
+      "_DSPGRTBL"
+    ]
+  },
+  "48E2": {
+    "wilson": [
+      "_zeroTemplate"
+    ]
+  },
+  "48E5": {
+    "wilson": [
+      "_settblrefs"
+    ]
+  },
+  "48E8": {
+    "wilson": [
+      "_dispTblBot"
+    ]
+  },
+  "48EB": {
+    "wilson": [
+      "_DispTblTop"
+    ]
+  },
+  "48EE": {
+    "wilson": [
+      "_dispTblbody"
+    ]
+  },
+  "48F1": {
+    "wilson": [
+      "_VPUTBLANK"
+    ]
+  },
+  "48F4": {
+    "wilson": [
+      "_TBLTRACE"
+    ]
+  },
+  "48F7": {
+    "wilson": [
+      "_dispListNameY"
+    ]
+  },
+  "48FA": {
+    "wilson": [
+      "_CurNameLength"
+    ]
+  },
+  "48FD": {
+    "wilson": [
+      "_NameToBuf"
+    ]
+  },
+  "4900": {
+    "wilson": [
+      "_jpromptcursor"
+    ]
+  },
+  "4903": {
+    "wilson": [
+      "_BufLeft"
+    ]
+  },
+  "4906": {
+    "wilson": [
+      "_BufRight"
+    ]
+  },
+  "4909": {
+    "wilson": [
+      "_bufInsert"
+    ]
+  },
+  "490C": {
+    "wilson": [
+      "_bufQueueChar"
+    ]
+  },
+  "490F": {
+    "wilson": [
+      "_BufReplace"
+    ]
+  },
+  "4912": {
+    "wilson": [
+      "_BufDelete"
+    ]
+  },
+  "4915": {
+    "wilson": [
+      "_BUFPEEK"
+    ]
+  },
+  "4918": {
+    "wilson": [
+      "_BUFPEEK1"
+    ]
+  },
+  "491B": {
+    "wilson": [
+      "_BUFPEEK2"
+    ]
+  },
+  "491E": {
+    "wilson": [
+      "_BUFPEEK3"
+    ]
+  },
+  "4921": {
+    "wilson": [
+      "_BufToBtm"
+    ]
+  },
+  "4924": {
+    "wilson": [
+      "_setupEditEqu"
+    ]
+  },
+  "4927": {
+    "wilson": [
+      "_BufToTop"
+    ]
+  },
+  "492A": {
+    "wilson": [
+      "_isEditFull"
+    ]
+  },
+  "492D": {
+    "sdk": 61,
+    "ti": [
+      "_IsEditEmpty"
+    ],
+    "topic": "Edit",
+    "wilson": [
+      "_IsEditEmpty"
+    ]
+  },
+  "4930": {
+    "wilson": [
+      "_IsAtTop"
+    ]
+  },
+  "4933": {
+    "wilson": [
+      "_IsAtBtm"
+    ]
+  },
+  "4936": {
+    "wilson": [
+      "_BufClear"
+    ]
+  },
+  "4939": {
+    "wilson": [
+      "_JcursorFirst"
+    ]
+  },
+  "493C": {
+    "wilson": [
+      "_JcursorLast"
+    ]
+  },
+  "493F": {
+    "wilson": [
+      "_CursorLeft"
+    ]
+  },
+  "4942": {
+    "wilson": [
+      "_cursorRight"
+    ]
+  },
+  "4945": {
+    "wilson": [
+      "_cursorUp"
+    ]
+  },
+  "4948": {
+    "wilson": [
+      "_CursorDown"
+    ]
+  },
+  "494B": {
+    "wilson": [
+      "_cursorToOffset"
+    ]
+  },
+  "494E": {
+    "wilson": [
+      "_InsDisp"
+    ]
+  },
+  "4951": {
+    "wilson": [
+      "_FDISPBOL1"
+    ]
+  },
+  "4954": {
+    "wilson": [
+      "_FDISPBOL"
+    ]
+  },
+  "4957": {
+    "wiki": "DispEOW",
+    "wilson": [
+      "_DispEOW"
+    ]
+  },
+  "495A": {
+    "wiki": "DispHead",
+    "wilson": [
+      "_DispHead"
+    ]
+  },
+  "495D": {
+    "wiki": "DispTail",
+    "wilson": [
+      "_DispTail"
+    ]
+  },
+  "4960": {
+    "sdk": 41,
+    "ti": [
+      "_PutTokString"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_PutTokString"
+    ]
+  },
+  "4963": {
+    "wilson": [
+      "_setupEditCmd"
+    ]
+  },
+  "4966": {
+    "wilson": [
+      "_setEmptyEditEqu"
+    ]
+  },
+  "4969": {
+    "wilson": [
+      "_SetEmptyEditPtr"
+    ]
+  },
+  "496C": {
+    "sdk": 57,
+    "ti": [
+      "_CloseEditEqu"
+    ],
+    "topic": "Edit",
+    "wilson": [
+      "_CloseEditEqu"
+    ]
+  },
+  "496F": {
+    "wilson": [
+      "_GetPrevTok"
+    ]
+  },
+  "4972": {
+    "sdk": 209,
+    "ti": [
+      "_GetKey"
+    ],
+    "topic": "Keyboard",
+    "wiki": "GetKey",
+    "wilson": [
+      "_getkey"
+    ]
+  },
+  "4975": {
+    "wilson": [
+      "_canIndic"
+    ]
+  },
+  "4978": {
+    "ti": [
+      "_LCD_DRIVERON"
+    ],
+    "wilson": [
+      "_LCD_DRIVERON"
+    ]
+  },
+  "497B": {
+    "wilson": [
+      "_DFMIN2"
+    ]
+  },
+  "497E": {
+    "wiki": "FormDisp",
+    "wilson": [
+      "_formDisp"
+    ]
+  },
+  "4981": {
+    "wilson": [
+      "_formMatrix"
+    ]
+  },
+  "4984": {
+    "wilson": [
+      "_wscrollLeft"
+    ]
+  },
+  "4987": {
+    "wilson": [
+      "_wscrollUp"
+    ]
+  },
+  "498A": {
+    "wilson": [
+      "_wscrollDown"
+    ]
+  },
+  "498D": {
+    "wilson": [
+      "_wscrollRight"
+    ]
+  },
+  "4990": {
+    "sdk": 27,
+    "ti": [
+      "_FormEReal"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_FormEReal"
+    ]
+  },
+  "4993": {
+    "wilson": [
+      "_formERealTOK"
+    ]
+  },
+  "4996": {
+    "sdk": 25,
+    "ti": [
+      "_FormDCplx"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_FormDCplx"
+    ]
+  },
+  "4999": {
+    "sdk": 28,
+    "ti": [
+      "_FormReal"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_FormReal"
+    ]
+  },
+  "499C": {
+    "wilson": [
+      "_formScrollUp"
+    ]
+  },
+  "499F": {
+    "wilson": [
+      "_setwinabove"
+    ]
+  },
+  "49A2": {
+    "wilson": [
+      "_disarmScroll"
+    ]
+  },
+  "49A5": {
+    "wiki": "OP1toEdit",
+    "wilson": [
+      "_OP1toEdit"
+    ]
+  },
+  "49A8": {
+    "wilson": [
+      "_MinToEdit"
+    ]
+  },
+  "49AB": {
+    "wilson": [
+      "_rclVarToEdit"
+    ]
+  },
+  "49AE": {
+    "wilson": [
+      "_rclVarToEditPtR"
+    ]
+  },
+  "49B1": {
+    "wilson": [
+      "_RCLENTRYTOEDIT"
+    ]
+  },
+  "49B4": {
+    "wilson": [
+      "_rclToQueue"
+    ]
+  },
+  "49B7": {
+    "wilson": [
+      "_FORMTOTOK"
+    ]
+  },
+  "49BA": {
+    "wilson": [
+      "_DISP_INTERVAL"
+    ]
+  },
+  "49BD": {
+    "wilson": [
+      "_DisplstName"
+    ]
+  },
+  "49C0": {
+    "wilson": [
+      "_dispSLstNameHL"
+    ]
+  },
+  "49C3": {
+    "wilson": [
+      "_EditEqu"
+    ]
+  },
+  "49C6": {
+    "wilson": [
+      "_closeEquField"
+    ]
+  },
+  "49C9": {
+    "wilson": [
+      "_AutoSelect"
+    ]
+  },
+  "49CC": {
+    "wilson": [
+      "_DISPYEOS"
+    ]
+  },
+  "49CF": {
+    "wilson": [
+      "_dispNumEOS"
+    ]
+  },
+  "49D2": {
+    "wiki": "GetEndVar",
+    "wilson": [
+      "_setupdispeq"
+    ]
+  },
+  "49D5": {
+    "wiki": "DispForward",
+    "wilson": [
+      "_DispForward"
+    ]
+  },
+  "49D8": {
+    "wilson": [
+      "_DispYPrompt2"
+    ]
+  },
+  "49DB": {
+    "wilson": [
+      "_stringwidth"
+    ]
+  },
+  "49DE": {
+    "wiki": "DispErrorScreen",
+    "wilson": [
+      "_dispErrorScreen"
+    ]
+  },
+  "49E1": {
+    "wilson": [
+      "_POPCX"
+    ]
+  },
+  "49E4": {
+    "wilson": [
+      "_loadnoeentry"
+    ]
+  },
+  "49E7": {
+    "wilson": [
+      "_SaveScreen"
+    ]
+  },
+  "49EA": {
+    "wilson": [
+      "_RETSCREEN"
+    ]
+  },
+  "49ED": {
+    "wilson": [
+      "_RetScreenErr"
+    ]
+  },
+  "49F0": {
+    "sdk": 9,
+    "ti": [
+      "_CheckSplitFlag"
+    ],
+    "topic": "Display",
+    "wiki": "CheckSplitFlag",
+    "wilson": [
+      "_CheckSplitFlag"
+    ]
+  },
+  "49F3": {
+    "wilson": [
+      "_SolveRedisp"
+    ]
+  },
+  "49F6": {
+    "wilson": [
+      "_SolveDisp"
+    ]
+  },
+  "49F9": {
+    "wilson": [
+      "_itemName"
+    ]
+  },
+  "49FC": {
+    "sdk": 46,
+    "ti": [
+      "_SetNorm_Vals"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_SetNorm_Vals"
+    ]
+  },
+  "49FF": {
+    "wiki": "SetYOffset"
+  },
+  "4A02": {
+    "wiki": "ConvKeyToTok",
+    "wilson": [
+      "_ConvKeyToTok"
+    ]
+  },
+  "4A0B": {
+    "wiki": "TokToKey",
+    "wilson": [
+      "_TokToKey"
+    ]
+  },
+  "4A0E": {
+    "wiki": "SendSkipExitPacket"
+  },
+  "4A11": {
+    "wiki": "GetVarCmd",
+    "wilson": [
+      "_GETVARCMD"
+    ]
+  },
+  "4A14": {
+    "sdk": 202,
+    "ti": [
+      "_SendVarCmd"
+    ],
+    "topic": "IO",
+    "wiki": "SendVarCmd",
+    "wilson": [
+      "_SendVarCmd"
+    ]
+  },
+  "4A17": {
+    "wiki": "SendScreenshot"
+  },
+  "4A1A": {
+    "wiki": "keyscnlnk",
+    "wilson": [
+      "keyscnlnk"
+    ]
+  },
+  "4A1D": {
+    "wiki": "DeselectAllVars"
+  },
+  "4A20": {
+    "sdk": 437,
+    "ti": [
+      "_DelRes"
+    ],
+    "topic": "Statistics",
+    "wilson": [
+      "_DelRes"
+    ]
+  },
+  "4A23": {
+    "sdk": 213,
+    "ti": [
+      "_ConvLcToLr"
+    ],
+    "topic": "List",
+    "wiki": "ConvLcToLr",
+    "wilson": [
+      "_ConvLcToLr"
+    ]
+  },
+  "4A26": {
+    "sdk": 405,
+    "ti": [
+      "_RedimMat"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_RedimMat"
+    ]
+  },
+  "4A29": {
+    "sdk": 218,
+    "ti": [
+      "_IncLstSize"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_IncLstSize"
+    ]
+  },
+  "4A2C": {
+    "sdk": 220,
+    "ti": [
+      "_InsertList"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_InsertList"
+    ]
+  },
+  "4A2F": {
+    "sdk": 215,
+    "ti": [
+      "_DelListEl"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_dellistel"
+    ]
+  },
+  "4A32": {
+    "sdk": 377,
+    "ti": [
+      "_EditProg"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_EditProg"
+    ]
+  },
+  "4A35": {
+    "sdk": 353,
+    "ti": [
+      "_CloseProg"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_CloseProg"
+    ]
+  },
+  "4A38": {
+    "sdk": 128,
+    "ti": [
+      "_ClrGraphRef"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ClrGraphRef"
+    ]
+  },
+  "4A3B": {
+    "sdk": 391,
+    "ti": [
+      "_FixTempCnt"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_FixTempCnt"
+    ]
+  },
+  "4A3E": {
+    "wilson": [
+      "_SAVEDATA"
+    ]
+  },
+  "4A41": {
+    "wilson": [
+      "_RESTOREDATA"
+    ]
+  },
+  "4A44": {
+    "sdk": 383,
+    "ti": [
+      "_FindAlphaUp"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_FindAlphaUp"
+    ]
+  },
+  "4A47": {
+    "sdk": 381,
+    "ti": [
+      "_FindAlphaDn"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_FindAlphaDn"
+    ]
+  },
+  "4A4A": {
+    "sdk": 354,
+    "ti": [
+      "_CmpSyms"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_CmpSyms"
+    ]
+  },
+  "4A4D": {
+    "wilson": [
+      "_CREATETEMP"
+    ]
+  },
+  "4A50": {
+    "sdk": 352,
+    "ti": [
+      "_CleanAll"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_CleanAll"
+    ]
+  },
+  "4A53": {
+    "wiki": "MoveToNextSym",
+    "wilson": [
+      "_MoveToNextSym"
+    ]
+  },
+  "4A56": {
+    "sdk": 214,
+    "ti": [
+      "_ConvLrToLc"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_ConvLrToLc"
+    ]
+  },
+  "4A59": {
+    "wilson": [
+      "_TblScreenDn"
+    ]
+  },
+  "4A5C": {
+    "wilson": [
+      "_TblScreenUp"
+    ]
+  },
+  "4A5F": {
+    "wilson": [
+      "_SCREENUP"
+    ]
+  },
+  "4A62": {
+    "wilson": [
+      "_ScreenUpDown"
+    ]
+  },
+  "4A65": {
+    "wiki": "ZIfRclHandler",
+    "wilson": [
+      "_ZifRclHandler"
+    ]
+  },
+  "4A68": {
+    "wiki": "ZIfRclkApp",
+    "wilson": [
+      "_zifrclkapp"
+    ]
+  },
+  "4A6B": {
+    "wiki": "RclKey",
+    "wilson": [
+      "_rclkeyRtn",
+      "_RCLKEY"
+    ]
+  },
+  "4A6E": {
+    "wilson": [
+      "_RCLREGEQ_CALL"
+    ]
+  },
+  "4A71": {
+    "wiki": "RclRegEq",
+    "wilson": [
+      "_RCLREGEQ"
+    ]
+  },
+  "4A74": {
+    "wilson": [
+      "_initNamePrompt"
+    ]
+  },
+  "4A77": {
+    "wilson": [
+      "_NamePrompt2"
+    ]
+  },
+  "4A7A": {
+    "wilson": [
+      "_CATALOGCHK"
+    ]
+  },
+  "4A7D": {
+    "wiki": "CatalogChk",
+    "wilson": [
+      "_clrTR"
+    ]
+  },
+  "4A80": {
+    "wilson": [
+      "_QUAD"
+    ]
+  },
+  "4A83": {
+    "wilson": [
+      "_GRAPHQUAD"
+    ]
+  },
+  "4A86": {
+    "wilson": [
+      "_BC2NOREAL"
+    ]
+  },
+  "4A8C": {
+    "sdk": 84,
+    "ti": [
+      "_ErrNonReal"
+    ],
+    "topic": "Error",
+    "wilson": [
+      "_ErrNonReal"
+    ]
+  },
+  "4A8F": {
+    "wiki": "DisplayEquSmall",
+    "wilson": [
+      "_WRITE_TEXT"
+    ]
+  },
+  "4A92": {
+    "wilson": [
+      "_FORSEQINIT"
+    ]
+  },
+  "4A95": {
+    "wilson": [
+      "_GRPHPARS"
+    ]
+  },
+  "4A98": {
+    "wilson": [
+      "_PLOTPARS"
+    ]
+  },
+  "4A9B": {
+    "sdk": 427,
+    "ti": [
+      "_ParseInp"
+    ],
+    "topic": "Parser",
+    "wilson": [
+      "_ParseInp"
+    ]
+  },
+  "4A9E": {
+    "wilson": [
+      "_PARSEOFF"
+    ]
+  },
+  "4AA1": {
+    "wilson": [
+      "_PARSESCAN"
+    ]
+  },
+  "4AA4": {
+    "wilson": [
+      "_GETPARSE"
+    ]
+  },
+  "4AA7": {
+    "wilson": [
+      "_SAVEPARSE"
+    ]
+  },
+  "4AAA": {
+    "wilson": [
+      "_InitPFlgs"
+    ]
+  },
+  "4AAD": {
+    "wilson": [
+      "_CKENDLINERR"
+    ]
+  },
+  "4AB0": {
+    "sdk": 307,
+    "ti": [
+      "_OP2Set60"
+    ],
+    "topic": "Math Utility",
+    "wilson": [
+      "_OP2Set60"
+    ]
+  },
+  "4AB3": {
+    "wilson": [
+      "_GETSTATPTR"
+    ]
+  },
+  "4AB6": {
+    "wilson": [
+      "_CMP_STATPTR"
+    ]
+  },
+  "4AB9": {
+    "wilson": [
+      "_VARSYSADR"
+    ]
+  },
+  "4ABC": {
+    "sdk": 415,
+    "ti": [
+      "_StoSysTok"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoSysTok"
+    ]
+  },
+  "4ABF": {
+    "sdk": 409,
+    "ti": [
+      "_StoAns"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoAns"
+    ]
+  },
+  "4AC2": {
+    "sdk": 417,
+    "ti": [
+      "_StoTheta"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoTheta"
+    ]
+  },
+  "4AC5": {
+    "sdk": 414,
+    "ti": [
+      "_StoR"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoR"
+    ]
+  },
+  "4AC8": {
+    "sdk": 419,
+    "ti": [
+      "_StoY"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoY"
+    ]
+  },
+  "4ACB": {
+    "sdk": 411,
+    "ti": [
+      "_StoN"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoN"
+    ]
+  },
+  "4ACE": {
+    "sdk": 416,
+    "ti": [
+      "_StoT"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoT"
+    ]
+  },
+  "4AD1": {
+    "sdk": 418,
+    "ti": [
+      "_StoX"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoX"
+    ]
+  },
+  "4AD4": {
+    "sdk": 412,
+    "ti": [
+      "_StoOther"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StoOther"
+    ]
+  },
+  "4AD7": {
+    "sdk": 476,
+    "ti": [
+      "_RclAns"
+    ],
+    "topic": "Utility",
+    "wiki": "RclAns",
+    "wilson": [
+      "_RclAns"
+    ]
+  },
+  "4ADA": {
+    "sdk": 404,
+    "ti": [
+      "_RclY"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_RclY"
+    ]
+  },
+  "4ADD": {
+    "sdk": 401,
+    "ti": [
+      "_RclN"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_RclN"
+    ]
+  },
+  "4AE0": {
+    "sdk": 403,
+    "ti": [
+      "_RclX"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_RclX"
+    ]
+  },
+  "4AE3": {
+    "sdk": 402,
+    "ti": [
+      "_RclVarSym"
+    ],
+    "topic": "Memory",
+    "wiki": "RclVarSym",
+    "wilson": [
+      "_RclVarSym"
+    ]
+  },
+  "4AE6": {
+    "sdk": 429,
+    "ti": [
+      "_RclSysTok"
+    ],
+    "topic": "Parser",
+    "wilson": [
+      "_RclSysTok"
+    ]
+  },
+  "4AE9": {
+    "sdk": 408,
+    "ti": [
+      "_StMatEl"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_StMatEl"
+    ]
+  },
+  "4AEC": {
+    "wilson": [
+      "_STLSTVECEL"
+    ]
+  },
+  "4AEF": {
+    "sdk": 487,
+    "ti": [
+      "_ConvOP1"
+    ],
+    "topic": "Miscellaneous",
+    "wiki": "ConvOP1",
+    "wilson": [
+      "_ConvOP1"
+    ]
+  },
+  "4AF2": {
+    "sdk": 216,
+    "ti": [
+      "_Find_Parse_Formula"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_Find_Parse_Formula"
+    ]
+  },
+  "4AF5": {
+    "wilson": [
+      "_PARSE_FORMULA"
+    ]
+  },
+  "4B0A": {
+    "wiki": "ErrOnCertainDataTypes"
+  },
+  "4B0D": {
+    "sdk": 360,
+    "ti": [
+      "_CreatePair"
+    ],
+    "topic": "Memory",
+    "wiki": "CreatePair",
+    "wilson": [
+      "_CreatePair"
+    ]
+  },
+  "4B10": {
+    "wilson": [
+      "_PUSHNUM"
+    ]
+  },
+  "4B13": {
+    "wilson": [
+      "_INCCURPCERREND"
+    ]
+  },
+  "4B16": {
+    "wilson": [
+      "_ERREND"
+    ]
+  },
+  "4B19": {
+    "wilson": [
+      "_COMMAERRF"
+    ]
+  },
+  "4B1C": {
+    "wilson": [
+      "_COMMAERR"
+    ]
+  },
+  "4B1F": {
+    "wilson": [
+      "_STEQARG2"
+    ]
+  },
+  "4B22": {
+    "wilson": [
+      "_STEQARG"
+    ]
+  },
+  "4B25": {
+    "wilson": [
+      "_INPARG"
+    ]
+  },
+  "4B28": {
+    "wilson": [
+      "_STEQARG3"
+    ]
+  },
+  "4B2B": {
+    "wilson": [
+      "_NXTFETCH"
+    ]
+  },
+  "4B2E": {
+    "wilson": [
+      "_CKFETCHVAR"
+    ]
+  },
+  "4B31": {
+    "wilson": [
+      "_FETCHVARA"
+    ]
+  },
+  "4B34": {
+    "wilson": [
+      "_FETCHVAR"
+    ]
+  },
+  "4B37": {
+    "wilson": [
+      "_CKENDLIN"
+    ]
+  },
+  "4B3A": {
+    "wilson": [
+      "_CKENDEXP"
+    ]
+  },
+  "4B3D": {
+    "wilson": [
+      "_CKPARSEND"
+    ]
+  },
+  "4B40": {
+    "wilson": [
+      "_STOTYPEARG"
+    ]
+  },
+  "4B43": {
+    "sdk": 212,
+    "ti": [
+      "_ConvDim"
+    ],
+    "topic": "List",
+    "wilson": [
+      "_ConvDim"
+    ]
+  },
+  "4B46": {
+    "sdk": 447,
+    "ti": [
+      "_ConvDim00"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_ConvDim00"
+    ]
+  },
+  "4B49": {
+    "wilson": [
+      "_AHEADEQUAL"
+    ]
+  },
+  "4B4C": {
+    "wilson": [
+      "_PARSAHEADS"
+    ]
+  },
+  "4B4F": {
+    "wilson": [
+      "_PARSAHEAD"
+    ]
+  },
+  "4B52": {
+    "sdk": 445,
+    "ti": [
+      "_AnsName"
+    ],
+    "topic": "Utility",
+    "wiki": "AnsName",
+    "wilson": [
+      "_AnsName"
+    ]
+  },
+  "4B55": {
+    "wilson": [
+      "_STOCMPREALS"
+    ]
+  },
+  "4B58": {
+    "wilson": [
+      "_GETDEPTR"
+    ]
+  },
+  "4B5B": {
+    "wilson": [
+      "_PUSH2BOPER"
+    ]
+  },
+  "4B5E": {
+    "wilson": [
+      "_POP2BOPER"
+    ]
+  },
+  "4B61": {
+    "wilson": [
+      "_PUSHOPER"
+    ]
+  },
+  "4B64": {
+    "wilson": [
+      "_POPOPER"
+    ]
+  },
+  "4B67": {
+    "wilson": [
+      "_FIND_E_UNDEF"
+    ]
+  },
+  "4B6A": {
+    "wilson": [
+      "_STTMPEQ"
+    ]
+  },
+  "4B6D": {
+    "wilson": [
+      "_FINDEOL"
+    ]
+  },
+  "4B70": {
+    "wilson": [
+      "_BRKINC"
+    ]
+  },
+  "4B73": {
+    "wiki": "IncFetch",
+    "wilson": [
+      "_INCFETCH"
+    ]
+  },
+  "4B76": {
+    "wilson": [
+      "_CURFETCH"
+    ]
+  },
+  "4B79": {
+    "sdk": 313,
+    "ti": [
+      "_Random"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_Random"
+    ]
+  },
+  "4B7C": {
+    "sdk": 483,
+    "ti": [
+      "_StoRand"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_StoRand"
+    ]
+  },
+  "4B7F": {
+    "sdk": 312,
+    "ti": [
+      "_RandInit"
+    ],
+    "topic": "Math",
+    "wiki": "RandInit",
+    "wilson": [
+      "_RandInit"
+    ]
+  },
+  "4B82": {
+    "wiki": "ResetStacks",
+    "wilson": [
+      "_resetStacks"
+    ]
+  },
+  "4B85": {
+    "sdk": 285,
+    "ti": [
+      "_Factorial"
+    ],
+    "topic": "Math",
+    "wilson": [
+      "_Factorial"
+    ]
+  },
+  "4B88": {
+    "wilson": [
+      "_YONOFF"
+    ]
+  },
+  "4B8B": {
+    "wilson": [
+      "_EQSELUNSEL"
+    ]
+  },
+  "4B8E": {
+    "wilson": [
+      "_ITSOLVER"
+    ]
+  },
+  "4B91": {
+    "wilson": [
+      "_GRITSOLVER"
+    ]
+  },
+  "4B94": {
+    "wilson": [
+      "_ITSOLVERB"
+    ]
+  },
+  "4B97": {
+    "wilson": [
+      "_ITSOLVERNB"
+    ]
+  },
+  "4B9A": {
+    "wilson": [
+      "_ExTest_INT"
+    ]
+  },
+  "4BA0": {
+    "wilson": [
+      "_LogGamma"
+    ]
+  },
+  "4BA3": {
+    "sdk": 438,
+    "ti": [
+      "_OneVar"
+    ],
+    "topic": "Statistics",
+    "wilson": [
+      "_OneVar"
+    ]
+  },
+  "4BA6": {
+    "wilson": [
+      "_ONEVARS_0"
+    ]
+  },
+  "4BA9": {
+    "wilson": [
+      "_ORDSTAT"
+    ]
+  },
+  "4BAC": {
+    "wilson": [
+      "_INITSTATANS2"
+    ]
+  },
+  "4BAD": {
+    "wilson": [
+      "_DIST_FUN"
+    ]
+  },
+  "4BAF": {
+    "wilson": [
+      "_ANOVA_SPEC"
+    ]
+  },
+  "4BB2": {
+    "sdk": 32,
+    "ti": [
+      "_OutputExpr"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_OutputExpr"
+    ]
+  },
+  "4BB5": {
+    "wiki": "CentCursor",
+    "wilson": [
+      "_CentCursor"
+    ]
+  },
+  "4BB8": {
+    "wilson": [
+      "_TEXT"
+    ]
+  },
+  "4BBB": {
+    "wilson": [
+      "_FINISHSPEC"
+    ]
+  },
+  "4BBE": {
+    "wilson": [
+      "_TRCYFUNC"
+    ]
+  },
+  "4BC1": {
+    "wilson": [
+      "_RCL_SEQ_X"
+    ]
+  },
+  "4BC4": {
+    "wilson": [
+      "_RCLSEQ2"
+    ]
+  },
+  "4BC7": {
+    "wilson": [
+      "_GRPPutAway"
+    ]
+  },
+  "4BCA": {
+    "wilson": [
+      "_CKVALDELX"
+    ]
+  },
+  "4BCD": {
+    "wilson": [
+      "_CKVALDELTA"
+    ]
+  },
+  "4BD0": {
+    "sdk": 148,
+    "ti": [
+      "_GrBufClr"
+    ],
+    "topic": "Graphing and Drawing",
+    "wiki": "GrBufClr",
+    "wilson": [
+      "_GrBufClr"
+    ]
+  },
+  "4BD3": {
+    "wilson": [
+      "_GRBUFCPY_V"
+    ]
+  },
+  "4BD6": {
+    "wilson": [
+      "_FNDSELEQ"
+    ]
+  },
+  "4BD9": {
+    "wilson": [
+      "_CLRGRAPHXY"
+    ]
+  },
+  "4BDC": {
+    "wilson": [
+      "_NEDXT_Y_STYLE"
+    ]
+  },
+  "4BDF": {
+    "wilson": [
+      "_PLOTPT"
+    ]
+  },
+  "4BE2": {
+    "wilson": [
+      "_NEWINDEP"
+    ]
+  },
+  "4BE5": {
+    "wiki": "DispAxes",
+    "wilson": [
+      "_Axes"
+    ]
+  },
+  "4BE8": {
+    "wilson": [
+      "_setPenX"
+    ]
+  },
+  "4BEB": {
+    "wilson": [
+      "_setPenY"
+    ]
+  },
+  "4BEE": {
+    "wilson": [
+      "_setPenT"
+    ]
+  },
+  "4BF1": {
+    "wilson": [
+      "_TAN_EQU_DISP"
+    ]
+  },
+  "4BF4": {
+    "wilson": [
+      "_PutAns"
+    ]
+  },
+  "4BF7": {
+    "sdk": 21,
+    "ti": [
+      "_DispOP1A"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_DispOP1A"
+    ]
+  },
+  "4BFA": {
+    "wilson": [
+      "_MATHTANLN"
+    ]
+  },
+  "4BFD": {
+    "wilson": [
+      "_ENDDRAW"
+    ]
+  },
+  "4C00": {
+    "sdk": 174,
+    "ti": [
+      "_SetTblGraphDraw"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_SetTblGraphDraw"
+    ]
+  },
+  "4C03": {
+    "wiki": "StartDialog"
+  },
+  "4C06": {
+    "wiki": "DialogInit"
+  },
+  "4C09": {
+    "wiki": "GetDialogNumOP1"
+  },
+  "4C0C": {
+    "wiki": "SetDialogNumOP1"
+  },
+  "4C0F": {
+    "wiki": "GetDialogNumHL"
+  },
+  "4C15": {
+    "wiki": "SetDialogKeyOverride"
+  },
+  "4C18": {
+    "wiki": "ResDialogKeyOverride"
+  },
+  "4C1B": {
+    "wiki": "ForceDialogKeypress"
+  },
+  "4C1E": {
+    "wiki": "DialogStartGetKey"
+  },
+  "4C21": {
+    "wiki": "StartDialog_Override"
+  },
+  "4C24": {
+    "wiki": "CallDialogCallback"
+  },
+  "4C27": {
+    "wiki": "SetDialogCallback"
+  },
+  "4C2A": {
+    "wiki": "ResDialogCallback"
+  },
+  "4C2D": {
+    "wiki": "CopyDialogNum"
+  },
+  "4C30": {
+    "sdk": 462,
+    "ti": [
+      "_MemClear"
+    ],
+    "topic": "Utility",
+    "wiki": "MemClear",
+    "wilson": [
+      "_MemClear"
+    ]
+  },
+  "4C33": {
+    "sdk": 463,
+    "ti": [
+      "_MemSet"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_MemSet"
+    ]
+  },
+  "4C36": {
+    "sdk": 477,
+    "ti": [
+      "_ReloadAppEntryVecs"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_ReloadAppEntryVecs"
+    ]
+  },
+  "4C39": {
+    "sdk": 167,
+    "ti": [
+      "_PointOn"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_PointOn"
+    ]
+  },
+  "4C3C": {
+    "wiki": "ExecuteNewPrgm"
+  },
+  "4C3E": {
+    "wiki": "RestartDialog"
+  },
+  "4C3F": {
+    "sdk": 485,
+    "ti": [
+      "_StrLength"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_StrLength"
+    ]
+  },
+  "4C42": {
+    "wiki": "VPutMapRec"
+  },
+  "4C45": {
+    "wiki": "GetCurrentPageSub",
+    "wilson": [
+      "_getRomPage"
+    ]
+  },
+  "4C48": {
+    "sdk": 388,
+    "ti": [
+      "_FindAppUp"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_FindAppUp"
+    ]
+  },
+  "4C4B": {
+    "sdk": 387,
+    "ti": [
+      "_FindAppDn"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_FindAppDn"
+    ]
+  },
+  "4C4E": {
+    "sdk": 385,
+    "ti": [
+      "_FindApp"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_FindApp"
+    ]
+  },
+  "4C51": {
+    "wiki": "ExecuteApp",
+    "wilson": [
+      "_ExecuteApp"
+    ]
+  },
+  "4C54": {
+    "wiki": "MonReset"
+  },
+  "4C60": {
+    "sdk": 152,
+    "ti": [
+      "_IBounds"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_IBounds"
+    ]
+  },
+  "4C63": {
+    "sdk": 158,
+    "ti": [
+      "_IOffset"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_IOffset"
+    ]
+  },
+  "4C66": {
+    "sdk": 138,
+    "ti": [
+      "_DrawCirc2"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_DrawCirc2"
+    ]
+  },
+  "4C69": {
+    "sdk": 205,
+    "ti": [
+      "_CanAlphIns"
+    ],
+    "topic": "Keyboard",
+    "wilson": [
+      "_CanAlphIns"
+    ]
+  },
+  "4C6C": {
+    "wilson": [
+      "cxRedisp"
+    ]
+  },
+  "4C6F": {
+    "sdk": 453,
+    "ti": [
+      "_GetBaseVer"
+    ],
+    "topic": "Utility",
+    "wiki": "GetBaseVer",
+    "wilson": [
+      "_GetBaseVer"
+    ]
+  },
+  "4C72": {
+    "wilson": [
+      "_OPSet0DE"
+    ]
+  },
+  "4C75": {
+    "sdk": 197,
+    "ti": [
+      "_AppGetCbl"
+    ],
+    "topic": "IO",
+    "wilson": [
+      "_AppGetCbl"
+    ]
+  },
+  "4C78": {
+    "sdk": 196,
+    "ti": [
+      "_AppGetCalc"
+    ],
+    "topic": "IO",
+    "wilson": [
+      "_AppGetCalc"
+    ]
+  },
+  "4C7B": {
+    "sdk": 45,
+    "ti": [
+      "_SaveDisp"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_SaveDisp"
+    ]
+  },
+  "4C7E": {
+    "wilson": [
+      "_SetIgnoreKey"
+    ]
+  },
+  "4C81": {
+    "wilson": [
+      "_SetSendThisKeyBack"
+    ]
+  },
+  "4C84": {
+    "sdk": 449,
+    "ti": [
+      "_DisableApd"
+    ],
+    "topic": "Utility",
+    "wiki": "DisableAPD",
+    "wilson": [
+      "_DisableApd"
+    ]
+  },
+  "4C87": {
+    "sdk": 450,
+    "ti": [
+      "_EnableApd"
+    ],
+    "topic": "Utility",
+    "wiki": "EnableAPD",
+    "wilson": [
+      "_EnableApd"
+    ]
+  },
+  "4C8D": {
+    "wilson": [
+      "_set2IY34"
+    ]
+  },
+  "4C90": {
+    "wilson": [
+      "_forcecmd"
+    ]
+  },
+  "4C93": {
+    "sdk": 204,
+    "ti": [
+      "_ApdSetup"
+    ],
+    "topic": "Keyboard",
+    "wiki": "ApdSetup",
+    "wilson": [
+      "_ApdSetup"
+    ]
+  },
+  "4C96": {
+    "wiki": "Get_NumKey",
+    "wilson": [
+      "_Get_NumKey"
+    ]
+  },
+  "4C99": {
+    "wiki": "AppSetup"
+  },
+  "4C9C": {
+    "wiki": "HandleLinkActivity"
+  },
+  "4CA2": {
+    "wilson": [
+      "_ReleaseSedit"
+    ]
+  },
+  "4CA5": {
+    "wilson": [
+      "_initsmalleditline"
+    ]
+  },
+  "4CA8": {
+    "wilson": [
+      "_startsmalledit"
+    ]
+  },
+  "4CAE": {
+    "wilson": [
+      "_SGetTokString"
+    ]
+  },
+  "4CB1": {
+    "sdk": 29,
+    "ti": [
+      "_LoadPattern"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_LoadPattern"
+    ]
+  },
+  "4CB4": {
+    "sdk": 48,
+    "ti": [
+      "_SStringLength"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_SStringLength"
+    ]
+  },
+  "4CBD": {
+    "wiki": "DoNothing"
+  },
+  "4CDB": {
+    "wilson": [
+      "_initsmalleditBox"
+    ]
+  },
+  "4CE1": {
+    "wiki": "EmptyHook"
+  },
+  "4CED": {
+    "sdk": 10,
+    "ti": [
+      "_ClearRow"
+    ],
+    "topic": "Display",
+    "wiki": "ClearRow",
+    "wilson": [
+      "_ClearRow"
+    ]
+  },
+  "4D26": {
+    "wilson": [
+      "_AppScreenUpDown"
+    ]
+  },
+  "4D29": {
+    "wilson": [
+      "_AppScreenUpDown1"
+    ]
+  },
+  "4D2F": {
+    "wilson": [
+      "_initsmalleditlinevar"
+    ]
+  },
+  "4D32": {
+    "wilson": [
+      "_initsmalleditlineop1"
+    ]
+  },
+  "4D35": {
+    "wilson": [
+      "_initsmalleditboxvar"
+    ]
+  },
+  "4D38": {
+    "wilson": [
+      "_initsmalleditboxop1"
+    ]
+  },
+  "4D41": {
+    "wiki": "ErrCustom1"
+  },
+  "4D44": {
+    "wiki": "ErrCustom2"
+  },
+  "4D47": {
+    "wiki": "AppStartMouse",
+    "wilson": [
+      "_AppStartMouse"
+    ]
+  },
+  "4D53": {
+    "wiki": "AppEraseMouse",
+    "wilson": [
+      "_AppEraseMouse"
+    ]
+  },
+  "4D5C": {
+    "sdk": 123,
+    "ti": [
+      "_ClearRect"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_ClearRect"
+    ]
+  },
+  "4D5F": {
+    "sdk": 157,
+    "ti": [
+      "_InvertRect"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_InvertRect"
+    ]
+  },
+  "4D62": {
+    "sdk": 144,
+    "ti": [
+      "_FillRect"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_FillRect"
+    ]
+  },
+  "4D65": {
+    "wiki": "AppUpdateMouse",
+    "wilson": [
+      "_AppUpdateMouse"
+    ]
+  },
+  "4D6E": {
+    "wilson": [
+      "_initcellbox"
+    ]
+  },
+  "4D71": {
+    "wilson": [
+      "_drawcell"
+    ]
+  },
+  "4D77": {
+    "wilson": [
+      "_invertcell"
+    ]
+  },
+  "4D7A": {
+    "wilson": [
+      "_setcelloverride"
+    ]
+  },
+  "4D7D": {
+    "sdk": 141,
+    "ti": [
+      "_DrawRectBorder"
+    ],
+    "topic": "Graphing and Drawing",
+    "wiki": "DrawRectBorder",
+    "wilson": [
+      "_DrawRectBorder"
+    ]
+  },
+  "4D80": {
+    "wilson": [
+      "_ClearCell"
+    ]
+  },
+  "4D83": {
+    "wilson": [
+      "_covercell"
+    ]
+  },
+  "4D86": {
+    "sdk": 143,
+    "ti": [
+      "_EraseRectBorder"
+    ],
+    "topic": "Graphing and Drawing",
+    "wiki": "EraseRectBorder",
+    "wilson": [
+      "_EraseRectBorder"
+    ]
+  },
+  "4D89": {
+    "sdk": 146,
+    "ti": [
+      "_FillRectPattern"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_FillRectPattern"
+    ]
+  },
+  "4D8C": {
+    "sdk": 142,
+    "ti": [
+      "_DrawRectBorderClear"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_DrawRectBorderClear"
+    ]
+  },
+  "4D95": {
+    "wiki": "VerticalLine"
+  },
+  "4D98": {
+    "sdk": 153,
+    "ti": [
+      "_IBoundsFull"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_IBoundsFull"
+    ]
+  },
+  "4D9B": {
+    "sdk": 19,
+    "ti": [
+      "_DisplayImage"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_DisplayImage"
+    ]
+  },
+  "4DC8": {
+    "sdk": 129,
+    "ti": [
+      "_CPoint"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_CPoint"
+    ]
+  },
+  "4DCB": {
+    "wiki": "DeleteApp",
+    "wilson": [
+      "_DeleteApp"
+    ]
+  },
+  "4DD1": {
+    "wilson": [
+      "_setmodecellflag"
+    ]
+  },
+  "4DD4": {
+    "wilson": [
+      "_resetmodecellflag"
+    ]
+  },
+  "4DD7": {
+    "wilson": [
+      "_ismodecellset"
+    ]
+  },
+  "4DDA": {
+    "wilson": [
+      "_getmodecellflag"
+    ]
+  },
+  "4DE0": {
+    "wilson": [
+      "_CellBoxManager"
+    ]
+  },
+  "4DE3": {
+    "wilson": [
+      "_startnewcell"
+    ]
+  },
+  "4DE9": {
+    "wilson": [
+      "_CellCursorHandle"
+    ]
+  },
+  "4DF2": {
+    "wilson": [
+      "_ClearCurCell"
+    ]
+  },
+  "4DF5": {
+    "wilson": [
+      "_drawcurcell"
+    ]
+  },
+  "4DF8": {
+    "wilson": [
+      "_invertcurcell"
+    ]
+  },
+  "4DFB": {
+    "wilson": [
+      "_covercurcell"
+    ]
+  },
+  "4DFE": {
+    "wilson": [
+      "_BlinkCell"
+    ]
+  },
+  "4E01": {
+    "wilson": [
+      "_BlinkCellNoLookUp"
+    ]
+  },
+  "4E04": {
+    "wilson": [
+      "_BlinkCurCell"
+    ]
+  },
+  "4E07": {
+    "wilson": [
+      "_BlinkCellToOn"
+    ]
+  },
+  "4E0A": {
+    "wilson": [
+      "_BlinkCellToOnNoLookUp"
+    ]
+  },
+  "4E0D": {
+    "wilson": [
+      "_BlinkCurCellToOn"
+    ]
+  },
+  "4E10": {
+    "wilson": [
+      "_BlinkCellToOff"
+    ]
+  },
+  "4E13": {
+    "wilson": [
+      "_BlinkCellToOffNoLookUp"
+    ]
+  },
+  "4E16": {
+    "wilson": [
+      "_BlinkCurCellToOff"
+    ]
+  },
+  "4E1F": {
+    "wilson": [
+      "_startsmalleditreturn"
+    ]
+  },
+  "4E28": {
+    "wilson": [
+      "_CellkHandle"
+    ]
+  },
+  "4E2B": {
+    "wilson": [
+      "_errchkalphabox"
+    ]
+  },
+  "4E3A": {
+    "wilson": [
+      "_eraseallcells"
+    ]
+  },
+  "4E3D": {
+    "wilson": [
+      "_iscurmodecellset"
+    ]
+  },
+  "4E43": {
+    "wilson": [
+      "_initalphabox"
+    ]
+  },
+  "4E4C": {
+    "wilson": [
+      "_drawblnkcell"
+    ]
+  },
+  "4E4F": {
+    "wilson": [
+      "_ClearBlnkCell"
+    ]
+  },
+  "4E52": {
+    "wilson": [
+      "_invertblnkcell"
+    ]
+  },
+  "4E67": {
+    "wiki": "HorizontalLine"
+  },
+  "4E6A": {
+    "sdk": 356,
+    "ti": [
+      "_CreateAppVar"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateAppVar",
+    "wilson": [
+      "_CreateAppVar"
+    ]
+  },
+  "4E6D": {
+    "sdk": 363,
+    "ti": [
+      "_CreateProtProg"
+    ],
+    "topic": "Memory",
+    "wiki": "CreateProtProg",
+    "wilson": [
+      "_CreateProtProg"
+    ]
+  },
+  "4E70": {
+    "wiki": "CreateVar"
+  },
+  "4E73": {
+    "wiki": "AsmComp"
+  },
+  "4E76": {
+    "wiki": "GetAsmSize"
+  },
+  "4E79": {
+    "wiki": "SquishPrgm"
+  },
+  "4E7C": {
+    "wiki": "ExecutePrgm",
+    "wilson": [
+      "_ExecutePrgm"
+    ]
+  },
+  "4E7F": {
+    "wiki": "ChkFindSymAsm"
+  },
+  "4E82": {
+    "wiki": "ParsePrgmName"
+  },
+  "4E85": {
+    "sdk": 275,
+    "ti": [
+      "_CSub"
+    ],
+    "topic": "Math"
+  },
+  "4E88": {
+    "sdk": 242,
+    "ti": [
+      "_CAdd"
+    ],
+    "topic": "Math"
+  },
+  "4E8B": {
+    "sdk": 274,
+    "ti": [
+      "_CSquare"
+    ],
+    "topic": "Math"
+  },
+  "4E8E": {
+    "sdk": 265,
+    "ti": [
+      "_CMult"
+    ],
+    "topic": "Math"
+  },
+  "4E91": {
+    "sdk": 272,
+    "ti": [
+      "_CRecip"
+    ],
+    "topic": "Math"
+  },
+  "4E94": {
+    "sdk": 243,
+    "ti": [
+      "_CDiv"
+    ],
+    "topic": "Math"
+  },
+  "4E97": {
+    "sdk": 241,
+    "ti": [
+      "_CAbs"
+    ],
+    "topic": "Math"
+  },
+  "4E9D": {
+    "sdk": 273,
+    "ti": [
+      "_CSqRoot"
+    ],
+    "topic": "Math"
+  },
+  "4EA0": {
+    "sdk": 260,
+    "ti": [
+      "_CLN"
+    ],
+    "topic": "Math"
+  },
+  "4EA3": {
+    "sdk": 261,
+    "ti": [
+      "_CLog"
+    ],
+    "topic": "Math"
+  },
+  "4EA6": {
+    "sdk": 276,
+    "ti": [
+      "_CTenX"
+    ],
+    "topic": "Math"
+  },
+  "4EA9": {
+    "sdk": 245,
+    "ti": [
+      "_CEtoX"
+    ],
+    "topic": "Math"
+  },
+  "4EAC": {
+    "sdk": 279,
+    "ti": [
+      "_CXrootY"
+    ],
+    "topic": "Math"
+  },
+  "4EB2": {
+    "sdk": 280,
+    "ti": [
+      "_CYtoX"
+    ],
+    "topic": "Math"
+  },
+  "4EB5": {
+    "sdk": 266,
+    "ti": [
+      "_Conj"
+    ],
+    "topic": "Math"
+  },
+  "4EB8": {
+    "sdk": 264,
+    "ti": [
+      "_CMltByReal"
+    ],
+    "topic": "Math"
+  },
+  "4EBB": {
+    "sdk": 244,
+    "ti": [
+      "_CDivByReal"
+    ],
+    "topic": "Math"
+  },
+  "4EBE": {
+    "sdk": 277,
+    "ti": [
+      "_CTrunc"
+    ],
+    "topic": "Math"
+  },
+  "4EC1": {
+    "sdk": 246,
+    "ti": [
+      "_CFrac"
+    ],
+    "topic": "Math"
+  },
+  "4EC4": {
+    "sdk": 247,
+    "ti": [
+      "_CIntgr"
+    ],
+    "topic": "Math"
+  },
+  "4EC7": {
+    "wiki": "SendHeaderPacket"
+  },
+  "4ECA": {
+    "wiki": "CancelTransmission"
+  },
+  "4ECD": {
+    "wiki": "SendScreenContents"
+  },
+  "4ED0": {
+    "wiki": "SendRAMVarData"
+  },
+  "4ED3": {
+    "wiki": "SendRAMCmd"
+  },
+  "4ED6": {
+    "wiki": "SendPacket"
+  },
+  "4ED9": {
+    "wiki": "ReceiveAck"
+  },
+  "4EDC": {
+    "wiki": "Send4BytePacket"
+  },
+  "4EDF": {
+    "wiki": "SendDataByte"
+  },
+  "4EE2": {
+    "wiki": "Send4Bytes"
+  },
+  "4EE5": {
+    "sdk": 201,
+    "ti": [
+      "_SendAByte"
+    ],
+    "topic": "IO",
+    "wiki": "SendAByte"
+  },
+  "4EE8": {
+    "wiki": "SendCByte"
+  },
+  "4EEB": {
+    "wiki": "GetSmallPacket"
+  },
+  "4EEE": {
+    "wiki": "GetDataPacket"
+  },
+  "4EF1": {
+    "wiki": "SendAck"
+  },
+  "4EF4": {
+    "wiki": "Get4Bytes"
+  },
+  "4EF7": {
+    "wiki": "Get3Bytes"
+  },
+  "4EFA": {
+    "sdk": 198,
+    "ti": [
+      "_Rec1stByte"
+    ],
+    "topic": "IO"
+  },
+  "4EFD": {
+    "sdk": 199,
+    "ti": [
+      "_Rec1stByteNC"
+    ],
+    "topic": "IO"
+  },
+  "4F00": {
+    "wiki": "ContinueGetByte"
+  },
+  "4F03": {
+    "sdk": 200,
+    "ti": [
+      "_RecAByteIO"
+    ],
+    "topic": "IO",
+    "wilson": [
+      "_RecAByteIO"
+    ]
+  },
+  "4F06": {
+    "wiki": "ReceiveVar"
+  },
+  "4F09": {
+    "wiki": "ReceiveVarData2"
+  },
+  "4F0C": {
+    "wiki": "ReceiveVarData"
+  },
+  "4F0F": {
+    "sdk": 407,
+    "ti": [
+      "_SrchVLstUp"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_SrchVLstUp"
+    ]
+  },
+  "4F12": {
+    "sdk": 407,
+    "ti": [
+      "_SrchVLstDn"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_SrchVLstDn"
+    ]
+  },
+  "4F15": {
+    "wiki": "SendVariable"
+  },
+  "4F18": {
+    "wiki": "Get4BytesCursor"
+  },
+  "4F1B": {
+    "wiki": "Get4BytesNC"
+  },
+  "4F21": {
+    "wiki": "SendDirectoryContents"
+  },
+  "4F24": {
+    "wiki": "SendReadyPacket"
+  },
+  "4F2A": {
+    "also": "8033"
+  },
+  "4F30": {
+    "wiki": "SendApplication"
+  },
+  "4F33": {
+    "wiki": "SendOSHeader"
+  },
+  "4F36": {
+    "wiki": "SendOSPage"
+  },
+  "4F39": {
+    "wiki": "SendOS"
+  },
+  "4F3C": {
+    "wiki": "FlashWriteDisable",
+    "wilson": [
+      "_FlashWriteDisable"
+    ]
+  },
+  "4F3F": {
+    "wiki": "SendCmd"
+  },
+  "4F45": {
+    "sdk": 137,
+    "ti": [
+      "_Disp"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_Disp"
+    ]
+  },
+  "4F48": {
+    "wiki": "SendGetKeyPress"
+  },
+  "4F4B": {
+    "wiki": "RejectCommand"
+  },
+  "4F4E": {
+    "wiki": "CheckLinkLines"
+  },
+  "4F51": {
+    "wiki": "GetHookByte",
+    "wilson": [
+      "_GetHookByte"
+    ]
+  },
+  "4F54": {
+    "wiki": "GetBytePaged"
+  },
+  "4F57": {
+    "wilson": [
+      "_cursorhook"
+    ]
+  },
+  "4F60": {
+    "wiki": "EnableCursorHook"
+  },
+  "4F63": {
+    "wiki": "EnableLibraryHook"
+  },
+  "4F66": {
+    "wiki": "EnableRawKeyHook",
+    "wilson": [
+      "_SetGetKeyHook"
+    ]
+  },
+  "4F69": {
+    "wilson": [
+      "_ClrCursorHook"
+    ]
+  },
+  "4F6F": {
+    "wilson": [
+      "_ClrRawKeyHook"
+    ]
+  },
+  "4F72": {
+    "wiki": "ResetHookBytes"
+  },
+  "4F75": {
+    "wiki": "AdjustAllHooks"
+  },
+  "4F78": {
+    "wilson": [
+      "_getkeyhook"
+    ]
+  },
+  "4F7B": {
+    "wiki": "EnableGetCSCHook",
+    "wilson": [
+      "_SetGetcscHook"
+    ]
+  },
+  "4F7E": {
+    "wilson": [
+      "_ClrGetKeyHook"
+    ]
+  },
+  "4F84": {
+    "wiki": "EnableLinkActivityHook"
+  },
+  "4F8D": {
+    "wiki": "EnableCatalog2Hook"
+  },
+  "4F93": {
+    "wiki": "EnableLocalizeHook"
+  },
+  "4F99": {
+    "wiki": "EnableTokenHook",
+    "wilson": [
+      "_SetTokenHook"
+    ]
+  },
+  "4F9C": {
+    "wilson": [
+      "_ClearTokenHook"
+    ]
+  },
+  "4FA8": {
+    "sdk": 8,
+    "ti": [
+      "_Bit_VertSplit"
+    ],
+    "topic": "Display",
+    "wiki": "Bit_VertSplit",
+    "wilson": [
+      "_Bit_VertSplit"
+    ]
+  },
+  "4FAB": {
+    "wiki": "EnableHomescreenHook",
+    "wilson": [
+      "_SetcxMainHook"
+    ]
+  },
+  "4FAE": {
+    "wiki": "DisableHomescreenHook",
+    "wilson": [
+      "_ClrHomeScreenHook"
+    ]
+  },
+  "4FB1": {
+    "wiki": "EnableWindowHook",
+    "wilson": [
+      "_SetWindowHook"
+    ]
+  },
+  "4FB7": {
+    "wiki": "EnableGraphHook",
+    "wilson": [
+      "_SetGraphModeHook"
+    ]
+  },
+  "4FC6": {
+    "sdk": 375,
+    "ti": [
+      "_DelVarArc"
+    ],
+    "topic": "Memory",
+    "wiki": "DelVarArc",
+    "wilson": [
+      "_DelVarArc"
+    ]
+  },
+  "4FC9": {
+    "sdk": 376,
+    "ti": [
+      "_DelVarNoArc"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_DelVarNoArc"
+    ]
+  },
+  "4FCC": {
+    "sdk": 169,
+    "ti": [
+      "_SetAllPlots"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_SetAllPlots"
+    ]
+  },
+  "4FCF": {
+    "wiki": "EnableYEquHook",
+    "wilson": [
+      "_SetYeditHook"
+    ]
+  },
+  "4FD5": {
+    "wiki": "JForceYEqu"
+  },
+  "4FD8": {
+    "sdk": 349,
+    "ti": [
+      "_Arc_Unarc"
+    ],
+    "topic": "Memory",
+    "wiki": "Arc_Unarc",
+    "wilson": [
+      "_Arc_Unarc"
+    ]
+  },
+  "4FDB": {
+    "wiki": "ArchiveVar"
+  },
+  "4FDE": {
+    "wiki": "UnarchiveVar"
+  },
+  "4FE1": {
+    "wiki": "ResDialogKeyOverride"
+  },
+  "4FE4": {
+    "wiki": "EnableFontHook",
+    "wilson": [
+      "_SetFontHook"
+    ]
+  },
+  "4FE7": {
+    "wilson": [
+      "_ClrFontHook"
+    ]
+  },
+  "4FEA": {
+    "wiki": "EnableRegraphHook",
+    "wilson": [
+      "_SetRegraphHook"
+    ]
+  },
+  "4FF0": {
+    "wiki": "RunGraphingHook"
+  },
+  "4FF3": {
+    "wiki": "EnableTraceHook",
+    "wilson": [
+      "_SetTraceHook"
+    ]
+  },
+  "4FF9": {
+    "wiki": "RunTracerHook"
+  },
+  "5002": {
+    "sdk": 461,
+    "ti": [
+      "_JForceGraphNoKey"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_JForceGraphNoKey"
+    ]
+  },
+  "5005": {
+    "sdk": 460,
+    "ti": [
+      "_JForceGraphKey"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_JForceGraphKey"
+    ]
+  },
+  "5008": {
+    "wiki": "PowerOff",
+    "wilson": [
+      "_PowerOff"
+    ]
+  },
+  "500B": {
+    "wiki": "GetKeyRetOff",
+    "wilson": [
+      "_GetKeyRetOff"
+    ]
+  },
+  "500E": {
+    "wiki": "FindGroupSym"
+  },
+  "5011": {
+    "wiki": "FillBasePageTable"
+  },
+  "5014": {
+    "wiki": "ArcChk",
+    "wilson": [
+      "_ArcChk"
+    ]
+  },
+  "5017": {
+    "sdk": 392,
+    "ti": [
+      "_FlashToRam"
+    ],
+    "topic": "Memory",
+    "wiki": "FlashToRAM",
+    "wilson": [
+      "_FlashToRam"
+    ]
+  },
+  "501A": {
+    "sdk": 397,
+    "ti": [
+      "_LoadDEIndPaged"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_LoadDEIndPaged"
+    ]
+  },
+  "501D": {
+    "sdk": 396,
+    "ti": [
+      "_LoadCIndPaged"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_LoadCIndPaged"
+    ]
+  },
+  "5020": {
+    "sdk": 406,
+    "ti": [
+      "_SetupPagedPtr"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_SetupPagedPtr"
+    ]
+  },
+  "5023": {
+    "sdk": 399,
+    "ti": [
+      "_PagedGet"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_PagedGet"
+    ]
+  },
+  "5026": {
+    "wiki": "EnableParserHook",
+    "wilson": [
+      "_SetParserHook"
+    ]
+  },
+  "5029": {
+    "wilson": [
+      "_ClearParserHook"
+    ]
+  },
+  "502C": {
+    "wiki": "EnableAppChangeHook",
+    "wilson": [
+      "_SetAppChangeHook"
+    ]
+  },
+  "502F": {
+    "wilson": [
+      "_ClearAppChangeHook"
+    ]
+  },
+  "5032": {
+    "wiki": "EnableGraphicsHook"
+  },
+  "503B": {
+    "wiki": "ILineNoHook"
+  },
+  "5041": {
+    "wiki": "DeleteTempPrograms"
+  },
+  "5044": {
+    "wiki": "EnableCatalog1Hook"
+  },
+  "504A": {
+    "wiki": "EnableHelpHook"
+  },
+  "5050": {
+    "wiki": "DisplayCatalogEnd"
+  },
+  "505C": {
+    "wiki": "RunCatalog1Hook"
+  },
+  "5065": {
+    "ti": [
+      "_DispMenuTitle"
+    ],
+    "wilson": [
+      "_dispMenuTitle"
+    ]
+  },
+  "506B": {
+    "wiki": "EnablecxRedispHook"
+  },
+  "5071": {
+    "sdk": 120,
+    "ti": [
+      "_BufCpy"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_BufCpy"
+    ]
+  },
+  "5074": {
+    "sdk": 119,
+    "ti": [
+      "_BufClr"
+    ],
+    "topic": "Graphing and Drawing",
+    "wilson": [
+      "_BufClr"
+    ]
+  },
+  "5080": {
+    "wiki": "DisplayVarInfo"
+  },
+  "5083": {
+    "wiki": "EnableMenuHook",
+    "wilson": [
+      "_SetMenuHook"
+    ]
+  },
+  "5086": {
+    "wilson": [
+      "_ClearMenuHook"
+    ]
+  },
+  "5089": {
+    "wiki": "GetBCOffsetIX",
+    "wilson": [
+      "_getBCOffsetIX"
+    ]
+  },
+  "508F": {
+    "sdk": 435,
+    "ti": [
+      "_ForceFullScreen"
+    ],
+    "topic": "Screen",
+    "wiki": "ForceFullScreen",
+    "wilson": [
+      "_ForceFullScreen"
+    ]
+  },
+  "5092": {
+    "wiki": "GetVariableData"
+  },
+  "5095": {
+    "wiki": "FindSwapSector"
+  },
+  "5098": {
+    "wiki": "CopyFlashPage"
+  },
+  "509B": {
+    "sdk": 386,
+    "ti": [
+      "_FindAppNumPages"
+    ],
+    "topic": "Memory",
+    "wilson": [
+      "_FindAppNumPages"
+    ]
+  },
+  "509E": {
+    "wiki": "HLMinus5"
+  },
+  "50A1": {
+    "wiki": "SendArcPacket"
+  },
+  "50A4": {
+    "wiki": "ForceGraphKeypress"
+  },
+  "50A7": {
+    "also": "8033"
+  },
+  "50AA": {
+    "sdk": 23,
+    "ti": [
+      "_FormBase"
+    ],
+    "topic": "Display",
+    "wilson": [
+      "_FormBase"
+    ]
+  },
+  "50B0": {
+    "wiki": "IsFragmented"
+  },
+  "50B3": {
+    "sdk": 446,
+    "ti": [
+      "_Chk_Batt_Low"
+    ],
+    "topic": "Utility",
+    "wiki": "Chk_Batt_Low",
+    "wilson": [
+      "_Chk_Batt_Low"
+    ]
+  },
+  "50B6": {
+    "also": "50B3"
+  },
+  "50B9": {
+    "wiki": "Arc_Unarc2"
+  },
+  "50BC": {
+    "wiki": "GetAppBasePage",
+    "wilson": [
+      "_GetAppBasePage"
+    ]
+  },
+  "50BF": {
+    "sdk": 478,
+    "ti": [
+      "_SetExSpeed"
+    ],
+    "topic": "Utility",
+    "wilson": [
+      "_SetExSpeed"
+    ]
+  },
+  "50C5": {
+    "wiki": "GroupAllVars"
+  },
+  "50C8": {
+    "wiki": "UngroupVar"
+  },
+  "50CE": {
+    "wiki": "EnableSilentLinkHook",
+    "wilson": [
+      "_SetLinkHook"
+    ]
+  },
+  "50D1": {
+    "wiki": "ResSilentLink"
+  },
+  "50D4": {
+    "sdk": 440,
+    "ti": [
+      "_TwoVarSet"
+    ],
+    "topic": "Statistics",
+    "wilson": [
+      "_TwoVarSet"
+    ]
+  },
+  "50DD": {
+    "sdk": 454,
+    "ti": [
+      "_GetSysInfo"
+    ],
+    "topic": "Utility",
+    "wiki": "GetSysInfo",
+    "wilson": [
+      "_GetSysInfo"
+    ]
+  },
+  "50E0": {
+    "sdk": 470,
+    "ti": [
+      "_NZIf83Plus"
+    ],
+    "topic": "Utility",
+    "wiki": "NZIf83Plus",
+    "wilson": [
+      "_NZIf83Plus"
+    ]
+  },
+  "50E3": {
+    "wiki": "LinkStatus"
+  },
+  "50E9": {
+    "wiki": "KeyboardGetKey"
+  },
+  "50EC": {
+    "wiki": "RunAppLib"
+  },
+  "50FB": {
+    "wiki": "GetVarCmdUSB"
+  },
+  "510A": {
+    "wiki": "GetVarVersion"
+  },
+  "5122": {
+    "wiki": "InvertTextInsMode",
+    "wilson": [
+      "_InvertTextInsMode"
+    ]
+  },
+  "5128": {
+    "wiki": "ResetDefaults"
+  },
+  "512E": {
+    "wiki": "DispHeader"
+  },
+  "5131": {
+    "wiki": "JForceGroup"
+  },
+  "514F": {
+    "wiki": "getDate"
+  },
+  "5155": {
+    "wiki": "getDtFmt"
+  },
+  "515B": {
+    "wiki": "getTime"
+  },
+  "515E": {
+    "wiki": "GetTimeString"
+  },
+  "5161": {
+    "wiki": "getTmFmt"
+  },
+  "5167": {
+    "wiki": "SetZeroOne"
+  },
+  "516D": {
+    "wiki": "IsOneTwoThree"
+  },
+  "5173": {
+    "wiki": "IsOP112or24"
+  },
+  "5176": {
+    "wiki": "chkTimer0"
+  },
+  "517C": {
+    "wiki": "GetLToOP1Arc"
+  },
+  "517F": {
+    "wiki": "ClrWindowAndFlags",
+    "wilson": [
+      "_ClrWindowAndFlags"
+    ]
+  },
+  "5182": {
+    "wiki": "SetMachineID"
+  },
+  "5185": {
+    "wiki": "ResetLists"
+  },
+  "5191": {
+    "wiki": "ExecLib"
+  },
+  "519D": {
+    "wiki": "OpenLib"
+  },
+  "51A0": {
+    "wiki": "WaitEnterKey"
+  },
+  "51B8": {
+    "wiki": "IsOP1ResID",
+    "wilson": [
+      "_IsOP1ResID"
+    ]
+  },
+  "51C7": {
+    "wiki": "DispAboutScreen"
+  },
+  "51CA": {
+    "wiki": "ChkHelpHookVer",
+    "wilson": [
+      "_ChkHelpHookVer"
+    ]
+  },
+  "51CD": {
+    "wiki": "Disp32",
+    "wilson": [
+      "_Disp32"
+    ]
+  },
+  "51DC": {
+    "wiki": "DrawTableEditor"
+  },
+  "51F1": {
+    "wiki": "MatrixName"
+  },
+  "5221": {
+    "wiki": "Chk_Batt_Level"
+  },
+  "5233": {
+    "wiki": "GoToLastRow"
+  },
+  "5236": {
+    "wiki": "RectBorder"
+  },
+  "5242": {
+    "wiki": "LoadA5",
+    "wilson": [
+      "_LoadA5"
+    ]
+  },
+  "5248": {
+    "wiki": "NamedListToOP1"
+  },
+  "5284": {
+    "wiki": "SetVertGraphActive"
+  },
+  "5287": {
+    "wiki": "ClearVertGraphActive"
+  },
+  "528A": {
+    "wiki": "EnableUSBActivityHook",
+    "wilson": [
+      "_EnableUSBHook"
+    ]
+  },
+  "528D": {
+    "wilson": [
+      "_DisableUSBHook"
+    ]
+  },
+  "529C": {
+    "wiki": "GraphLine"
+  },
+  "52B1": {
+    "wiki": "ZifTableEditor"
+  },
+  "52BD": {
+    "wiki": "FindAppName"
+  },
+  "52C9": {
+    "wiki": "GrBufCpyCustom"
+  },
+  "52E4": {
+    "wiki": "DelVarSym"
+  },
+  "52E7": {
+    "wiki": "FindAppUpNoCase"
+  },
+  "52EA": {
+    "wiki": "FindAppDnNoCase"
+  },
+  "52ED": {
+    "wiki": "DeleteInvalidApps"
+  },
+  "52F0": {
+    "wiki": "DeleteApp_Link"
+  },
+  "52F6": {
+    "wiki": "SetAppRestrictions"
+  },
+  "52F9": {
+    "wiki": "RemoveAppRestrictions"
+  },
+  "52FF": {
+    "wiki": "DispAppRestrictions"
+  },
+  "5302": {
+    "wiki": "SetupHome"
+  },
+  "5314": {
+    "wiki": "PolarEquToOP1"
+  },
+  "531D": {
+    "wiki": "GetRestrictionsOptions"
+  },
+  "5320": {
+    "wiki": "DispResetComplete"
+  },
+  "5326": {
+    "wiki": "FindAppCustom"
+  },
+  "5329": {
+    "wiki": "ClearGraphStyles"
+  },
+  "8018": {
+    "wiki": "MD5Final",
+    "wilson": [
+      "_MD5Final"
+    ]
+  },
+  "801B": {
+    "wiki": "RSAValidate",
+    "wilson": [
+      "_RSAValidate"
+    ]
+  },
+  "801E": {
+    "wiki": "BigNumCompare",
+    "wilson": [
+      "_cmpStr"
+    ]
+  },
+  "8021": {
+    "wiki": "WriteAByte",
+    "wilson": [
+      "_WriteAByte"
+    ]
+  },
+  "8024": {
+    "wiki": "EraseFlash",
+    "wilson": [
+      "_EraseFlash"
+    ]
+  },
+  "8027": {
+    "wiki": "FindFirstCertificateField"
+  },
+  "802A": {
+    "wiki": "ZeroToCertificate",
+    "wilson": [
+      "_ZeroToCertificate"
+    ]
+  },
+  "802D": {
+    "wiki": "GetCertificateEnd",
+    "wilson": [
+      "_GetCertificateEnd"
+    ]
+  },
+  "8030": {
+    "wiki": "FindGroupedField"
+  },
+  "8033": {
+    "wiki": "WowWhatAnIncrediblyUsefulBCall"
+  },
+  "8036": {
+    "also": "8033"
+  },
+  "8039": {
+    "also": "8033"
+  },
+  "803C": {
+    "also": "8033"
+  },
+  "803F": {
+    "also": "8033"
+  },
+  "8042": {
+    "wiki": "Mult8By8",
+    "wilson": [
+      "_Mult8By8"
+    ]
+  },
+  "8045": {
+    "wiki": "Mult16By8",
+    "wilson": [
+      "_Mult16By8"
+    ]
+  },
+  "8048": {
+    "wiki": "Div16By8",
+    "wilson": [
+      "_Div16By8"
+    ]
+  },
+  "804B": {
+    "wiki": "Divide16By16",
+    "wilson": [
+      "_Div16By16"
+    ]
+  },
+  "8051": {
+    "wiki": "LoadAIndPaged",
+    "wilson": [
+      "_LoadAIndPaged"
+    ]
+  },
+  "8054": {
+    "wiki": "FlashToRAM2"
+  },
+  "8057": {
+    "wiki": "GetCertificateStart",
+    "wilson": [
+      "_GetCertificateStart"
+    ]
+  },
+  "805A": {
+    "wiki": "GetFieldSize",
+    "wilson": [
+      "_GetFieldSize"
+    ]
+  },
+  "805D": {
+    "wiki": "FindSubField"
+  },
+  "8060": {
+    "wiki": "EraseCertificateSector",
+    "wilson": [
+      "_EraseCertificateSector"
+    ]
+  },
+  "8063": {
+    "wiki": "CheckHeaderKey"
+  },
+  "806C": {
+    "wiki": "Load_LFontV2"
+  },
+  "806F": {
+    "wiki": "Load_LFontV"
+  },
+  "8072": {
+    "wiki": "ReceiveOS"
+  },
+  "8075": {
+    "wiki": "FindOSHeaderSubField"
+  },
+  "8078": {
+    "wiki": "FindNextCertificateField"
+  },
+  "807B": {
+    "wiki": "GetByteOrBoot"
+  },
+  "807E": {
+    "wiki": "GetCalcSerial",
+    "wilson": [
+      "_getSerial"
+    ]
+  },
+  "8084": {
+    "wiki": "EraseFlashPage",
+    "wilson": [
+      "_EraseFlashPage"
+    ]
+  },
+  "8087": {
+    "wiki": "WriteFlashUnsafe",
+    "wilson": [
+      "_WriteFlashUnsafe"
+    ]
+  },
+  "808A": {
+    "wiki": "DispBootVer",
+    "wilson": [
+      "_dispBootVer"
+    ]
+  },
+  "808D": {
+    "wiki": "MD5Init",
+    "wilson": [
+      "_MD5Init"
+    ]
+  },
+  "8090": {
+    "wiki": "MD5Update",
+    "wilson": [
+      "_MD5Update"
+    ]
+  },
+  "8093": {
+    "wiki": "MarkOSInvalid"
+  },
+  "8099": {
+    "wiki": "MarkOSValid"
+  },
+  "809C": {
+    "wiki": "CheckOSValidated",
+    "wilson": [
+      "_CheckOSValidated"
+    ]
+  },
+  "809F": {
+    "wiki": "SetupAppPubKey",
+    "wilson": [
+      "_SetupAppPubKey"
+    ]
+  },
+  "80A2": {
+    "wiki": "SigModR",
+    "wilson": [
+      "_SigModR"
+    ]
+  },
+  "80A5": {
+    "wiki": "TransformHash",
+    "wilson": [
+      "_TransformHash"
+    ]
+  },
+  "80A8": {
+    "wiki": "IsAppFreeware"
+  },
+  "80AB": {
+    "wiki": "FindAppHeaderSubField"
+  },
+  "80B1": {
+    "wiki": "Div32By16",
+    "wilson": [
+      "_Div32By16"
+    ]
+  },
+  "80B7": {
+    "wiki": "GetBootVer",
+    "wilson": [
+      "_getBootVer"
+    ]
+  },
+  "80BA": {
+    "wiki": "GetHWVer",
+    "wilson": [
+      "_getHardwareVersion"
+    ]
+  },
+  "80BD": {
+    "wiki": "XorA",
+    "wilson": [
+      "_xorA"
+    ]
+  },
+  "80C0": {
+    "wiki": "bignumpowermod17",
+    "wilson": [
+      "_bignumpowermod17"
+    ]
+  },
+  "80C3": {
+    "wiki": "ProdNrPart1"
+  },
+  "80C6": {
+    "wiki": "WriteAByteSafe"
+  },
+  "80C9": {
+    "wiki": "WriteFlash",
+    "wilson": [
+      "_WriteFlash"
+    ]
+  },
+  "80CC": {
+    "wiki": "SetupDateStampPubKey"
+  },
+  "80CF": {
+    "wiki": "SetFlashLowerBound",
+    "wilson": [
+      "_SetFlashLowerBound"
+    ]
+  },
+  "80D2": {
+    "wiki": "LowBatteryBoot"
+  },
+  "80E7": {
+    "wiki": "DisplayBootMessage"
+  },
+  "80EA": {
+    "wiki": "NewLineWrap"
+  },
+  "80ED": {
+    "also": "8114"
+  },
+  "80F0": {
+    "also": "50B3"
+  },
+  "80F3": {
+    "also": "50B3"
+  },
+  "80F9": {
+    "wiki": "DispOSPercentage"
+  },
+  "80FC": {
+    "wiki": "ResetCalc"
+  },
+  "80FF": {
+    "wiki": "SetupOSPubKey"
+  },
+  "8111": {
+    "wiki": "Validate2048"
+  },
+  "8114": {
+    "wiki": "DisplayBootError"
+  },
+  "8117": {
+    "also": "8114"
+  },
+  "811A": {
+    "also": "8114"
+  },
+  "811D": {
+    "also": "8114"
+  },
+  "8120": {
+    "also": "8114"
+  },
+  "8123": {
+    "also": "8114"
+  },
+  "8126": {
+    "also": "8114"
+  },
+  "8129": {
+    "also": "8114"
+  }
+}

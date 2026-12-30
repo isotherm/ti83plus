@@ -1,0 +1,248 @@
+{
+  "4F30": {
+    "symbolic": {
+      "blocks": 128,
+      "bytes": 19712,
+      "sha256": "5676d08c68c9bc25ea26e9d613346ad6bcd7f3557ea446df8895aa78eb7e5a78",
+      "returned": true
+    },
+    "omnicalc": {
+      "blocks": 120,
+      "bytes": 18480,
+      "sha256": "4a7234098d49784cfbee4c257cf30311c63f2094781b1e11add0310904d12faa",
+      "returned": true
+    },
+    "cramers": {
+      "blocks": 14,
+      "bytes": 2156,
+      "sha256": "f3fe82f82550d9d82424d866907c393c9cc4fc4301b1fe37cc11ec8fb95084a4",
+      "returned": true
+    },
+    "graph3": {
+      "blocks": 126,
+      "bytes": 19404,
+      "sha256": "e86b6655526a45fd1b2104a051bbe7ade0b5ab3c46c0a4996b79325ac272cb89",
+      "returned": true
+    },
+    "eea": {
+      "blocks": 43,
+      "bytes": 6622,
+      "sha256": "086bd74a0411440c053a1bd931606b435d5c5d30a9b06b4439888a07d385eeda",
+      "returned": true
+    },
+    "ti-NoteFlio": {
+      "blocks": 128,
+      "bytes": 19712,
+      "sha256": "89ae2b8bb901db3524a007a43ebf54143088de5e6e3e9ee54035f69dfb372ce7",
+      "returned": true
+    },
+    "ti-PlySmlt2": {
+      "blocks": 188,
+      "bytes": 28952,
+      "sha256": "d113741bd2c7daa0cda5e020cd055a639c30c612795ca6a839d742fcc256074c",
+      "returned": true
+    },
+    "ti-areaform": {
+      "blocks": 128,
+      "bytes": 19712,
+      "sha256": "088691408348631d9da9b0e0aec9557c18bbb71b862b712915f6f4da279f9d85",
+      "returned": true
+    },
+    "ti-cabrijr200": {
+      "blocks": 485,
+      "bytes": 74690,
+      "sha256": "8b4cb53bd8fae915d4650f7db77f64575e8cb4cdd744eba90d93c2b5229f7149",
+      "returned": true
+    },
+    "ti-chihelp": {
+      "blocks": 635,
+      "bytes": 97790,
+      "sha256": "2a795a75cfa0076bac342a4c9ac9cdc3e176b15169e9219c163b56d603d346bc",
+      "returned": true
+    },
+    "ti-conicgrz": {
+      "blocks": 161,
+      "bytes": 24794,
+      "sha256": "f4dc6d996c411c8dabba6a8f28b6df2c195f8e3103e499719fd4d9097a11beb9",
+      "returned": true
+    },
+    "ti-ctlghelp": {
+      "blocks": 191,
+      "bytes": 29414,
+      "sha256": "fd1d8e238463ebde97b1bee86c60357f40c7d9e90bed707754baf418bffe1059",
+      "returned": true
+    },
+    "ti-dan83f": {
+      "blocks": 96,
+      "bytes": 14784,
+      "sha256": "3f917635d937704ad533abe2b784769fa61b03aaac9905ff7d1d0857f52d7113",
+      "returned": true
+    },
+    "ti-datamin1": {
+      "blocks": 505,
+      "bytes": 77770,
+      "sha256": "800159719b5bfcd51372167c83d4188a7e501a3340d5758aef35702e82810abb",
+      "returned": true
+    },
+    "ti-datamin2": {
+      "blocks": 503,
+      "bytes": 77462,
+      "sha256": "915d2612d97aad03a11edb24227368270bc99032a18e777429c90ce60bae0aeb",
+      "returned": true
+    },
+    "ti-dut83f": {
+      "blocks": 104,
+      "bytes": 16016,
+      "sha256": "4003da0b54a0b80de0890501364cfbbc0d5b7aaebccb5453eb30e05450486fab",
+      "returned": true
+    },
+    "ti-easydata": {
+      "blocks": 507,
+      "bytes": 78078,
+      "sha256": "7d883c915e5127c442f65044d870a312a3baa52fa92db8fbc1ea373e1cc07786",
+      "returned": true
+    },
+    "ti-fin83f": {
+      "blocks": 114,
+      "bytes": 17556,
+      "sha256": "810f783d64c43692385143aef01dcd1cfd3f74a4a3f5cef8e9ed0cfe8bf28e1c",
+      "returned": true
+    },
+    "ti-fra83f": {
+      "blocks": 110,
+      "bytes": 16940,
+      "sha256": "6857c84839392647442d3a6cae8e2d12792b1841dfc63b0881db64f37bd41c05",
+      "returned": true
+    },
+    "ti-ger83f": {
+      "blocks": 103,
+      "bytes": 15862,
+      "sha256": "c0081a09033f5d274f2e472d3dd8e6371c7826afb58e1f136290b2dcd04fcd2c",
+      "returned": true
+    },
+    "ti-guescoef019": {
+      "blocks": 81,
+      "bytes": 12474,
+      "sha256": "91aa0584007493e11c4944b884ebfa83b25050a323005b61359b471e45d1c2cf",
+      "returned": true
+    },
+    "ti-ita83f": {
+      "blocks": 98,
+      "bytes": 15092,
+      "sha256": "592795a0214cfad35da7ed8d173adb145350464016a13666a8600a279f62e118",
+      "returned": true
+    },
+    "ti-learnchk": {
+      "blocks": 205,
+      "bytes": 31570,
+      "sha256": "5dcfa0f5133e1f81d6a28a74d898047c585c1d2c13f62c8b871d412d9b6b8a63",
+      "returned": true
+    },
+    "ti-magyar": {
+      "blocks": 121,
+      "bytes": 18634,
+      "sha256": "652774f10d76c35cc5863c57a5aab0793c4a944f2d9af34f43f4a1c94e2912d0",
+      "returned": true
+    },
+    "ti-nor83f": {
+      "blocks": 117,
+      "bytes": 18018,
+      "sha256": "33af267c32d4716a9b9e1af65ef876da3c8aa657b9c4257f79e80c9067d3fd10",
+      "returned": true
+    },
+    "ti-polski": {
+      "blocks": 118,
+      "bytes": 18172,
+      "sha256": "8c068f889bd46feb4c5d1af18855550da358d043420e0f90d4c2aaf00412d096",
+      "returned": true
+    },
+    "ti-por83f": {
+      "blocks": 110,
+      "bytes": 16940,
+      "sha256": "9b2e1728f5ed2a996f397802e33317dde31b4518bd98a8c865cc534e4d929556",
+      "returned": true
+    },
+    "ti-probsi83": {
+      "blocks": 253,
+      "bytes": 38962,
+      "sha256": "953c55a95d5cb6bde7c303cc0206fb5744f2a174a33c477b4842a9f9dd84eeb3",
+      "returned": true
+    },
+    "ti-puzzpack": {
+      "blocks": 128,
+      "bytes": 19712,
+      "sha256": "7c537b950f380080fbe9fd5bec5f64d2acff77054057f6bf77fb60ec358ba430",
+      "returned": true
+    },
+    "ti-scitools": {
+      "blocks": 179,
+      "bytes": 27566,
+      "sha256": "b0570a177163ab47ca902406ae30dacb98a52cde046d86ec512d09d9f93a7dca",
+      "returned": true
+    },
+    "ti-solveit": {
+      "blocks": 57,
+      "bytes": 8778,
+      "sha256": "9dcd7f13ef2b0759b8801fa187ddcac5c9f7d33eb5f51d11f021113ea1099f88",
+      "returned": true
+    },
+    "ti-spa83f": {
+      "blocks": 110,
+      "bytes": 16940,
+      "sha256": "4de5715dedc9b690ff0993a89ba473c35d0a9fd3a01bcaae96d70266ea7c7d17",
+      "returned": true
+    },
+    "ti-startup": {
+      "blocks": 102,
+      "bytes": 15708,
+      "sha256": "a3ed8ef38fb118a3ff7a56625f413d7fc55f7aedf1cb13e9aedddd5103508e25",
+      "returned": true
+    },
+    "ti-studycrd": {
+      "blocks": 117,
+      "bytes": 18018,
+      "sha256": "afb70175503f35353be1d116660233821a51e70461ca380520f80bfa158c86c9",
+      "returned": true
+    },
+    "ti-swe83f": {
+      "blocks": 113,
+      "bytes": 17402,
+      "sha256": "6373642de1de0446e9dc3b843f51b7e60af008e6eee3ab3a54d4a17324b17cdd",
+      "returned": true
+    },
+    "ti-timespan": {
+      "blocks": 128,
+      "bytes": 19712,
+      "sha256": "cacbd390e5d266fdfb4f2a1deb168137001ba42746ba81a0696635da4d9653c4",
+      "returned": true
+    },
+    "ti-worldgeo": {
+      "blocks": 371,
+      "bytes": 57134,
+      "sha256": "e7d5348deac288aab746608c9d05c299e182b753e96d8548f514d4a2a4c2cf80",
+      "returned": true
+    }
+  },
+  "4F36": {
+    "0": {
+      "bytes": 18048,
+      "sha256": "680422e4a9a14e6db298fa8e7d1ebc39da6c9131186c7c7522bff9fd5bdb76fd",
+      "returned": true
+    },
+    "3": {
+      "bytes": 18048,
+      "sha256": "13d3145eaf830ed4de391619dcd2ce665dec27aab010dc233d4779761d0a8a63",
+      "returned": true
+    },
+    "26": {
+      "bytes": 18048,
+      "sha256": "ac49652f329b95419e155e340178bc94fd74fa4ae873e337747d99d084928530",
+      "returned": true
+    }
+  },
+  "4F39": {
+    "bytes": 253240,
+    "sha256": "0b34bb67ac80650a338eef5ced33ef3e9ba2479260d325a5a0a7f4f9639b8f31",
+    "returned": true
+  }
+}

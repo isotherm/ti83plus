@@ -1,0 +1,5 @@
+.cache/
+__pycache__/
+*.rom
+*.clc
+*.8Xu
