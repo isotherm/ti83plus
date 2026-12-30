@@ -52,7 +52,7 @@ print('MODE persistence, Classic Ans, Y= handoff and GRAPH round trip passed')
 # A returning TI context restores the text shadow. Compare the entire
 # repaired LCD with the original typeset screen, including the cursor.
 for name,keys in [('power','28 2d 9 '),('root','36 2d 1c 15 9 '),
-                  ('integral','28 2d 25 28 2f 3 3 1a '),
+                  ('integral','2f 3 3 1a 28 2d 25 28 15 9 '),
                   ('two','28 2d 9 28 2d 9 ')]:
     s,c=session('return-'+name,keys+'37 0 36 37')
     assert s[-5].lcd==s[-1].lcd and s[-5].text==s[-1].text,name

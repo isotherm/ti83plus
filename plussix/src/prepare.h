@@ -28,6 +28,7 @@ static Record *stored(Journal *j,U name,U *real) {
     }
     return 0;
 }
+static U casCode(U c) { return c>=0xdb && c<=0xf4; }
 /* Only explicit Ans(n) bypasses the current native value. For a symbolic
  * answer the OS has no corresponding real, so use the last expression. */
 U prepareLine(void) {
@@ -41,8 +42,10 @@ U prepareLine(void) {
     p=submission();
     if(!p || p[1] || !*p || *p>MAXLINE) return cmd?1:0;
     n=j->original=*p; p+=2;
+    for(i=0;i+1<n;i++) if(p[i]==0xbb && casCode(p[i+1])) { cmd=30; break; }
     for(i=0;i<n;i++) {
-        if(!supported(p[i])) return cmd?1:0;
+        if(cmd==30 && p[i]==0xbb && i+1<n && casCode(p[i+1])) { ++i; continue; }
+        if(!supported(p[i]) && !(cmd==30 && p[i]==0x6a)) return cmd?1:0;
         if(p[i]==0xbc && !cmd && MODE!=2) root=need=1;
         if(p[i]==0x72 || letter(p[i]) || (!cmd && p[i]==4)) need=1;
     }
@@ -70,6 +73,10 @@ U prepareLine(void) {
     for(i=0;i<n;i++) {
         U c=p[i];
         if(pos>=MAXLINE) goto fail;
+        if(cmd==30 && c==0xbb) {
+            if(pos>=MAXLINE-1 || i+1>=n) goto fail;
+            t[pos++]=c; t[pos++]=p[++i]; continue;
+        }
         if(c!=0x72 && (!letter(c) || (cmd && cmd!=7 && (c=='X' || !bindings(j,c))))) { t[pos++]=c; continue; }
         r=0; real=0;
         if(c==0x72) {

@@ -70,7 +70,7 @@ static void run(unsigned ticks) {
             // bank trampoline, on return from an editor or a submission.
             if(pc==HOOK+1 && ((R(af)>>8)==2 ||
                     ((R(af)>>8)==1 && ((R(bc)>>8)==3 || (R(bc)>>8)==0x40 ||
-                        ((R(bc)>>8)>=0x9a && (R(bc)>>8)<=0xb3))))) {
+                        ((R(bc)>>8)>=0x9a && (R(bc)>>8)<=0xb4))))) {
                 for(unsigned j=0;j<sizeof saved_backup;j++)
                     saved_backup[j]=RAM(0x9872+j);
             }

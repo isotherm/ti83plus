@@ -22,7 +22,7 @@ for n in (422,557,597,622,627,632,637,647,657):
 # A formal request should never accidentally evaluate X numerically when
 # there is room for an editor but insufficient space for the closed gate.
 s,_,_=run('pressure-command',home+dim(999,'22')+dim(999,'1a')+dim(557,'12')+
-          'f 28 2d 2f 3 3 22 0 f '+third)
+          'f 2f 3 3 22 28 2d 15 9 0 f '+third)
 assert b'No RAM' in s[-6].text and s[-6].stacks==s[-1].stacks
 assert s[-1].text[30:64:16]==b'1-3'
 
@@ -41,13 +41,13 @@ for name,body,want in [('frac','22 d 12',b'.3333333333'),('store','22 d 12 2a 28
 # Memory management > AppVars > ENTER. Reset destroys RAM, retaining Flash.
 archive='36 a 1a 4 4 9 9 0 0 '
 for name,interruption in [('archive-history',''),('interrupted','36 37 1a a 12 1 23 ')]:
-    s,_,_=run(name,launch+'1a 9 28 2d a 22 2f 3 13 '+archive+interruption+
-              'reset '+archive+'36 37 '+launch+'9 4 9 f 23 2f 3 24 0')
+    s,_,_=run(name,launch+'1a 9 2f 3 13 28 2d a 22 15 9 '+archive+interruption+
+              'reset '+archive+'36 37 '+launch+'9 4 9 f 2f 3 24 23 15 9 0')
     archived=[x for x in s if b'*P6HIST' in x.text]
     assert any(x.enabled for x in archived) and any(not x.enabled for x in archived)
     assert any(b' P6HIST' in x.text and not x.enabled for x in s)
     assert sum(x.text.startswith(b'PlusSix Exact') for x in s)>=2
-    assert s[-7].text.startswith(b'X\x12+1') and s[-1].text.rstrip().endswith(b'17 \xe0')
+    assert s[-9].text.startswith(b'define(X\x12+1)') and s[-1].text.rstrip().endswith(b'17 \xe0')
 print('TI-BASIC, pressure, archive and interrupted session passed')
 
 # The debugger image discovers a single externally supplied app reliably.
@@ -57,7 +57,7 @@ for name,seq in [('graph3','0 9 35 34 31 0 0 36 37 '),
                  ('symbolic','0 0 9 9 9 f f '),('omnicalc','0 9 22 f f ')]:
     other=(cache/(name+'.rom')).read_bytes()
     emu.rom=initial[:21*16384]+other[21*16384:22*16384]+initial[22*16384:]
-    emu.rom[18*16384:21*16384]=emu.base[18*16384:21*16384]
+    emu.rom[17*16384:21*16384]=emu.base[17*16384:21*16384]
     screens,events,_=run('peer-'+name,launch+seq+'f 1a a 12 9 f '+third,'peer')
     assert events[-1][0]=='peer' and int(events[-1][1])>0,(name,events[-1])
     print(name,events[-1],hex(screens[-1].vector))

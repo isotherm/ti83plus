@@ -83,7 +83,7 @@ checkMath:
         jr nc,menuNormal
         ld a,b
         sub $99
-        cp 27
+        cp 28
         jr nc,menuNormal
         ld ($9bc3),a
 menuNormal:
@@ -140,7 +140,7 @@ items:
         push de
         ld a,e
         sub $9a
-        cp 26
+        cp 27
         jr nc,customDone
         ld hl,menuStrings
         or a
@@ -203,20 +203,20 @@ head1: db 1,"MATH",32,2,"ALG",32,3,"CALC",32,">",0
 head2: db "< ",4,"GRAPH",32,5,"ADV",32,">",0
 head3: db "< ",6,"NUM",32,7,"CPX",32,8,"PRB",0
 mathTable:
-        db 8,10,7,6,8,6,9,7,7
+        db 8,10,7,6,9,6,9,7,7
         db $35,$35,$35,$35,$35,$3b,$25,$43
         db 0,$c3,$fe,$18,$fe,$16,$fe,$17,$fe,$15,0,$f1,0,$f2,0,$c7,0,$c8,0,$54
         db 0,$9a,0,$9b,0,$9c,0,$9d,0,$9e,0,$9f,0,$a0
         db 0,$a1,0,$a2,0,$a3,0,$a4,0,$a5,0,$a6
-        db 0,$a7,0,$a8,0,$a9,0,$aa,0,$ab,0,$9c,0,$b2,0,$b3
+        db 0,$a7,0,$a8,0,$a9,0,$aa,0,$ab,0,$9c,0,$b2,0,$b3,0,$b4
         db 0,$ac,0,$ad,0,$ae,0,$af,0,$b0,0,$b1
         db $fe,9,$fe,$1d,$fe,$1e,$fe,$1f,$fe,$20,$fe,$34,$fe,$35,$fc,$32,$fc,$33
         db $fc,$2f,$fc,$30,$fc,$83,$fc,$31,$fe,9,$fc,$37,$fc,$36
         db $fe,$21,$fe,$22,$fe,$23,$fe,$24,$fc,$34,$fc,$35,$fc,$91
 mathEnd:
 menuStrings:
-        db "Expand",0,"Factor",0,"Solve = 0",0,"Divide P,Q",0,"Value",0,"Define F(X)",0,"Evaluate F",0
-        db "Derivative",0,"Integral P,X",0,"Defint P,a,b",0,"Limit P,x",0,"Taylor P,X,n",0,"Partial d/dX",0
-        db "Send/Recall Y",0,"Derivative Y=",0,"Tangent",0,"Shift",0,"Slope",0
-        db "Determinant",0,"Inverse",0,"Linear system",0,"Complex prod",0,"Complex div",0,"Y'=aY+b",0
-        db "Mirror",0,"Even part",0
+        db "expand(",0,"factor(",0,"solve(",0,"divide(",0,"value(",0,"define(",0,"F(",0
+        db "d(",0,8,"(",0,"defInt(",0,"limit(",0,"taylor(",0,"partial(",0
+        db "plot(",0,"plotD(",0,"tangent(",0,"shift(",0,"slope(",0
+        db "det(",0,"inv(",0,"linear(",0,"prod(",0,"quot(",0,"deSol(",0
+        db "mirror(",0,"even(",0,"Recall Y",0

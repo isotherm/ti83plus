@@ -410,3 +410,50 @@ beforeScan:
 scan:   ld a,$1a
         or a
         ret
+
+; Only CAS Home uses these extended character tokens as function keys.
+; Token strings have a length byte. TI pages our code out on return.
+        defs $7600-$,$ff
+        db $83
+        ld a,($859a)
+        cp $40
+        ret nz
+        ld a,(mode)
+        bit 6,a
+        ret nz
+        ld a,b
+        cp 5
+        ret nz
+        ld a,c
+        sub $60                  ; 03AA + 2*DB
+        cp 52
+        ret nc
+        push bc
+        push de
+        srl a
+        ld b,a
+        ld hl,spellings
+        jr z,found
+skipName:
+        ld e,(hl)
+        ld d,0
+        inc hl
+        add hl,de
+        djnz skipName
+found:  ld c,(hl)
+        ld a,c
+        ld b,0
+        inc c
+        ld de,$9d66
+        ldir
+        ld hl,$9d65
+        ld (hl),0
+        pop de
+        pop bc
+        ret
+spellings:
+        db 7,"expand(",7,"factor(",6,"solve(",7,"divide(",6,"value(",7,"define(",2,"F("
+        db 2,"d(",2,8,"(",7,"defInt(",6,"limit(",7,"taylor(",8,"partial("
+        db 5,"plot(",6,"plotD(",8,"tangent(",6,"shift(",6,"slope("
+        db 4,"det(",4,"inv(",7,"linear(",5,"prod(",5,"quot(",6,"deSol("
+        db 7,"mirror(",5,"even("

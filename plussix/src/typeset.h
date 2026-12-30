@@ -34,16 +34,6 @@ static void rule(U x,U y,U width) {
     unsigned a=((unsigned)y<<8)+x;
     if(width && x+width<=96) ink(a,a+width-1);
 }
-static const char *word(U t) {
-    switch(t) {
-    case 0xc2:return "sin(";
-    case 0xc4:return "cos(";
-    case 0xc7:return "atan(";
-    case 0xbe:return "ln(";
-    case 0x72:return "Ans";
-    default:return 0;
-    }
-}
 #include "viewport.h"
 /* y=0 is a measuring pass. Draw radical roofs across the radicand,
  * and move a complete literal exponent above its base. */

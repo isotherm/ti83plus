@@ -7,18 +7,18 @@ build/contexts.bin: src/contexts.asm
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
-build/PlusSix.bin: src/plussix.asm build/contexts.bin src/menu.inc src/gate.inc build/surds.bin build/poly.bin build/desk.bin build/core.bin
+build/PlusSix.bin: src/plussix.asm tools/append.py build/contexts.bin src/menu.inc src/gate.inc build/surds.bin build/language.bin build/poly.bin build/desk.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
-	cat build/surds.bin >> $@
+	python3 tools/append.py $@
 
 build/PlusSix.8xk: build/PlusSix.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
 
-build/Probe.bin: src/plussix.asm build/contexts.bin src/menu.inc src/gate.inc build/surds.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
+build/Probe.bin: src/plussix.asm tools/append.py build/contexts.bin src/menu.inc src/gate.inc build/surds.bin build/language.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
 	pasmo --bin --equ PROBE=1 $< $@ build/Probe.sym
-	cat build/surds.bin >> $@
+	python3 tools/append.py $@
 
 build/Probe.8xk: build/Probe.bin
 	$(SIGN) -b -g -o $@ $<
@@ -36,6 +36,8 @@ test: all build/Probe.8xk
 	python3 tests/desk.py
 	python3 tests/home.py
 	python3 tests/contexts.py
+	python3 tests/entry.py
+	python3 research/tokens.py
 	python3 tests/algebra.py
 	python3 tests/history.py
 
@@ -56,11 +58,12 @@ build/%.rel: src/%.c src/desk.h
 build/poly.rel: src/calculus.h src/advanced.h
 # Bound SDCC register allocation time on the Home submission parser.
 build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
-build/desk.rel: src/graph.h src/typeset.h src/viewport.h src/scroll.h src/journal.h src/home.h
+build/desk.rel: src/glyphs.h src/graph.h src/typeset.h src/viewport.h src/scroll.h src/journal.h src/home.h
 build/poly.rel build/surds.rel: src/checked.h
-build/surds.rel: src/prepare.h src/journal.h
+build/language.rel: src/prepare.h src/journal.h src/glyphs.h src/export.h src/calls.h
+build/language.rel: ZFLAGS += --max-allocs-per-node 1500
 build/surds.rel: ZFLAGS += --max-allocs-per-node 2000
-build/desk.bin build/poly.bin build/surds.bin: build/%.bin: build/%.rel tools/bank.py
+build/desk.bin build/poly.bin build/surds.bin build/language.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
 	python3 tools/bank.py $*
 
@@ -74,6 +77,8 @@ test-119: all build/Probe.8xk
 	PLUS_OS=119 python3 tests/desk.py
 	PLUS_OS=119 python3 tests/home.py
 	PLUS_OS=119 python3 tests/contexts.py
+	PLUS_OS=119 python3 tests/entry.py
+	PLUS_OS=119 python3 research/tokens.py
 	PLUS_OS=119 python3 tests/algebra.py
 	PLUS_OS=119 python3 tests/history.py
 	PLUS_OS=119 python3 tests/compat.py

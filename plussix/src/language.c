@@ -1,0 +1,266 @@
+#include "desk.h"
+__at (0x98a0) Desk activeDesk;
+#include "journal.h"
+#define REQUEST (*(volatile U *)0x989e)
+static U symbolic(void *scratch) __naked {
+    scratch;
+    __asm
+        ex de,hl
+        ld a,#2
+        jp 0x9872
+    __endasm;
+}
+static U extended(void *scratch) __naked {
+    scratch;
+    __asm
+        ex de,hl
+        ld a,#3
+        jp 0x9872
+    __endasm;
+}
+static U *reserve(unsigned size) __naked {
+    size;
+    __asm
+        push ix
+        push hl
+        rst 0x28
+        .dw 0x42e5
+        pop de
+        ld bc,#512
+        or a
+        sbc hl,bc
+        jr nc,check_size
+        ld hl,#0
+check_size:
+        or a
+        sbc hl,de
+        jr nc,available_space
+        ld de,#0
+        jr not_enough
+available_space:
+        ld hl,(0x9824)
+        push hl
+        ex de,hl
+        rst 0x28
+        .dw 0x43a8
+        pop de
+not_enough:
+        pop ix
+        ret
+    __endasm;
+}
+static void release(unsigned size) __naked {
+    size;
+    __asm
+        push ix
+        ex de,hl
+        rst 0x28
+        .dw 0x43a2
+        pop ix
+        ret
+    __endasm;
+}
+static U compute(U *w) __naked {
+    w;
+    __asm
+        ex de,hl
+        xor a
+        jp 0x9872
+    __endasm;
+}
+#include "export.h"
+static U numeric(void) {
+    U *w,ok=0,i;
+    unsigned size=desk->command?360:1692;
+    for(i=0;i<desk->edit.n;i++) {
+        U t=desk->edit.t[i];
+        if(t=='X' || t=='Y' || t==0xbc) size=360;
+    }
+    w=reserve(size);
+    if (!w) return 0;
+    w[0]=desk->book.mode; w[1]=desk->edit.n;
+    *(U **)(w+2)=desk->edit.t;
+    if(size==1692) ok=compute(w);
+    if (ok) {
+        desk->length=w[14]; desk->split=w[15];
+        for (i=0;i<desk->length;i++) desk->answer[i]=w[16+i];
+    }
+    if(!ok) ok=symbolic(w);
+    release(size);
+    if(!ok && desk->command<=6) {
+        w=reserve(1692);
+        if(!w) return 0;
+        ok=extended(w);
+        release(1692);
+    }
+    if(ok && ((desk->command>=13 && desk->command<=16) || desk->command>=24)) ok=exportGraph();
+    return ok;
+}
+#include "glyphs.h"
+#include "prepare.h"
+static U toLine(void) {
+    U i,n=0,neg=1;
+    if(!desk->length || desk->length>CAP) return 0;
+    for(i=desk->command==5?5:0;i<desk->length;i++) {
+        U c=desk->answer[i];
+        if(c=='-') c=neg?0xb0:0x71;
+        else if(c=='+') c=0x70;
+        else if(c=='*') c=0x82;
+        else if(c=='/') c=0x83;
+        else if(c=='^') c=0xf0;
+        else if(c==0x10 && i+1<desk->length && desk->answer[i+1]=='(') {
+            c=0xbc; ++i;
+        }
+        else if(i+3<desk->length && (c=='s' || c=='c') && desk->answer[i+3]=='(') {
+            c=c=='s'?0xc2:0xc4; i+=3;
+        }
+        else if(c=='l' && i+2<desk->length && desk->answer[i+2]=='(') { c=0xbe; i+=2; }
+        else if(c=='a' && i+4<desk->length && desk->answer[i+4]=='(') { c=0xc7; i+=4; }
+        else if(c=='(') c=16;
+        else if(c==')') c=17;
+        else if(c=='.') c=0x3a;
+        else if(c==0xc4) c=0xac;
+        else if((c<'A'||c>'Z') && (c<'0'||c>'9')) return 0;
+        desk->equation[n++]=c;
+        neg=c==16 || c==0xf0 || c==0x83 || c==0x82;
+    }
+    desk->edit.n=n;
+    for(i=0;i<n;i++) desk->edit.t[i]=desk->equation[i];
+    return 1;
+}
+static void stoAns(void) __naked {
+    __asm
+        push ix
+        rst 0x28
+        .dw 0x4abf
+        pop ix
+        ret
+    __endasm;
+}
+static U scalar(void) {
+    U i,*w;
+    for(i=0;i<desk->edit.n;i++) {
+        U c=desk->edit.t[i];
+        if((c<'0'||c>'9') && c!=0xb0 && c!=0x83 && c!=0x3a) return FORMAL;
+    }
+    w=reserve(1692);
+    if(!w) return 0;
+    w[0]=1; w[1]=desk->edit.n; *(U **)(w+2)=desk->edit.t;
+    if(compute(w) && w[4]) {
+        desk->split=w[15];
+        for(i=0;i<9;i++) desk->equation[i]=w[i+5];
+        release(1692);
+        for(i=0;i<9;i++) OP[i]=desk->equation[i];
+        stoAns();
+        return NUMBER;
+    }
+    release(1692);
+    return FORMAL;
+}
+/* A bare symbolic answer is a value, even when the polynomial parser
+ * cannot operate on its radicals, integration constants or functions. */
+static U echoValue(U *p) {
+    U i,n=0;
+    for(i=0;i<*p;i++) {
+        U c=p[i+2];
+        const char *str=word(c);
+        if(c==0xbc) str="\x10(";
+        if(str) {
+            while(*str) {
+                if(n>=105) return 0;
+                desk->answer[n++]=*str++;
+            }
+        } else {
+            if(n>=105) return 0;
+            desk->answer[n++]=character(c);
+        }
+    }
+    desk->length=n;
+    return 1;
+}
+static U bind(Journal *j,U name) {
+    U i,n=desk->edit.n,*real;
+    Record *r;
+    unbind(j,name);
+    if(j->used+n+12>LIMIT_BYTES || !insert(BINDINGS(j),n+12)) return 0;
+    SIZE(j)+=n+12; j->used+=n+12;
+    r=(Record*)BINDINGS(j);
+    r->kind=128|name; r->in=0; r->out=n;
+    real=readReal(name);
+    if(!real) { unbind(j,name); return 0; }
+    for(i=0;i<n;i++) VALUE(r)[i]=desk->edit.t[i];
+    for(i=0;i<9;i++) VALUE(r)[n+i]=real[i];
+    return 1;
+}
+#include "calls.h"
+static U action(Journal *j) {
+    U i,ok=0,kind=MESSAGE,*p;
+    Record *r;
+    desk->command=j->handled==27?0:j->handled-1;
+    desk->book.fn.n=j->fnLength;
+    for(i=0;i<j->fnLength;i++) desk->book.fn.t[i]=FUNCTION(j)[i];
+    if(j->handled==30) { p=j->prepared?END(j):submission(); if(p) ok=calls(p); }
+    else if(j->handled==28 && j->prepared) ok=echoValue(END(j));
+    else if(j->handled && j->handled<=27) {
+        p=j->prepared?END(j):submission();
+        if(p && !p[1] && *p && *p<=CAP) {
+            desk->edit.n=*p;
+            for(i=0;i<*p;i++) desk->edit.t[i]=p[i+2];
+            ok=numeric();
+        }
+    }
+    if(ok && desk->length) {
+        if(toLine()) kind=scalar();
+    } else {
+        static const char msg[]="Unevaluated";
+        desk->length=sizeof(msg)-1; desk->split=0;
+        for(i=0;i<desk->length;i++) desk->answer[i]=msg[i];
+    }
+    j=journal();
+    if(!j) return 1;
+    if(!kind) { j->handled=0; return 1; }
+    if(ok && desk->command==5) {
+        U n=desk->book.fn.n,old=j->fnLength;
+        if(n>old && (!insert(FUNCTION(j),n-old))) {
+            j->handled=0; return 1;
+        }
+        if(n<old) erase(FUNCTION(j),old-n);
+        SIZE(j)=SIZE(j)+n-old;
+        j->used=j->used+n-old;
+        j->fnLength=n;
+        for(i=0;i<j->fnLength;i++) FUNCTION(j)[i]=desk->book.fn.t[i];
+    }
+    if(j->destination) {
+        if(kind==MESSAGE) unbind(j,j->destination);
+        else if(!bind(j,j->destination)) { j->handled=0; return 1; }
+        j->destination=0;
+    }
+    if(kind!=MESSAGE) {
+        U tag=kind;
+        if(kind==FORMAL && desk->command==8) tag=INTEGRAL;
+        if(kind==FORMAL && desk->command==11) tag=TAYLOR;
+        r=append(j,tag,j->original,desk->edit.n);
+        if(!r) kind=MESSAGE;
+        if(r) {
+            for(i=0;i<desk->edit.n;i++) VALUE(r)[i]=desk->edit.t[i];
+            if(kind==FORMAL) j->fingerprint[0]=255;
+            if(kind==NUMBER) for(i=0;i<9;i++) j->fingerprint[i]=desk->equation[i];
+        }
+    }
+    /* Event 0 consumes this transient reply and releases the tail. */
+    j->prepared=desk->command; /* operation label until event 0 */
+    j->handled=kind;
+    if(!scratch(j,desk->length+2)) { j->handled=0; return 1; }
+    p=END(j); p[0]=desk->length; p[1]=desk->split;
+    for(i=0;i<desk->length;i++) p[2+i]=desk->answer[i];
+    return 1;
+}
+
+U entry(void) {
+    Journal *j;
+    if(REQUEST==5) return prepareLine();
+    j=journal();
+    if(!j) return 0;
+    desk->book.mode=MODE;
+    return action(j);
+}

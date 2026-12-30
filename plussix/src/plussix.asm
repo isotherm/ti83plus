@@ -4,7 +4,7 @@
         db $80,$12,1,4
         db $80,$21,1,$80,$31,5
         db $80,$47,"PlusSix"
-        db $80,$81,4,$80,$90
+        db $80,$81,5,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
         db 2,$0d,$40
         defs 64,0
@@ -64,7 +64,8 @@ install:
         bcall $506b
         xor a
         ld ($9bbf),a
-noMenu: bit 0,(iy+$34)
+noMenu: call initTokens
+        bit 0,(iy+$34)
         jr nz,initSettings
         in a,(6)
         sub 2
@@ -118,6 +119,7 @@ waitKey:
         call saveMode
         jr menu
 disable:
+        call freeTokens
         call clearKeys
         call clearMenus
         bcall $4fae
@@ -551,7 +553,7 @@ onKey:
         jr z,overlay
         cp $9a
         jp c,pass
-        cp $b4
+        cp $b5
         jp nc,pass
         bit 6,(iy+$36)
         jp z,pass
@@ -592,10 +594,25 @@ saveSubmission:
         djnz saveSubmission
         ld a,c
         cp 1
-        jr nz,submit
+        jp nz,submit
         ld hl,19
         add hl,sp
         ld a,(hl)
+        cp $9a
+        jr c,normalKey
+        ld a,($9bc3)
+        cp 27
+        jr z,openView
+        add a,$da
+        ld e,a
+        ld d,$bb
+        xor a
+        ld ($9bc3),a
+        bcall $4768
+        res 5,(iy+12)
+        ld a,1
+        jp finishAction
+normalKey:
         cp $40
         jr nz,openView
         call ownKeys
@@ -831,6 +848,28 @@ replyEnd:
         ld b,6
         jp restoreSubmission
 lowMsg: db "No RAM",0
+initTokens:
+        bit 0,(iy+$35)
+        ret nz
+        in a,(6)
+        sub 2
+        ld hl,$7600
+        bcall $4f99
+        ret
+freeTokens:
+        ld hl,($9bc8)
+        ld de,$7600
+        or a
+        sbc hl,de
+        ret nz
+        ld a,($9bca)
+        ld b,a
+        in a,(6)
+        sub 2
+        cp b
+        ret nz
+        bcall $4f9c
+        ret
 ownKeys:
         bit 0,(iy+$34)
         jr z,foreign
