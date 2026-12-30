@@ -3,7 +3,7 @@ SIGN = rabbitsign $(if $(wildcard $(KEY)),-k $(KEY))
 export PATH := $(CURDIR)/build/usr/bin:$(PATH)
 all: build/PlusSix.8xk
 
-build/contexts.bin: src/contexts.asm
+build/contexts.bin: src/contexts.asm src/basic.inc src/gate.inc build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
@@ -37,6 +37,7 @@ test: all build/Probe.8xk
 	python3 tests/home.py
 	python3 tests/contexts.py
 	python3 tests/entry.py
+	python3 tests/basic.py
 	python3 research/tokens.py
 	python3 tests/algebra.py
 	python3 tests/history.py
@@ -78,6 +79,7 @@ test-119: all build/Probe.8xk
 	PLUS_OS=119 python3 tests/home.py
 	PLUS_OS=119 python3 tests/contexts.py
 	PLUS_OS=119 python3 tests/entry.py
+	PLUS_OS=119 python3 tests/basic.py
 	PLUS_OS=119 python3 research/tokens.py
 	PLUS_OS=119 python3 tests/algebra.py
 	PLUS_OS=119 python3 tests/history.py

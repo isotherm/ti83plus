@@ -151,7 +151,7 @@ static U scalar(void) {
         for(i=0;i<9;i++) desk->equation[i]=w[i+5];
         release(1692);
         for(i=0;i<9;i++) OP[i]=desk->equation[i];
-        stoAns();
+        if(REQUEST!=9) stoAns();
         return NUMBER;
     }
     release(1692);
@@ -256,8 +256,48 @@ static U action(Journal *j) {
     return 1;
 }
 
+/* Programs pass the formula as a TI token string. Leave assignment of
+ * Ans to TI. A formal result is a native temporary string, not a VAT
+ * binding or a side effect on Home history. */
+static U *tempString(unsigned n) __naked {
+    n;
+    __asm
+        push ix
+        rst 0x28
+        .dw 0x4324
+        ; CreateTempString returns a VAT descriptor in OP1. Convert
+        ; its name back to the parser operand form (type, $, lo, hi).
+        ld hl,(0x847e)
+        ld (0x8479),hl
+        ld a,(0x8480)
+        ld (0x847b),a
+        xor a
+        ld (0x847c),a
+        pop ix
+        ret
+    __endasm;
+}
+static U basic(void) {
+    U *p=*(U**)desk,i,n=*p,*q;
+    desk->command=((U*)desk)[2];
+    desk->book.mode=1;
+    desk->edit.n=n;
+    if(!p[1] && n && n<=CAP) {
+        for(i=0;i<n;i++) desk->edit.t[i]=p[i+2];
+        if(normalize() && numeric() && toLine()) {
+            if(scalar()==NUMBER) return 1;
+            n=desk->edit.n;
+            q=tempString(n);
+            for(i=0;i<n;i++) q[i+2]=desk->edit.t[i];
+            return 1;
+        }
+    }
+    q=tempString(1); q[2]=0xaf;
+    return 1;
+}
 U entry(void) {
     Journal *j;
+    if(REQUEST==9) return basic();
     if(REQUEST==5) return prepareLine();
     j=journal();
     if(!j) return 0;

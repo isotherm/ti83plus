@@ -8,8 +8,15 @@ dispatch:
         ld bc,gateEnd-gate
         ldir
         in a,(6)
+        if defined BASIC_GATE
+        add a,2
+        endif
         ld ($989f),a
+        if defined BASIC_GATE
+        ld a,4
+        else
         ld a,1
+        endif
         jp $9872
 gate:   ld c,a
         in a,(6)

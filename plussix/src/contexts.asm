@@ -462,3 +462,4 @@ spellings:
         db 5,"plot(",6,"plotD(",8,"tangent(",6,"shift(",6,"slope("
         db 4,"det(",4,"inv(",7,"linear(",5,"prod(",5,"quot(",6,"deSol("
         db 7,"mirror(",5,"even("
+        include "src/basic.inc"

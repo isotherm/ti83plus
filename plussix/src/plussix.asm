@@ -854,6 +854,13 @@ replyEnd:
         jp restoreSubmission
 lowMsg: db "No RAM",0
 initTokens:
+        bit 1,(iy+$36)
+        jr nz,parserReady
+        in a,(6)
+        sub 2
+        ld hl,$7800
+        bcall $5026
+parserReady:
         bit 0,(iy+$35)
         ret nz
         in a,(6)
@@ -862,6 +869,19 @@ initTokens:
         bcall $4f99
         ret
 freeTokens:
+        ld hl,($9bac)
+        ld de,$7800
+        or a
+        sbc hl,de
+        jr nz,skipParser
+        ld a,($9bae)
+        ld b,a
+        in a,(6)
+        sub 2
+        cp b
+        jr nz,skipParser
+        bcall $5029
+skipParser:
         ld hl,($9bc8)
         ld de,$7600
         or a
