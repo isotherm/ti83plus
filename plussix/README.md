@@ -9,7 +9,9 @@ Press **MODE** again on the MODE screen to choose CAS Home or Classic.
 Press **Y=** again in the equation editor or **GRAPH** again after
 plotting to recall, differentiate or solve an equation. In history,
 use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
-vertical scrolling. See [Milestone 3.5](docs/milestone-3.5.md).
+vertical scrolling. Live input wraps at 16 cells. PlusSix scrolls
+all eight scanlines of each output row and completes native wraps.
+See [Home scrolling and measurements](docs/milestone-4.8.md).
 
 ![Fraction on the native LCD](docs/images/bar-home.png)
 ![Series on the native LCD](docs/images/series-home.png)
@@ -25,8 +27,8 @@ Try `d(Xsin(X),X)` with **CALC 1**, or enter `real(61,"X²,X")`
 in a TI-BASIC program. **CALC 2** accepts definite and indefinite
 integrals. Explicitly close function arguments before pressing ENTER.
 
-![Product rule](docs/images/home475-product.png)
-![Integral with pi as upper bound](docs/images/home475-circle.png)
+![Product rule](docs/images/product-48.png)
+![Integral with pi as upper bound](docs/images/circle-48.png)
 
 ![Integral entry](docs/images/call-entry.png)
 ![Evaluated integral](docs/images/integral-home.png)
@@ -189,7 +191,7 @@ See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice
    [DeallocFPS1](../bcall-reference/calls/43.md#s43A2). On fallback
    release the same reservation. Store numeric Ans after release,
    restore all 11 original OP1 bytes, and return NZ only for handled
-   results. TI owns ENTRY and automatic line wrapping. PlusSix scrolls history.
+   results. TI owns ENTRY and line wrapping. PlusSix moves the LCD rows.
 
 The [milestone 0 notes](docs/milestone-0.md) record the original display
 probe. A temporary string also worked, but its allocation persisted
