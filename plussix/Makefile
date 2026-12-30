@@ -3,7 +3,11 @@ SIGN = rabbitsign $(if $(wildcard $(KEY)),-k $(KEY))
 export PATH := $(CURDIR)/build/usr/bin:$(PATH)
 all: build/PlusSix.8xk
 
-build/PlusSix.bin: src/plussix.asm src/menu.inc src/gate.inc build/surds.bin build/poly.bin build/desk.bin build/core.bin
+build/contexts.bin: src/contexts.asm
+	mkdir -p build
+	pasmo --bin $< $@ build/contexts.sym
+
+build/PlusSix.bin: src/plussix.asm build/contexts.bin src/menu.inc src/gate.inc build/surds.bin build/poly.bin build/desk.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
 	cat build/surds.bin >> $@
@@ -12,7 +16,7 @@ build/PlusSix.8xk: build/PlusSix.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
 
-build/Probe.bin: src/plussix.asm src/menu.inc src/gate.inc build/surds.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
+build/Probe.bin: src/plussix.asm build/contexts.bin src/menu.inc src/gate.inc build/surds.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
 	pasmo --bin --equ PROBE=1 $< $@ build/Probe.sym
 	cat build/surds.bin >> $@
 
@@ -31,6 +35,7 @@ test: all build/Probe.8xk
 	python3 tests/test.py
 	python3 tests/desk.py
 	python3 tests/home.py
+	python3 tests/contexts.py
 	python3 tests/algebra.py
 	python3 tests/history.py
 
@@ -68,6 +73,7 @@ test-119: all build/Probe.8xk
 	PLUS_OS=119 python3 tests/test.py
 	PLUS_OS=119 python3 tests/desk.py
 	PLUS_OS=119 python3 tests/home.py
+	PLUS_OS=119 python3 tests/contexts.py
 	PLUS_OS=119 python3 tests/algebra.py
 	PLUS_OS=119 python3 tests/history.py
 	PLUS_OS=119 python3 tests/compat.py

@@ -64,7 +64,15 @@ install:
         bcall $506b
         xor a
         ld ($9bbf),a
-noMenu: call initHome
+noMenu: bit 0,(iy+$34)
+        jr nz,initSettings
+        in a,(6)
+        sub 2
+        ld hl,$7100
+        bcall $4f7b
+        xor a
+        ld ($9b8b),a
+initSettings: call initHome
         endif
         ld (mode),a
 menu:   bcall $4546
@@ -73,6 +81,7 @@ menu:   bcall $4546
         ld hl,title
         call print
         ld a,(mode)
+        and 3
         ld hl,autoMsg
         or a
         jr z,show
@@ -109,6 +118,7 @@ waitKey:
         call saveMode
         jr menu
 disable:
+        call clearKeys
         call clearMenus
         bcall $4fae
         bcall $4546
@@ -142,7 +152,7 @@ autoMsg: db "Auto",0
 exactMsg: db "Exact",0
 approxMsg: db "Approx",0
 choices: db "1 Auto",0,"2 Exact",0,"3 Approx",0,"4 Disable",0
-        db "Up Hist Dn Math",0
+        db "MODE twice",0
 exitMsg: db "ENTER for Home",0
 offMsg: db "PlusSix off",0
 busyMsg: db "Home hook busy",0
@@ -151,6 +161,11 @@ busyMsg: db "Home hook busy",0
 ; Only handle full-screen results. The hook slot holds the live mode.
 hook:   db $83
         if not defined PROBE
+        push hl
+        ld hl,mode
+        bit 6,(hl)
+        pop hl
+        jp nz,pass
         cp 1
         jp z,onKey
         cp 2
@@ -583,7 +598,12 @@ saveSubmission:
         ld a,(hl)
         cp $40
         jr nz,openView
-        ld a,7
+        call ownKeys
+        jr nz,repair
+        ld a,($9b8b)
+        or a
+        jr nz,openView
+repair: ld a,7
         call smallGate
         xor a
         jp finishAction
@@ -609,6 +629,9 @@ openView:
         add hl,sp
         ld a,(hl)
         cp 3
+        jr z,historyKey
+        cp $40
+        ld a,8
         jr z,historyKey
         ld a,4
 historyKey:
@@ -787,6 +810,28 @@ replyEnd:
         ld b,6
         jp restoreSubmission
 lowMsg: db "No RAM",0
+ownKeys:
+        bit 0,(iy+$34)
+        jr z,foreign
+        ld hl,($9b88)
+        ld de,$7100
+        or a
+        sbc hl,de
+        ret nz
+        ld a,($9b8a)
+        ld b,a
+        in a,(6)
+        sub 2
+        cp b
+        ret
+foreign:ld a,1
+        or a
+        ret
+clearKeys:
+        call ownKeys
+        ret nz
+        bcall $4f7e
+        ret
 clearMenus:
         ld hl,($9bc0)
         ld de,menuHook
@@ -877,4 +922,6 @@ menuBuffer:
         defs $c000-$,$ff
         incbin "build/poly.bin"
 
+        defs $f100-$,$ff
+        incbin "build/contexts.bin"
         defs 0-$,$ff ; fourth bank appended by Make after address wrap

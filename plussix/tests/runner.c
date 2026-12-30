@@ -189,6 +189,21 @@ static void press(int k) {
     putchar(' ');
     for(int i=0;i<768;i++)printf("%02x",lcd[i]);
     puts("");
+    if(fixture && !strcmp(fixture,"contexts")) {
+        printf("context %02x %02x %02x %04x %02x", RAM(0x859a),RAM(0x9b8f),
+               RAM(0x8a24),word_at(0x9b88),RAM(0x9b8a));
+        const unsigned buffers[]={0x86ec,0x9340,0x9872};
+        for(unsigned i=0;i<3;i++) {
+            unsigned hash=0,diff=0;
+            for(unsigned j=0;j<768;j++) {
+                byte v=RAM(buffers[i]+j);
+                hash=hash*33+v;
+                diff+=v!=lcd[j];
+            }
+            printf(" %08x %u",hash,diff);
+        }
+        puts("");
+    }
 }
 static void reset_image(void) {
     tilem_calc_reset(calc);

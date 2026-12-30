@@ -158,7 +158,7 @@ static U editHome(Journal *j) {
     *(volatile U*)0x9bc3=0;
     desk->returned=1;
     if(!n && cmd==14) {
-        recallY();
+        recallY(0);
         if(desk->edit.n) replaceLine();
         return 1;
     }
@@ -279,6 +279,7 @@ static U action(Journal *j) {
         if(!r) kind=MESSAGE;
         if(r) {
             for(i=0;i<desk->edit.n;i++) VALUE(r)[i]=desk->edit.t[i];
+            if(kind==FORMAL) j->fingerprint[0]=255;
             if(kind==NUMBER) for(i=0;i<9;i++) j->fingerprint[i]=desk->equation[i];
         }
     }
@@ -293,6 +294,18 @@ static U action(Journal *j) {
 static U home(void) {
     Journal *j=journal();
     U run;
+    if(REQUEST==8) {
+        U choice=*(volatile U*)0x9b8b;
+        *(volatile U*)0x9b8b=0;
+        if(!j || choice<16 || choice>73) return 0;
+        recallY(0x8e+(choice&15));
+        if(!desk->edit.n) return 0;
+        desk->returned=1;
+        replaceLine();
+        choice>>=4;
+        j->pending=choice==2?8:choice==3?3:choice==4?15:0;
+        return j->pending?5:1;
+    }
     if(!j) {
         if(REQUEST==4) { *(volatile U*)0x9bc3=0; return 1; }
         return 0;

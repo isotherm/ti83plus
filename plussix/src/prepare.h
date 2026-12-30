@@ -84,7 +84,7 @@ U prepareLine(void) {
                 r=record(j,age);
                 if(!r || !r->out) goto fail;
             } else {
-                r=record(j,1);
+                r=j->fingerprint[0]==254?0:record(j,1);
                 if(!r || !ISFORMAL(r->kind)) {
                     real=readReal(c);
                     if(!r || !real || r->kind==APPROX || !same(real,j->fingerprint)) r=0;

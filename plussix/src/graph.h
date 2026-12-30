@@ -112,12 +112,14 @@ missing_y:
         ret
     __endasm;
 }
-static void recallY(void) {
-    U k,i,*p;
-    wipe();
-    label(0,16,"Recall Y1 to Y0");
-    label(0,32,"Press 1 to 9 or 0");
-    k=key();
+static void recallY(U k) {
+    U i,*p;
+    if(!k) {
+        wipe();
+        label(0,16,"Recall Y1 to Y0");
+        label(0,32,"Press 1 to 9 or 0");
+        k=key();
+    }
     if(k<0x8e || k>0x97) return;
     p=lookupY(k==0x8e?0x19:k-0x8f+0x10);
     desk->status=1;

@@ -1,0 +1,319 @@
+; Bank 2. Leave translated keys (Symbolic) and graph contexts (Graph3)
+; alone. A second press in the same context opens the continuation.
+        org $7100
+bcall   macro selector
+        rst $28
+        dw selector
+        endm
+state   equ $9b8b
+mode    equ $9b8f
+row     equ $844b
+        db $83
+        cp $1b
+        ret nz
+        ld a,b
+        cp $31
+        jr z,consider
+        cp $35
+        jr z,consider
+        cp $37
+        jr nz,normal
+consider:
+        ld a,(state)
+        cp $ff
+        ld a,b
+        jr z,normal
+        push hl
+        push de
+        push bc
+        push ix
+        ld hl,(row)
+        push hl
+        ld a,(iy+13)
+        push af
+        res 1,(iy+13)
+        call handle
+        pop bc
+        ld (iy+13),b
+        pop hl
+        ld (row),hl
+        cp $ff
+        jr nz,complete
+        bcall $45c4
+        xor a
+complete:
+        pop ix
+        pop bc
+        pop de
+        pop hl
+normal: cp $ff                 ; NZ even for a consumed scan
+        ret
+handle: ld a,($85de)
+        or a
+        jr nz,pass
+        ld a,(iy+18)
+        and $78
+        jr nz,pass
+        ld a,($859a)
+        cp $45
+        jp z,settings
+        ld a,(mode)
+        bit 6,a
+        jr nz,pass
+        bit 0,(iy+20)
+        jr nz,pass
+        bit 4,(iy+2)
+        jr z,pass
+        ld a,($859a)
+        cp $44
+        jr z,graph
+        cp $49
+        jr nz,pass
+        ld a,b
+        cp $35
+        jr z,tools
+pass:   ld a,b
+        ret
+graph:  ld a,b
+        cp $31
+        jr nz,pass
+tools:  ld a,($859a)
+        cp $49
+        jr nz,openTools
+        bit 2,(iy+1)
+        jr z,pass
+        ld hl,($96f8)
+        ld de,($96f6)
+        or a
+        sbc hl,de
+        ld bc,1024
+        or a
+        sbc hl,bc
+        ld a,$35
+        ret c
+        bcall $45be
+        call pixels
+        bcall $4c7b
+openTools:
+        call clear
+        ld hl,graphTitle
+        call header
+        ld hl,options
+        call lines
+        call readKey
+        sub $8f
+        cp 4
+        jr nc,cancel
+        inc a
+        rlca
+        rlca
+        rlca
+        rlca
+        push af
+        ld de,$0006
+        ld (row),de
+        ld hl,which
+        call header
+        call readKey
+        sub $8e
+        ld c,a
+        pop af
+        ld b,a
+        ld a,c
+        cp 10
+        jr nc,cancel
+        or b
+        ld (state),a
+        jr quit
+cancel: ld a,($859a)
+        cp $49
+        jr nz,plot
+        call pixels
+        bcall $4870
+        ld a,$ff
+        ret
+plot:   bcall $486a
+        xor a
+        ret
+pixels: ld hl,($96f6)
+        ld de,128
+        add hl,de
+        ld bc,$4000
+        ret
+quit:   set 3,(iy+18)
+        ld a,$37
+        ret
+settings:
+        ld a,b
+        cp $37
+        jp nz,pass
+        ld a,(mode)
+        and $43
+select: push af
+        call clear
+        ld hl,title
+        call header
+        ld hl,settingsText
+        call lines
+        pop af
+        push af
+        bit 6,a
+        ld hl,casText
+        ld de,$0001
+        jr z,homeChosen
+        ld hl,classicText
+        ld de,$0901
+homeChosen:
+        ld (row),de
+        call header
+        pop af
+        push af
+        and 3
+        ld hl,autoText
+        ld de,$0003
+        jr z,chosen
+        dec a
+        ld hl,exactText
+        ld de,$0503
+        jr z,chosen
+        ld hl,approxText
+        ld de,$0b03
+chosen: ld (row),de
+        call header
+        call readKey
+        pop bc
+        cp 5
+        jr z,accept
+        cp 1
+        jr z,classic
+        cp 2
+        jr z,cas
+        cp $8f
+        jr z,cas
+        cp $90
+        jr z,classic
+        sub $91
+        cp 3
+        jr nc,back
+        ld c,a
+        ld a,b
+        and $40
+        or c
+        jr select
+back:   ld a,$37
+        ret
+cas:    ld a,b
+        res 6,a
+        jr select
+classic:ld a,b
+        set 6,a
+        jr select
+accept: ld a,b
+        ld (mode),a
+        call persist
+        jp quit
+; Preserve the current operand while locating the resident AppVar.
+persist:
+        ld hl,$8478
+        ld b,6
+save:   ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push de
+        djnz save
+        ld hl,name
+        ld de,$8478
+        ld bc,9
+        ldir
+        bcall $42f1
+        jr c,restore
+        ld a,b
+        or a
+        jr nz,restore
+        ex de,hl
+        ld c,(hl)
+        inc hl
+        ld b,(hl)
+        inc hl
+        ld a,b
+        or a
+        jr nz,check
+        ld a,c
+        cp 23
+        jr c,restore
+check:  ld de,magic
+        ld b,4
+match:  ld a,(de)
+        cp (hl)
+        jr nz,restore
+        inc hl
+        inc de
+        djnz match
+        inc hl
+        ld a,(mode)
+        ld (hl),a
+        bit 6,a
+        jr z,restore
+        ld de,6                 ; fingerprint[0], retain indexed history
+        add hl,de
+        ld (hl),$fe
+restore:ld hl,$8483
+        ld b,6
+load:   pop de
+        ld (hl),d
+        dec hl
+        ld (hl),e
+        dec hl
+        djnz load
+        ret
+readKey:
+        ld a,$ff
+        ld (state),a
+        bcall $4972
+        push af
+        xor a
+        ld (state),a
+        pop af
+        ret
+clear:  bcall $4540
+        ld hl,0
+        ld (row),hl
+        ret
+header: set 3,(iy+5)
+        call text
+        res 3,(iy+5)
+        ret
+lines:  ld de,1
+more:   ld (row),de
+        push de
+        call text
+        pop de
+        inc e
+        ld a,(hl)
+        or a
+        jr nz,more
+        ret
+text:   ld a,(hl)
+        inc hl
+        or a
+        ret z
+        push hl
+        bcall $4501
+        pop hl
+        ld a,(row+1)
+        inc a
+        ld (row+1),a
+        jr text
+name:   db $15,"P6HIST",0,0
+magic:  db "P6J",2
+title:  db "MODE       2/2  ",0
+settingsText: db "CAS Home Classic",0,"1        2",0,"Auto Exact Apprx",0,"3    4     5",0," ",0,"ENTER Save",0,"CLEAR Cancel",0,0
+casText:db "CAS Home",0
+classicText:db "Classic",0
+autoText:db "Auto",0
+exactText:db "Exact",0
+approxText:db "Apprx",0
+graphTitle: db "GRAPH   CAS     ",0
+options:db "1:Edit in Home",0,"2:Derivative",0,"3:Zeros",0,"4:Plot deriv",0,0
+which:  db "Y= number? 0-9",0

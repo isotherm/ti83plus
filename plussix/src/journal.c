@@ -41,9 +41,9 @@ U initHome(void) {
     unsigned i;
     if(j) {
         j->pending=j->handled=0;
-        j->fingerprint[0]=255;
+        if(j->fingerprint[0]!=254) j->fingerprint[0]=255;
         scratch(j,0);
-        return j->mode<=2?j->mode:0;
+        return (j->mode&0xbf)<=2?j->mode:0;
     }
     journalName();
     p=create(sizeof(Journal));

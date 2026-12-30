@@ -3,6 +3,11 @@
 ; Materialize the table only while the native edit gap is available.
 menuHook: db $83
         push hl
+        ld hl,mode
+        bit 6,(hl)
+        pop hl
+        jp nz,menuNormal
+        push hl
         push de
         push bc
         push af
