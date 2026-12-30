@@ -314,7 +314,7 @@ save:   ld e,(hl)
         or a
         jr nz,check
         ld a,c
-        cp 23
+        cp 29
         jr c,restore
 check:  ld de,magic
         ld b,4
@@ -380,7 +380,7 @@ text:   ld a,(hl)
         ld (row+1),a
         jr text
 name:   db $15,"P6HIST",0,0
-magic:  db "P6J",2
+magic:  db "P6J",3
 title:  db "MODE       2/2  ",0
 settingsText: db "CAS Home Classic",0,"1        2",0,"Auto Exact Apprx",0,"3    4     5",0," ",0,"ENTER Save",0,"CLEAR Cancel",0,0
 casText:db "CAS Home",0
