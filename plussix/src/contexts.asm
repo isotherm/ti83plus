@@ -490,6 +490,9 @@ adjust: db "A: 0-9 or + / - ",0
 ; The monitor handles context keys before Home sees a translated key.
 ; Replay one translated key after the history callback has unwound.
 beforeScan:
+        ld a,($859a)
+        cp $49
+        jp z,yPending
         ld a,($9bc3)
         sub $9a
         cp 9
@@ -529,13 +532,16 @@ scan:   ld a,$1a
         or a
         ret
 
-; Only CAS Home uses these extended character tokens as function keys.
+; CAS Home and Y= use extended character tokens as function keys.
 ; Token strings have a length byte. TI pages our code out on return.
         defs $7600-$,$ff
         db $83
         ld a,($859a)
+        cp $49
+        jr z,tokenContext
         cp $40
         ret nz
+tokenContext:
         ld a,(mode)
         bit 6,a
         ret nz
@@ -599,6 +605,65 @@ found:  ld c,(hl)
 spellings:
         db 7,"expand(",7,"factor(",6,"solve(",7,"divide(",6,"value(",7,"define(",2,"F("
         db 2,"d(",2,8,"(",7,"defInt(",6,"limit(",7,"taylor(",8,"partial("
+; Do this after the menu restores its saved screen. Earlier insertion
+; changes the buffer but leaves invisible tokens in the Classic editor.
+yPending:
+        bit 6,(iy+$36)
+        jp z,otherScan
+        ld a,($9bc2)
+        push bc
+        ld b,a
+        in a,(6)
+        if defined NATIVE_MP
+        inc a
+        else
+        add a,2
+        endif
+        cp b
+        pop bc
+        jp nz,otherScan
+        ld a,($9bc3)
+        sub $9a
+        cp 12
+        jp nc,otherScan
+        ld a,($85de)
+        or a
+        jp nz,otherScan
+        bit 2,(iy+1)
+        jp z,otherScan
+        push hl
+        push de
+        push ix
+        push bc
+        ld hl,$9bc3
+        ld a,(hl)
+        ld (hl),0
+        sub $9a
+        ld de,$bb63
+        jr z,yMathInsert
+        ld e,$6d
+        dec a
+        jr z,yMathInsert
+        add a,15
+        ld e,a
+        ld d,$5e
+yMathInsert:
+        bcall $4909
+        if defined NATIVE_MP
+        bit 5,(iy+$44)
+        jr z,yClassic
+        bcall $5353
+        jr yFresh
+yClassic:
+        endif
+        bcall $4903
+        bcall $4942
+yFresh:
+        pop bc
+        pop ix
+        pop de
+        pop hl
+        jp otherScan
         include "src/basic.inc"
         if not defined NATIVE_MP
 

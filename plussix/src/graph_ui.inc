@@ -64,10 +64,15 @@ endPoint: db "X2=",0
         defs $7c00-$,$ff
         db $83
         push af
+        and $7f
+        cp $49
+        jr z,changeEditor
         ld a,b
         and $7f
         cp $49
         jr nz,returnChange
+        xor a
+changeEditor:
         bit 4,(iy+2)
         jr z,returnChange
         ld a,(mode)
@@ -77,7 +82,12 @@ endPoint: db "X2=",0
         push bc
         push de
         push ix
+        ld a,($859a)
         ld bc,0
+        cp $49
+        jr nz,editorService
+        ld c,10
+editorService:
         ld d,b
         call graphService
         pop ix
@@ -304,7 +314,7 @@ saveGraphOp:
         push de
         djnz saveGraphOp
         ld a,c
-        or a
+        cp 10
         jr nz,graphReserve
         ld hl,linkName
         ld de,$8478
@@ -325,6 +335,8 @@ graphReserve:
         add hl,sp
         ld a,(hl)
         or a
+        jp z,graphRestore
+        cp 10
         jp z,graphRestore
         ld hl,4
         ld (row),hl
@@ -358,6 +370,8 @@ graphRoom:
         ld b,a
         ld a,($9a27)
         cp $90
+        jr z,graphRelease
+        cp $9a
         jr z,graphRelease
         ld hl,4
         ld (row),hl

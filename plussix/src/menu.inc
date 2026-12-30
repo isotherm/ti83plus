@@ -54,6 +54,8 @@ checkMath:
         ld a,($859a)
         cp $44
         jp z,checkCalc
+        cp $49
+        jp z,yMath
         ld a,($859a)
         cp $40
         jp nz,menuPass
@@ -310,3 +312,125 @@ calcEnd:
 calcText:
         db "Exact zero",0,"Intersect",0,"Extrema",0,"Inflection",0
         db "Link deriv.",0,"Link integral",0,"Unlink",0,"Distance",0,"Arc length",0
+; Native Y= menu uses the same edit gap as Home. The extra column
+; queues the selection until TI has closed the menu.
+yMath:
+        call ownKeys
+        jp nz,menuPass
+        bit 0,(iy+$35)
+        jp z,menuPass
+        ld hl,($9bc8)
+        ld de,$7600
+        or a
+        sbc hl,de
+        jp nz,menuPass
+        in a,(6)
+        sub contextBank
+        ld hl,$9bca
+        cp (hl)
+        jp nz,menuPass
+        ld a,($85de)
+        cp 8
+        jp nz,menuPass
+        bit 4,(iy+2)
+        jp z,menuPass
+        bit 2,(iy+$36)
+        jp z,menuPass
+        ld hl,($9bb0)
+        ld de,$7c00
+        or a
+        sbc hl,de
+        jp nz,menuPass
+        in a,(6)
+        sub contextBank
+        ld hl,$9bb2
+        cp (hl)
+        jp nz,menuPass
+        ld hl,($96f8)
+        ld de,($96f6)
+        or a
+        sbc hl,de
+        ld de,1024
+        or a
+        sbc hl,de
+        jp c,menuPass
+        pop af
+        pop bc
+        pop de
+        pop hl
+        or a
+        jr z,yMathTable
+        cp 2
+        jr z,yHeaders
+        push af
+        ld a,($85df)
+        dec a
+        cp 2
+        jr c,yOption
+        pop af
+        jp menuNormal
+yOption:
+        pop af
+        cp 1
+        jr z,yMathItem
+        cp 3
+        jp nz,menuNormal
+        ld a,b
+        ld ($9bc3),a
+        ld b,0
+        xor a
+        ret
+yMathTable:
+        push bc
+        push de
+        ld hl,($96f6)
+        push hl
+        ex de,hl
+        ld hl,yData
+        ld bc,yMathEnd-yData
+        ldir
+        pop hl
+        pop de
+        pop bc
+        ld a,1
+        or a
+        ret
+yHeaders:
+        push bc
+        push hl
+        push de
+        ld a,c
+        cp 5
+        jp nz,customDone
+        ld hl,yTitle
+        ld a,($85df)
+        cp 3
+        jr c,yHeading
+        ld hl,yTitle2
+yHeading:
+        ld bc,0
+        jp writeMenu
+yMathItem:
+        push bc
+        push hl
+        push de
+        ld hl,yNames
+        ld a,e
+        sub $9a
+        or a
+        jp z,itemFound
+        ld b,a
+        jp findLabel
+yTitle: db 1,"MATH",32,2,"CALC",32,3,"Y-VARS",0
+yTitle2: db 4,"NUM",32,5,"CPX",32,6,"PRB",0
+yNames: db "d(",0,8,"(",0,"Y",$81,0,"Y",$82,0,"Y",$83,0,"Y",$84,0,"Y",$85,0
+        db "Y",$86,0,"Y",$87,0,"Y",$88,0,"Y",$89,0,"Y",$80,0
+yData:
+        db 6,10,2,10,9,7,7,$35,$35,$35,$3b,$25,$43
+        db 0,$c3,$fe,$18,$fe,$16,$fe,$17,$fe,$15,0,$f1,0,$f2,0,$c7,0,$c8,0,$54
+        db 0,$9a,0,$9b
+        db 0,$9c,0,$9d,0,$9e,0,$9f,0,$a0,0,$a1,0,$a2,0,$a3,0,$a4,0,$a5
+        db $fe,9,$fe,$1d,$fe,$1e,$fe,$1f,$fe,$20,$fe,$34,$fe,$35,$fc,$32,$fc,$33
+        db $fc,$2f,$fc,$30,$fc,$83,$fc,$31,$fe,9,$fc,$37,$fc,$36
+        db $fe,$21,$fe,$22,$fe,$23,$fe,$24,$fc,$34,$fc,$35,$fc,$91
+yMathEnd:

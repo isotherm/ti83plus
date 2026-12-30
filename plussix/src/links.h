@@ -1,37 +1,7 @@
-/* P6LINK holds a version byte and a creation-ordered list of
- * (source, operation, destination, length, exact destination tokens).
- * A target is always empty at creation, so parents precede children.
- * Reacquire all VAT and FPS pointers after moving TI variables. */
-typedef struct { U from,op,to,n,t[1]; } Link;
+/* P6LINK v2 records contain (row, source length, native length)
+ * followed by both token streams. Never keep a VAT pointer over a move.
+ * Version 1 (5.5) is expanded back to the corresponding editor call. */
 #define LINKSIZE(p) (*(unsigned*)(p))
-#define LINKEND(p) ((p)+2+LINKSIZE(p))
-#define LINKAT(p,k) ((Link*)((p)+(k)))
-static U *curve(U digit) __naked {
-    digit;
-    __asm
-        push ix
-        or a
-        jr nz,curve_num
-        ld a,#10
-curve_num:
-        add a,#15
-        ld hl,#0x5e03
-        ld (0x8478),hl
-        ld l,a
-        ld h,#0
-        ld (0x847a),hl
-        rst 0x28
-        .dw 0x42f1
-        pop ix
-        jr c,no_curve
-        ld a,b
-        or a
-        ret z
-no_curve:
-        ld de,#0
-        ret
-    __endasm;
-}
 static U *linkFile(U create) __naked {
     create;
     __asm
@@ -56,7 +26,7 @@ static U *linkFile(U create) __naked {
         inc hl
         ld (hl),#0x4c
         inc hl
-        ld (hl),#1
+        ld (hl),#2
         pop ix
         ret
 links_found:
@@ -120,30 +90,6 @@ redraw_curves:
         ret
     __endasm;
 }
-static U validLinks(U *p) {
-    U *end;
-    unsigned seen=0;
-    if(!p || LINKSIZE(p)<4 || LINKSIZE(p)>985 ||
-       p[2]!='P' || p[3]!='6' || p[4]!='L' || p[5]!=1) return 0;
-    end=LINKEND(p);
-    p+=6;
-    while(p<end) {
-        Link *r=(Link*)p;
-        if(end-p<4 || r->from>9 || r->to>9 || r->from==r->to ||
-           (r->op!=5 && r->op!=6) || !r->n || r->n>105 ||
-           (seen&(1u<<r->to))) return 0;
-        seen|=1u<<r->to;
-        p+=4+r->n;
-    }
-    return p==end;
-}
-static U loadCurve(U digit,Line *l) {
-    U *p=curve(digit),i;
-    if(!p || !*p || p[1] || *p>CAP) return 0;
-    l->n=*p;
-    for(i=0;i<l->n;i++) l->t[i]=p[2+i];
-    return 1;
-}
 static U sameCurve(U *p,U *t,U n) {
     U i;
     if(!p || LINKSIZE(p)!=n) return 0;
@@ -159,85 +105,107 @@ static void replaceCurve(U to,U n) {
     for(i=0;i<n;i++) p[i+2]=desk->equation[i];
     refreshPlot(!old);
 }
-static void resizeLink(U *p,unsigned off,U old,U n) {
-    U *at=p+off;
-    if(old<n) growAt(at+old,n-old);
-    else if(old>n) shrinkAt(at+n,old-n);
-    LINKSIZE(p)=LINKSIZE(p)+n-old;
-}
-static U generate(U from,U op) {
-    Work *w=(Work*)(*(unsigned*)0x9824-1692);
-    desk->status=desk->length=0;
-    return loadCurve(from,&desk->edit) && analyze(w,op) && !desk->status;
-}
-static void storeLink(U *p,unsigned off,U old,U from,U op,U to) {
-    U i,n=desk->size;
-    Link *r;
-    resizeLink(p,off,old,4+n);
-    r=LINKAT(p,off);
-    r->from=from; r->op=op; r->to=to; r->n=n;
-    for(i=0;i<n;i++) r->t[i]=desk->equation[i];
-    replaceCurve(to,n);
-}
-static U links(U action) {
-    U *p,*q,from=desk->cursor,to=desk->age,i;
-    unsigned off=6;
-    desk->status=desk->length=0;
-    if(action && (action<=4 || action>=8)) {
-        if(action==2 && !loadCurve(to,&desk->book.fn)) return 0;
-        return generate(from,action);
-    }
-    if(action==5 || action==6) {
-        if(!generate(from,action)) return 0;
-        for(i=1;i<=10;i++) {
-            to=i==10?0:i;
-            q=curve(to);
-            if(q && !LINKSIZE(q)) break;
+static U validLinks(U *p) {
+    U *end,v;
+    unsigned seen=0;
+    if(!p || LINKSIZE(p)<4 || LINKSIZE(p)>2134 ||
+       p[2]!='P' || p[3]!='6' || p[4]!='L') return 0;
+    v=p[5];
+    if(v!=1 && v!=2) return 0;
+    end=p+2+LINKSIZE(p);
+    p+=6;
+    while(p<end) {
+        U to,n;
+        if(end-p<4) return 0;
+        if(v==1) {
+            if(p[0]>9 || (p[1]!=5 && p[1]!=6)) return 0;
+            to=p[2]; n=p[3]; p+=4;
+        } else {
+            to=*p++;
+            if(!*p || *p>105) return 0;
+            n=p[1]; p+=2+*p;
         }
-        desk->length=0;
-        if(i>10) { text("Y slots full"); return 1; }
-        p=linkFile(1);
-        if(!validLinks(p)) return 0;
-        for(off=6;off<LINKSIZE(p)+2;off+=4+LINKAT(p,off)->n)
-            if(LINKAT(p,off)->to==to || LINKAT(p,off)->from==to) return 0;
-        storeLink(p,off,0,from,action,to);
-        out('Y'); out('0'+to);
-        text(action==5?"=d(Y":"=int(Y");
-        out('0'+from); text(",X)");
-        return 2;
+        if(to>9 || !n || n>105 || (seen&(1u<<to))) return 0;
+        seen|=1u<<to;
+        p+=n;
     }
-    p=linkFile(0);
+    return p==end;
+}
+static U restoreSources(void) {
+    U *p=linkFile(0),*r,i,n,m,to;
+    unsigned off=6;
     if(!validLinks(p)) return 0;
     while(off<LINKSIZE(p)+2) {
-        Link *r=LINKAT(p,off);
-        U old=4+r->n;
-        to=r->to;
-        if(action==7) {
-            if(to==from) {
-                resizeLink(p,off,old,0);
-                text("Unlinked Y"); out('0'+from);
-                return 1;
-            }
+        r=p+off;
+        if(p[5]==1) {
+            U *t=desk->equation;
+            to=r[2]; m=r[3]; n=7;
+            t[0]=0xbb; t[1]=r[1]==5?0x63:0x6d;
+            t[2]=0x5e; t[3]=r[0]?15+r[0]:25;
+            t[4]=0x2b; t[5]='X'; t[6]=17;
+            off+=4+m;
         } else {
-            q=curve(to);
-            if(!sameCurve(q,r->t,r->n)) {
-                resizeLink(p,off,old,0);
-                continue;
-            }
-            if(!generate(r->from,r->op)) {
-                resizeLink(p,off,old,0);
-                replaceCurve(to,0);
-                p=linkFile(0);
-                continue;
-            }
-            if(!sameCurve(q,desk->equation,desk->size)) {
-                storeLink(p,off,old,r->from,r->op,to);
-                old=4+desk->size;
-                p=linkFile(0);
-            }
+            to=r[0]; n=r[1]; m=r[2];
+            for(i=0;i<n;i++) desk->equation[i]=r[3+i];
+            off+=3+n+m;
         }
-        off+=old;
+        if(sameCurve(curve(to),p+off-m,m)) {
+            replaceCurve(to,n);
+            p=linkFile(0);
+        }
     }
-    if(action) text("No link");
+    if(off>6) shrinkAt(p+6,off-6);
+    LINKSIZE(p)=4; p[5]=2;
     return 1;
+}
+static U compileRow(void *w) __naked {
+    w;
+    __asm
+        ex de,hl
+        ld a,#3
+        jp 0x9872
+    __endasm;
+}
+/* Resolve ready rows in passes. Failed calls keep their literal tokens
+ * for correction. Never feed the previous result into a new dependency. */
+static U compileSources(void *w) {
+    U *p=linkFile(0),*q,to,n,i,progress;
+    unsigned pending=0;
+    if(p && (!validLinks(p) || LINKSIZE(p)!=4)) return 0;
+    for(to=0;to<10;to++) {
+        q=curve(to);
+        if(!q || LINKSIZE(q)>105) continue;
+        for(i=2;i<*q+1;i++) if(q[i]==0xbb && (q[i+1]==0x63 || q[i+1]==0x6d)) {
+            pending|=1u<<to;
+            break;
+        }
+    }
+    while(pending) {
+        progress=0;
+        for(to=0;to<10;to++) {
+            unsigned off;
+            if(!(pending&(1u<<to)) || !loadCurve(to,&desk->book.fn)) continue;
+            desk->command=0x9b;
+            if(!compileRow(w)) continue;
+            n=desk->size;
+            if(!p) p=linkFile(1);
+            if(!p) return 0;
+            q=curve(to);
+            off=LINKSIZE(p)+2;
+            growAt(p+off,3+*q+n);
+            q=curve(to);
+            LINKSIZE(p)+=3+*q+n;
+            p+=off;
+            *p++=to; *p++=*q; *p++=n;
+            for(i=0;i<*q;i++) *p++=q[i+2];
+            for(i=0;i<n;i++) *p++=desk->equation[i];
+            replaceCurve(to,n);
+            p=linkFile(0);
+            pending&=~(1u<<to);
+            progress=1;
+        }
+        if(!progress) break;
+    }
+    desk->command=0x90;
+    return !pending;
 }

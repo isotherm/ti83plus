@@ -370,12 +370,20 @@ static U command(Work *w) {
 }
 #ifdef __SDCC
 #include "analysis.h"
-#include "links.h"
+#include "curve.h"
+#include "compile.h"
 #endif
 U entry(void *scratch) {
     desk->length=desk->split=desk->status=0;
 #ifdef __SDCC
-    if(desk->command>=0x90 && desk->command<=0x99) return links(desk->command-0x90);
+    if(desk->command>=0x90 && desk->command<=0x9b) scratch=(void*)(*(unsigned*)0x9824-1692);
+    if(desk->command==0x90 || desk->command==0x9a) return linkElementary(scratch);
+    if(desk->command==0x9b) return compileCurve(scratch);
+    if(desk->command>0x90 && desk->command<=0x99) {
+        U op=desk->command-0x90;
+        if(op==2 && !loadCurve(desk->age,&desk->book.fn)) return 0;
+        return loadCurve(desk->cursor,&desk->edit) && analyze(scratch,op) && !desk->status;
+    }
 #endif
     if(command(scratch) && !desk->status) return 1;
     desk->length=0; return 0;

@@ -3,6 +3,11 @@
 static U linkedFunction(Arena *w,U *s,U n,U action) {
     U i=0,k=0,negative=s[0]==0xb0,ok,op=action==5?7:8;
     U old=desk->command;
+    /* A referenced curve is grouped by the equation compiler. */
+    if(n>=3 && s[0]==16 && s[n-1]==17) {
+        ++s; n-=2;
+        negative=s[0]==0xb0;
+    }
     if(negative) { ++s; --n; }
     if(!n) return 0;
     desk->command=op;
