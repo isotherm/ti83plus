@@ -421,6 +421,12 @@ scan:   ld a,$1a
         ld a,(mode)
         bit 6,a
         ret nz
+        ld a,d
+        or a
+        ret nz
+        ld a,e
+        cp 12
+        ret nz
         ld a,b
         cp 5
         ret nz
@@ -441,7 +447,6 @@ skipName:
         add hl,de
         djnz skipName
 found:  ld c,(hl)
-        ld a,c
         ld b,0
         inc c
         ld de,$9d66

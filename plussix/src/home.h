@@ -72,27 +72,21 @@ static void replaceLine(void) __naked {
         call _restoreScreen
         rst 0x28
         .dw 0x4762
+        ; Supply both bytes of extended tokens together. Move the
+        ; gap across the complete line with the wrapped Home editor.
         ld hl,#_activeDesk+130
-        ld b,(hl)
-put_token:
+        ld c,(hl)
+        ld b,#0
         inc hl
-        ld e,(hl)
-        ld d,#0
-        ld a,e
-        cp #0xbb
-        jr nz,put_single
-        ld d,a
-        inc hl
-        ld e,(hl)
-        dec b
-put_single:
-        push bc
-        push hl
+        ex de,hl
+        ld hl,(0x96fa)
+        or a
+        sbc hl,bc
+        ld (0x96f8),hl
+        ex de,hl
+        ldir
         rst 0x28
-        .dw 0x4768
-        pop hl
-        pop bc
-        djnz put_token
+        .dw 0x493c
         res 5,12(iy)
         pop ix
         ret
@@ -112,7 +106,13 @@ static U browse(Journal *j) {
             for(i=0;i<96;i++) desk->frame[672+i]=desk->snap[672+i];
         }
         if(desk->frame) viewport(j,r);
-        else drawHistory(j,r);
+        else {
+            volatile U *flags=(volatile U*)0x89fd;
+            U old=*flags;
+            *flags&=0xfd;
+            drawHistory(j,r);
+            *flags=old;
+        }
         k=key();
         if(k>=0x2c && k<=0x49) return k;
         if(k==9 || (k==4 && age==1)) return 1;

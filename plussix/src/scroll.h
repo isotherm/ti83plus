@@ -24,7 +24,7 @@ static U visibleRows(Journal *j,U age) {
         if(!r || !r->in || r->in>15 || r->out>15) return 0;
         h=height(r);
         if(h>end) return 0;
-        first=character(r->t[0]);
+        first=isCall(r)?callName(*(r->t+1))[0]:character(r->t[0]);
         if(first==0x72) first='A';
         if(((U*)0x8508)[(end-h)*16]!=first) return 0;
         if(i==age) return end;
@@ -100,7 +100,7 @@ static void drawHistory(Journal *j,Record *sel) {
             if(age==desk->age) {
                 start=y; mid=bottom-rows; end=bottom;
             }
-            if(inputRows(r)==2 || r->kind==TAYLOR) inputMath(r,y*8);
+            if(inputRows(r)==2 || r->kind==TAYLOR || isCall(r)) inputMath(r,y*8);
             else large(r->t,r->in,0,y);
             olderResult(r,bottom,rows);
             bottom=y;
@@ -117,6 +117,7 @@ static U bands(U *s,U n) {
     U h=0,f=0;
     while(n--) {
         U t=*s++;
+        if(t==0xbb && n) { ++s; --n; continue; }
         if(t==0x83) f=1;
         if(t==13 || t==0xf0 || t==0xbc) h=1;
     }

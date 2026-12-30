@@ -7,7 +7,7 @@ build/contexts.bin: src/contexts.asm
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
-build/PlusSix.bin: src/plussix.asm tools/append.py build/contexts.bin src/menu.inc src/gate.inc build/surds.bin build/language.bin build/poly.bin build/desk.bin build/core.bin
+build/PlusSix.bin: src/plussix.asm tools/append.py build/contexts.bin src/entry.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/poly.bin build/desk.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
 	python3 tools/append.py $@
@@ -16,7 +16,7 @@ build/PlusSix.8xk: build/PlusSix.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
 
-build/Probe.bin: src/plussix.asm tools/append.py build/contexts.bin src/menu.inc src/gate.inc build/surds.bin build/language.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
+build/Probe.bin: src/plussix.asm tools/append.py build/contexts.bin src/entry.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/poly.bin build/desk.bin tests/probe.inc build/core.bin
 	pasmo --bin --equ PROBE=1 $< $@ build/Probe.sym
 	python3 tools/append.py $@
 

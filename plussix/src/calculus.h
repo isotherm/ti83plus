@@ -59,7 +59,19 @@ static U elementary(Arena *w,U *s,U n,U op) {
     t=*s;
     if(t!=0xc2 && t!=0xc4 && t!=0xbe) return 0;
     if(s[n-1]==17) --n;
-    if(n<2 || !parse(w,&w->p,s+1,n-1) || deg(&w->p)!=1) return 0;
+    if(n<2 || !parse(w,&w->p,s+1,n-1)) return 0;
+    if(deg(&w->p)!=1) {
+        if(op!=7 || t==0xbe) return 0;
+        if(!deg(&w->p)) { out('0'); return 1; }
+        w->q=w->p;
+        diff(&w->q);
+        if(t==0xc4) out('-');
+        if(w->q.c[0] || deg(&w->q)>1) {
+            out('('); printPoly(&w->q); out(')');
+        } else printPoly(&w->q);
+        text(t==0xc2?"cos(":"sin("); printPoly(&w->p); out(')');
+        return 1;
+    }
     a=w->p.c[1];
     if(t==0xbe) {
         if(parts || a!=1 || w->p.c[0]) return 0;

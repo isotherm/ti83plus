@@ -35,6 +35,16 @@ static void rule(U x,U y,U width) {
     if(width && x+width<=96) ink(a,a+width-1);
 }
 #include "viewport.h"
+static const char *callName(U code) {
+    static const char *const names[]={
+        "expand(","factor(","solve(","divide(","value(","define(","F(",
+        "d(","\x08(","defInt(","limit(","taylor(","partial(",
+        "plot(","plotD(","tangent(","shift(","slope(",
+        "det(","inv(","linear(","prod(","quot(","deSol(","mirror(","even("
+    };
+    return code>=0xdb && code<=0xf4?names[code-0xdb]:"?(";
+}
+static U isCall(Record *r) { return r->in>=2 && r->t[0]==0xbb; }
 /* y=0 is a measuring pass. Draw radical roofs across the radicand,
  * and move a complete literal exponent above its base. */
 static int span(U *s,U n,int x,U y) {
@@ -43,6 +53,7 @@ static int span(U *s,U n,int x,U y) {
     for(i=0;i<n;i++) {
         U c=s[i];
         const char *name=word(c);
+        if(c==0xbb && i+1<n) name=callName(s[++i]);
         if(c==0xf0 && i+1<n && s[i+1]>='0' && s[i+1]<='9') { up=1; continue; }
         if(c<'0'||c>'9') up=0;
         if(c==13) up=1;
@@ -67,7 +78,7 @@ static int span(U *s,U n,int x,U y) {
             roof[roots]=y-h; start[roots]=x+3; level[roots++]=++depth;
             x+=5;
             continue;
-        } else if(c==16 || word(c)) ++depth;
+        } else if(c==16 || (name && c!=0x72)) ++depth;
         else if(c==17 && depth) {
             if(roots && depth==level[roots-1]) {
                 --depth; --roots;
@@ -95,7 +106,8 @@ static int formula(U *s,U n,int x,U y) {
         a=i; depth=b=0;
         do {
             U t=s[i];
-            if(t==16 || t==0xbc || word(t)) ++depth;
+            if(t==0xbb && i+1<n) { ++i; ++depth; }
+            else if(t==16 || t==0xbc || (t!=0x72 && word(t))) ++depth;
             if(t==17 && depth) --depth;
             if(!depth && t==0x83) { if(b) return BUFFERED?span(s,n,origin,y):96; b=i; }
             ++i;
@@ -129,7 +141,37 @@ static U hasRoot(Record *r) {
 }
 /* SCREENUP moves only rows 0..6 of each eight-pixel band. Keep every
  * glyph, bar and stroke inside these bands, including raised digits. */
+/* Locate literal integration bounds without confusing the commas of
+ * an inner function for the outer argument list. */
+static U limits(Record *r,U *low,U *high,U *end) {
+    U i=2,depth=0,*t=r->t;
+    if(!isCall(r) || t[1]!=0xe3) return 0;
+    for(;i<r->in;i++) {
+        U c=t[i];
+        if(c==0xbb || c==0x72) return 0;
+        if(c==16 || c==0xbc || word(c)) ++depth;
+        if(c==17) { if(!depth) return 0; --depth; }
+        if(!depth && c==0x2b) break;
+    }
+    if(i+6>=r->in || t[i+1]!='X' || t[i+2]!=0x2b) return 0;
+    *low=i+3;
+    for(i=*low;i<r->in && t[i]>='0' && t[i]<='9';i++);
+    if(i==*low || i>=r->in || t[i]!=0x2b) return 0;
+    *high=++i;
+    for(;i<r->in && t[i]>='0' && t[i]<='9';i++);
+    *end=i;
+    return i>*high && i<r->in && t[i]==17;
+}
 static U inputRows(Record *r) {
+    U lo,hi,end;
+    if(limits(r,&lo,&hi,&end)) return 3;
+    if(isCall(r)) {
+        U i;
+        for(i=2;i<r->in;i++) {
+            if(r->t[i]==0xbb) { ++i; continue; }
+            if(r->t[i]==13 || r->t[i]==0xf0 || r->t[i]==0xbc) return 2;
+        }
+    }
     if(r->kind==INTEGRAL || hasRoot(r)) return 2;
     return 1;
 }
@@ -145,14 +187,31 @@ static U resultRows(Record *r) {
     return power || root || r->kind==INTEGRAL?2:1;
 }
 static void inputMath(Record *r,U y) {
-    U i=0,x;
+    U i=0,x,lo,hi,end;
+    if(limits(r,&lo,&hi,&end)) {
+        U *t=r->t;
+        span(t+hi,end-hi,5,y+1);
+        span(t+lo,hi-lo-1,1,y+17);
+        rule(4,y+8,3); rule(3,y+9,2);
+        stem(3,y+10,y+12);
+        rule(2,y+13,2); rule(0,y+14,3);
+        x=12+span(t+2,lo-5,12,y+9);
+        label(x+2,y+9,"dX");
+        if(end+1<r->in) span(t+end+1,r->in-end-1,COL+2,y+9);
+        return;
+    }
+    if(isCall(r) && r->kind!=INTEGRAL) {
+        span(r->t,r->in,1,y+(inputRows(r)==2?9:1));
+        return;
+    }
     while(i<r->in && r->t[i]!=0x2b) ++i;
     if(r->kind==INTEGRAL) {
         /* A seven-pixel integral fits between the two skipped lines. */
         rule(4,y+8,3); rule(3,y+9,2);
         ink(((unsigned)(y+10)<<8)+3,((unsigned)(y+12)<<8)+3);
         rule(2,y+13,2); rule(0,y+14,3);
-        x=9+span(r->t,i,9,y+9);
+        x=isCall(r)?2:0;
+        x=9+span(r->t+x,i-x,9,y+9);
         label(x+3,y+9,"dX");
     } else if(r->kind==TAYLOR) {
         label(0,y+1,"taylor(");
@@ -163,6 +222,19 @@ static void inputMath(Record *r,U y) {
 static void resultMath(Record *r,U end,U rows,U w) {
     formula(VALUE(r),r->out,93-w,end*8-(rows>=3?15:7));
 }
+/* Count the cells the TI editor actually emitted, including multi-
+ * character function names. Never clear an unrelated preceding row. */
+static U inputCells(Record *r) {
+    U i,n=0;
+    for(i=0;i<r->in && n<=32;i++) {
+        U c=r->t[i];
+        const char *name=word(c);
+        if(c==0xbb && i+1<r->in) name=callName(r->t[++i]);
+        if(name) while(*name++) ++n;
+        else n+=c==0xbc?2:1;
+    }
+    return n;
+}
 static void pretty(void) {
     Journal *j=journal();
     Record *r;
@@ -171,22 +243,23 @@ static void pretty(void) {
        !(r=record(j,1)) || (ISFORMAL(r->kind)?FORMAL:r->kind)!=j->handled) return;
     need=resultRows(r);
     in=inputRows(r);
-    decorate=in==2 || r->kind==TAYLOR;
+    decorate=in==2 || r->kind==TAYLOR || isCall(r);
     if(!decorate && (j->handled==NUMBER || need==1)) return;
     if(!(w=formula(VALUE(r),r->out,0,0)) || w>93) return;
     rows=END(j)[1]?3:(END(j)[0]+14)/15;
     if(rows>3) return;
     while(rows<need) { nextRow(); ++rows; }
     if(CUR<rows) return;
-    if(decorate && r->in<=12 && CUR>rows &&
+    if(decorate && inputCells(r)<=15 && CUR>rows &&
        span(r->t,r->in,0,0)<=(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) {
         U y;
-        if(in==2) nextRow();
+        if(in>=2) nextRow();
+        if(in==3) nextRow();
         y=(CUR-rows-in)*8;
         blank((unsigned)y<<8,((unsigned)((CUR-rows)*8-1)<<8)+95);
         inputMath(r,y);
     }
-    if(need==1) return;
+    if(need==1 && (!decorate || in==1)) return;
     blank((unsigned)(CUR-rows)<<11,((unsigned)(CUR*8-1)<<8)+95);
     resultMath(r,CUR,need,w);
 }
@@ -212,6 +285,7 @@ static U matches(U *s,U n,U *row,U result) {
     while(i<n && col<15) {
         U c=s[i++];
         const char *p=word(c);
+        if(c==0xbb && i<n) p=callName(s[i++]);
         if(c==0xbc) p="\x10(";
         if(p) {
             while(*p) if(col>=15 || row[col++]!=*p++) return 0;
@@ -234,7 +308,7 @@ static void repairMath(void) {
         start=end-in-out;
         row=(U*)0x8508+16*start;
         if(!matches(r->t,r->in,row,0)) return;
-        if(!ISFORMAL(r->kind) && !hasRoot(r)) {
+        if(!ISFORMAL(r->kind) && !hasRoot(r) && !isCall(r)) {
             end=start;
             continue;
         }
@@ -242,12 +316,12 @@ static void repairMath(void) {
         for(i=32;i<16*(in+out);i++) if(row[i]!=' ') return;
         w=formula(VALUE(r),r->out,0,0);
         if(!w || w>93) return;
-        if(in==2 || r->kind==TAYLOR) {
-            if(r->in>12 || span(r->t,r->in,0,0)>(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) return;
+        if(in==2 || r->kind==TAYLOR || isCall(r)) {
+            if(inputCells(r)>15 || span(r->t,r->in,0,0)>(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) return;
             blank((unsigned)start<<11,((unsigned)(start+in)*8-1)*256+95);
             inputMath(r,start*8);
         }
-        if(out>1) {
+        if(out>1 || in>1) {
             blank((unsigned)(end-out)<<11,((unsigned)end*8-1)*256+95);
             resultMath(r,end,out,w);
         }

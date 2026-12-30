@@ -552,28 +552,28 @@ onKey:
         cp 3
         jr z,overlay
         cp $9a
-        jp c,pass
+        jp c,editorKey
         cp $b5
-        jp nc,pass
+        jp nc,editorKey
         bit 6,(iy+$36)
-        jp z,pass
+        jp z,editorKey
         ld a,($9bc0)
         cp low menuHook
-        jp nz,pass
+        jp nz,editorKey
         ld a,($9bc1)
         cp high menuHook
-        jp nz,pass
+        jp nz,editorKey
         ld a,($9bc2)
         push bc
         ld b,a
         in a,(6)
         cp b
         pop bc
-        jp nz,pass
+        jp nz,editorKey
         ld a,($9bc3)
         add a,$99
         cp b
-        jp nz,pass
+        jp nz,editorKey
 overlay:
         ld a,1
 onSubmit:
@@ -608,7 +608,12 @@ saveSubmission:
         ld d,$bb
         xor a
         ld ($9bc3),a
-        bcall $4768
+        ; Menu calls wrap the following expression. Never overwrite
+        ; its first token when inserting a function before it.
+        bcall $4909
+        bcall $4903
+        bcall $4942
+        bcall $4957
         res 5,(iy+12)
         ld a,1
         jp finishAction
@@ -640,7 +645,7 @@ openView:
         jp ignoreAction
 spaceForView:
         ld hl,($96f8)
-        ld de,768
+        ld de,896            ; leave CAP bytes for recalling across the gap
         or a
         sbc hl,de
         push hl
@@ -976,6 +981,7 @@ menuBuffer:
         ld hl,160
         add hl,de
         ret
+        include "src/entry.inc"
         include "src/menu.inc"
         defs $8000-$,$ff
         incbin "build/desk.bin"
