@@ -39,6 +39,8 @@ See the [current compatibility and RAM measurements](docs/home.md#tilem-measurem
 See [Milestone 3](docs/milestone-3.md) for native stores, symbolic
 substitution, user functions and the limits of exact radical algebra.
 
+See the [device compatibility tests and results](docs/device-tests.md) for model and OS coverage.
+
 ## Try the latest build
 
 Run `make run` in this directory with TilEm 2 installed and the local

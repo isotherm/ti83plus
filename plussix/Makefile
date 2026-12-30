@@ -113,3 +113,22 @@ run: all
 .PHONY: benchmark
 benchmark: all
 	python3 tests/benchmark.py
+
+.PHONY: device-speed
+device-speed:
+	mkdir -p build
+	$(CC) -O2 -I../bcall-reference/.cache/tilem-2.0/emu tests/device_speed.c ../bcall-reference/.cache/tilem-2.0/emu/libtilemcore.a -lm -o build/device-speed
+	PLUS_OS=116 PYTHONPATH=tests python3 -c 'import emu, subprocess; subprocess.run(["build/device-speed"], input=emu.base[:16384], check=True)'
+
+.PHONY: test-devices
+test-devices: all
+	$(CC) -O2 -I../bcall-reference/.cache/tilem-2.0/emu tests/devices.c ../bcall-reference/.cache/tilem-2.0/emu/libtilemcore.a -lm -o build/device-runner
+	PLUS_OS=116 python3 tests/devices.py
+
+.PHONY: device-firmware device-captures
+device-firmware:
+	mkdir -p build
+	python3 tests/devices.py --fetch
+
+device-captures: test-devices
+	sh tests/device-captures.sh

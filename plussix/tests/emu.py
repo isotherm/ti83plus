@@ -17,7 +17,7 @@ if os.getenv('PLUS_OS')=='119':
     from os_image import os119
     base=os119(base,cache)
 sym={}
-def prepare(name,measure=False):
+def load_package(name):
     global rom, sym
     rom = bytearray(base)
     app = Path(f'build/{name}.8xk').read_bytes()
@@ -46,6 +46,10 @@ def prepare(name,measure=False):
         label, _, address = line.split()
         sym[label] = int(address[:-1], 16)
     assert rom[0x50000 + sym['hook']] == 0x83
+
+
+def prepare(name,measure=False):
+    load_package(name)
     flags = [f'-D{k}={sym.get(v, 0)}' for k, v in
              [('SIZE_CHOSEN','sizeChosen'), ('MATH_ENTRY','evaluateStack'), ('GENERAL','general'), ('EVALUATED','evaluated'),
               ('HOOK', 'hook'), ('RENDER', 'render'), ('START', 'start'), ('DONE', 'done'),
