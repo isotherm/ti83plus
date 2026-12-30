@@ -16,7 +16,7 @@ static void observe_math(unsigned pc) {
     if(pc==0x1374) ++shifts;
     if(pc!=0x296c)return;
     ++reads;
-    unsigned es=word_at(0x9302), n=(reserved-819)/54;
+    unsigned es=word_at(0x9302), n=(reserved-27)/54;
     if(es!=saved_fps+reserved || es!=word_at(0x9824) || n<1 || n>10)exit(17);
     printf("cells %u ",n);
     for(unsigned j=es-9-18*n;j<es;++j)printf("%02x",RAM(j));
@@ -37,15 +37,15 @@ static void run(unsigned ticks) {
             }
             // Compare both kernels on the same page by forcing the general
             // reservation in just the control run. No ROM bytes are patched.
-            if(pc==SIZE_CHOSEN && fixture && *fixture=='g') R(de)=4104;
+            if(pc==SIZE_CHOSEN && fixture && *fixture=='g') R(de)=1692;
             // Inject boundary MemChk returns without damaging OS pointers.
-            if(pc==MEM_RESULT && fixture && *fixture=='l') R(hl)=1384;
-            if(pc==MEM_RESULT && fixture && *fixture=='t') R(hl)=1385;
+            if(pc==MEM_RESULT && fixture && *fixture=='l') R(hl)=592;
+            if(pc==MEM_RESULT && fixture && *fixture=='t') R(hl)=593;
             if(pc==MATH_ENTRY || pc==GENERAL) {
                 in_hook=1;
                 reserved=word_at(0x9824)-saved_fps;
-                if (!PROBE_END && pc==GENERAL && reserved!=4104)exit(18);
-                if (pc==MATH_ENTRY && reserved!=819+54*(1+RAM(saved_fps+1)/14))exit(19);
+                if (!PROBE_END && pc==GENERAL && reserved!=1692)exit(18);
+                if (pc==MATH_ENTRY && reserved!=27+54*(1+RAM(saved_fps+1)/14))exit(19);
                 started_at=calc->z80.clock;
                 active_math=1;
                 adds=subs=shifts=reads=0;
@@ -53,7 +53,7 @@ static void run(unsigned ticks) {
             if(pc==EVALUATED) {
                 printf("math %u %u %u %u %u %u %u ",reserved,calc->z80.clock-started_at,
                        adds,subs,shifts,reads,R(af)>>8);
-                for(int j=0;j<10;j++)printf("%02x",RAM(R(ix)+250+j));
+                for(int j=0;j<10;j++)printf("%02x",RAM(R(ix)+4+j));
                 puts("");
                 active_math=0;
             }
@@ -105,6 +105,8 @@ static void press(int k) {
     run(1200000);
     for(int j=0;in_hook && j<240;j++)run(1200000);
     if(in_hook)exit(21);
+    // Let Home reopen its editor after a long callback finishes.
+    if(k==9 && !calc->z80.halted)run(800000);
     printf("screen %02x %04x %04x %02x %02x%02x%02x ",k,R(pc),R(sp),
            RAM(0x8a24),RAM(0x9b8e),RAM(0x9b8d),RAM(0x9b8c));
     printf("%u %04x %04x ",calc->lcd.active,word_at(0x9822),word_at(0x9824));

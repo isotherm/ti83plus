@@ -1,46 +1,57 @@
 /* Same evaluator on the host and Z80. No globals, heap, recursion or floats.
- * Magnitudes are little-endian base ten. n=0 is the unique zero. */
+ * Magnitudes are little-endian packed BCD. n=0 is the unique zero. */
 typedef unsigned char U;
 typedef signed char I;
 #define DIGITS 100
 #define VALUES 10
 #define OPS 32
 #define INPUT 128
-#define LIMIT 4096
+#define LIMIT 1692
 #define WIDTH 15
 #define OUTPUT 105
-typedef struct { U n, d[DIGITS]; } Big;
+typedef struct { U n, d[DIGITS/2]; } Big;
 typedef struct { Big num, den; U neg; I pi, e; } Rat;
 typedef struct {
-    U mode, len, input[INPUT];       /* assembly interface */
-    U lines, text[7][17];           /* column, then 15 characters */
-    U store, real[9];               /* offset 250, native Ans payload */
+    U mode, len;
+    const U *input;
+    U store, real[9], pos, split;
+    U buf[OUTPUT+1];
     U count, top, ops[OPS], budget;
     Big q, r;
-    U buf[OUTPUT+1], pos;
+
     Rat vals[VALUES], base;
     Big x, y, z, gcdA, gcdB;
 } Work;
 typedef char check_size[sizeof(Work)<=LIMIT ? 1 : -1];
 
+static U get(const Big *a,U i) {
+    U t=a->d[i>>1];
+    return i&1 ? t>>4 : t&15;
+}
+static void set(Big *a,U i,U digit) {
+    U *p=a->d+(i>>1);
+    if (i&1) *p=(*p&15)|(digit<<4);
+    else *p=(*p&240)|digit;
+}
 static void small(Big *a, U n) {
     a->n = n ? 1 : 0;
     a->d[0] = n;
 }
 static void copy(Big *to, const Big *a) {
-    U i = to->n = a->n;
+    U i = ((to->n = a->n)+1)/2;
     while (i) { --i; to->d[i] = a->d[i]; }
 }
 static void trim(Big *a) {
-    while (a->n && !a->d[a->n-1]) --a->n;
+    while (a->n && !get(a,a->n-1)) --a->n;
 }
-static U one(const Big *a) { return a->n==1 && a->d[0]==1; }
+static U one(const Big *a) { return a->n==1 && get(a,0)==1; }
 static I cmp(const Big *a, const Big *b) {
     U n = a->n;
     if (n!=b->n) return (I)(n-b->n);
     while (n) {
-        --n;
-        if (a->d[n]!=b->d[n]) return (I)(a->d[n]-b->d[n]);
+        U x,y;
+        --n; x=get(a,n); y=get(b,n);
+        if (x!=y) return (I)(x-y);
     }
     return 0;
 }
@@ -49,8 +60,14 @@ static U digit(Big *a, U d) {
     U n = a->n;
     if (!n && !d) return 1;
     if (n==DIGITS) return 0;
-    while (n) { a->d[n] = a->d[n-1]; --n; }
-    a->d[0] = d;
+    {
+        U i;
+        for (i=0;i<=(n>>1);i++) {
+            U x=a->d[i];
+            a->d[i]=(x<<4)|d;
+            d=x>>4;
+        }
+    }
     ++a->n;
     return 1;
 }
@@ -58,10 +75,10 @@ static U add(Big *a, const Big *b) {
     U i=0, carry=0;
     while (i<b->n || carry) {
         if (i==DIGITS) return 0;
-        if (i<a->n) carry+=a->d[i];
+        if (i<a->n) carry+=get(a,i);
         else ++a->n;
-        if (i<b->n) carry+=b->d[i];
-        a->d[i++] = carry>=10 ? carry-10 : carry;
+        if (i<b->n) carry+=get(b,i);
+        set(a,i++,carry>=10 ? carry-10 : carry);
         carry = carry>=10;
     }
     return 1;
@@ -70,10 +87,10 @@ static U add(Big *a, const Big *b) {
 static void sub(Big *a, const Big *b) {
     U i=0, borrow=0;
     while (i<b->n || borrow) {
-        I d = a->d[i]-borrow;
-        if (i<b->n) d-=b->d[i];
+        I d = get(a,i)-borrow;
+        if (i<b->n) d-=get(b,i);
         borrow = d<0;
-        a->d[i++] = borrow ? d+10 : d;
+        set(a,i++,borrow ? d+10 : d);
     }
     trim(a);
 }
@@ -86,18 +103,18 @@ static U mul(Big *out, const Big *a, const Big *b) {
     if (n>DIGITS+1) return 0;
     if (n>DIGITS) n=DIGITS;
     out->n=n;
-    for (i=0;i<n;++i) out->d[i]=0;
+    for (i=0;i<(n+1)/2;++i) out->d[i]=0;
     for (i=0;i<a->n;++i) {
         U k=i, c=0;
         for (j=0;j<b->n;++j) {
-            U t=c+out->d[k]+a->d[i]*b->d[j];
+            U t=c+get(out,k)+get(a,i)*get(b,j);
             c=0;
             while (t>=10) { t-=10; ++c; }
-            out->d[k++]=t;
+            set(out,k++,t);
         }
         if (c) {
             if (k==DIGITS) return 0;
-            out->d[k]=c;
+            set(out,k,c);
         }
     }
     trim(out);
@@ -110,9 +127,9 @@ static void divide(Work *w, const Big *a, const Big *b) {
     w->q.n=i;
     while (i) {
         U d=0;
-        digit(&w->r,a->d[--i]);
+        digit(&w->r,get(a,--i));
         while (cmp(&w->r,b)>=0) { sub(&w->r,b); ++d; }
-        w->q.d[i]=d;
+        set(&w->q,i,d);
     }
     trim(&w->q);
 }
@@ -175,8 +192,8 @@ static U apply(Work *w) {
     if (op==POW) {
         U n=0;
         if (b->pi || b->e || !one(&b->den) || b->num.n>2) return 0;
-        if (b->num.n) n=b->num.d[0];
-        if (b->num.n==2) n+=10*b->num.d[1];
+        if (b->num.n) n=get(&b->num,0);
+        if (b->num.n==2) n+=10*get(&b->num,1);
         if (b->neg) { if (!a->num.n) return 0; invert(w,a); }
         return power(w,a,n);
     }
@@ -287,48 +304,21 @@ static void part(Work *w,Big *a,I pi,I e) {
     U n=a->n;
     if (!n) put(w,'0');
     if (!one(a) || (pi<=0 && e<=0))
-        while (n) put(w,'0'+a->d[--n]);
+        while (n) put(w,'0'+get(a,--n));
     if (pi>0) symbol(w,0xc4,pi);
     if (e>0) symbol(w,0xdb,e);
 }
-static void row(Work *w,U start,U length,U width) {
-    U *p=w->text[w->lines++];
-    *p++=WIDTH-width+(width-length)/2;
-    while (length--) *p++=w->buf[start++];
-    *p=0;
-}
 static U format(Work *w) {
     Rat *v=w->vals;
-    U n,d,width,i;
-    w->pos=w->lines=0;
+    w->pos=w->split=0;
     if (v->neg) put(w,'-');
     part(w,&v->num,v->pi,v->e);
-    n=w->pos;
     if (!one(&v->den) || v->pi<0 || v->e<0) {
+        w->split=w->pos;
         put(w,'/');
         part(w,&v->den,-v->pi,-v->e);
-        if (w->pos>OUTPUT) return 0;
-        d=w->pos-n-1;
-        width=n>d?n:d;
-        if (width<=WIDTH) {
-            row(w,0,n,width);
-            row(w,n+1,d,width);
-            for (i=0;i<17;++i) w->text[2][i]=w->text[1][i];
-            w->text[1][0]=WIDTH-width;
-            for (i=1;i<=width;++i) w->text[1][i]='-';
-            w->text[1][width+1]=0;
-            w->lines=3;
-            return 1;
-        }
     }
-    if (w->pos>OUTPUT) return 0;
-    for (i=0;i<w->pos;i+=WIDTH) {
-        U size=w->pos-i;
-        if (size>WIDTH) size=WIDTH;
-        row(w,i,size,size);
-        if (w->pos>WIDTH) w->text[w->lines-1][0]=0;
-    }
-    return 1;
+    return w->pos<=OUTPUT;
 }
 /* Round only once at the boundary to TI's 14 BCD digits. The workspace
  * holds exact operands throughout. Leave symbolic constants to TI-OS. */
@@ -345,7 +335,7 @@ static U native(Work *w) {
         else divide(w,&v->num,&v->den);
         exponent=(int)w->q.n-1;
         j=w->q.n;
-        while (i<15 && j) digits[i++]=w->q.d[--j];
+        while (i<15 && j) digits[i++]=get(&w->q,--j);
         while (i<15) {
             U d=0;
             if (!one(&v->den) && w->r.n) {
@@ -371,9 +361,19 @@ static U native(Work *w) {
     return 1;
 }
 U evaluate(Work *w) {
-    return w->mode<2 && w->len<=INPUT && parse(w) && format(w) && native(w);
+    return w->mode<2 && w->len<=INPUT && parse(w) && native(w) && format(w);
 }
 
-#ifdef __SDCC
+#ifndef __SDCC
+U host(Work *w,const U *src,U len,U mode,U *out) {
+    U i;
+    w->mode=mode; w->input=src; w->len=len;
+    if (!evaluate(w)) return 0;
+    out[0]=w->store;
+    for (i=0;i<9;++i) out[i+1]=w->real[i];
+    for (i=0;i<w->pos;++i) out[i+10]=w->buf[i];
+    return w->pos;
+}
+#else
 #include "limbs.h"
 #endif

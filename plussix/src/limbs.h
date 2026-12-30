@@ -5,10 +5,9 @@ typedef char cell_size[sizeof(Cell)==9 ? 1 : -1];
 #define MORE 0x20
 #define SIGN 0x80
 #define OPERATOR 0x1f
-#define PREFIX 810
-/* The small path touches only the prefix through vals[0]. */
+#define PREFIX 18
 #include <stddef.h>
-typedef char check_prefix[(offsetof(Work,vals)+sizeof(Rat)<=PREFIX) ? 1 : -1];
+typedef char check_prefix[offsetof(Work,buf)==16 ? 1 : -1];
 #define ES_PTR (*(Cell * volatile *)0x9302)
 
 /* Native RST 28h wrappers. Explicit stack ABI, byte return in L.
@@ -93,16 +92,16 @@ static U widthFor(U len) { return len/14+1; }
 unsigned frameSize(const U *p) {
     U len=*p, i=0, op;
     p+=2;
-    if (len<3 || len>INPUT) return LIMIT+8;
+    if (len<3 || len>INPUT) return LIMIT;
     if (p[i]==NEG) ++i;
-    if (!isDigit(p[i])) return LIMIT+8;
+    if (!isDigit(p[i])) return LIMIT;
     while (i<len && isDigit(p[i])) ++i;
-    if (i>=len) return LIMIT+8;
+    if (i>=len) return LIMIT;
     op=p[i++];
-    if (op!=PLUS && op!=MINUS && op!=TIMES && op!=OVER) return LIMIT+8;
+    if (op!=PLUS && op!=MINUS && op!=TIMES && op!=OVER) return LIMIT;
     if (i<len && p[i]==NEG) ++i;
-    if (i==len) return LIMIT+8;
-    while (i<len) if (!isDigit(p[i++])) return LIMIT+8;
+    if (i==len) return LIMIT;
+    while (i<len) if (!isDigit(p[i++])) return LIMIT;
     return PREFIX+9+54*widthFor(len);
 }
 static void clearCells(Cell *a,U n) {
@@ -151,28 +150,45 @@ static void packDigits(Cell *a,const U *end,U length) {
         if (!j) { ++a; j=7; }
     }
 }
-static U unpackDigits(Big *out,Cell *a,U n) {
-    U j,k,last=0;
-    out->n=0;
-    for (k=0;k<n;++k,++a) {
-        if (a->index!=k || (a->flags&MORE)!=(k+1<n ? MORE : 0)) return 0;
-        for (j=7;j;) {
-            U v=a->d[--j],lo=v&15,hi=v>>4;
-            if (lo>9 || hi>9) return 0;
-            if (out->n<DIGITS) out->d[out->n++]=lo;
-            else if (lo) return 0;
-            if (out->n<DIGITS) out->d[out->n++]=hi;
-            else if (hi) return 0;
-            if (v) last=out->n;
-        }
-    }
-    out->n=last;
-    trim(out);
-    return 1;
-}
-static U atDigit(Cell *a,U place) {
-    U v=a[place/14].d[6-(place%14)/2];
-    return place&1 ? v>>4 : v&15;
+/* Avoid two 16-bit library divisions per digit. */
+static U atDigit(Cell *a,U place) __sdcccall(0) __naked {
+    a; place;
+    __asm
+        ld hl,#2
+        add hl,sp
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        ld a,(hl)
+        ex de,hl
+        ld de,#9
+digit_cell:
+        cp #14
+        jr c,digit_pair
+        sub #14
+        add hl,de
+        jr digit_cell
+digit_pair:
+        ld c,a
+        srl a
+        ld e,a
+        ld a,#8
+        sub e
+        ld e,a
+        add hl,de
+        ld a,(hl)
+        bit 0,c
+        jr z,digit_low
+        rrca
+        rrca
+        rrca
+        rrca
+digit_low:
+        and #15
+        ld l,a
+        ret
+    __endasm;
 }
 static U places(Cell *a,U n) {
     while (n) {
@@ -212,13 +228,77 @@ static U divmodCells(Cell *q,Cell *r,Cell *a,Cell *b,U n) {
     }
     return 1;
 }
+/* Round the 14-digit mantissa in place, propagating decimal carry. */
+static void roundUp(U *end) __naked {
+    end;
+    __asm
+        ld b,#7
+        scf
+round_pair:
+        ld a,(hl)
+        adc a,#0
+        daa
+        ld (hl),a
+        ret nc
+        dec hl
+        djnz round_pair
+        inc (hl)
+        inc hl
+        ld (hl),#0x10
+        ret
+    __endasm;
+}
+/* q and r are dead GCD scratch. Emit quotient digits directly into OP
+ * format, keeping one guard digit. No unpacked magnitudes or row copies. */
+static U encode(Work *w,Cell *a,Cell *b,Cell *q,Cell *r,U n,U neg) {
+    U i=0,j,d=0;
+    I exp;
+    U *real=w->real;
+    for (j=0;j<9;j++) real[j]=0;
+    real[1]=128;
+    if (!nonzero(a,n)) return 1;
+    if (b) {
+        if (!divmodCells(q,r,a,b,n)) return 0;
+        a=q;
+    }
+    j=places(a,n);
+    if (j>100) return 0;
+    exp=j-1;
+    if (neg) real[0]=SIGN;
+    while (i<15) {
+        if (j) d=atDigit(a,--j);
+        else {
+            if (!b || !nonzero(r,n)) { d=0; break; }
+            if (timesTen(r,n,0)) return 0;
+            d=0;
+            while (order(r,b,n)>=0) {
+                if (++d>9 || combine(r,b,n,1)) return 0;
+            }
+            if (!i && !d) {
+                if (--exp < -99) return 0;
+                continue;
+            }
+        }
+        if (i==14) break;
+        real[2+i/2]|=i&1 ? d : d<<4;
+        ++i;
+    }
+    real[1]=128+exp;
+    if (i==14 && d>=5) roundUp(real+8);
+    return real[1]<=227;
+}
+static void emit(Work *w,Cell *a,U len) {
+    if (!len) { put(w,'0'); return; }
+    while (len) put(w,'0'+atDigit(a,--len));
+}
 /* The top three RPN items are two equal-width chains and a whole
  * operator cell. Four scratch chains below them never cross into OPS. */
 U evaluateStack(Work *w) {
     Cell *op=ES_PTR-1;
     U n=widthFor(w->len), left=w->input[0]==NEG, i=left, right, token, neg;
     Cell *b=op-n,*a=b-n,*x=a-n,*y=x-n,*q=y-n,*r=q-n;
-    Rat *v=w->vals;
+    U an,bn=0;
+    Cell *den=0;
     if ((U*)r!=(U*)w+PREFIX) return 0;
     while (i<w->len && isDigit(w->input[i])) ++i;
     if (i==w->len) return 0;
@@ -233,7 +313,7 @@ U evaluateStack(Work *w) {
     token=topToken();
     left=(a->flags&SIGN)!=0; right=(b->flags&SIGN)!=0;
     neg=left^right;
-    unit(v);
+
     if (token==PLUS || token==MINUS) {
         if (token==MINUS) right^=1;
         if (left!=right && order(a,b,n)<0) {
@@ -254,15 +334,31 @@ U evaluateStack(Work *w) {
             moveCells(x,y,n); moveCells(y,r,n);
         }
         if (places(x,n)==1 && x->d[6]==1) {
-            if (!unpackDigits(&v->den,b,n)) return 0;
             x=a;
         } else {
-            if (!divmodCells(q,r,b,x,n) || !unpackDigits(&v->den,q,n)) return 0;
+            if (!divmodCells(q,r,b,x,n)) return 0;
+            moveCells(b,q,n);
             if (!divmodCells(q,r,a,x,n)) return 0;
-            x=q;
+            moveCells(a,q,n);
+            x=a;
         }
+        if (places(b,n)!=1 || b->d[6]!=1) den=b;
     } else return 0;
-    if (!unpackDigits(&v->num,x,n)) return 0;
-    v->neg=neg && v->num.n;
-    return format(w) && native(w);
+    an=places(x,n);
+    if (den) bn=places(den,n);
+    if (an>100 || bn>100 || an+bn+neg+(bn!=0)>OUTPUT) return 0;
+    w->store=1;
+    /* For two short integer literals TI-OS has already done exactly
+     * one division on exact inputs. The hook saved its rounded result. */
+    if (!(token==OVER && w->len<=14) && !encode(w,x,den,q,r,n,neg)) return 0;
+    w->pos=w->split=0;
+    if (neg && an) put(w,'-');
+    /* At most 14n+2 bytes of text grow into 18n bytes of dead r,q. */
+    emit(w,x,an);
+    if (den) {
+        w->split=w->pos;
+        put(w,'/');
+        emit(w,den,bn);
+    }
+    return 1;
 }

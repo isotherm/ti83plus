@@ -95,8 +95,7 @@ display. [arithmetic.c](src/arithmetic.c) is compiled to Z80 with SDCC.
 The assembly layer controls fixed addresses, register preservation
 and the hook's return flags. C lets the host tests run the same general
 parser and arithmetic as the calculator. The packed path calls the OS
-through inline assembly and is tested in TilEm. The shared workspace
-layout accounts for [810 bytes of the first fraction's reservation](docs/milestone-1.5.md#memory-accounting).
+through inline assembly and is tested in TilEm. See the [packed evaluator measurements](docs/packed.md).
 No C runtime startup, heap, mutable global or recursive parser is
 needed. The compiler choice says nothing about TI's ROM source language.
 
@@ -105,14 +104,14 @@ needed. The compiler choice says nothing about TI's ROM source language.
    refer to the previous submission at this point. Check the length
    and reject archived or missing data.
 2. Choose a frame size. A pair of signed integer literals joined by
-   +, −, × or ÷ uses the [packed BCD prototype](src/limbs.h), with 873
-   to 1,359 bytes including formatting. For other input the general
-   parser reserves 4,104 bytes. Ask [MemChk](../bcall-reference/calls/42.md#s42E5) for free space.
+   +, −, × or ÷ uses the [packed BCD prototype](src/limbs.h), with 81
+   to 567 bytes including formatting. For other input the general
+   parser reserves 1,692 bytes. Ask [MemChk](../bcall-reference/calls/42.md#s42E5) for free space.
    Require the chosen size plus a 512-byte margin. Reserve whole
    nine-byte entries with [AllocFPS1](../bcall-reference/calls/43.md#s43A8).
-   In the first fraction test FPS moves from $9DF8 to $A161 and the
+   In the first fraction test FPS moves from $9DF8 to $9E49 and the
    FP base stays at $9DF8. No address in the free area is hard-coded.
-3. Copy at most 128 token bytes into the reservation. The general
+3. Read up to 128 native tokens by pointer. The general
    operator stack has 32 slots and the value stack has ten. The C
    routine receives the workspace in HL and returns success in A.
    [pack.py](tools/pack.py) checks the linker map and packages ROM-only
@@ -120,7 +119,7 @@ needed. The compiler choice says nothing about TI's ROM source language.
 4. In the prototype path, set ES to FPS, encode two private chains of
    14-digit blocks and a full operator cell, then run native packed
    BCD routines. Restore the caller's ES before returning to shared
-   display code. The general path uses unpacked decimal arithmetic.
+   display code. The general path uses packed decimal arithmetic.
    Numerators and denominators have variable active lengths up to 100
    decimal digits **including intermediate products**. Long division
    and Euclid reduce fractions. Powers use repeated squaring. A budget
@@ -157,14 +156,14 @@ make
 make -B test
 ```
 
-The release image before signing is 11,326 bytes with this toolchain.
+The release image before signing is 11,133 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
 Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 
-The suite covers 3,031 host checks, 90 targeted OS calls and 73 TilEm
-keypad sessions with 5,145 screen snapshots. The optional
+The suite covers 3,031 host checks, 90 targeted OS calls and 74 TilEm
+keypad sessions with 5,312 screen snapshots. The optional
 `make cabamap` runs three more isolated sessions with the author's
 ZIP in `build/cabamap.zip`. See [reproduction notes](docs/milestone-1.5.md#reproduction).
 

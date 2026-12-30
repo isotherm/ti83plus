@@ -36,6 +36,9 @@ def corpus():
                 (10**14+1,'-',10**14),(10**28+3,'-',10**28),
                 (123456789012345,'*',98765432109876),
                 (10**20+1,'/',10**14+1),(10**28,'/',10**14)]
+    for value in (999999999999994,999999999999995,100000000000005,100000000000000):
+        yield value,'+',0
+        yield -value,'/',10
     for n in [14,28,42,56,70,84,98]:
         yield 10**n-1,'+',1
         yield 10**n,'-',1
@@ -63,10 +66,10 @@ def exercise(run,home,base):
             expected=cells(a,n)+cells(b,n)+bytes([31,operators[op]])+bytes(7)
             assert int(frame[1])==n and bytes.fromhex(frame[2])==expected,expr
             size,cycles,adds,subs,shifts,reads,ok=map(int,stats[1:8])
-            assert size==819+54*n and reads==1 and ok==1,(expr,stats)
+            assert size==27+54*n and reads==1 and ok==1,(expr,stats)
             assert adds+subs or op=='/',(expr,stats)
             if op=='*' or (op=='/' and min(abs(a),abs(b))>1): assert shifts,(expr,stats)
-            result={'+':a+b,'-':a-b,'*':a*b,'/':Fraction(a,b)}[op]
+            result={'+':a+b,'-':a-b,'*':a*b,'/':Fraction(a,b) if op=='/' else None}[op]
             assert bytes.fromhex(stats[8])==native(result),(expr,result,stats)
             num,den=str(result.numerator),str(result.denominator)
             if den!='1' and max(len(num),len(den))<=15:
@@ -92,7 +95,7 @@ def benchmark(run,home):
     assert len(data[0])==len(data[1])==len(samples)
     for expr,new,old in zip(samples,*data):
         assert new[6:8]==['1','1'] and old[6:8]==['0','1']
-        assert new[8]==old[8] and old[1]=='4104'
+        assert new[8]==old[8] and old[1]=='1692'
         print('benchmark',expr,new[1],new[2],old[2])
 
 
@@ -100,13 +103,13 @@ def boundaries(run,home,third,fraction):
     # Rejected after evaluation, accepted at 128 bytes, rejected before
     # planning at 129 bytes. Then exercise normal evaluation in each session.
     for name,expr,expected in [
-        ('too-wide','1'+'0'*53+'/1'+'0'*51+'1',[(1251,0)]),
-        ('max-input','0'*125+'1+2',[(1359,1)]),
+        ('too-wide','1'+'0'*53+'/1'+'0'*51+'1',[(459,0)]),
+        ('max-input','0'*125+'1+2',[(567,1)]),
         ('over-input','0'*126+'1+2',[])]:
         screens,_,_=run(name,home+sequence(expr)+'f '+third,'nested')
         metrics=[l.split() for l in Path('build/'+name+'.log').read_text().splitlines()
                  if l.startswith('math ')]
-        assert [(int(m[1]),int(m[7])) for m in metrics]==expected+[(873,1)]
+        assert [(int(m[1]),int(m[7])) for m in metrics]==expected+[(81,1)]
         assert screens[-6].text.rstrip().rstrip(bytes([0xe0])).rstrip().endswith(
             b'10' if name=='too-wide' else b'3')
         fraction(screens[-1])

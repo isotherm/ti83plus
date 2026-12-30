@@ -224,7 +224,28 @@ shortage:
         ld (de),a
         inc de
         pop hl
-        ldir
+        ld (ix+2),l          ; live prgm# token stream, no input copy
+        ld (ix+3),h
+        ; Original real was saved as five words, high offsets first.
+        ld hl,12
+        add hl,sp
+        push ix
+        pop de
+        ld bc,5
+        ex de,hl
+        add hl,bc
+        ex de,hl
+        ld bc,$0410
+saveReal:
+        ldi
+        ldi
+        dec hl
+        dec hl
+        dec hl
+        dec hl
+        djnz saveReal
+        ld a,(hl)
+        ld (de),a
         pop de
         push de
         if not defined PROBE
@@ -249,39 +270,8 @@ general:
 evaluated:
         or a
         jr z,release
-        push ix
-render: ld de,130             ; Work.lines after mode, len, input[128]
-        add ix,de
-        ld b,(ix+0)
-        inc ix
-drawRow:
-        push bc
-        ld a,(ix+0)
-        ld (curCol),a
-        push ix
-        inc ix
-drawChar:
-        ld a,(ix+0)
-        or a
-        jr z,endRow
-        push ix
-        bcall $4504
-        pop ix
-        inc ix
-        jr drawChar
-endRow: pop ix
-        push ix
-        bcall $452e
-        pop ix
-        pop bc
-        djnz drawMore
-        pop ix
+render: call drawResult
         ld a,1
-        jr release
-drawMore:
-        ld de,17
-        add ix,de
-        jr drawRow
 release:
         if defined PROBE
         pop de
@@ -292,7 +282,7 @@ release:
         jr z,free
         push ix
         pop hl
-        ld de,250
+        ld de,4
         add hl,de
         ld a,(hl)
         inc a
@@ -340,7 +330,96 @@ pass:   cp a
         if defined PROBE
 workspace equ 6144
         else
-workspace equ 4104
+workspace equ 1692
         endif
+; IX+14 = byte length, IX+15 = numerator length or zero.
+; Stream the flat result. An oversized fraction retains its slash.
+drawResult:
+        push ix
+        pop hl
+        ld de,16
+        add hl,de
+        ld a,(ix+15)
+        or a
+        jr z,flat
+        cp 16
+        jr nc,flat
+        ld b,a
+        ld a,(ix+14)
+        sub b
+        dec a
+        cp 16
+        jr nc,flat
+        ld c,a
+        cp b
+        jr nc,gotWidth
+        ld a,b
+gotWidth:
+        ld d,a
+        push de
+        push bc
+        call centered
+        pop bc
+        pop de
+        inc hl
+        push de
+        push bc
+        ld b,d
+        ld a,15
+        sub d
+        ld (curCol),a
+bar:    ld a,'-'
+        call glyph
+        djnz bar
+        call newline
+        pop bc
+        pop de
+        ld b,c
+centered:
+        ld a,d
+        sub b
+        srl a
+        add a,15
+        sub d
+        jr chunk
+flat:   ld c,(ix+14)
+        ld a,15
+        sub c
+        ld b,c
+        jr nc,chunk
+wrap:   ld b,15
+        ld a,c
+        sub b
+        jr c,lastRow
+        jr z,lastRow
+        ld c,a
+        push bc
+        xor a
+        call chunk
+        pop bc
+        jr wrap
+lastRow:
+        ld b,c
+        xor a
+chunk:  ld (curCol),a
+chars:  ld a,(hl)
+        inc hl
+        call glyph
+        djnz chars
+newline:
+        push hl
+        push ix
+        bcall $452e
+        pop ix
+        pop hl
+        ret
+glyph:  push bc
+        push hl
+        push ix
+        bcall $4504
+        pop ix
+        pop hl
+        pop bc
+        ret
         defs $4400-$,0
         incbin "build/core.bin"

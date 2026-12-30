@@ -1,5 +1,5 @@
 """Exercise the shipped C evaluator with an independent rational oracle."""
-from ctypes import CDLL, c_ubyte, POINTER
+from ctypes import c_char_p, CDLL, c_ubyte, POINTER
 from decimal import Decimal, localcontext, ROUND_HALF_UP
 from fractions import Fraction
 from random import Random
@@ -7,8 +7,8 @@ from subprocess import run
 
 run(['cc','-std=c99','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC',
      'src/arithmetic.c','-o','build/math.so'],check=True)
-evaluate=CDLL('./build/math.so').evaluate
-evaluate.argtypes=[POINTER(c_ubyte)]
+evaluate=CDLL('./build/math.so').host
+evaluate.argtypes=[POINTER(c_ubyte),c_char_p,c_ubyte,c_ubyte,POINTER(c_ubyte)]
 evaluate.restype=c_ubyte
 tokens=str.maketrans('+-*/^~().', ''.join(map(chr,[112,113,130,131,240,176,16,17,58])))
 count=0
@@ -18,27 +18,24 @@ def check(expr, expected, mode=0):
     count+=1
     buf=(c_ubyte*4096)(*([0xa5]*4096))
     src=expr.translate(tokens).encode('latin1')
-    buf[0]=mode
-    buf[1]=len(src)
-    buf[2:2+len(src)]=src
-    success=evaluate(buf)
+    out=(c_ubyte*116)()
+    success=evaluate(buf,src,len(src),mode,out)
     assert bool(success)==(expected is not None), (expr,expected,success)
     if not success:
         return
-    lines=[bytes(buf[i+1:i+17]).split(b'\0')[0].decode('latin1') for i in range(131,131+buf[130]*17,17)]
-    result='/'.join(lines[::2]) if len(lines)==3 and not lines[1].strip('-') else ''.join(lines)
+    result=bytes(out[10:10+success]).decode('latin1')
     assert result==str(expected),(expr,expected,result)
     if isinstance(expected,str):
-        assert buf[250]==0
+        assert out[0]==0
         return
-    assert buf[250]==1
+    assert out[0]==1
     with localcontext() as ctx:
         ctx.prec=14
         ctx.rounding=ROUND_HALF_UP
         n=Decimal(expected.numerator)/Decimal(expected.denominator)
         digits=''.join(str(i) for i in n.as_tuple().digits).ljust(14,'0')
         bcd=bytes([128 if n<0 else 0,128+n.adjusted()])+bytes.fromhex(digits)
-        assert bytes(buf[251:260])==bcd,(expr,bcd,bytes(buf[251:260]))
+        assert bytes(out[1:10])==bcd,(expr,bcd,bytes(out[1:10]))
 
 rng=Random(83)
 for _ in range(1500):
