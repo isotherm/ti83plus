@@ -36,7 +36,7 @@ insertKey:
         ld a,b
         bcall $494e
         res 5,(iy+12)
-        jr accepted
+        jp accepted
 slideDigit:
         ld a,b
         bcall $4a02
@@ -55,7 +55,7 @@ slideDigit:
         ld ($8587),a
         call fieldPaint
         res 5,(iy+12)
-        jr accepted
+        jp accepted
 translate:
         ld a,b
         bcall $4a02
@@ -66,7 +66,7 @@ translate:
 insertOnly:
         bcall $4909
 typed:  res 5,(iy+12)
-        jr changed
+        jp changed
 stepRight:
         bcall $4933
         jp z,delegateKey
@@ -75,9 +75,38 @@ stepRight:
 stepLeft:
         bcall $4930
         jp z,delegateKey
-        bcall $4903
+        ; BufLeft can see BB 5D 58 as BB followed by list 5D 58.
+        ; Locate the final complete token from the unambiguous side.
+        ld hl,($96f4)
+leftWalk:
+        push hl
+        call tokenLast
+        inc hl
+        ld de,($96f6)
+        or a
+        sbc hl,de
+        pop bc
+        jr z,leftFound
+        add hl,de
+        jr c,leftWalk
+        jp delegateKey
+leftFound:
+        ld ($96f6),bc
+        ex de,hl
+        push hl
+        or a
+        sbc hl,bc
+        ld b,h
+        ld c,l
+        pop hl
+        ld de,($96f8)
+        dec hl
+        dec de
+        lddr
+        inc de
+        ld ($96f8),de
 moved:  res 4,(iy+5)
-        jr changed
+        jp changed
 clearLine:
         bcall $4930
         jr nz,erase

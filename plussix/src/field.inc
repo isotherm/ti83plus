@@ -48,16 +48,8 @@ leftFits:
         jr leftByte
 leftEnd:pop hl
         jr fieldLeft
-fieldMiddle:
-        ; With a suffix, keep the cursor away from the right ellipsis.
-        ld hl,($96f8)
-        ld de,($96fa)
-        or a
-        sbc hl,de
-        jr z,keepLeft
-        ld a,c
-        cp 12
-        jr c,keepLeft
+        ; Only slide a mid-line cursor if the suffix really overflows.
+trimLeft:
         sub 11
         ld e,a
         ld d,0
@@ -73,7 +65,7 @@ clearRight:
         inc hl
         djnz clearRight
         ld bc,$010b
-keepLeft:
+fieldMiddle:
         ld a,b
         or a
         jr z,fieldRight
@@ -113,6 +105,9 @@ rightByte:
         jr rightByte
 rightMore:
         pop hl
+        ld a,($844c)
+        cp 12
+        jp nc,trimLeft
         ld a,$ce
         ld ($8587),a
         jr fieldPaint
@@ -144,7 +139,13 @@ fieldToken:
         push hl
         bcall $4594
         pop hl
-        bcall $491b
+        call tokenLast
         inc hl
         pop bc
+        ret
+tokenLast:
+        ld a,(hl)
+        bcall $42a3
+        ret nz
+        inc hl
         ret

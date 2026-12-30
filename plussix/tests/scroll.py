@@ -51,6 +51,14 @@ assert rows(s[-1])==rows(s[9])
 s,e=case('menu',integ+'22 '*13+'2f 3 1a 28 15 0')
 assert rows(s[-1])==rows(s[9])
 assert b'factor(X)' in s[-1].text[112:]
+s,e=case('token-left','2f 3 1a 28 2d b 14 15 '+'2 '*6+'3 28 9 0')
+assert s[-6].text[112:]==s[-4].text[112:]==b'factor(\xe0\x12-9)    '
+assert s[-5].text[112:]==b'\xe0actor(X\x12-9)    '
+assert b'(X+3)(X-3)' in s[-1].text
+s,e=case('insert','22 '*18+'2 2 36 38 1a 9 0')
+assert s[-1].text.replace(b' ',b'').rstrip(b'\xe0').endswith(b'1'*16+b'211')
+s,e=case('short','22 '*13+'2 2 3 3')
+assert all(x.text[112]!=0xce for x in s[-5:])
 s,e=case('repeat',integ+'9')
 assert rows(s[-1])==rows(s[9],27)+rows(s[9],29)
 

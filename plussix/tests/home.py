@@ -84,6 +84,8 @@ def extent(first,last):
     return 9-ink.bit_length(),9-(ink&-ink).bit_length()
 assert extent(33,37)==(3,5) and extent(41,45)==(1,7)
 assert row(s[-1],39)>>87==511
+# The middle pixel of X in the argument shares the derivative axis.
+assert [(row(s[-1],y)>>78)&15 for y in range(37,42)]==[10,10,4,10,10]
 assert not row(s[-1],38)>>87 and not row(s[-1],40)>>87
 # Both Xs occupy rows 50..54. The 2 is the full five-row TI glyph.
 assert [(row(s[-1],y)>>18)&15 for y in range(48,53)]==[12,2,4,8,14]
