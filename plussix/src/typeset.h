@@ -165,13 +165,28 @@ static U limits(Record *r,U *low,U *high,U *end) {
     for(i=*low;i<r->in && t[i]>='0' && t[i]<='9';i++);
     if(i==*low || i>=r->in || t[i]!=0x2b) return 0;
     *high=++i;
-    for(;i<r->in && t[i]>='0' && t[i]<='9';i++);
+    if(i<r->in && t[i]==0xac) ++i;
+    else for(;i<r->in && t[i]>='0' && t[i]<='9';i++);
     *end=i;
     return i>*high && i<r->in && t[i]==17;
 }
+/* A complete first derivative can be set as a stacked d/dv.
+ * Keep the call notation when it is embedded in a longer equation. */
+static U derivativeInput(Record *r) {
+    U *s=r->t,n=r->in,i,depth=0;
+    if(n<6 || s[0]!=0xbb || s[1]!=0x63 || s[n-3]!=0x2b ||
+       !letter(s[n-2]) || s[n-1]!=17) return 0;
+    for(i=2;i<n-3;i++) {
+        U t=s[i];
+        if(t==0xbb || t==0x2b) return 0;
+        if(t==16 || t==0xbc || (t!=0x72 && word(t))) ++depth;
+        if(t==17 && !depth--) return 0;
+    }
+    return !depth;
+}
 static U inputRows(Record *r) {
     U lo,hi,end;
-    if(limits(r,&lo,&hi,&end)) return 3;
+    if(derivativeInput(r) || limits(r,&lo,&hi,&end)) return 3;
     if(isCall(r)) {
         U i;
         for(i=2;i<r->in;i++) {
@@ -195,6 +210,15 @@ static U resultRows(Record *r) {
 }
 static void inputMath(Record *r,U y) {
     U i=0,x,lo,hi,end;
+    if(derivativeInput(r)) {
+        label(3,y+1,"d");
+        rule(0,y+11,10);
+        label(0,y+17,"d"); put(r->t[r->in-2]);
+        label(12,y+9,"(");
+        x=16+span(r->t+2,r->in-5,16,y+9);
+        at(x,y+9); put(')');
+        return;
+    }
     if(limits(r,&lo,&hi,&end)) {
         U *t=r->t;
         span(t+hi,end-hi,5,y+1);
@@ -218,7 +242,7 @@ static void inputMath(Record *r,U y) {
         ink(((unsigned)(y+10)<<8)+3,((unsigned)(y+12)<<8)+3);
         rule(2,y+13,2); rule(0,y+14,3);
         x=isCall(r)?2:0;
-        x=9+span(r->t+x,i-x,9,y+9);
+        x=9+span(r->t+x,i-x-(x && i==r->in),9,y+9);
         at(x+3,y+9); put('d');
         put(i+1<r->in && letter(r->t[i+1])?r->t[i+1]:'X');
     } else if(r->kind==TAYLOR) {
