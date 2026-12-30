@@ -3,7 +3,7 @@
 ## Build decision
 
 Keep one PlusSix math implementation. Ship the existing six-page 83+
-build and develop the 84+ Home integration in a separate test target.
+build and use the [4.95 native Home build](milestone-4.95.md) on 2.53MP.
 For the first 84+ release candidate, target a verified OS family and
 select the current editing mode at runtime. A calculator can change
 modes without reinstalling an app. Separate Classic and MathPrint
@@ -13,8 +13,8 @@ packages would still have to detect mode changes.
 |---|---|---|
 | 83+ and SE, 1.16 and 1.19 | TI gap and cursor, PlusSix one-line window and pixel history | Retain [4.9](milestone-4.9.md). Offer structured input later as an explicit choice. |
 | 84+, 2.43 | Use the 83+ editor and viewport | The [signed 4.9 control](../research/hooks/linear/README.md) matched all 73 history areas. The blinking cursor differed once. |
-| 84+ and SE, 2.53MP Classic | Linear entry with TI's newer history | Pass through editing and use TI’s writer for CAS output. The model 4 probe needs SE verification. |
-| 84+, English 2.53MP MathPrint | TI templates, cursor, history, drawing and recall | [P6MP](../research/mathprint/live/README.md) demonstrates native handoff on TilEm model 4. It is a two-page experiment. |
+| 84+ and SE, 2.53MP Classic | Linear entry with TI's newer history | The signed 4.95 target passed on both TilEm models. |
+| 84+ and SE, English 2.53MP MathPrint | TI templates, cursor, history, drawing and recall | The shared engine supersedes the [P6MP experiment](../research/mathprint/live/README.md) on both models. |
 | Other versions, models or languages | Native OS until verified | Avoid assuming that a shared version prefix or model name guarantees compatible RAM layouts. |
 
 A universal package may become attractive if the adapters fit the
@@ -82,7 +82,7 @@ reals left stale algebra active. Handling both types gave 4/3 after
 a native 1/3 and Ans+1 across the switch. That invalidation alone
 does not add an indexed record to P6HIST.
 
-## Next milestone
+## Original 4.95 acceptance plan
 
 Build one signed 2.53MP test target using the shared submission and
 result boundary. First prove the Classic path with pending CAS answers.
@@ -112,7 +112,7 @@ the real CAS, menu insertion and context changes with history visible.
 With the [device fixtures](device-tests.md) available, run
 `make test-mathprint` from the PlusSix directory. It builds and checks
 `build/mp/P6MP.8xk` separately. It does not install anything on hardware.
-Use a disposable emulator. The release remains `build/PlusSix.8xk`.
+Use a disposable emulator. For the new shared-engine package run `make test-mp`.
 
 The [4.9 linear replay](../research/hooks/linear/README.md#replay)
 uses the package and symbols from `ca4f617` and isolated fixtures.

@@ -1,14 +1,16 @@
-# PlusSix · TI-83 Plus
+# PlusSix · TI-83 Plus and monochrome TI-84 Plus
 
-PlusSix is a six-page TI-83 Plus Flash app. Enter a flat expression
+The six-page TI-83 Plus Flash app accepts a flat expression
 on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **MATH** to
 choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
 
-The [TI-84 Plus integration study](docs/home-platforms.md) includes a
-separate emulator prototype for 2.53MP. This release targets TI-83 Plus.
+On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
+[five-page 4.95 build](docs/milestone-4.95.md). The same CAS runs under
+TI's native Classic or MathPrint editor. Use **↑** then **ENTER** to
+edit a result. Use **2nd ENTER** to retrieve the original input.
 
-Press **MODE** again on the MODE screen to choose CAS Home or Classic.
+**On the 83+**, press **MODE** again on the MODE screen to choose CAS Home or Classic.
 Press **Y=** again in the equation editor or **GRAPH** again after
 plotting to recall, differentiate or solve an equation. In history,
 use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
@@ -48,14 +50,16 @@ See the [device compatibility tests and results](docs/device-tests.md) for model
 
 ## Try the latest build
 
-Run `make run` in this directory with TilEm 2 installed and the local
+Run `make run` for the 83+ or `make run-mp` for the 84+ in this directory with TilEm 2 installed and the local
 test fixtures available. This builds the signed app, boots a disposable
 calculator, enables PlusSix and opens the TilEm GUI on Home. Close the
 window to discard that session. Your usual ROM and save file stay intact.
 
 ## Using the app
 
-Transfer `build/PlusSix.8xk` and open **APPS → PlusSix**. If upgrading,
+Use `build/PlusSix.8xk` for the 83+. The separate `make mp` target
+produces `build/PlusSixMP.8xk` for 2.53MP emulator testing. Both
+appear as **APPS → PlusSix**. Install only one. If upgrading,
 disable the previous hook in the old application first. The first launch
 enables Auto. On later launches the menu shows the current mode.
 Choose a number, then press ENTER or CLEAR to return to Home.
@@ -243,6 +247,7 @@ Additional targets use the local research assets.
 | `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, commands, history and compatibility on OS 1.19. |
 | `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
+| `make test-mp` | Test the signed shared-engine app on both 2.53MP models in Classic and MathPrint. |
 | `make test-mathprint` | Optional P6MP prototype on TI-84 Plus 2.53MP. See the [separate fixtures](docs/home-platforms.md). |
 | `make verify` | Release verification groups in sequence. Logs and PBMs in `build/` are reused between OS versions. |
 
