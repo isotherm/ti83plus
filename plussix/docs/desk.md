@@ -86,6 +86,10 @@ then calls SetTblGraphDraw. The next native graph rebuilds the table
 and curves. The graph test compares all 768 LCD bytes to a run that
 enters X^2 and 2X by hand.
 
+From the Y= editor or a completed graph, press the same key again
+to choose an operation and a source equation. See [CAS graph
+controls](milestone-3.5.md#from-a-curve-to-an-expression).
+
 [Graph3's registrations](../../bcall-reference/applications.md) use
 the graph, Y=, WINDOW and application change hooks. PlusSix leaves
 these available by writing ordinary Y tokens. Edits or shifts generate

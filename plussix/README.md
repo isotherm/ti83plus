@@ -5,6 +5,12 @@ on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **MATH** to
 choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
 
+Press **MODE** again on the MODE screen to choose CAS Home or Classic.
+Press **Y=** again in the equation editor or **GRAPH** again after
+plotting to recall, differentiate or solve an equation. In history,
+use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
+vertical scrolling. See [Milestone 3.5](docs/milestone-3.5.md).
+
 ![Fraction on the native LCD](docs/images/bar-home.png)
 ![Series on the native LCD](docs/images/series-home.png)
 
@@ -42,9 +48,9 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
 leave it alone. Disable the competing hook before enabling PlusSix.
-The app also installs Menu and cxRedisp
+The app also installs Menu, cxRedisp and GetCSC
 hooks if their slots are available. A busy Menu slot leaves the stock
-menu in place. There is no standalone fallback. The new P6HIST AppVar stores mode,
+menu in place. A busy GetCSC slot leaves the second pages unavailable. The new P6HIST AppVar stores mode,
 history, symbolic bindings and F(X). Older P6HOME and PLUS6H files are left untouched.
 
 ### What works on Home
@@ -159,7 +165,7 @@ See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice
    [DeallocFPS1](../bcall-reference/calls/43.md#s43A2). On fallback
    release the same reservation. Store numeric Ans after release,
    restore all 11 original OP1 bytes, and return NZ only for handled
-   results. The OS still owns ENTRY and scrolling.
+   results. TI owns ENTRY and automatic line wrapping. PlusSix scrolls history.
 
 The [milestone 0 notes](docs/milestone-0.md) record the original display
 probe. A temporary string also worked, but its allocation persisted
@@ -184,7 +190,7 @@ make
 make -B test
 ```
 
-The release image before signing is 64,662 bytes with this toolchain.
+The release image before signing is 64,664 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.

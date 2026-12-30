@@ -7,6 +7,10 @@ There is no separate editor. A busy Home hook prevents installation.
 A busy Menu slot leaves the standard MATH columns unchanged. A busy
 cxRedisp slot allows TI to repaint the text shadow when MATH closes.
 
+Press **MODE** again to choose CAS Home or Classic. On the native Y=
+or GRAPH screen, repeat that key to open graph tools. See the
+[mode, graph and scrolling guide](milestone-3.5.md).
+
 ![Continuous fraction bar on Home](images/bar-home.png)
 ![Simplified square root on Home](images/root-home.png)
 
@@ -38,8 +42,9 @@ explicit multiplication sign for `Ans × (2)`.
 | Key | Action |
 |---|---|
 | **↑** | Highlight the latest input on Home. Up moves older, Down newer. |
-| **←** or **→** | Select input or result. ENTER copies it to the OS line for editing. |
-| **TRACE** | Pan a long history result. |
+| **←** or **→** | Pan a wide selection or choose input or result. ENTER recalls it. |
+| **TRACE** | Switch between the input and result. |
+| **+** or **−** | Scroll four pixels toward older or newer history. |
 | **↓** | Return to the working line from the newest pair. Outside recall, TI handles Down. |
 | **MATH** | Right cycles through ALG, CALC, GRAPH and ADV. See [commands](desk.md). |
 | **MATH → GRAPH 1** on an empty line | Recall a native Y equation. |
@@ -135,8 +140,9 @@ and re-enable the hook to retry installation after freeing space.
   RestoreDisp to preserve all 768 LCD bytes across history cancellation.
   With less space the fallback repaints the OS shadow. TI screens can
   also restore their own plain-text shadow. On return via QUIT the
-  hook repairs fraction bars. Other typesetting can revert to flat
-  text after an OS redraw.
+  hook repairs fraction bars and matching short typeset pairs.
+  Wrapped or partial pairs can still revert to plain text. At 2,560
+  bytes a second temporary frame supports pixel scrolling.
 * The [TI scroll routine](../../bcall-reference/calls/4A.md#s4A5F)
   moves only the first seven scanlines of each eight-line band. Typeset
   math now keeps raised digits and fraction strokes inside those bands.
@@ -171,10 +177,11 @@ and re-enable the hook to retry installation after freeing space.
 
 ## TilEm measurements
 
-The current unsigned image occupies 64,662 bytes across four Flash
-pages. The first holds assembly and 13,538 bytes of compiled arithmetic
-and history code. The Home bank uses 11,936 bytes, the polynomial and
-calculus bank uses 12,188, and the submission and sparse algebra bank uses 15,510.
+The current unsigned image occupies 64,664 bytes across four Flash
+pages. The first holds assembly and 13,557 bytes of compiled arithmetic
+and history code. The Home bank uses 16,117 bytes, the polynomial and
+calculus bank uses 12,188 plus 976 bytes for context handling, and the
+submission and sparse algebra bank uses 15,512.
 The fourth page adds 16 KiB to installed Flash usage. It does not
 reserve persistent RAM. See [Milestone 3](milestone-3.md) for the
 workspace bounds. The preceding three-page build used 44,399 bytes.
