@@ -31,16 +31,22 @@ for selector in [0x41e9,0x41fe,0x4204]:
 
 def patch(kind):
     s=(base/'build/arithmetic.asm').read_text()
-    if kind=='local': return s
+    if kind=='unrolled': return s
+    # Reconstruct the original counted loops and the cached-ROM control
+    # from the release's .rept blocks, keeping the same outer driver.
     for label,stub in [('combine_add',0x9875),('combine_sub',0x9878),('shift_pair',0x9872)]:
-        i=s.index('\t'+label+':\n')+len(label)+3
-        j=s.index('\tdjnz\t'+label+'\n',i)
-        body=s[i:j]*7 if kind=='unrolled' else f'\tcall 0x{stub:x}\n'
-        s=s[:i]+body+s[j+len(label)+7:]
+        marker='\t'+label+':\n'
+        i=s.index(marker)+len(marker)
+        block='\t.rept\t7\n'
+        assert s.startswith(block,i)
+        j=s.index('\t.endm\n',i)
+        body=s[i+len(block):j]+'\tdjnz\t'+label+'\n' if kind=='local' else f'\tcall 0x{stub:x}\n'
+        s=s[:i]+body+s[j+len('\t.endm\n'):]
+    s=s.replace('\tcombine_next:\n','\tcombine_next:\n\tpop\tbc\n')
     for label in ['shift_cell','combine_cell']:
-        old='\t'+label+':\n'+('\tpush\tbc\n' if label=='combine_cell' else '')
-        assert old+'\tld\tb,#7\n' in s
-        s=s.replace(old+'\tld\tb,#7\n',old)
+        old='\t'+label+':\n'
+        save='\tpush\tbc\n' if label=='combine_cell' else ''
+        s=s.replace(old,old+save+('\tld\tb,#7\n' if kind=='local' else ''))
     if kind=='cached':
         s=s.replace('_evaluateStack::\n',(here/'cache14.asm').read_text())
     return s
@@ -60,7 +66,7 @@ def build(kind):
             '--code-loc','0x4400','-o','build/core.ihx','build/multiply.rel','build/arithmetic.rel','build/journal.rel')
     execute('python3','tools/pack.py')
     core=Path('build/core.bin')
-    if kind=='local': assert core.read_bytes()==(base/core).read_bytes()
+    if kind=='unrolled': assert core.read_bytes()==(base/core).read_bytes()
     execute('pasmo','--bin','src/plussix.asm','build/PlusSix.bin','build/PlusSix.sym')
     with open('build/PlusSix.bin','ab') as f: f.write(Path('build/surds.bin').read_bytes())
     key=Path(os.getenv('KEY','build/rabbitsign-2.1/keys/0104.key'))
@@ -104,7 +110,7 @@ def measure(kind,addr):
         *fields,answer=row.split()
         assert answer==str(expected(*args)),(kind,args,row)
         stats.append(list(map(int,fields)))
-        total,setup,gcd,division,combine,calls,gcalls,reads,depth=stats[-1]
+        total,setup,gcd,division,combine,calls,gcalls,reads,depth,arith,garith=stats[-1]
         assert reads==int(kind=='cached')
         if kind!='local':
             i=len(stats)-1
@@ -112,8 +118,10 @@ def measure(kind,addr):
             hits=results['cached'][i][5]
             ghits=results['cached'][i][6]
             saving,cost=(56,5185) if kind=='cached' else (93,0)
-            assert ref[0]-total==saving*hits-cost,(kind,args,ref,stats[-1])
-            assert ref[2]-gcd==saving*ghits
+            # The release also drops PUSH BC / POP BC in add/sub.
+            extra_save=21 if kind=='unrolled' else 0
+            assert ref[0]-total==saving*hits-cost+extra_save*results['cached'][i][9],(kind,args,ref,stats[-1])
+            assert ref[2]-gcd==saving*ghits+extra_save*results['cached'][i][10]
         if len(stats)<=len(cases): print(kind,expression(*args),*fields,flush=True)
     for digits in (6,14,28,40):
         for op in '+-/':
@@ -132,7 +140,7 @@ def signed(kind):
             assert sum(map(int,row[3:6]))==results[kind][cases.index(args)][5]
             print('signed',kind,expression(*args),*row[2:6],flush=True)
 
-print('variant expression total setup gcd quotient-divmod combine calls gcd-calls reads stack')
+print('variant expression total setup gcd quotient-divmod combine calls gcd-calls reads stack add-sub gcd-sub')
 for kind in ('local','cached','unrolled'):
     addr=build(kind)
     measure(kind,addr)

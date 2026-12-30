@@ -35,7 +35,7 @@ int main(int argc,char **argv) {
         R(ix)=0xaaaa; R(iy)=0x89f0;
         calc->z80.r.iff1=calc->z80.r.iff2=1;
         unsigned start=calc->z80.clock,low=SP,setup=0,gcd=0,gs=0,inside=0;
-        unsigned calls=0,reads=0,gcalls=0,ds=0,ret=0,div=0,adds=0;
+        unsigned arith=0,garith=0,calls=0,reads=0,gcalls=0,ds=0,ret=0,div=0,adds=0;
         while(R(pc)){
             unsigned pc=R(pc),now=calc->z80.clock-start;
             if(pc==body)setup=now;
@@ -48,6 +48,7 @@ int main(int argc,char **argv) {
             if(pc==0x28 && R(hl)==0x41e9 && R(bc)==30 && R(af)>>8==0x1b)++reads;
             if(pc==0x9872 || pc==0x9875 || pc==0x9878) {
                 ++calls; gcalls+=inside;
+                if(pc!=0x9872){ ++arith; garith+=inside; }
                 if(RAM(pc)!=0xc3 || readword(pc+1)>=0x4000)return 4;
             }
             if(tilem_z80_run(calc,1,NULL)||now>50000000)return 5;
@@ -55,8 +56,8 @@ int main(int argc,char **argv) {
         }
         if(R(sp)!=SP+2 || R(ix)!=0xaaaa || R(iy)!=0x89f0 || (R(af)>>8)!=1 ||
            memcmp(&RAM(0x9872),initial+((0x9872-0x8000)^0x4000),10))return 6;
-        printf("%u %u %u %u %u %u %u %u %u %.*s\n",calc->z80.clock-start,setup,
-               gcd,div,adds,calls,gcalls,reads,SP-low,w[14],w+16);
+        printf("%u %u %u %u %u %u %u %u %u %u %u %.*s\n",calc->z80.clock-start,setup,
+               gcd,div,adds,calls,gcalls,reads,SP-low,arith,garith,w[14],w+16);
     }
     tilem_calc_free(calc);
 }

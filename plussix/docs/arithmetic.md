@@ -15,22 +15,23 @@ are emulator clocks, so actual key-to-answer speedups will differ.
 
 | Input | Two literals before → after | General before → after |
 |---|---:|---:|
-| 2+3 | 25,628 → 17,348 | 28,296 → 23,717 |
+| 2+3 | 25,628 → 17,234 | 28,296 → 23,717 |
 | 1/3 | 36,813 → 22,273 | 226,137 → 82,317 |
-| 100/15 | 231,913 → 95,844 | 428,418 → 155,450 |
-| 28 nines + 1 | 84,990 → 70,056 | 170,268 → 89,044 |
-| 10²⁸ as a literal − 1 | 93,605 → 71,165 | 170,083 → 96,002 |
+| 100/15 | 231,913 → 93,318 | 428,418 → 155,450 |
+| 28 nines + 1 | 84,990 → 69,714 | 170,268 → 89,044 |
+| 10²⁸ as a literal − 1 | 93,605 → 70,823 | 170,083 → 96,002 |
 | 123456789012345 × 98765432109876 | 602,516 → 96,022 | 546,698 → 109,019 |
-| 100000000000000000001 / 100000000000001 | 2,346,358 → 813,766 | 4,380,896 → 432,816 |
+| 100000000000000000001 / 100000000000001 | 2,346,358 → 751,122 | 4,380,896 → 432,816 |
 
 The general evaluator wins on the last division. The two-literal
-path uses 189 FPS bytes for them, compared with 1,692 for the general
+path uses 189 FPS bytes for that input, compared with 1,692 for the general
 parser. Keeping both paths preserves behavior under memory pressure.
 
 * [ES cells](../src/limbs.h) retain their two tag bytes and seven
   payload bytes. Read the operator through TI-OS once. Use RLD for
   decimal shifts, ADC/SBC with DAA for carries and borrows, and LDIR
-  for chain copies. Compare from the most significant pair. Euclid
+  for chain copies. The assembler expands each seven-byte add, subtract
+  and shift, leaving BC available for the outer loop. Compare from the most significant pair. Euclid
   rotates scratch pointers and handles equal-width operands with one
   quotient digit. Restore the low scratch area before writing text.
 * [General arithmetic](../src/packed.h) stores pairs in the opposite
@@ -62,7 +63,7 @@ run `make all`, `python3 tests/check_kernels.py`, then
 `python3 -B research/bcd/os_cells.py` and repeat the last command
 with `PLUS_OS=119`. The comparison uses commit `cb28655` for the
 Horner driver. Only the seven-byte operations change in the first four
-columns. The final column runs the integrated app. Each sample checks
+columns. The final column used the compact app before local unrolling (64f4ad3). Each sample checks
 the rounded native answer and observes the ROM entry counts. These
 are whole ES evaluator clocks, including interrupts.
 
@@ -197,11 +198,11 @@ table would still need decimal carry handling and conversion.
 
 | Linked component | Before | After | Change |
 |---|---:|---:|---:|
-| Numeric core and journal | 13,538 | 14,621 | +1,083 |
+| Numeric core and journal | 13,538 | 14,699 | +1,161 |
 | Desk | 15,762 | 15,762 | 0 |
 | Polynomial | 12,002 | 12,027 | +25 |
 | Surds | 9,886 | 9,840 | −46 |
-| Total linked component bytes | 51,188 | 52,250 | +1,062 |
+| Total linked component bytes | 51,188 | 52,328 | +1,140 |
 | Unsigned image including padding | 59,038 | 58,992 | −46 |
 
 Only the last bank changes the padded file length. The first three
@@ -210,7 +211,7 @@ banks have fixed boundaries. These sizes exclude the signing wrapper.
 ## Caching three 14-digit routines with one Flash read
 
 The [shared-cache experiment](../research/bcd/cache14.py) starts with
-the current linked ES evaluator. The control rebuild must match the
+the current linked ES evaluator. The unrolled rebuild must match the
 release core byte for byte. Neither general Big arithmetic (which has a
 different byte order) nor the compact multiplier changes.
 
@@ -236,41 +237,44 @@ The [direct runner](../research/bcd/cache14.c) masks timer sources,
 checks exact integer or reduced-fraction output and measures from ES
 entry to return. Both ROMs produced the same numbers. Setup takes 4,882
 T-states and cleanup another 303. Each cached block saves 56 relative
-to the current loop. With k block operations the net saving is
+to the original counted loop. With k block operations the net saving is
 56k − 5,185. Break-even is 93 calls. For comparison, repeating the
-seven byte operations inline saves 93 per block without setup.
+seven byte operations inline saves 93 per block without setup. The
+release also removes the now redundant PUSH BC and POP BC around each
+addition and subtraction. That saves a further 21 clocks for those
+operations, bringing their total saving to 114 clocks per cell.
 The script checks the cycle equations for each of 157 inputs per build,
 including the GCD loop separately. Core sizes are 14,621 bytes for
-current, 14,742 cached and 14,701 locally unrolled.
+the counted loop, 14,742 cached and 14,699 locally unrolled.
 
 Mean whole-expression T-states for 12 seeded operand pairs per width,
 including all setup, reduction, native conversion and output preparation
 
-| Both operands | Current | Cached | Unrolled |
+| Both operands | Counted | Cached | Release |
 |---|---:|---:|---:|
-| 40-digit addition | 94,168 | 99,016 | 93,610 |
-| 40-digit subtraction | 95,438 | 100,286 | 94,880 |
-| 6-digit division | 201,168 | 202,377 | 194,565 |
-| 14-digit division | 746,398 | 731,548 | 713,127 |
-| 28-digit division | 1,921,015 | 1,858,953 | 1,809,337 |
-| 40-digit division | 3,152,794 | 3,018,194 | 2,920,651 |
+| 40-digit addition | 94,168 | 99,016 | 93,484 |
+| 40-digit subtraction | 95,438 | 100,286 | 94,754 |
+| 6-digit division | 201,168 | 202,377 | 193,545 |
+| 14-digit division | 746,398 | 731,548 | 708,195 |
+| 28-digit division | 1,921,015 | 1,858,953 | 1,798,454 |
+| 40-digit division | 3,152,794 | 3,018,194 | 2,906,061 |
 
 Isolated timings with setup already paid. GCD covers the Euclid loop
 through its exit. Quotient division sums calls to divmodCells outside
 Euclid, including any used for native conversion. A reduction by unity
 can skip both exact divisions.
 
-| Timed region | Current | Cached | Unrolled |
+| Timed region | Counted | Cached | Release |
 |---|---:|---:|---:|
-| Combine, 40-digit addition | 3,124 | 2,788 | 2,566 |
-| Combine, 40-digit subtraction | 3,082 | 2,746 | 2,524 |
-| GCD, 832040 and 514229 | 205,611 | 202,979 | 201,240 |
-| GCD, 40-digit pair mean | 2,691,570 | 2,568,953 | 2,487,938 |
-| Quotient division, 40-digit pair mean | 151,590 | 147,637 | 145,025 |
+| Combine, 40-digit addition | 3,124 | 2,788 | 2,440 |
+| Combine, 40-digit subtraction | 3,082 | 2,746 | 2,398 |
+| GCD, 832040 and 514229 | 205,611 | 202,979 | 200,673 |
+| GCD, 40-digit pair mean | 2,691,570 | 2,568,953 | 2,478,604 |
+| Quotient division, 40-digit pair mean | 151,590 | 147,637 | 143,823 |
 
 For 832040/514229 the 47 cached calls save 2,632 clocks in Euclid,
 less than the cost of filling the cache. Longer fractions reuse the
-addresses enough to win. Unrolling uses 41 fewer bytes than this cache
+addresses enough to win. Unrolling uses 43 fewer bytes than this cache
 and wins even if the cache is already populated.
 
 Run sequentially after `make all` with the normal reference assets.

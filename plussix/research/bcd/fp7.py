@@ -1,7 +1,7 @@
 """Build signed, emulator-only seven-digit TI-OS multiplication variants."""
 from pathlib import Path
 from shutil import copy,copytree
-from subprocess import run
+from subprocess import run,check_output
 import os,sys
 
 base=Path.cwd()
@@ -48,6 +48,10 @@ env=dict(os.environ,PATH=str(base/'build/usr/bin')+':'+os.environ['PATH'])
 def build(name):
     root=base/'build/bcd'/name
     for sub in ['src','tools']: copytree(base/sub,root/sub,dirs_exist_ok=True)
+    # Both emulator-only images predate the ES loop unroll. The cached
+    # image has only nine bytes of padding left with the counted loops.
+    (root/'src/limbs.h').write_bytes(check_output(
+        ['git','show','64f4ad3:plussix/src/limbs.h'],cwd=base))
     copy('Makefile',root)
     (root/'tests').mkdir(exist_ok=True)
     for name2 in ('runner.c','probe.inc'): copy(base/'tests'/name2,root/'tests')

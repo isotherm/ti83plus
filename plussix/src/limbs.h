@@ -248,29 +248,30 @@ static U combine(Cell *a,Cell *b,U n,U subtract) __sdcccall(0) __naked {
         pop bc
         or a
 combine_cell:
-        push bc
-        ld b,#7
+        ; Seven packed bytes per cell. BC stays live across the unrolled
+        ; operations. BIT and the pointer decrements preserve carry.
         bit 0,c
         jr nz,combine_sub
 combine_add:
+        .rept 7
         ld a,(de)
         adc a,(hl)
         daa
         ld (de),a
         dec de
         dec hl
-        djnz combine_add
+        .endm
         jr combine_next
 combine_sub:
+        .rept 7
         ld a,(de)
         sbc a,(hl)
         daa
         ld (de),a
         dec de
         dec hl
-        djnz combine_sub
+        .endm
 combine_next:
-        pop bc
         dec b
         jr z,combine_done
         push af
@@ -305,11 +306,11 @@ static U timesTen(Cell *a,U n,U incoming) __sdcccall(0) __naked {
         add hl,de
         ld de,#16
 shift_cell:
-        ld b,#7
 shift_pair:
+        .rept 7
         rld
         dec hl
-        djnz shift_pair
+        .endm
         add hl,de
         dec c
         jr nz,shift_cell
