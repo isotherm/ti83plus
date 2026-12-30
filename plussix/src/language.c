@@ -106,6 +106,9 @@ static U numeric(void) {
     return ok;
 }
 #include "glyphs.h"
+#ifdef NATIVE_MP
+#include "mp_input.h"
+#endif
 #include "prepare.h"
 static U toLine(void) {
     U i,n=0,neg=1;
@@ -262,6 +265,14 @@ static U action(Journal *j) {
     j->prepared=desk->command; /* operation label until event 0 */
     j->handled=kind;
     if(kind==MESSAGE && !scratch(j,desk->length+2)) { j->handled=0; return 1; }
+#ifdef NATIVE_MP
+    /* Reuse the exact tokens already produced for the journal. */
+    if(kind!=MESSAGE) {
+        p=END(j); p[0]=desk->edit.n; p[1]=255;
+        for(i=0;i<desk->edit.n;i++) p[2+i]=desk->edit.t[i];
+        return 1;
+    }
+#endif
     p=END(j); p[0]=desk->length; p[1]=desk->split;
     for(i=0;i<desk->length;i++) p[2+i]=desk->answer[i];
     return 1;
@@ -326,7 +337,12 @@ U entry(void) {
     }
     }
     if(REQUEST==9) return basic();
-    if(REQUEST==5) return prepareLine();
+    if(REQUEST==5) {
+#ifdef NATIVE_MP
+        mpInput();
+#endif
+        return prepareLine();
+    }
     j=journal();
     if(!j) return 0;
     desk->book.mode=MODE;

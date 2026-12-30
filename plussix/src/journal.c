@@ -142,6 +142,15 @@ void nativeHistory(void) {
     U i,*text=(U*)0x848e,*p;
     Journal *j;
     Record *r;
+#ifdef NATIVE_MP
+    /* A native fraction, complex value or list supersedes bare symbolic
+     * Ans too. Do not send a non-real through the real formatter. */
+    if(OP[0]&127) {
+        j=journal();
+        if(j) j->fingerprint[0]=254;
+        return;
+    }
+#endif
     __asm
         push ix
         ld a,#14

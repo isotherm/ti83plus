@@ -140,3 +140,22 @@ device-firmware:
 
 device-captures: test-devices
 	sh tests/device-captures.sh
+
+# One shared evaluator, two Home front ends. The internal Flash name
+# stays PlusSix so the two hook implementations cannot coexist.
+.PHONY: mp
+mp: build/PlusSixMP.8xk
+
+build/mp-language.bin: src/language.c src/mp_input.h src/journal.c src/desk.h src/prepare.h src/names.h src/journal.h src/glyphs.h src/export.h src/calls.h tools/bank.py
+	mkdir -p build
+	sdcc $(ZFLAGS) --max-allocs-per-node 1500 -DNATIVE_MP -c -o build/mp-language.rel $<
+	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/mp-language.ihx build/mp-language.rel
+	python3 tools/bank.py mp-language
+
+build/PlusSixMP.bin: src/plussix.asm src/mp_home.inc src/menu.inc src/gate.inc tools/append.py build/contexts.bin build/surds.bin build/mp-language.bin build/calculus.bin build/poly.bin build/desk.bin build/core.bin
+	pasmo --bin --equ NATIVE_MP=1 $< $@ build/PlusSixMP.sym
+	python3 tools/append.py $@ build/mp-language.bin
+
+build/PlusSixMP.8xk: build/PlusSixMP.bin
+	$(SIGN) -b -g -o $@ $<
+	$(SIGN) -c $@

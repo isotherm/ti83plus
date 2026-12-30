@@ -24,7 +24,11 @@ op1     equ $8478
 
 ; An active hook belongs to us only if both address and page match.
 ; Port 6 identifies the executing app bank even after relocation.
-start:  bcall $4546           ; ClrScrnFull
+start:
+        if defined NATIVE_MP
+        call mpVersion
+        endif
+        bcall $4546           ; ClrScrnFull
         ld hl,0
         ld (curRow),hl
         bit 4,(iy+$34)
@@ -57,6 +61,9 @@ install:
         bcall $5083
         xor a
         ld ($9bc3),a
+        if defined NATIVE_MP
+noMenu: call initTokens
+        else
         bit 5,(iy+$36)
         jr nz,noMenu
         in a,(6)
@@ -73,7 +80,11 @@ noMenu: call initTokens
         bcall $4f7b
         xor a
         ld ($9b8b),a
+        endif
 initSettings: call initHome
+        endif
+        if defined NATIVE_MP
+        and 3
         endif
         ld (mode),a
 menu:   bcall $4546
@@ -154,7 +165,11 @@ autoMsg: db "Auto",0
 exactMsg: db "Exact",0
 approxMsg: db "Approx",0
 choices: db "1 Auto",0,"2 Exact",0,"3 Approx",0,"4 Disable",0
+        if defined NATIVE_MP
+        db "Native 2.53MP",0
+        else
         db "MODE twice",0
+        endif
 exitMsg: db "ENTER for Home",0
 offMsg: db "PlusSix off",0
 busyMsg: db "Home hook busy",0
@@ -162,6 +177,10 @@ busyMsg: db "Home hook busy",0
 ; Normal ENTER goes through TI-OS. Formal commands consume event 2.
 ; Only handle full-screen results. The hook slot holds the live mode.
 hook:   db $83
+        if defined NATIVE_MP
+        bit 0,(iy+20)
+        jp nz,pass
+        endif
         if not defined PROBE
         push hl
         ld hl,mode
@@ -182,7 +201,14 @@ hook:   db $83
         jp nz,reply
         ld a,(op1)
         and $7f
+        if defined NATIVE_MP
+        jr z,mpReal
+        cp $18
+        jp nz,mpNative
+mpReal:
+        else
         jp nz,pass
+        endif
         push hl
         push de
         push bc
@@ -389,6 +415,10 @@ restore:
         or a
         if not defined PROBE
         call z,recordNative
+        if defined NATIVE_MP
+        jr z,done
+        res 5,(iy+0)
+        endif
         endif
 done:   pop ix
         pop bc
@@ -404,6 +434,9 @@ workspace equ 1692
         endif
 ; IX+14 = byte length, IX+15 = numerator length or zero.
 ; Stream the flat result. An oversized fraction retains its slash.
+        if defined NATIVE_MP
+drawResult: jp mpWrite
+        else
 drawResult:
         push ix
         pop hl
@@ -482,6 +515,7 @@ chars:  ld a,(hl)
         djnz chars
 newline:jp advance
 glyph:  jp drawCell
+        endif
 oldCell:push bc
         push hl
         push ix
@@ -521,6 +555,9 @@ onKey:
         jp nz,pass
         bit 2,(iy+1)
         jp z,pass
+        if defined NATIVE_MP
+        ld a,b
+        else
         push bc
         push de
         push hl
@@ -541,6 +578,7 @@ onKey:
         jr z,overlay
         cp 3
         jr z,overlay
+        endif
         cp $9a
         jp c,editorKey
         cp $b5
@@ -643,13 +681,31 @@ named:
         ld ($9bc3),a
         ; Menu calls wrap the following expression. Never overwrite
         ; its first token when inserting a function before it.
+        if defined NATIVE_MP
+        bit 5,(iy+$44)
+        jr z,refreshed
+        bcall $5353
+refreshed:
+        else
         call field
+        endif
         res 5,(iy+12)
         ld a,1
         jp finishAction
 insertCall:
         bcall $4909
+        if defined NATIVE_MP
+        bit 5,(iy+$44)
+        ret nz
+        bcall $4903
+        bcall $4942
+        endif
         ret
+        if defined NATIVE_MP
+openView:
+normalKey: xor a
+        jp finishAction
+        else
 normalKey:
         cp $40
         jr nz,openView
@@ -711,6 +767,7 @@ historyKey:
         call z,field
         pop af
         jp finishAction
+        endif
 submit:
         ld a,5
         call smallGate
@@ -886,10 +943,15 @@ saveReply:
         or e
         jr nz,replyDraw
         call noRecord
+        if defined NATIVE_MP
+        call mpNoRam
+        jr replyEnd
+        else
         ld hl,lowMsg
         call print
         call newline
         jr replyEnd
+        endif
 replyDraw:
         call paintAnswer
         jr replyEnd
@@ -901,6 +963,9 @@ paintAnswer:
         call drawResult
         ret
 replyEnd:
+        if defined NATIVE_MP
+        res 5,(iy+0)
+        endif
         call finishReply
         ld c,1
         ld hl,op1+11
@@ -1055,6 +1120,14 @@ menuBuffer:
         ld hl,160
         add hl,de
         ret
+        if defined NATIVE_MP
+editorKey equ pass
+noRecord:
+incremental:
+        ret
+        include "src/menu.inc"
+        include "src/mp_home.inc"
+        else
 recallPaint:
         ld a,$62
 requestPaint:
@@ -1171,6 +1244,7 @@ regularCell:
         pop af
         jp oldCell
         include "src/scroll.asm"
+        endif
         defs $8000-$,$ff
         incbin "build/desk.bin"
 
