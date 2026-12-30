@@ -21,7 +21,7 @@ def run(name,keys,package='current'):
         app='PlusSixMP' if mp else 'PlusSix'
         emu.load_package(('base5/' if package=='base' else '')+app)
         hook=emu.sym['hook']+1
-        end=len(rom)//PAGE-22 if mp else 22
+        end=len(rom)//PAGE-22 if model!='p' else 22
         pages=5 if mp else 6
         assert rom[(end-pages)*PAGE:end*PAGE]==b'\xff'*(pages*PAGE)
         rom[(end-pages)*PAGE:end*PAGE]=emu.rom[(22-pages)*PAGE:22*PAGE]
@@ -104,8 +104,8 @@ def suite():
     print(tag,'graph checks passed',flush=True)
 
 if __name__=='__main__':
-    for tag in sys.argv[1:] or ['p','p119','4','4c','z','zc']:
+    for tag in sys.argv[1:] or ['p','p119','s','s119','4','4c','z','zc']:
         model=tag[0]
-        mp=model!='p'
-        fixture=image(model,'253' if mp else '119' if tag=='p119' else '116')
+        mp=model in '4z'
+        fixture=image(model,'253' if mp else '119' if tag.endswith('119') else '116')
         suite()

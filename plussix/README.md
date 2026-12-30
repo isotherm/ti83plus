@@ -10,9 +10,14 @@ On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
 TI's native Classic or MathPrint editor. Use **↑** then **ENTER** to
 edit a result. Use **2nd ENTER** to retrieve the original input.
 
-**On the 83+**, press **MODE** again on the MODE screen to choose CAS Home or Classic.
-Press **Y=** again in the equation editor or **GRAPH** again after
-plotting to recall, differentiate or solve an equation. In history,
+**On both builds**, press **Y=** again in the equation editor or
+**GRAPH** again after plotting. Choose an equation to differentiate,
+find zeros, draw a tangent or calculate its slope. Adjust A changes a
+native parameter across curves. See the [graph guide](docs/milestone-5.md)
+and [side-by-side TilEm demo](docs/images/graph5.gif).
+
+**On the 83+**, press **MODE** again on the MODE screen to choose CAS
+Home or Classic. In history,
 use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
 vertical scrolling. Live input scrolls horizontally in the bottom eight
 pixels. The remaining 56 pixels hold variable-height input and answer pairs.
@@ -247,6 +252,8 @@ Additional targets use the local research assets.
 | `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, commands, history and compatibility on OS 1.19. |
 | `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
+| `make test-graph` | Compare graph actions on both families and both Silver Editions with hand-entered plots. |
+| `make graph-demo` | Repeat the graph suite and animate the captured LCDs with Pillow. |
 | `make test-mp` | Test the signed shared-engine app on both 2.53MP models in Classic and MathPrint. |
 | `make test-mathprint` | Optional P6MP prototype on TI-84 Plus 2.53MP. See the [separate fixtures](docs/home-platforms.md). |
 | `make verify` | Release verification groups in sequence. Logs and PBMs in `build/` are reused between OS versions. |

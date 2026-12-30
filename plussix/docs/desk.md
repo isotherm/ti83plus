@@ -65,7 +65,7 @@ sampling is used to guess a limit or a symbolic identity.
 
 ## Native graph workflow
 
-Open **MATH → GRAPH** with three Right presses. Use **9** and a digit
+Open **MATH → GRAPH** with three Right presses. On the 83+ use **9** and a digit
 to recall a native Y equation. Entries 1–8 insert `plot(P)`, `plotD(P)`,
 `tangent(P,a)`, `shift(P,a)`, `slope(P,a)`, `solve(P,X)`, `mirror(P)` and
 `even(P)`. Replace P with your polynomial and a with an integer.
@@ -84,12 +84,14 @@ enters X^2 and 2X by hand.
 
 From the Y= editor or a completed graph, press the same key again
 to choose an operation and a source equation. See [CAS graph
-controls](milestone-3.5.md#from-a-curve-to-an-expression).
+controls](milestone-5.md).
 
 [Graph3's registrations](../../bcall-reference/applications.md) use
 the graph, Y=, WINDOW and application change hooks. PlusSix leaves
 these available by writing ordinary Y tokens. Edits or shifts generate
-independent equations. They do not update earlier exports automatically.
+independent equations. Changing a source formula leaves earlier exports
+alone. Native parameters are shared, so changing A redraws all formulas
+that still contain it.
 
 ## Advanced menu
 

@@ -7,9 +7,9 @@ There is no separate editor. A busy Home hook prevents installation.
 See [calculus and program calls](milestone-4.md). A busy Menu slot leaves the standard MATH columns unchanged. A busy
 cxRedisp slot allows TI to repaint the text shadow when MATH closes.
 
-Press **MODE** again to choose CAS Home or Classic. On the native Y=
-or GRAPH screen, repeat that key to open graph tools. See the
-[mode, graph and scrolling guide](milestone-3.5.md).
+On the 83+ press **MODE** again to choose CAS Home or Classic. See
+[mode and scrolling](milestone-3.5.md). On either family repeat **Y=**
+or **GRAPH** in its own screen for [graph tools](milestone-5.md).
 
 ![Continuous fraction bar on Home](images/home49-bar.png)
 ![Simplified square root on Home](images/home49-root.png)
