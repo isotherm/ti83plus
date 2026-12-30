@@ -4,6 +4,8 @@
 
 This is a TilEm model 4 study of selected paths through English OS 2.53MP. Addresses are hexadecimal physical Flash page and logical PC. In the update, page 14 maps to physical 34. Names below describe observed roles. They are not TI symbols or an ABI. The research changes no application source.
 
+The follow-up [P6MP live prototype](live/README.md) runs native entry, the compiled algebra engine, native result rendering and symbolic Ans in one calculator session. The comparisons below describe the earlier release build.
+
 ## What went wrong on Home
 
 ![Stock, PlusSix and pass-through LCD captures](handoff.png)

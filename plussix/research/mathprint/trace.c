@@ -15,7 +15,18 @@ static void dump(TilemCalc *c,unsigned a,int n) {
 }
 static int execute(TilemCalc *c,dword addr,void *data) {
     unsigned pc=R(pc), page=c->hw.mem_ltop(c,pc)>>14;
+    if(hook && page==40 && pc==0x4000) {
+        printf("algebra %d %04x ",step,R(hl));
+        dump(c,peek(c,0x9898)+256*peek(c,0x9899),36); putchar(32);
+        dump(c,peek(c,0x989a)+256*peek(c,0x989b),64); puts("");
+    }
     if(page==41 && pc==hook) {
+        if((R(af)>>8)==2 || !(R(af)>>8)) {
+            unsigned hash=0;
+            for(int i=0;i<768;i++) hash=hash*33+peek(c,0x9872+i);
+            printf("frame %d %02x %04x %08x ",step,R(af)>>8,R(sp),hash);
+            dump(c,0x9824,2); puts("");
+        }
         printf("event %d %02x %04x ",step,R(af)>>8,R(bc));
         dump(c,0x8478,9); putchar(' ');
         dump(c,0x96f4,8); putchar(' ');

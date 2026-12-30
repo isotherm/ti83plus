@@ -4,6 +4,8 @@
 
 This is a research result from TilEm model 4. The [test hook](feed.asm) replaces the Home callback in a disposable image. The release app is unchanged. Nothing here establishes a supported interface across OS versions.
 
+The subsequent [live integration](live/README.md) replaces the split experiment with a signed app that computes each result on the calculator and handles exact Ans.
+
 ## What the calculator drew
 
 ![Seven PlusSix results and two diagnostic cases](results.png)
