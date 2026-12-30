@@ -121,33 +121,65 @@ static U toLine(void) {
     return 1;
 }
 #include "scroll.h"
-static void browse(Journal *j) {
+static U browse(Journal *j) {
     U age=1,result=0,i,k;
-    if(!j->count) return;
+    if(!j->count) return 1;
     for(;;) {
         Record *r=record(j,age);
-        if(!r || !r->in) return;
+        if(!r || !r->in) return 1;
         desk->age=age;
-        drawHistory(j,r);
+        if(!desk->frame && (r->in>15 || r->out>15 || desk->pan) &&
+           (unsigned)(PTR(0x96f8)-PTR(0x96f6))>=2560) {
+            desk->frame=desk->snap+768;
+            for(i=0;i<96;i++) desk->frame[672+i]=desk->snap[672+i];
+        }
+        if(desk->frame) viewport(j,r);
+        else drawHistory(j,r);
         k=key();
-        if(k==9 || k==0x40 || (k==4 && age==1)) return;
+        if(k>=0x2c && k<=0x49) return k;
+        if(k==9 || (k==4 && age==1)) return 1;
         if(k==5) {
             U *src=result?VALUE(r):r->t;
             desk->edit.n=result?r->out:r->in;
             for(i=0;i<desk->edit.n && supported(src[i]);i++) desk->edit.t[i]=src[i];
             if(!i || i!=desk->edit.n) { desk->status=1; continue; }
             replaceLine();
-            return;
+            return 1;
+        }
+        if(k==0x80 || k==0x81) {
+            desk->pan=1;
+            if(k==0x80 && age<j->count) {
+                desk->fine+=4;
+                if(desk->fine>=pairHeight(r)) {
+                    desk->fine-=pairHeight(r);
+                    ++age;
+                }
+            } else if(k==0x81) {
+                if(desk->fine<4 && age>1) {
+                    Record *next=record(j,--age);
+                    if(!next) return 1;
+                    desk->fine+=pairHeight(next);
+                }
+                if(desk->fine>=4) desk->fine-=4;
+                else desk->fine=0;
+            }
+            continue;
+        }
+        if(k==1 && desk->xoff<desk->wide) {
+            desk->xoff+=8;
+            continue;
+        }
+        if(k==2 && desk->xoff) {
+            desk->xoff=desk->xoff>8?desk->xoff-8:0;
+            continue;
         }
         if(k==3 && age<j->count) ++age;
         if(k==4 && age>1) --age;
         if(k==1 || k==2) result=(k==1);
+        if(k==0x5a) { result=!result; desk->pan=1; }
         desk->argument=result;
+        desk->xoff=desk->fine=0;
         desk->status=0;
-        if(k==0x5a && r->out>12) {
-            desk->pan+=12;
-            if(desk->pan>=r->out) desk->pan=0;
-        } else desk->pan=0;
     }
 }
 /* The monitor has already restored Home. Apply its selected command
@@ -293,7 +325,7 @@ static U action(Journal *j) {
 }
 static U home(void) {
     Journal *j=journal();
-    U run;
+    U run,exitKey;
     if(REQUEST==8) {
         U choice=*(volatile U*)0x9b8b;
         *(volatile U*)0x9b8b=0;
@@ -321,8 +353,8 @@ static U home(void) {
     }
     run=*(volatile U*)0x8a02 & 1;
     *(volatile U*)0x8a02 &= 0xfe;
-    browse(j);
+    exitKey=browse(j);
     if(run) *(volatile U*)0x8a02 |= 1;
     restoreScreen();
-    return 1;
+    return exitKey;
 }

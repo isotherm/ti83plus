@@ -14,6 +14,9 @@ typedef struct {
     U equation[110], size;
     U *snap;
     U returned;
+    U *frame;
+    int xoff,yoff,wide;
+    U fine;
 } Desk;
 #ifdef __SDCC
 extern __at (0x98a0) Desk activeDesk;

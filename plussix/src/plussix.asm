@@ -737,7 +737,22 @@ restoreSubmission:
         or a
         jr z,noAction
         cp 5
+        jr c,consume
+        jr z,enterKey
+        push hl
+        push de
+        push bc
+        ld c,a
+        call ownKeys
+        ld a,c
+        pop bc
+        pop de
+        pop hl
         jr nz,consume
+        or $80
+        ld ($9b8b),a
+        jr consume
+enterKey:
         ld b,5
 noAction:
         pop af
@@ -924,4 +939,7 @@ menuBuffer:
 
         defs $f100-$,$ff
         incbin "build/contexts.bin"
+        if $ < $f100
+        .error Context bank overflow
+        endif
         defs 0-$,$ff ; fourth bank appended by Make after address wrap

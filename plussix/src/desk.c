@@ -164,7 +164,7 @@ static U character(U t) {
 #include "typeset.h"
 #include "home.h"
 U entry(void) {
-    if(REQUEST==7) { restoreRules(); return 0; }
+    if(REQUEST==7) { restoreRules(); repairMath(); return 0; }
     if(REQUEST==6) { pretty(); return 1; }
     if(REQUEST==5) return extended(0);
     zero((U*)desk,sizeof(Desk));

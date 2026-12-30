@@ -10,7 +10,7 @@ mode    equ $9b8f
 row     equ $844b
         db $83
         cp $1b
-        ret nz
+        jp nz,beforeScan
         ld a,b
         cp $31
         jr z,consider
@@ -317,3 +317,22 @@ approxText:db "Apprx",0
 graphTitle: db "GRAPH   CAS     ",0
 options:db "1:Edit in Home",0,"2:Derivative",0,"3:Zeros",0,"4:Plot deriv",0,0
 which:  db "Y= number? 0-9",0
+
+; The monitor handles context keys before Home sees a translated key.
+; Replay one translated key after the history callback has unwound.
+beforeScan:
+        ld a,(state)
+        cp $ff
+        jr z,scan
+        bit 7,a
+        jr z,scan
+        push hl
+        ld hl,state
+        ld (hl),0
+        and $7f
+        pop hl
+        cp a
+        ret
+scan:   ld a,$1a
+        or a
+        ret

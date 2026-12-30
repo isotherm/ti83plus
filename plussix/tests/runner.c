@@ -170,6 +170,9 @@ static void press(int k) {
     if(in_hook)exit(21);
     // Let Home reopen its editor after a long callback finishes.
     if(k==9 && !calc->z80.halted)run(800000);
+    // A scan hook can be on the stack at the exact sampling tick.
+    // Wait at most 20k clocks for HALT, never normalize the observed SP.
+    for(int j=0;j<200 && !calc->z80.halted;j++)run(100);
     if(fixture && !strcmp(fixture,"history")) {
         int size=history_size();
         for(unsigned i=0x9d95;size && i<0xfc00;i++)

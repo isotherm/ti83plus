@@ -15,6 +15,6 @@ for line in base.with_suffix('.ihx').read_text().splitlines():
     if r[3]==1: break
     assert r[3]==0 and int.from_bytes(r[1:3],'big')==0x4000+len(code)
     code.extend(r[4:-1])
-assert len(code)==addr('l__CODE')+3 and len(code)<16256
+assert len(code)==addr('l__CODE')+3 and len(code)<(0x3100 if name=="poly" else 16256)
 print(name,len(code),'bytes')
 base.with_suffix('.bin').write_bytes(code)

@@ -48,3 +48,40 @@ assert b'Y2 OK' in s[-4].text
 assert b'\x81\x7fX\x12' in s[-1].text and b'\x82\x7f2X' in s[-1].text
 picture('cas-graph',s[-10])
 print('MODE persistence, Classic Ans, Y= handoff and GRAPH round trip passed')
+
+# A returning TI context restores the text shadow. Compare the entire
+# repaired LCD with the original typeset screen, including the cursor.
+for name,keys in [('power','28 2d 9 '),('root','36 2d 1c 15 9 '),
+                  ('integral','28 2d 25 28 2f 3 3 1a '),
+                  ('two','28 2d 9 28 2d 9 ')]:
+    s,c=session('return-'+name,keys+'37 0 36 37')
+    assert s[-5].lcd==s[-1].lcd and s[-5].text==s[-1].text,name
+for key,cx in [('35','49'),('37','45'),('34','48'),('31','44')]:
+    s,c=session('leave-'+key,'28 2d 9 4 '+key+' 0 0 36 37')
+    assert c[-3][0]==cx and s[-1].lcd==s[2].lcd,(key,c[-3])
+s,c=session('math','28 2d 9 4 2f 3 f')
+assert s[4].lcd!=s[5].lcd and s[-1].lcd==s[2].lcd
+
+# Scroll both lines of the same 30-digit record independently. Eight
+# pixels of movement must coincide exactly across the other 88 pixels.
+digits='22 1a 12 23 1b 13 24 1c 14 21 '*3
+s,c=session('wide',digits+'9 4 3 3 2 32 3 3 2 f')
+def shifted(a,b,lo,hi):
+    assert a.lcd!=b.lcd
+    for y in range(lo,hi):
+        i=y*12
+        assert a.lcd[i+1:i+12]==b.lcd[i:i+11],y
+shifted(s[31],s[32],38,47)
+shifted(s[35],s[36],47,56)
+assert s[32].lcd==s[34].lcd and s[36].lcd==s[38].lcd
+assert s[30].lcd==s[-1].lcd and s[30].text==s[-1].text
+assert all(x[5:9:2]==c[30][5:9:2] for x in c[31:])
+assert c[-1][9]==c[30][9]
+picture('cas-pan',s[36])
+s,c=session('fine','28 2d 9 '*3+'4 32 a a b b f')
+for a,b in [(10,11),(11,12)]:
+    assert s[a].lcd[:52*12]==s[b].lcd[4*12:56*12]
+    assert s[a].lcd!=s[b].lcd
+assert s[10].lcd==s[14].lcd and s[8].lcd==s[-1].lcd
+picture('cas-scroll',s[11])
+print('Shadow repair, context keys, horizontal and vertical pixel shifts passed')

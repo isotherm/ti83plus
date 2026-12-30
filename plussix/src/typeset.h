@@ -44,10 +44,12 @@ static const char *word(U t) {
     default:return 0;
     }
 }
+#include "viewport.h"
 /* y=0 is a measuring pass. Draw radical roofs across the radicand,
  * and move a complete literal exponent above its base. */
-static U span(U *s,U n,U x,U y) {
-    U i,origin=x,up=0,roots=0,depth=0,start[3],level[3],roof[3];
+static int span(U *s,U n,int x,U y) {
+    int origin=x,start[3];
+    U i,up=0,roots=0,depth=0,level[3],roof[3];
     for(i=0;i<n;i++) {
         U c=s[i];
         const char *name=word(c);
@@ -67,10 +69,10 @@ static U span(U *s,U n,U x,U y) {
             }
             if(y) {
                 if(h>y) h=1;
-                rule(x,y+3,2);
-                rule(x+1,y+4,2);
-                ink(((unsigned)(y-h)<<8)+x+3,((unsigned)(y+4)<<8)+x+3);
-                rule(x+2,y+5,2);
+                bar(x,y+3,2);
+                bar(x+1,y+4,2);
+                stem(x+3,y-h,y+4);
+                bar(x+2,y+5,2);
             }
             roof[roots]=y-h; start[roots]=x+3; level[roots++]=++depth;
             x+=5;
@@ -79,45 +81,38 @@ static U span(U *s,U n,U x,U y) {
         else if(c==17 && depth) {
             if(roots && depth==level[roots-1]) {
                 --depth; --roots;
-                if(y) rule(start[roots],roof[roots],x-start[roots]);
+                if(y) bar(start[roots],roof[roots],x-start[roots]);
                 continue;
             }
             --depth;
         }
         if(c==0x70 || c==0x71) ++x;
-        if(y) at(x,up && y>=8?y-8:y);
         if(name) {
-            while(*name) {
-                if(y) put(*name);
-                x+=pixels(*name++);
-            }
-        } else {
-            c=character(c);
-            if(y) put(c);
-            x+=pixels(c);
-        }
-        if(x>94) return 96;
+            while(*name) x+=letterAt(*name++,x,y);
+        } else x+=letterAt(character(c),x,up && y>=8?y-8:y);
+        if(x>94 && !BUFFERED) return 96;
         if(s[i]==13) up=0;
     }
-    while(y && roots) { --roots; rule(start[roots],roof[roots],x-start[roots]); }
+    while(y && roots) { --roots; bar(start[roots],roof[roots],x-start[roots]); }
     return x-origin;
 }
 /* A top-level sum is a sequence of terms. Each term can carry its own
  * fraction. Parentheses and function arguments protect internal signs. */
-static U formula(U *s,U n,U x,U y) {
-    U i=0,a,b,depth,top,bottom,w,origin=x;
+static int formula(U *s,U n,int x,U y) {
+    U i=0,a,b,depth;
+    int top,bottom,w,origin=x;
     while(i<n) {
         a=i; depth=b=0;
         do {
             U t=s[i];
             if(t==16 || t==0xbc || word(t)) ++depth;
             if(t==17 && depth) --depth;
-            if(!depth && t==0x83) { if(b) return 96; b=i; }
+            if(!depth && t==0x83) { if(b) return BUFFERED?span(s,n,origin,y):96; b=i; }
             ++i;
         } while(i<n && (depth || (s[i]!=0x70 && s[i]!=0x71)));
         if(!b || b+1==i) {
             w=span(s+a,i-a,x,y);
-            if(x+w>94) return 96;
+            if(x+w>94 && !BUFFERED) return 96;
             x+=w;
         } else {
             if(s[a]==0x70 || s[a]==0x71) {
@@ -126,10 +121,10 @@ static U formula(U *s,U n,U x,U y) {
             top=span(s+a,b-a,0,0);
             bottom=span(s+b+1,i-b-1,0,0);
             w=(top>bottom?top:bottom)+2;
-            if(x+w>94) return 96;
+            if(x+w>94 && !BUFFERED) return 96;
             if(y) {
                 span(s+a,b-a,x+(w-top)/2,y-8);
-                rule(x,y+2,w);
+                bar(x,y+2,w);
                 span(s+b+1,i-b-1,x+(w-bottom)/2,y+8);
             }
             x+=w;
@@ -216,5 +211,56 @@ static void restoreRules(void) {
         while(col && p[col-1]=='-') --col;
         if(col && p[col-1]!=' ') continue;
         rule(col*6,row*8+3,(15-col)*6);
+    }
+}
+
+/* QUIT may reconstruct Home from textShadow alone. Only paint over
+ * a matching pair. TI leaves the expanded result's spare rows blank. */
+static U matches(U *s,U n,U *row,U result) {
+    U i=0,col=0;
+    if(result) while(col<15 && row[col]==' ') ++col;
+    while(i<n && col<15) {
+        U c=s[i++];
+        const char *p=word(c);
+        if(c==0xbc) p="\x10(";
+        if(p) {
+            while(*p) if(col>=15 || row[col++]!=*p++) return 0;
+        } else if(row[col++]!=(!result && c==13?0x12:character(c))) return 0;
+    }
+    if(i<n || (result && col!=15)) return 0;
+    while(col<16) if(row[col++]!=' ') return 0;
+    return 1;
+}
+static void repairMath(void) {
+    Journal *j=journal();
+    U age=1,end=CUR;
+    if(!j || end>7) return;
+    while(end && age<=j->count) {
+        Record *r=record(j,age++);
+        U in,out,start,w,i,*row;
+        if(!r || !r->in || !r->out || r->out>15) return;
+        in=inputRows(r); out=resultRows(r);
+        if(in+out>end) return;
+        start=end-in-out;
+        row=(U*)0x8508+16*start;
+        if(!matches(r->t,r->in,row,0)) return;
+        if(!ISFORMAL(r->kind) && !hasRoot(r)) {
+            end=start;
+            continue;
+        }
+        if(!matches(VALUE(r),r->out,row+16,1)) return;
+        for(i=32;i<16*(in+out);i++) if(row[i]!=' ') return;
+        w=formula(VALUE(r),r->out,0,0);
+        if(!w || w>93) return;
+        if(in==2 || r->kind==TAYLOR) {
+            if(r->in>12 || span(r->t,r->in,0,0)>(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) return;
+            blank((unsigned)start<<11,((unsigned)(start+in)*8-1)*256+95);
+            inputMath(r,start*8);
+        }
+        if(out>1) {
+            blank((unsigned)(end-out)<<11,((unsigned)end*8-1)*256+95);
+            resultMath(r,end,out,w);
+        }
+        end=start;
     }
 }

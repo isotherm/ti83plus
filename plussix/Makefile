@@ -56,7 +56,7 @@ build/%.rel: src/%.c src/desk.h
 build/poly.rel: src/calculus.h src/advanced.h
 # Bound SDCC register allocation time on the Home submission parser.
 build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
-build/desk.rel: src/graph.h src/typeset.h src/scroll.h src/journal.h src/home.h
+build/desk.rel: src/graph.h src/typeset.h src/viewport.h src/scroll.h src/journal.h src/home.h
 build/poly.rel build/surds.rel: src/checked.h
 build/surds.rel: src/prepare.h src/journal.h
 build/surds.rel: ZFLAGS += --max-allocs-per-node 2000
