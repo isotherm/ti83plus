@@ -85,7 +85,7 @@ graph:  ld a,b
         jr nz,pass
 tools:  ld a,($859a)
         cp $49
-        jr nz,openTools
+        jr nz,graphSource
         bit 2,(iy+1)
         jr z,pass
         ld hl,($96f8)
@@ -100,7 +100,29 @@ tools:  ld a,($859a)
         bcall $45be
         call pixels
         bcall $4c7b
-openTools:
+        ; editSym points to the active VAT entry even for wrapped
+        ; MathPrint rows. Validate the Y token before using its suffix.
+        ld hl,($9706)
+        ld de,-6
+        add hl,de
+        ld a,(hl)
+        cp $5e
+        jr nz,graphSource
+        dec hl
+        ld a,(hl)
+        sub $10
+        cp 10
+        jr nc,graphSource
+        inc a
+        jr selectSource
+graphSource:
+        ld a,1
+selectSource:
+        cp 10
+        jr c,sourceOK
+        xor a
+sourceOK:
+        push af
         xor a
 graphOption:
         cp 7
@@ -113,6 +135,16 @@ optionOK:
         call header
         ld hl,options
         call lines
+        pop bc
+        pop af
+        push af
+        push bc
+        add a,$80
+        ld hl,$0c00
+        ld (row),hl
+        set 3,(iy+5)
+        bcall $4501
+        res 3,(iy+5)
         pop af
         push af
         inc a
@@ -126,6 +158,11 @@ optionOK:
         res 3,(iy+5)
         call readKey
         pop bc
+        pop de                  ; D = source digit, B = action
+        cp 1
+        jr z,rightSource
+        cp 2
+        jr z,leftSource
         cp 3
         jr z,previous
         cp 4
@@ -147,24 +184,29 @@ encode: inc a
         rlca
         rlca
         rlca
-        push af
-        ld de,$0007
-        ld (row),de
-        bcall $4552
-        ld hl,which
-        call header
-        call readKey
-        sub $8e
-        ld c,a
-        pop af
-        ld b,a
-        ld a,c
-        cp 10
-        jr nc,cancel
-        or b
+        or d
         ld (state),a
-        jr quit
+        jp quit
+leftSource:
+        ld a,d
+        or a
+        jr nz,decrement
+        ld a,10
+decrement:
+        dec a
+        jr redrawSource
+rightSource:
+        ld a,d
+        inc a
+        cp 10
+        jr c,redrawSource
+        xor a
+redrawSource:
+        push af
+        ld a,b
+        jp graphOption
 previous:
+        push de
         ld a,b
         or a
         jr nz,prior
@@ -172,6 +214,7 @@ previous:
 prior:  dec a
         jp graphOption
 following:
+        push de
         ld a,b
         inc a
         jp graphOption
@@ -436,9 +479,8 @@ autoText:db "Auto",0
 exactText:db "Exact",0
 approxText:db "Apprx",0
         endif
-graphTitle: db "GRAPH   CAS     ",0
-options:db "1:Edit in Home",0,"2:Derivative",0,"3:Zeros",0,"4:Plot deriv",0,"5:Tangent at",0,"6:Slope at",0,"7:Adjust A",0,0
-which:  db "Y= number? 0-9  ",0
+graphTitle: db "GRAPH    < Y  > ",0
+options:db "1:Copy to Home",0,"2:Derivative",0,"3:Zeros",0,"4:Plot deriv.",0,"5:Tangent at",0,"6:Slope at",0,"7:Adjust A",0,0
 adjust: db "A: 0-9 or + / - ",0
 
 ; The monitor handles context keys before Home sees a translated key.

@@ -9,7 +9,7 @@ from mp_image import mode
 out=Path('build/graph')
 out.mkdir(exist_ok=True)
 menu='2f 3 3 3 '
-overlay='35 28 2d 31 0 0 31 1b 22 1a 15 9 31 0 0 31 13 22 1a 15 9 0'
+overlay='35 28 2d 31 0 0 31 1b 1a 15 9 31 0 0 31 13 1a 15 9 0'
 parameter='22 2a 30 2f 9 '+menu+'22 30 2f 28 2d 15 9 35 31 0 0 36 37 1a 2a 30 2f 9 31 0 0'
 trig=menu+'22 26 28 15 15 9 '+menu+'1a 26 28 15 15 9 35 1 31 0 0'
 
@@ -48,40 +48,55 @@ def suite():
         assert plot==run('old',common,'base')[0][-1]
     f,t,w=run('overlay',overlay)
     assert f[5]==run('square','35 28 2d 31 0 0',None)[0][-1]
-    assert f[14]!=f[5] and f[14]==run('tangent','35 28 2d 1 23 28 b 23 31 0 0',None)[0][-1]
+    assert f[13]!=f[5] and f[13]==run('tangent','35 28 2d 1 23 28 b 23 31 0 0',None)[0][-1]
     if mp:
-        assert w==['5932204f4b','34'],w
+        assert w==['59326a34587134','34'],w
     else:
-        assert b'Y2 OK' in t[11] and t[-1].strip().rstrip(b'\xe0').strip().endswith(b'4')
-    f,t,w=run('derivative','35 28 2d 35 23 22 0 35 1 31 0 0')
+        assert b'Y2=4X-4' in t[10] and t[-1].strip().rstrip(b'\xe0').strip().endswith(b'4')
+    f,t,w=run('derivative','35 28 2d 35 23 0 35 1 31 0 0')
     assert f[-1]==run('line','35 28 2d 1 1a 28 31 0 0',None)[0][-1]
     f,t,w=run('cancel','35 28 2d 35 f a 22 36 37 35 31 0 0 31 f')
     assert f[2]==f[4] and f[-3]==f[-1]
-    f,t,w=run('zeros','35 28 2d b 14 35 12 22 0')
+    f,t,w=run('zeros','35 28 2d b 14 35 12 0')
     if mp: assert w==['586a332cb033'],w
     else:
         assert b'X=3,-3' in t[-1] and any(f[-1][48*12:56*12])
-    f,t,w=run('roots','35 28 2d b 1a 35 12 22 0')
+    f,t,w=run('roots','35 28 2d b 1a 35 12 0')
     if mp: assert w==['586abc32112cb0bc3211'],w
     else: assert b'X=\x10(2),-\x10(2)' in t[-1] and any(f[-1][48*12:56*12])
-    f,t,w=run('y0','35 '+'1 '*9+'28 2d 35 1a 21 0')
+    f,t,w=run('y0','35 '+'1 '*9+'28 2d 35 1a 0')
     if mp: assert w==['3258'],w
     else: assert b'2X' in t[-1]
-    f,t,w=run('diff','35 28 2d 35 1a 22 0')
+    f,t,w=run('diff','35 28 2d 35 1a 0')
     if mp: assert w==['3258']
     else: assert b'2X' in t[-1]
+    # Native direct entry and movement must match TI before a second
+    # Y=, including the taller MathPrint row. Select Y2 without a digit.
+    pair='35 28 2d 1 12 28'
+    f,t,w=run('row',pair+' 35 1a 0')
+    assert f[:6]==run('stock-row',pair,None)[0]
+    if mp: assert w==['33'],w
+    else: assert t[-1].strip().rstrip(b'\xe0').strip().endswith(b'3')
+    # Left from Y2 targets Y1. Both directions wrap at Y0/Y1.
+    f,t,w=run('switch',pair+' 35 2 2 3 3 2 1a 0')
+    assert f[6]==f[10] and f[7]==f[9]==f[11] and f[8]!=f[7]!=f[6]
+    if mp: assert w==['3258'],w
+    else: assert b'2X' in t[-1]
+    f,t,w=run('graph-row',pair+' 31 0 0 31 3 1a 0')
+    if mp: assert w==['33'],w
+    else: assert t[-1].strip().rstrip(b'\xe0').strip().endswith(b'3')
     f,t,w=run('trig',trig)
     assert f[-1]==run('sincos','35 26 28 15 1 1e 28 15 31 0 0',None)[0][-1]
     f,t,w=run('parameter',parameter)
     assert f[19]!=f[-1] and f[-1]==run('double','35 1a 28 2d 31 0 0',None)[0][-1]
 
-    live=('35 30 2f 28 2d 35 24 22 0 35 35 23 22 0 35 1 31 0 0 '
+    live=('35 30 2f 28 2d 35 24 22 0 35 35 23 0 35 1 31 0 0 '
           '31 24 a 0 31 0 0 31 24 b 0 31 0 0')
     f,t,w=run('live',live)
-    assert f[18]==f[32] and f[18]!=f[25]
-    assert f[25]==run('scaled','35 1a 28 2d 1 23 28 31 0 0',None)[0][-1]
-    if mp: assert w==['31','5932204f4b','32','31'],w
-    f,t,w=run('missing','35 35 1b 22 0 22 a 22 9')
+    assert f[17]==f[31] and f[17]!=f[24]
+    assert f[24]==run('scaled','35 1a 28 2d 1 23 28 31 0 0',None)[0][-1]
+    if mp: assert w==['31','59326a4110325811','32','31'],w
+    f,t,w=run('missing','35 35 1b 0 22 a 22 9')
     if mp: assert w==['32'],w
     else: assert b'1+1' in t[-1] and b'2' in t[-1]
     slots='35 22 1 1a 1 12 1 23 1 1b 1 13 1 24 1 1c 1 14 1 21 36 37 '
@@ -89,7 +104,7 @@ def suite():
     if mp: assert w==['5920534c4f54532046554c4c'],w
     else: assert b'Y SLOTS FULL' in t[-4]
     assert f[-1]==run('full-native',slots+'31 0 0',None)[0][-1]
-    f,t,w=run('negative','35 28 2d 35 1b 22 11 1a 15 9 0 31 0 0')
+    f,t,w=run('negative','35 28 2d 35 1b 11 1a 15 9 0 31 0 0')
     assert f[-1]==run('neg-line','35 28 2d 1 11 23 28 b 23 31 0 0',None)[0][-1]
     f,t,w=run('bad',menu+'22 28 a 15 9 0 35 28 2d 31 0 0')
     assert f[-1]==(out/(tag+'-square.lcd')).read_bytes()[-768:]

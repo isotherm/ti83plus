@@ -80,7 +80,7 @@ free_y:
 }
 static U toLine(void);
 static U exportGraph(void) {
-    U k;
+    U k,i;
     /* Graphable symbolic output uses the same token converter as Ans.
      * A validated native formula already occupies equation[]. */
     if(!desk->size) {
@@ -95,7 +95,27 @@ static U exportGraph(void) {
         desk->length=k;
         return 1;
     }
-    desk->answer[0]='Y'; desk->answer[1]=k==0x19?'0':'1'+k-0x10;
-    desk->answer[2]=' '; desk->answer[3]='O'; desk->answer[4]='K'; desk->length=5;
+    /* Show the destination and formula without turning a status
+     * into a new symbolic Ans. Keep long confirmations on one row. */
+    k=k==0x19?'0':'1'+k-0x10;
+#ifdef NATIVE_MP
+    if(desk->size<=13) {
+        desk->split=255;
+        desk->length=desk->size+3;
+        desk->answer[2]=0x6a;
+        for(i=0;i<desk->size;i++) desk->answer[i+3]=desk->equation[i];
+#else
+    if(desk->length && desk->length<=13) {
+        for(i=desk->length;i;i--) desk->answer[i+2]=desk->answer[i-1];
+        desk->length+=3;
+        desk->answer[2]='=';
+#endif
+        desk->answer[0]='Y'; desk->answer[1]=k;
+    } else {
+        static const char saved[]="SAVED Y";
+        for(i=0;i<7;i++) desk->answer[i]=saved[i];
+        desk->answer[7]=k;
+        desk->length=8;
+    }
     return 1;
 }

@@ -39,14 +39,14 @@ assert b'.3333333333' in s[-1].text
 s,c=session('ycancel','35 28 2d 35 f')
 assert s[2].lcd==s[4].lcd and s[2].text==s[4].text
 for key,answer in [('22',b'X\x12'),('1a',b'X\x122X'),('12',b'X\x12-9X=3,-3')]:
-    s,c=session('y'+key,'35 28 2d '+('b 14 ' if key=='12' else '')+'35 '+key+' 22 0')
+    s,c=session('y'+key,'35 28 2d '+('b 14 ' if key=='12' else '')+'35 '+key+' 0')
     assert compact(s[-1]).endswith(answer) and c[-1][0]=='40'
-s,c=session('graph',plot+'31 f 0 31 23 22 0 35 1 1')
-assert s[-11].lcd==s[-8].lcd and c[-11][8]=='0'
-assert c[-11][7]==c[-10][7]==c[-8][7]
-assert b'Y2 OK' in s[-4].text
+s,c=session('graph',plot+'31 f 0 31 23 0 35 1 1')
+assert s[-10].lcd==s[-7].lcd and c[-10][8]=='0'
+assert c[-10][7]==c[-9][7]==c[-7][7]
+assert b'Y2=2X' in s[-4].text
 assert b'\x81\x7fX\x12' in s[-1].text and b'\x82\x7f2X' in s[-1].text
-picture('cas-graph',s[-10])
+picture('cas-graph',s[-9])
 print('MODE persistence, Classic Ans, Y= handoff and GRAPH round trip passed')
 
 # A returning TI context restores the text shadow. Compare the entire
@@ -98,7 +98,7 @@ print('Retained a foreign GetCSC handler through install and disable')
 
 s,c=session('arrows',mode+'1 3 9 19 1b 9')
 assert compact(s[-1]).endswith(b'1-2') and c[-1][1]=='01'
-s,c=session('navigate','35 28 2d 35 1 9 22 0')
+s,c=session('navigate','35 28 2d 35 1 9 0')
 assert compact(s[-1]).endswith(b'X\x122X')
 assert s[3].lcd!=s[4].lcd
 
@@ -112,6 +112,6 @@ assert [x.text.find(b'\xe0') for x in s[-3:]]==[20,4,20]
 s,c=session('power',classic+'36 29 '+'0 '*7+'29 0 f '+third)
 assert any(not x.active for x in s) and s[-1].active and c[-1][1]=='40'
 assert b'.3333333333' in s[-1].text
-s,c=session('resume','35 28 2d 35 1 9 f a 22 36 37 35 1')
+s,c=session('resume','35 28 2d 35 1 f a 22 36 37 35 1')
 assert b'\x81\x7fX\x12+1' in s[-1].text
 print('Classic matches stock editing and ENTRY, survives power off, and Y= resumes')
