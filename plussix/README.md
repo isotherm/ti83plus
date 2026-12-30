@@ -9,12 +9,12 @@ Press **MODE** again on the MODE screen to choose CAS Home or Classic.
 Press **Y=** again in the equation editor or **GRAPH** again after
 plotting to recall, differentiate or solve an equation. In history,
 use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
-vertical scrolling. Live input wraps at 16 cells. PlusSix scrolls
-all eight scanlines of each output row and completes native wraps.
-See [Home scrolling and measurements](docs/milestone-4.8.md).
+vertical scrolling. Live input scrolls horizontally in the bottom eight
+pixels. The remaining 56 pixels hold variable-height input and answer pairs.
+See [Home scrolling and measurements](docs/milestone-4.9.md).
 
-![Fraction on the native LCD](docs/images/bar-home.png)
-![Series on the native LCD](docs/images/series-home.png)
+![Fraction on the native LCD](docs/images/home49-bar.png)
+![Series on the native LCD](docs/images/home49-series.png)
 
 Choose a function **first**. **MATH → ALG 2** inserts `factor(`.
 Type `X²−9)` and press ENTER. For an integral, press **MATH**, **Right**
@@ -27,11 +27,11 @@ Try `d(Xsin(X),X)` with **CALC 1**, or enter `real(61,"X²,X")`
 in a TI-BASIC program. **CALC 2** accepts definite and indefinite
 integrals. Explicitly close function arguments before pressing ENTER.
 
-![Product rule](docs/images/product-48.png)
-![Integral with pi as upper bound](docs/images/circle-48.png)
+![Product rule](docs/images/home49-product.png)
+![Integral with pi as upper bound](docs/images/home49-circle.png)
 
-![Integral entry](docs/images/call-entry.png)
-![Evaluated integral](docs/images/integral-home.png)
+![Integral entry](docs/images/home49-call-entry.png)
+![Evaluated integral](docs/images/home49-integral.png)
 
 **MATH 9** still inserts the native numerical fnInt token.
 Use the GRAPH tab for graph operations and ADV for advanced operations. Ordinary ENTER uses native X when assigned.
@@ -68,7 +68,8 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 leave it alone. Disable the competing hook before enabling PlusSix.
 The app also installs Menu, Token, Parser, cxRedisp and GetCSC
 hooks if their slots are available. A busy Menu slot leaves the stock
-menu in place. A busy GetCSC slot leaves the second pages unavailable. The P6HIST AppVar stores mode,
+menu in place. A busy GetCSC slot disables the fixed editor, pixel history and
+second pages. The P6HIST AppVar stores mode,
 circular history, symbolic bindings and F(X). Launch with the previous
 v2 AppVar unarchived for automatic migration to v3. Older P6HOME and PLUS6H files are left untouched.
 
@@ -98,15 +99,14 @@ Like terms involving π and Euler's e combine. The native e token and
 `e^(1)` are accepted. A sum such as π+1 needs a more general symbolic
 representation and currently uses the native decimal result.
 
-The [symbolic renderer](src/typeset.h) combines TI's proportional
-font with full-height digits raised two pixels. It borrows a 387-byte strip
-on the float stack and updates the affected LCD rows. It can also
-draw directly under memory pressure. History can temporarily borrow
-screen snapshots for cancellation and panning.
-Home keeps the large font for numeric fractions. Sides up to
-15 characters fit in three rows. Longer results wrap at 15 characters and
-use a slash for division. Read continued rows consecutively. At 100
-digits the result fills seven rows and the input scrolls out of view.
+The [renderer](src/typeset.h) uses TI’s proportional font for both
+inputs and answers, including numeric fractions. Exponents rise two
+pixels and retain the full digit. A wide expression is clipped at the
+edge. Press **↑**, choose the input or answer with **TRACE**, and pan
+with **← / →**. The live editor uses the large TI font.
+
+![Editing a long number](docs/images/home49-horizontal.png)
+![Different heights on Home](docs/images/home49-mixed.png)
 
 ### What stays native
 
@@ -191,7 +191,8 @@ See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice
    [DeallocFPS1](../bcall-reference/calls/43.md#s43A2). On fallback
    release the same reservation. Store numeric Ans after release,
    restore all 11 original OP1 bytes, and return NZ only for handled
-   results. TI owns ENTRY and line wrapping. PlusSix moves the LCD rows.
+   results. TI owns ENTRY. Once the editor reopens, PlusSix draws the new
+   pair above the input field.
 
 The [milestone 0 notes](docs/milestone-0.md) record the original display
 probe. A temporary string also worked, but its allocation persisted
@@ -216,7 +217,7 @@ make
 make -B test
 ```
 
-The release image before signing is 96,168 bytes with this toolchain.
+The release image before signing is 94,225 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.

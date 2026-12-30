@@ -11,8 +11,8 @@ Press **MODE** again to choose CAS Home or Classic. On the native Y=
 or GRAPH screen, repeat that key to open graph tools. See the
 [mode, graph and scrolling guide](milestone-3.5.md).
 
-![Continuous fraction bar on Home](images/bar-home.png)
-![Simplified square root on Home](images/root-home.png)
+![Continuous fraction bar on Home](images/home49-bar.png)
+![Simplified square root on Home](images/home49-root.png)
 
 ## Try it
 
@@ -36,8 +36,8 @@ and a literal index from 1 to 99. Inside PlusSix this reserves syntax
 that TI-OS otherwise interprets as implicit multiplication. Use an
 explicit multiplication sign for `Ans × (2)`.
 
-![Integral on Home](images/integral-home.png)
-![Maclaurin polynomial on Home](images/series-home.png)
+![Integral on Home](images/home49-integral.png)
+![Maclaurin polynomial on Home](images/home49-series.png)
 
 | Key | Action |
 |---|---|
@@ -53,26 +53,25 @@ explicit multiplication sign for `Ans × (2)`.
 
 ![Native MATH tabs](images/preview-home.png)
 
-### Superscripts and automatic scrolling
+### Editing and scrolling
 
-![Aligned powers in a partial derivative](images/home-power.png)
+![Long field with both edges hidden](images/home49-horizontal.png)
+![Aligned powers in a partial derivative](images/home49-partial.png)
 
-The [TI-84 Plus MathPrint examples](https://education.ti.com/-/media/TI84Plus_guidebook_EN.pdf#page=44)
-show readable five-pixel exponents beside a larger base. PlusSix uses
-TI’s small font for both. In the answer above, the exponent occupies
-scanlines 16–20 and both Xs occupy 18–22. This raises the original
-digit two pixels and leaves scanline 23 clear. A simple power fits
-in one Home row, including in a fraction numerator.
+Type on the bottom row. The large cursor takes one of 16 cells at
+the end of the line. Dots at either edge indicate hidden characters.
+Left and Right move by token, so a single step crosses `factor(`.
+Use **2nd DEL** for insertion. **2nd ENTER** recalls TI’s previous entry.
 
-Live entry still wraps vertically at 16 display cells. In history the
-left and right arrows pan a wide selection horizontally. At the bottom
-of Home, PlusSix moves all eight scanlines for submitted results and
-finishes native editor wraps. The eighth scanline now carries the
-derivative bar and the lower hook of the integral sign. See
-[Milestone 4.8](milestone-4.8.md) for timing and memory measurements.
+The upper 56 pixels scroll by the height of each new pair. The top
+can show part of an older answer. A wide result can be panned in
+history. In the partial derivative above, the fraction bar and the
+center of the first X share scanline 39. The exponent in the answer
+occupies lines 48–52 and both Xs occupy 50–54. See the
+[4.9 measurements](milestone-4.9.md).
 
-![Scrolling powers on Home](images/scroll-home.png)
-![Token history](images/history-home.png)
+![Mixed heights](images/home49-mixed.png)
+![Token history](images/home49-history.png)
 
 ## What Ans means
 
@@ -153,26 +152,21 @@ and re-enable the hook to retry installation after freeing space.
 
 ## Implementation notes
 
-* Event 1 presents the OS editing gap at $96F4–$96FB. A selection from
-  [the Menu hook](../src/menu.inc) returns a key to the Home hook.
-  The hook passes ENTER to the OS with both sides of the gap intact. History recall copies whole tokens to the right side of the gap and
-  uses JCursorLast to wrap the recalled line. Clearing
-  bit 5 at IY+12 prevents automatic insertion of a second Ans.
-* The open gap needs at least 1,024 free bytes to borrow and restore
-  appBackUpScreen. At 1,792 bytes the hook can also use SaveDisp and
-  RestoreDisp to preserve all 768 LCD bytes across history cancellation.
-  With less space the fallback repaints the OS shadow. TI screens can
-  also restore their own plain-text shadow. On return via QUIT the
-  hook repairs fraction bars and matching short typeset pairs.
-  Wrapped or partial pairs can still revert to plain text. At 2,560
-  bytes a second temporary frame supports pixel scrolling.
-* The [TI scroll routine](../../bcall-reference/calls/4A.md#s4A5F)
-  moves only the first seven scanlines of each eight-line band.
-  [PlusSix](../src/scroll.asm) moves the eighth after native scrolls.
-  Up highlights the existing LCD rows and preserves the native editor.
-  [Older pairs](../src/scroll.h) are laid out again from their tokens
-  as they enter the screen. No per-entry bitmap is stored. Entries too
-  wide for one screen or too tall for the remaining space may reflow.
+* Event 1 exposes the four native edit pointers at $96F4–$96FB.
+  [Key handling](../src/entry.inc) edits the token buffer in place.
+  [The field](../src/field.inc) expands tokens using TI's token service.
+  History recall places the tokens on the right of the gap, then uses
+  BufToBtm. Clearing bit 5 at IY+12 avoids a second automatic Ans.
+* On submission, the [Home hook](../src/plussix.asm) makes room in
+  the native text shadow. When the editor reopens, the
+  [scan hook](../src/contexts.asm) borrows space in the gap for the
+  672-byte history frame and 768-byte appBackUpScreen backup.
+  Submission checks for 1,600 bytes and painting rechecks for 1,472.
+  Below the thresholds expect text fallback or a skipped repaint.
+  Manual browsing requires 2,560 bytes including a cancellation snapshot.
+* [History](../src/scroll.h) moves the surviving LCD scanlines on
+  submission. Browsing and full refreshes rebuild from tokens. No
+  per-entry bitmap is stored. Only recorded pairs can be reconstructed.
 * On Home, [Menu hook](https://wikiti.brandonw.net/index.php?title=83Plus:Hooks:9BC0)
   events supply a temporary menu table in the editor gap. TI still
   handles key navigation, digits, scrolling and cancellation. When the
@@ -192,13 +186,9 @@ and re-enable the hook to retry installation after freeing space.
   checks the displacement of FPBase and FPS against the actual AppVar
   size change. It also compares the borrowed screen bytes before and
   after the hook.
-* Closed-editor display temporarily reserves a 387-byte FPS strip
-  when at least 899 bytes are free. Direct drawing remains available.
-  The renderer measures proportional OS glyphs, draws raised literal
-  exponents and radical roofs, and centers numerator and denominator
-  runs on solid rules. Separate terms can have their own fractions.
-  General nested layouts are limited. Wide results retain wrapped
-  text. The native shadow remains readable if TI repaints the screen.
+* The old 387-byte FPS strip is gone. The [viewport](../src/viewport.h)
+  clips glyphs and bars to the history area. TI’s shadow still uses
+  character rows and may appear temporarily on context changes.
 
 ## TilEm measurements
 
