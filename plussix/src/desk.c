@@ -239,7 +239,7 @@ static void draw(void) {
             if(len>desk->pan+18) segment(1,37,desk->pan+18,len-desk->pan-18);
         }
     }
-    label(0,55,len>36?"TRACE more   Up recall":"MATH tools  Up recall");
+    label(0,55,len>36?"TRACE more   Up recall":"MATH algebra VARS calc");
 }
 static void recall(U age) {
     if(age>desk->book.count) return;
@@ -256,6 +256,20 @@ static void remember(void) {
     for(i=desk->book.count-1;i;i--) desk->book.history[i]=desk->book.history[i-1];
     desk->book.history[0]=desk->edit;
     desk->age=1;
+}
+static U calcMenu(void) {
+    U k;
+    wipe();
+    label(0,0,"Calculus");
+    label(0,8,"1 Derivative P[,n]");
+    label(0,16,"2 Integral");
+    label(0,24,"3 Definite P,a,b");
+    label(0,32,"4 Limit P,x");
+    label(0,40,"5 Maclaurin P,n");
+    label(0,48,"6 Partial d/dX");
+    label(0,56,"CLEAR cancel");
+    k=key();
+    return k>=0x8f && k<=0x94 ? k-0x8f+7 : 255;
 }
 static U choose(void) {
     U k;
@@ -297,8 +311,8 @@ void entry(void) {
         else if(k==4 && desk->age) recall(desk->age-1);
         else if(k==1 && desk->cursor<desk->edit.n) ++desk->cursor;
         else if(k==2 && desk->cursor) --desk->cursor;
-        else if((k==5 || k==0x32) && desk->edit.n) {
-            desk->command=k==5?0:choose();
+        else if((k==5 || k==0x32 || k==0x35) && desk->edit.n) {
+            desk->command=k==5?0:k==0x35?calcMenu():choose();
             if(desk->command==255) continue;
             desk->split=desk->length=desk->pan=0;
             desk->status=!numeric();

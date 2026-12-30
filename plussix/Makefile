@@ -22,6 +22,7 @@ build/Probe.8xk: build/Probe.bin
 .DELETE_ON_ERROR:
 test: all build/Probe.8xk
 	python3 tests/check_math.py
+	python3 tests/check_poly.py
 	python3 research/bit5.py
 	python3 tests/test.py
 	python3 tests/desk.py
@@ -39,3 +40,4 @@ build/%.bin: src/%.c src/desk.h tools/bank.py
 	mkdir -p build
 	sdcc -mz80 --reserve-regs-iy --opt-code-size --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
 	python3 tools/bank.py $*
+build/poly.bin: src/calculus.h

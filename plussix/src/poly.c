@@ -216,10 +216,12 @@ static U factor(Poly *p) {
     else if(p->c[0]!=1) num(p->c[0]);
     return 1;
 }
+#include "calculus.h"
 static U command(Arena *w) {
     U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command;
     Poly *p=&w->p;
     if(!n || n>CAP) return 0;
+    if(op>=7) return calculus(w,s,n,op);
     while(k<n && s[k]!=0x2b) ++k;
     if(!op && s[0]==0xbc) {
         if(s[n-1]==17) --n;

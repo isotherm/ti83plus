@@ -53,3 +53,21 @@ SDCC's 16-by-16 to 32-bit library multiply used IY even with the
 compiler's IY reservation option. In TilEm this stopped the calculator
 during a square. The algebra code checks magnitude before using 16-bit
 multiply. The bank packer rejects the offending helper at link time.
+
+## Calculus
+
+Enter the problem, then press VARS. Results are exact within the
+algebra bounds above. Trigonometric formulas assume radians.
+
+| Key | Example | Scope |
+|---|---|---|
+| 1 | X^4,2 → 12X² | Polynomial derivative of order 1–9, default 1. First derivative of sin and cos with affine arguments, ln(X). |
+| 2 | sin(2X) → −cos(2X)/2+C | Polynomials, sin and cos with affine arguments, ln(X), Xsin(X), Xcos(X), constant divided by a linear polynomial. |
+| 3 | X²,0,2 → 8/3 | Polynomial definite integral at integer endpoints |
+| 4 | (X²−1)/(X−1),1 → 2 | Polynomial or rational limit at an integer. Repeated differentiation resolves removable zeros. Group compound sides of a quotient. |
+| 5 | sin(X),5 → X−X³/6+X⁵/120 | Maclaurin polynomial through order 0–6 for polynomials, sin(X) and cos(X) |
+| 6 | X²Y → (2X)Y | Partial derivative in X of a product P(X)Y^m, with one digit m |
+
+The comma separates arguments. Close parentheses explicitly. A rejected
+problem stays in the editor and displays Unevaluated. No numerical
+sampling is used to guess a limit or a symbolic identity.
