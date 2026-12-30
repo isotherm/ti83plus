@@ -34,6 +34,7 @@ static void check(int x,int y) {
 // Read length-prefixed token strings. Poison stale workspace between calls.
 static void expressions(unsigned pc) {
     int n;
+    byte book[130]={0};
     while((n=getchar())!=EOF) {
         int mode=getchar(), core=pc!=0x4000;
         memset(calc->ram,0xa5,32768);
@@ -42,10 +43,12 @@ static void expressions(unsigned pc) {
             work[0]=mode; work[1]=n; work[2]=0; work[3]=0x90;
         } else {
             memset(desk,0,720);
+            memcpy(desk,book,sizeof book);
             desk[130]=n; desk[391]=mode;
         }
         if(fread(core?&RAM(0x9000):desk+131,1,n,stdin)!=(size_t)n) exit(4);
         unsigned cycles=invoke(pc,0xa000,0);
+        if(!core) memcpy(book,desk,sizeof book);
         printf("%u ",cycles);
         if(R(af)>>8) {
             if(core) for(int i=4;i<14;i++) printf("%02x",work[i]);

@@ -3,6 +3,7 @@ from fractions import Fraction
 from pathlib import Path
 from random import Random
 from stack_cases import native
+from linked import check_bank
 import re, subprocess, sys
 
 emu=Path('../bcall-reference/.cache/tilem-2.0/emu')
@@ -15,21 +16,6 @@ for bank in sys.argv[1:] or ('build/poly','build/surds'):
     subprocess.run(['build/kernels',*offsets],input=Path(bank+'.bin').read_bytes(),check=True)
 
 
-tokens=str.maketrans('+-*/^~(),.@', ''.join(map(chr,[112,113,130,131,240,176,16,17,43,58,188])))
-
-def check_bank(bank,pc,cases):
-    data=bytearray()
-    for expr,mode,want in cases:
-        data.extend((len(expr),mode))
-        data.extend(expr.translate(tokens).encode('latin1'))
-    rows=subprocess.check_output(['build/kernels',bank+'.bin',str(pc)],input=data).splitlines()
-    assert len(rows)==len(cases)
-    for (expr,mode,want),row in zip(cases,rows):
-        clocks,_,answer=row.partition(b' ')
-        assert bytes.fromhex(answer.decode())==want,(expr,mode,answer,want)
-        if bank.endswith('poly'): print(expr,mode,int(clocks),'clocks')
-    print(bank,len(rows),'linked evaluator cases passed')
-
 for bank in sys.argv[1:] or ('build/poly','build/surds'):
     if bank.endswith('poly'):
         check_bank(bank,0x4000,[
@@ -41,7 +27,7 @@ for bank in sys.argv[1:] or ('build/poly','build/surds'):
             ('30000X-10001',0,b'30000X-10001'),
             ('6X^2-9X,3X',3,b'2X-3 R 0'),
             ('6X^2-9X,~3X',3,b'-2X+3 R 0'),
-            ('5X^2,3X',3,b'')])
+            ('5X^2,3X',3,b'')],timing=True)
     if bank.endswith('surds'):
         check_bank(bank,0x4000,[('@30000)',0,b'100\x10(3)'),
             ('@29929)',0,b'173'),('@8)+@18)',0,b'5\x10(2)')])

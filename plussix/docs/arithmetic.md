@@ -1,6 +1,6 @@
 # Z80 arithmetic measurements
 
-The comparison uses 8df4fed as the baseline, SDCC 4.2 with IY reserved,
+The comparison uses 3dc091f as the baseline, SDCC 4.2 with IY reserved,
 Pasmo and TilEm 2.0. The two numeric paths keep their existing FPS
 reservations. The signed app still occupies four Flash pages.
 
@@ -18,7 +18,7 @@ are emulator clocks, so actual key-to-answer speedups will differ.
 | 2+3 | 25,628 → 17,348 | 28,296 → 23,514 |
 | 1/3 | 36,813 → 22,273 | 226,137 → 84,995 |
 | 100/15 | 231,913 → 95,844 | 428,418 → 160,624 |
-| 28 nines + 1 | 89,720 → 74,786 | 174,998 → 93,538 |
+| 28 nines + 1 | 84,990 → 70,056 | 170,268 → 88,808 |
 | 10²⁸ as a literal − 1 | 93,605 → 71,165 | 170,083 → 95,766 |
 | 123456789012345 × 98765432109876 | 602,516 → 238,688 | 546,698 → 166,010 |
 | 100000000000000000001 / 100000000000001 | 2,346,358 → 813,766 | 4,380,896 → 433,470 |
@@ -68,7 +68,9 @@ Run `python3 tests/check_kernels.py` after building. To reproduce the
 coefficient and polynomial comparison, copy the old poly.bin and
 poly.lst to build/baseline and pass `build/baseline/poly build/poly
 build/surds` to that script. The numeric checks always run on the
-current core. The portable C tests remain independent of the assembly.
+current core. The default test target
+also replays all 3,031 numeric, 1,808 polynomial and 787 surd host
+cases through the linked banks, comparing their replies byte for byte.
 
 [Coefficient kernels](../src/coeff.h) use the ±30,000 bound. If both
 magnitudes exceed 255 the product cannot fit. Otherwise shift the
@@ -100,19 +102,37 @@ quarter-square implementation needs indices through 510, or a folded
 table and correction arithmetic. A direct 511-word table takes 1,022
 bytes per independently mapped bank, plus fallback for larger operands.
 The checked shift loop also handles 1 × 30,000 and requires no table.
-This is a range and storage comparison. No table variant was timed.
-For packed decimal, a binary product table would still need decimal
-carry handling and conversion.
+
+A [temporary build](../research/quarter_squares.py) uses a smaller
+256-word table for |a| + |b| ≤ 255 and falls back to the shift loop.
+This sum guarantees a product magnitude at most 16,256. Run
+`python3 research/quarter_squares.py` after building the app to repeat
+the experiment. Both variants passed the same coefficient and
+polynomial checks.
+
+| Measurement | Shift loop | Quarter squares with fallback |
+|---|---:|---:|
+| Polynomial bank bytes | 12,027 | 12,580 |
+| Mean checked multiply clocks | 468 | 416 |
+| Expand (X+1)⁶ | 100,816 | 101,616 |
+| Expand (3X−7)(5X+2) | 68,727 | 68,510 |
+| Divide X⁶−1 by X−1 | 92,176 | 92,385 |
+
+The 553 extra bytes bought an 11% improvement on the mixed multiplier
+corpus. Small factors such as 1 already finish in a single shift step,
+and the measured polynomial operations changed by less than 1% each.
+The release keeps the shift loop. For packed decimal a binary product
+table would still need decimal carry handling and conversion.
 
 ## Space
 
 | Linked component | Before | After | Change |
 |---|---:|---:|---:|
 | Numeric core and journal | 13,538 | 13,359 | −179 |
-| Desk | 14,982 | 14,982 | 0 |
-| Polynomial | 12,038 | 12,063 | +25 |
+| Desk | 15,762 | 15,762 | 0 |
+| Polynomial | 12,002 | 12,027 | +25 |
 | Surds | 9,886 | 9,840 | −46 |
-| Total linked component bytes | 50,444 | 50,244 | −200 |
+| Total linked component bytes | 51,188 | 50,988 | −200 |
 | Unsigned image including padding | 59,038 | 58,992 | −46 |
 
 Only the last bank changes the padded file length. The first three

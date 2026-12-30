@@ -111,9 +111,9 @@ limits and the difference between symbolic and native values.
 [plussix.asm](src/plussix.asm) owns the header, menu, hooks, memory and
 display. [arithmetic.c](src/arithmetic.c) is compiled to Z80 with SDCC.
 The assembly layer controls fixed addresses, register preservation
-and the hook's return flags. C lets the host tests run the same general
-parser and arithmetic as the calculator. The packed path calls the OS
-through inline assembly and is tested in TilEm. See the [packed evaluator measurements](docs/packed.md).
+and the hook's return flags. Host tests exercise the C parser and
+reference arithmetic. TilEm tests run the linked Z80 kernels and the
+signed application. See [arithmetic timings and tradeoffs](docs/arithmetic.md).
 The four pages need no C startup, heap or recursion. A versioned
 P6HIST AppVar holds variable-length history, mode, symbolic bindings and F(X).
 [The Home hook](src/home.h) temporarily borrows appBackUpScreen
@@ -141,9 +141,10 @@ See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice
    [pack.py](tools/pack.py) checks the linker map and packages ROM-only
    code at $4400. IY is reserved for TI-OS.
 4. In the prototype path, set ES to FPS, encode two private chains of
-   14-digit blocks and a full operator cell, then run native packed
-   BCD routines. Restore the caller's ES before returning to shared
-   display code. The general path uses packed decimal arithmetic.
+   14-digit blocks and a full operator cell. Read the operator through
+   TI-OS and process the payloads with Z80 DAA and RLD. Restore the
+   caller's ES before returning to shared display code. The general
+   path uses packed decimal arithmetic.
    Numerators and denominators have variable active lengths up to 100
    decimal digits **including intermediate products**. Long division
    and Euclid reduce fractions. Powers use repeated squaring. A budget
@@ -180,15 +181,15 @@ make
 make -B test
 ```
 
-The release image before signing is 59,038 bytes with this toolchain.
+The release image before signing is 58,992 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
 Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 
 The host suites check 3,031 numeric, 1,808 polynomial and calculus,
-and 787 sparse algebra cases. The
-default target also exercises 90 OS calls on 1.16, the signed app
+and 787 sparse algebra cases. The default test target replays these
+cases against the linked Z80 banks in TilEm. It also exercises 90 OS calls on 1.16, the signed app
 and the temporary-storage probe. [The emulator driver](tests/emu.py)
 decodes and checks the signed package, loads pages in descending
 order and boots TilEm. [The recorder](tests/runner.c) observes key

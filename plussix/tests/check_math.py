@@ -3,6 +3,8 @@ from ctypes import c_char_p, CDLL, c_ubyte, POINTER
 from decimal import Decimal, localcontext, ROUND_HALF_UP
 from fractions import Fraction
 from random import Random
+from pathlib import Path
+import sys
 from subprocess import run
 
 run(['cc','-std=c99','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC',
@@ -11,6 +13,7 @@ evaluate=CDLL('./build/math.so').host
 evaluate.argtypes=[POINTER(c_ubyte),c_char_p,c_ubyte,c_ubyte,POINTER(c_ubyte)]
 evaluate.restype=c_ubyte
 tokens=str.maketrans('+-*/^~().', ''.join(map(chr,[112,113,130,131,240,176,16,17,58])))
+linked=[]
 count=0
 
 def check(expr, expected, mode=0):
@@ -20,6 +23,7 @@ def check(expr, expected, mode=0):
     src=expr.translate(tokens).encode('latin1')
     out=(c_ubyte*116)()
     success=evaluate(buf,src,len(src),mode,out)
+    linked.append((src,mode,bytes(out[:10+success]) if success else b''))
     assert bool(success)==(expected is not None), (expr,expected,success)
     if not success:
         return
@@ -61,3 +65,8 @@ for src, expected in [
 check('.5+1/3',Fraction(5,6),1)
 check('1/3',None,2)
 print(count,'host arithmetic checks passed')
+
+if '--linked' in sys.argv:
+    from linked import check_bank
+    pc=int(Path('build/core.inc').read_text().splitlines()[0].split()[-1])
+    check_bank('build/core',pc,linked)

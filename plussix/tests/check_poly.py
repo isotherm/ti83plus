@@ -1,5 +1,5 @@
 """Independent coefficient checks for the same portable bank used by the app."""
-import ctypes
+import ctypes, sys
 from fractions import Fraction
 from random import Random
 from subprocess import run
@@ -19,6 +19,7 @@ evaluate=ctypes.CDLL('./build/poly.so').evaluate
 evaluate.argtypes=[ctypes.c_char_p,ctypes.c_ubyte,ctypes.c_ubyte,ctypes.c_char_p]
 evaluate.restype=ctypes.c_int
 table=str.maketrans('+-*/^~(),', ''.join(map(chr,[112,113,130,131,240,176,16,17,43])))
+linked=[]
 count=0
 def check(src,op,want):
     global count
@@ -27,6 +28,7 @@ def check(src,op,want):
     assert len(inp)<=40
     n=evaluate(inp,len(inp),op,buf)
     assert buf.raw[:n]==want.encode(),(src,op,buf.raw[:n],want)
+    linked.append((inp,op,buf.raw[:n]))
     count+=1
 
 def poly(coeffs):
@@ -53,3 +55,7 @@ for expr,op in [('30000X+X',0),('X^7',0),('1/0',8),('X,0',7),
                 ('X^2,Y',4),('X,X^0-1',3),('1/X,0',10),('X^6*X',0)]:
     check(expr,op,'')
 print(count,'algebra and calculus checks passed')
+
+if '--linked' in sys.argv:
+    from linked import check_bank
+    check_bank('build/poly',0x4000,linked)

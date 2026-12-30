@@ -23,10 +23,10 @@ build/Probe.8xk: build/Probe.bin
 .PHONY: all test
 .DELETE_ON_ERROR:
 test: all build/Probe.8xk
-	python3 tests/check_math.py
 	python3 tests/check_kernels.py
-	python3 tests/check_poly.py
-	python3 tests/check_surds.py
+	python3 tests/check_math.py --linked
+	python3 tests/check_poly.py --linked
+	python3 tests/check_surds.py --linked
 	python3 research/bit5.py
 	python3 research/home.py
 	python3 tests/test.py
