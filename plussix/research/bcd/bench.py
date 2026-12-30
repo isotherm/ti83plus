@@ -59,6 +59,8 @@ for engine,label,n,a,b in cases:
 
 results={}
 variants=(0,10,100,256,'moved','short','dense') if '--gaps' in sys.argv else (0,10,100,256)
+if '--aligned' in sys.argv:
+    variants=('short','dense','planes','linear')
 for variant in variants:
     d=work/str(variant)/'build'
     listing=(d/'arithmetic.lst').read_text()
@@ -79,12 +81,22 @@ for variant in variants:
         else: want=str(len(actual))+':'+'0'*(len(actual)%2)+actual
         assert want==product,(variant,case,want,product)
         stack[engine]=max(stack[engine],int(depth))
+        if variant in ('planes','linear'):
+            # Compare matching calls, including odd widths and zero rows.
+            left,right=(a,b) if len(str(a))>=len(str(b)) else (b,a)
+            active=a*b!=0 and (n or (right!=1 and left!=1 and
+                                    len(str(a))+len(str(b))<=101))
+            pairs=len(packed(left)[1])*sum(bool(v) for v in packed(right)[1])
+            control='short' if variant=='planes' else 'dense'
+            before=results[control][engine,label][len(groups[engine,label])]
+            saving=60*pairs-10 if variant=='planes' else 61*pairs
+            assert before-int(cycles)==(saving if active else 0),(variant,case,before,cycles)
         groups[engine,label].append(int(cycles))
     if variant=='moved': assert groups==results[256]
     results[variant]=groups
     print(variant,len(rows),'passed, core', (d/'core.bin').stat().st_size,'stack',dict(stack),flush=True)
-print('engine group count current digit compact padded',*variants[4:])
-for key,items in results[0].items():
+print('engine group count',*variants)
+for key,items in results[variants[0]].items():
     if key==('big','63'): continue  # overflow rejection, no multiplication
     if key[1] in ('mixed','edges','exhaustive'): continue
     print(*key,len(items),*(round(mean(g[key])) for g in results.values()))

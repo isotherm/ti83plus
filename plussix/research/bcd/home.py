@@ -19,6 +19,8 @@ seq=emu.home+''.join(sequence(f'{a}*{b}') for a,b in samples)
 ref=base/'build/bcd/bcall-reference'
 if not ref.exists(): ref.symlink_to((base/'../bcall-reference').resolve(),target_is_directory=True)
 variants=(0,10,100,256,'moved','short','dense') if '--gaps' in sys.argv else (0,10,100,256)
+if '--aligned' in sys.argv:
+    variants=('short','dense','planes','linear')
 for variant in variants:
     os.chdir(base/'build/bcd'/str(variant))
     Path('tests').mkdir(exist_ok=True)

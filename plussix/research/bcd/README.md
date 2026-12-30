@@ -217,3 +217,84 @@ done
 Each additional build passed 21,869 direct calls, 3,031 general numeric
 cases and the signed multiplication samples on OS 1.16 in TilEm.
 These are research builds. The release and its build process are unchanged.
+
+## Page-aligned lookup and module boundaries
+
+The earlier gap layout mixed 209 bytes of multiplication helpers
+(qs, finishQS, flatten, scatter and zeroPairs) with 129 bytes of other
+code. Its hot row loop was outside the table. The new
+[aligned experiment](aligned.py) places the multiplication module at
+the start of the core, which already starts at $4400. No initial
+alignment padding is needed.
+
+The generated `build/multiply.inc` in each variant contains the table,
+row kernel, packed-array entry point, product length and overflow check,
+and ES payload adapters. It also contains the input conversion routine
+for compact indexing. The build separately assembles and links that
+module alone at $4400 and checks that its bytes match the application.
+The entry point qs takes a packed destination, two little-endian packed
+sources, and their nonzero decimal digit counts. It uses SDCC 4.2's
+register ABI. The caller supplies space for the sum of the two rounded-up
+pair counts. Sign, zero and unity handling and ES frame management stay
+in the evaluator. The generated module depends on the specified load
+address and calling convention.
+
+### Why long products behave differently
+
+In the original interleaved-word loop, packed indexing uses two extra
+DAAs (8 clocks), an RL D (8) to capture the sum's hundreds digit and
+an LD D,0 (7) to reset it for the difference. This adds 23 clocks
+per pair product. Compact indexing pays once to convert each operand.
+On a 50 × 50 digit example with all multiplier pairs nonzero, 625
+pair products cost 14,375 extra clocks. Avoiding conversion and its
+setup saves 6,413 clocks for that input, leaving a 7,962-clock deficit.
+A zero multiplier pair skips a whole row.
+
+Alignment alone would still require doubling a word index. Instead,
+split each entry into low and high bytes, with the index in L. In
+the packed build, LD H,$22 and RL H select $44 or $45 using the
+decimal carry. The upper result byte is two pages higher, at $46 or
+$47. The unsigned difference never exceeds 99. Compact indices 0–198
+need just $44 and $45. Each lookup uses the same L for both bytes.
+
+The packed module uses only multiplication code in three contiguous
+holes. The other helpers live outside it.
+
+| Address range | Contents |
+|---|---|
+| $449A–$44FF | qs and row initialization |
+| $4599–$45FF | Product length check and ES input conversion |
+| $469A–$46FF | Row and column loops and zeroPairs |
+| $4799–$47BE | ES output conversion after the table |
+
+The compact module puts indices and zeroPairs in $44C7–$44FF.
+The packed loop saves 60 clocks per pair product with a 10-clock
+setup jump per multiplication. The compact loop saves 61 per pair
+product. The direct benchmark checks those differences for each
+call against the matching interleaved version, including early exits.
+
+| Measurement | Packed (planes) | Compact (linear) |
+|---|---:|---:|
+| Standalone module bytes | 959 | 838 |
+| First-page bytes free | 370 | 491 |
+| Maximum direct stack descent, general / ES | 101 / 50 | 167 / 116 |
+| ES signed evaluator, 15 × 14 digits | 96,906 | 97,870 |
+| ES signed evaluator, 28 × 28 digits | 181,400 | 180,525 |
+| ES signed evaluator, 50 × 50 digits | 382,781 | 374,184 |
+| General signed evaluator, 50 × 50 digits | 434,811 | 426,214 |
+
+Each aligned variant passed 21,869 direct checks, 3,031 general
+arithmetic checks and the signed OS 1.16 keypad samples. The two
+layouts use identical shortened helpers outside the module. After
+building the original variants and running gaps.py, reproduce with
+
+```sh
+python3 -B research/bcd/aligned.py
+python3 research/bcd/bench.py --aligned
+python3 research/bcd/home.py --aligned
+python3 tests/check_kernels.py
+for v in planes linear; do
+    cp build/kernels "build/bcd/$v/build/"
+    (cd "build/bcd/$v" && python3 ../../../tests/check_math.py --linked)
+done
+```
