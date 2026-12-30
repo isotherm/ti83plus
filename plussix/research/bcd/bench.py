@@ -1,0 +1,88 @@
+"""Run from plussix after build.py. All results come from linked Z80 code."""
+from collections import defaultdict
+from pathlib import Path
+from random import Random
+from statistics import mean
+from subprocess import run,check_output
+import re,sys
+
+work=Path('build/bcd')
+emu=Path('../bcall-reference/.cache/tilem-2.0/emu')
+run(['cc','-O2','-I'+str(emu),'research/bcd/runner.c',emu/'libtilemcore.a',
+     '-lm','-o',work/'runner'],check=True)
+rng=Random(83100)
+cases=[]
+def sample(label,a,b):
+    for engine in ('big','es'):
+        m,k=len(str(a)),len(str(b))
+        if engine=='big' and (m>100 or k>100): continue
+        if engine=='es' and m+k+1>128: continue
+        n=(m+k+1)//14+1 if engine=='es' else 0
+        cases.append((engine,label,n,a,b))
+for a,b in [(0,0),(0,123),(97,0),(1,999),(999,1),(9,9),(12,34),(99,99),
+            (10**99,9),(10**99,10),(10**50-1,10**51-1),(10**50,10**49),
+            (10**63-1,10**64-1),(10**126-1,9)]:
+    sample('edges',a,b)
+if '--quick' not in sys.argv:
+    for a in range(100):
+        for b in range(100):
+            sample('exhaustive',a,b)
+for width in [1,2,4,7,10,14,20,28,40,50,63]:
+    for _ in range(32):
+        sample(str(width),*(rng.randrange(10**(width-1),10**width) for _ in range(2)))
+for width in (14,50):
+    for digit in '159':
+        sample(digit+'s-'+str(width),int(digit*width),int(digit*width))
+    sample('sparse-'+str(width),10**(width-1)+1,10**(width-1)+1)
+for k in (1,2,4,8,16):
+    for _ in range(32):
+        a=rng.randrange(10**49,10**50)
+        b=rng.randrange(10**(k-1),10**k)
+        sample('50x'+str(k),a,b)
+        sample('50x'+str(k),b,a)
+sample('home',123456789012345,98765432109876)
+for _ in range(240):
+    i=rng.randrange(1,101)
+    j=rng.randrange(1, min(101,128-i))
+    sample('mixed',rng.randrange(10**i),rng.randrange(10**j))
+
+def packed(a):
+    s=str(a) if a else ''
+    return len(s),bytes.fromhex('0'*(len(s)%2)+s)[::-1]
+
+data=bytearray()
+for engine,label,n,a,b in cases:
+    m,x=packed(a)
+    k,y=packed(b)
+    data.extend((n,m,k))
+    data.extend(x+y)
+
+results={}
+for variant in (0,10,100,256):
+    d=work/str(variant)/'build'
+    listing=(d/'arithmetic.lst').read_text()
+    def address(name):
+        offset=int(re.search(r'^\s*([0-9A-F]{6})\s+\d+ _'+name+':',listing,re.M)[1],16)
+        return str(0x4400+offset)
+    args=[work/'runner',d/'core.bin',address('mul'),address('multiplyCells')]
+    rows=check_output(args,input=data).decode().splitlines()
+    assert len(rows)==len(cases)
+    groups=defaultdict(list)
+    stack=defaultdict(int)
+    for case,row in zip(cases,rows):
+        engine,label,n,a,b=case
+        cycles,depth,product=row.split()
+        actual=str(a*b) if a*b else ''
+        if n: want=actual.zfill(14*n)
+        elif len(actual)>100: want='overflow'
+        else: want=str(len(actual))+':'+'0'*(len(actual)%2)+actual
+        assert want==product,(variant,case,want,product)
+        stack[engine]=max(stack[engine],int(depth))
+        groups[engine,label].append(int(cycles))
+    results[variant]=groups
+    print(variant,len(rows),'passed, core', (d/'core.bin').stat().st_size,'stack',dict(stack),flush=True)
+print('engine group count current digit compact padded')
+for key,items in results[0].items():
+    if key==('big','63'): continue  # overflow rejection, no multiplication
+    if key[1] in ('mixed','edges','exhaustive'): continue
+    print(*key,len(items),*(round(mean(g[key])) for g in results.values()))

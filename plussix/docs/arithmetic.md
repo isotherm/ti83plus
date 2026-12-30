@@ -89,6 +89,10 @@ Exact division clears the canceled leading term directly.
 
 ## Graph3 and table multiplication
 
+For multiprecision decimal products, see the separate
+[Cabamap and BCD quarter-square benchmarks](../research/bcd/README.md).
+The Graph3 experiment below measures binary polynomial coefficients.
+
 The local Graph3 application on page $15 has two aligned byte tables
 at $7C00 and $7D00. Combining their high and low bytes gives
 floor(t²/2) for every signed byte t. The code near $6343 looks up

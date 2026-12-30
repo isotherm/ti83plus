@@ -1,0 +1,148 @@
+# BCD quarter-square multiplication on PlusSix
+
+**Compact base 100 is the best candidate for balanced products.** On the
+signed Home evaluator it reduced the 15 × 14 digit example from 238,688
+to 101,630 clocks and the 50 × 50 example from 1,330,983 to 414,384.
+Cabamap-style indexing bought another 1% on the shorter example but
+left only 92 bytes free on page one. Keep the current loop available
+for long operands times a single digit. The experiments below build
+separate images and leave the release unchanged.
+
+## What Cabamap does
+
+I inspected Michael Vincent's Cabamap 1.02 source from the
+[local archive used by PlusSix](../cabamap.py). In `mul.asm`,
+`BCD_Multiply_InsideLoop` multiplies **two digits per operand byte**.
+It forms the packed sum with ADD and DAA, carries the hundreds into a
+second byte, and subtracts the smaller operand from the larger for the
+absolute difference. It doubles each index to address a word in
+`header.inc`'s `Multiply_Table`. It subtracts the two words with decimal
+adjustment and accumulates the partial product, incoming carry and
+previous output pair, working from the least significant end.
+
+For Q(t) = floor(t²/4), Q(x+y) − Q(|x−y|) = xy. The two arguments have
+the same parity, so both floors discard the same fraction. For example,
+99 × 99 uses Q(198) − Q(0) = 9801. The BCD index for 198 is 0x198,
+decimal 408. Cabamap stores 409 words including the holes. The build
+script independently generates the values and verifies all 409 words
+when the original ZIP is present. The experiment measures new PlusSix
+implementations of the algorithm. Cabamap's own memory manager, break
+polling and executable are outside these measurements.
+
+## Implementations
+
+* **Current** is the unmodified d3b3c39 core, byte-identical to the
+  release build. Both paths use decimal Horner shifts and repeated
+  packed additions. A multiplier digit of 9 costs nine additions.
+* **Digit** expands the inputs to one decimal digit per byte, indexes
+  19 packed one-byte squares by ordinary sums and differences, accumulates
+  one digit per step, then repacks the product. The inner sum is at most
+  81 + 9 + 9 = 99.
+* **Compact** converts each packed pair once to an index from 0 to 99.
+  Binary addition and subtraction index 199 packed BCD words. The
+  product, output and carry remain decimal.
+* **Padded** uses Cabamap's BCD indices and 409 packed words, eliminating
+  conversion at the cost of DAA and a ninth index bit in the inner loop.
+  Both base-100 methods accumulate at most 9801 + 99 + 99 = 9999.
+
+All three variants skip zero rows. The general path keeps its zero,
+identity and length checks and stages up to 51 product bytes to detect
+overflow. The two-literal ES path reverses the seven-byte payloads into
+its three unused scratch chains, then restores the tagged output layout.
+Timings include those costs. These are implementation comparisons. In
+particular the digit variant pays for unpacking and repacking.
+
+## Direct multiplication clocks
+
+[The runner](runner.c) calls the linked `mul` (general) and
+`multiplyCells` (ES) routines in TilEm 2.0 with their SDCC calling
+conventions. Values are rounded arithmetic means for 32 seeded pairs
+per balanced width and 64 cases per unequal width including both orders.
+Widths are decimal digits. A result over 100 digits is rejected by the
+general evaluator. ES can form a wider intermediate before its caller
+checks the display limit.
+
+| Path and widths | Current | Digit | Compact | Padded |
+|---|---:|---:|---:|---:|
+| General 2 × 2 | 6,507 | 5,532 | 4,196 | 3,422 |
+| General 7 × 7 | 25,012 | 19,491 | 10,784 | 9,639 |
+| General 14 × 14 | 61,593 | 61,961 | 24,152 | 23,068 |
+| General 28 × 28 | 183,511 | 221,622 | 79,417 | 80,036 |
+| General 50 × 50 | 490,053 | 681,762 | 236,131 | 243,932 |
+| General 50 × 1 | 10,905 | 22,691 | 15,516 | 12,770 |
+| General 50 × 2 | 20,176 | 37,620 | 16,765 | 13,735 |
+| ES 2 × 2 | 11,756 | 8,183 | 6,848 | 6,074 |
+| ES 7 × 7 | 55,584 | 23,940 | 15,234 | 14,088 |
+| ES 14 × 14 | 141,190 | 68,167 | 30,358 | 29,274 |
+| ES 28 × 28 | 431,964 | 231,186 | 88,981 | 89,599 |
+| ES 50 × 50 | 1,154,764 | 696,264 | 250,634 | 258,434 |
+| ES 50 × 1 | 17,326 | 32,128 | 24,218 | 21,188 |
+| ES 50 × 2 | 29,375 | 45,110 | 24,255 | 21,225 |
+
+Digit values matter. Squaring 50 ones in the general path took 190,338
+clocks with the current loop and 237,714 with compact base 100. Squaring
+50 nines took 875,136 and 237,715 respectively. The width alone cannot
+predict every crossover. A one-digit fallback is worth testing before
+adoption, along with reusing scratch to reduce stack use.
+
+## Signed application
+
+[The keypad driver](home.py) ran OS 1.16 from reset with four separately
+signed builds. It checked the rounded native answer against Python for
+six expressions on each path. Timing spans evaluator entry to the
+evaluated label, including parsing, rounding and formatting. TI's
+prior evaluation, display drawing and key handling are excluded.
+All timings are TilEm clocks. Physical hardware remains untested.
+
+| Path and widths | Current | Digit | Compact | Padded |
+|---|---:|---:|---:|---:|
+| ES 15 × 14 | 238,688 | 145,925 | 101,630 | 100,600 |
+| ES 28 × 28 | 656,871 | 360,528 | 193,111 | 193,780 |
+| ES 50 × 50 | 1,330,983 | 876,100 | 414,384 | 422,346 |
+| General 15 × 14 | 165,076 | 158,888 | 114,593 | 113,563 |
+| General 28 × 28 | 366,734 | 389,557 | 221,179 | 221,848 |
+| General 50 × 50 | 736,201 | 945,024 | 478,578 | 486,540 |
+
+The 15 × 14 input is 123456789012345 × 98765432109876. The 28-digit
+inputs repeat 1234567 and 9876543 four times, and the 50-digit inputs
+repeat 1234567890 and 9876543210 five times.
+
+## Space and verification
+
+| Bytes | Current | Digit | Compact | Padded |
+|---|---:|---:|---:|---:|
+| Table alone | 0 | 19 | 398 | 818 |
+| Core including journal | 13,359 | 14,106 | 14,445 | 14,769 |
+| Increase over current | 0 | 747 | 1,086 | 1,410 |
+| First page free before padding | 1,502 | 755 | 416 | 92 |
+| General multiplier max stack descent | 17 | 361 | 167 | 101 |
+| ES multiplier max stack descent | 20 | 310 | 116 | 50 |
+| General signed evaluator max descent | 117 | 456 | 260 | 194 |
+| ES signed evaluator max descent | 70 | 362 | 158 | 92 |
+
+The stack rows are observed maxima for these tests. They do not establish
+interrupt safety or a worst-case bound. No variant changes the FPS frame
+size or the number of Flash pages. The direct runner checked 21,869
+calls per build against Python integers, including every 0–99 pair on
+both paths, zero, unity, long carries, odd lengths, asymmetric operands
+and overflow. It checks IX, IY, SP, input preservation, ES tags and a
+scratch guard. The prototypes have only been tested for multiplication.
+
+## Reproduce
+
+From plussix with the [normal build and emulator dependencies](../../README.md),
+run the following commands. The original Cabamap ZIP is optional. The
+scripts generate their own tables without it.
+
+```sh
+make all
+python3 research/bcd/build.py
+python3 research/bcd/bench.py
+python3 research/bcd/home.py
+```
+
+The build directories under `build/bcd` use 0 for the control, 10 for
+single digits, 100 for compact indices and 256 for padded byte indices.
+The last two both multiply in base 100. Use `bench.py --quick` to omit
+the exhaustive small inputs. The compiler was SDCC 4.2 with IY reserved
+and size optimization, as in the release Makefile.
