@@ -117,6 +117,11 @@ benchmark: all
 	python3 tests/benchmark.py
 	python3 tests/history_bench.py
 
+# Emulator-only prototype. Never link this into the release by default.
+.PHONY: test-mathprint
+test-mathprint:
+	$(MAKE) -f research/mathprint/live/Makefile test
+
 .PHONY: device-speed
 device-speed:
 	mkdir -p build

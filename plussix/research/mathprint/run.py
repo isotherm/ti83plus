@@ -95,10 +95,13 @@ def compile_trace():
 
 
 def prepare_app():
+    # Historical probes patch fixed PCs. Keep their input separate from
+    # the release, while accepting a dedicated 1148b57 checkout too.
+    name='mp/1148b57/PlusSix' if (out/'1148b57').is_dir() else 'PlusSix'
     for ext,digest in [('8xk','db1a4ed45477cff38427e5d328c3f81b9c03c9fc6e5d3efaec0022df2446b18f'),
                        ('sym','987ff69dfc2d0107642cc5c11da837ae3042b88b95a115bbfa247eeff6e67901')]:
-        assert sha256(Path('build/PlusSix.'+ext).read_bytes()).hexdigest()==digest, ext
-    emu.prepare('PlusSix')
+        assert sha256(Path('build',name+'.'+ext).read_bytes()).hexdigest()==digest, ext
+    emu.prepare(name)
 
 
 if __name__=='__main__':

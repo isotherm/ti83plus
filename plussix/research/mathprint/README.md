@@ -100,11 +100,11 @@ No production change is included. Untested areas include 2.55MP, other models, h
 
 ## Replay
 
-From the PlusSix directory use the [reference dependencies](../../../bcall-reference/reproduce.md), including the local debugger fixture, TilEm 2.0 core, z80dasm 1.1.6, 7z and the family ISO two directories above. Supply the model 4 boot fixture in `build/bf84pbe.hex`. [run.py](run.py) checks the boot and 2.53MP update hashes. The full comparison also checks the signed six-page build and symbol hashes from 1148b57 before redirecting any code. Use a dedicated worktree because the standard test loader rebuilds its runner.
+From the PlusSix directory use the [reference dependencies](../../../bcall-reference/reproduce.md), including the local debugger fixture, TilEm 2.0 core, z80dasm 1.1.6, 7z and the family ISO two directories above. Supply the model 4 boot fixture in `build/bf84pbe.hex`. [run.py](run.py) checks the boot and 2.53MP update hashes. The full comparison also checks the signed six-page build and symbol hashes from 1148b57 before redirecting any code. Put the matching package and symbols in `build/mp/1148b57/` to keep the current release intact. A historical checkout can still use `build/` directly. Run these probes serially with other tests because they rebuild the same runner.
 
 ```sh
 PYTHONPATH=tests python3 research/mathprint/run.py --stock-only
-# With the pinned build/PlusSix.8xk and build/PlusSix.sym
+# With the pinned PlusSix.8xk and PlusSix.sym from 1148b57
 PYTHONPATH=tests python3 research/mathprint/run.py
 ```
 

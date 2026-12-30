@@ -5,6 +5,9 @@ on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **MATH** to
 choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
 
+The [TI-84 Plus integration study](docs/home-platforms.md) includes a
+separate emulator prototype for 2.53MP. This release targets TI-83 Plus.
+
 Press **MODE** again on the MODE screen to choose CAS Home or Classic.
 Press **Y=** again in the equation editor or **GRAPH** again after
 plotting to recall, differentiate or solve an equation. In history,
@@ -240,7 +243,8 @@ Additional targets use the local research assets.
 | `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, commands, history and compatibility on OS 1.19. |
 | `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
-| `make verify` | All groups in sequence. Logs and PBMs in `build/` are reused between OS versions. |
+| `make test-mathprint` | Optional P6MP prototype on TI-84 Plus 2.53MP. See the [separate fixtures](docs/home-platforms.md). |
+| `make verify` | Release verification groups in sequence. Logs and PBMs in `build/` are reused between OS versions. |
 
 Hardware and link installation remain unverified. Disable the old
 hook before changing the package. This is an experimental build.
