@@ -38,7 +38,7 @@ def prepare(name):
              [('SIZE_CHOSEN','sizeChosen'), ('MATH_ENTRY','evaluateStack'), ('GENERAL','general'), ('EVALUATED','evaluated'),
               ('HOOK', 'hook'), ('RENDER', 'render'), ('START', 'start'), ('DONE', 'done'),
               ('MEM_RESULT','memResult'), ('CHECK', 'checkEntry'), ('PROBE_END', 'probeEnd')]]
-    subprocess.run(['cc', '-O2', '-I'+str(emu), *flags, 'runner.c',
+    subprocess.run(['cc', '-O2', '-I'+str(emu), *flags, 'tests/runner.c',
                     emu/'libtilemcore.a', '-lm', '-o', 'build/runner'], check=True)
 
 
@@ -166,6 +166,10 @@ for name,keys in [('samevalue','1a d 13'),('suffix','22 d 12 a 21'),('parenthese
 answer('half','22 d 1a',[b'1',b'-',b'2'])
 answer('ordinary','1a a 12',[b'5'])
 example=answer('sum','1a d 12 a 22 d 24',[b'17',b'--',b'21'])
+# One infix entry, a right-aligned stacked answer and the next native prompt.
+assert example.text == (b'2/3+1/7'.ljust(16) +
+                        b''.join(row.rjust(15)+b' ' for row in (b'17',b'--',b'21')) +
+                        bytes([0xe0]).ljust(64))
 Path('build/sum.pbm').write_bytes(b'P4\n96 64\n'+example.lcd)
 answer('negative','22 d 12 b 22 d 1a',[b'-1',b'--',b'6'])
 answer('product','1d 1a a 12 15 c 1d 12 d 24 15',[b'15',b'--',b'7'])

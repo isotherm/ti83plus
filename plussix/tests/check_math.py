@@ -6,7 +6,7 @@ from random import Random
 from subprocess import run
 
 run(['cc','-std=c99','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC',
-     'arithmetic.c','-o','build/math.so'],check=True)
+     'src/arithmetic.c','-o','build/math.so'],check=True)
 evaluate=CDLL('./build/math.so').evaluate
 evaluate.argtypes=[POINTER(c_ubyte)]
 evaluate.restype=c_ubyte

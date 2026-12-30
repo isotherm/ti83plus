@@ -1,13 +1,13 @@
 # PlusSix · Milestone 0 archive
 
-These results and instructions describe commit `3c879af`. For the current application, see the [README](README.md).
+These results and instructions describe commit `3c879af`. For the current application, see the [README](../README.md).
 
 Milestone 0 is a one-page Z80 Flash app. It displays the literal
 `1÷3` as a stacked fraction on the native full-screen Home display.
 TI-OS still computes a 14-digit decimal real. This release changes
 presentation only. It does not implement rational arithmetic.
 
-![Native Home after entering 1 divided by 3, captured from TilEm](home.png)
+![Native Home after entering 1 divided by 3, captured from TilEm](images/home.png)
 
 ## Try it
 
@@ -41,7 +41,7 @@ make -B test
 
 The first command produces the release. The second rebuilds, verifies
 signatures, and runs the suite with Python 3 and a C compiler. It needs
-the [reference cache](../bcall-reference/reproduce.md) through the
+the [reference cache](../../bcall-reference/reproduce.md) through the
 TilEm build step, specifically `ti83plus.rom` and
 `tilem-2.0/emu/libtilemcore.a` with its headers. It does not require
 Ghidra or any other installed calculator app. The recorder reuses the
@@ -55,13 +55,13 @@ temporary object without a free-memory check on a clean test image.
 ## What the OS actually does
 
 These observations are specific to TI-83 Plus OS 1.16, boot 1.00,
-in TilEm 2.0. See the [hook traces](../bcall-reference/applications.md)
-and the earlier [cancellation experiment](../check-cas-home.py).
+in TilEm 2.0. See the [hook traces](../../bcall-reference/applications.md)
+and the earlier [cancellation experiment](../../check-cas-home.py).
 
 - The 408-byte unsigned image includes its header. The installed app
   occupies one 16 KiB page. In this fixture the entry is `15:406F`.
   The installer reads the mapped page from port 6 and registers the
-  marker at `$410B` with [EnableHomescreenHook](../bcall-reference/calls/4F.md#s4FAB).
+  marker at `$410B` with [EnableHomescreenHook](../../bcall-reference/calls/4F.md#s4FAB).
   The OS enters one byte later. Disable checks the active bit and
   both address and page. The OS can leave a stale pointer when disabled.
 - A normal ENTER gave Home events 1 (key), 2 (submit), 0 (display).
@@ -69,11 +69,11 @@ and the earlier [cancellation experiment](../check-cas-home.py).
   previous Ans. PlusSix always passes submission through. Only the display
   callback for a verified match returns NZ to suppress the decimal.
 - On display, OP1 was `00 7F 33 33 33 33 33 33 33`. A value check alone
-  also matches 2/6. Conversely, [GetLastEntryPtr](../bcall-reference/calls/42.md#s42A9)
+  also matches 2/6. Conversely, [GetLastEntryPtr](../../bcall-reference/calls/42.md#s42A9)
   still saw the **previous** entry. In a prototype this put the fraction
   on the following answer. Instead, PlusSix saves four OP1 bytes on the CPU
   stack, looks up the OS temporary program `#` (type 05, name 23) with
-  [ChkFindSym](../bcall-reference/calls/42.md#s42F1), then restores OP1.
+  [ChkFindSym](../../bcall-reference/calls/42.md#s42F1), then restores OP1.
   It checks carry, the RAM page indicator and all five bytes
   `03 00 31 83 33` at the returned address. This address moved from
   `$9DB5` to `$9DB3` in a recall test. Never cache it.
@@ -91,7 +91,7 @@ and the earlier [cancellation experiment](../check-cas-home.py).
 
 ## Temporary storage experiment
 
-[Probe](probe.inc) calls [CreateTempString](../bcall-reference/calls/43.md#s4324)
+[Probe](../tests/probe.inc) calls [CreateTempString](../../bcall-reference/calls/43.md#s4324)
 with HL = 6144 inside the same display callback. On each of 16 passes
 the OS returned a two-byte length at `$9DF8`. The payload occupied
 `$9DFA–$B5F9`. Both FP base and FPS advanced to `$B5FA`. The test

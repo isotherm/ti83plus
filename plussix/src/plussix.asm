@@ -203,7 +203,7 @@ shortage:
         if defined PROBE
         ld hl,workspace
         bcall $4324
-        include "probe.inc"
+        include "tests/probe.inc"
         inc de
         inc de
         else

@@ -1,12 +1,17 @@
 # PlusSix · TI-83 Plus
 
 PlusSix adds exact arithmetic to the native Home screen. Milestone 1.5
-runs in one Flash page. See the [expression stack research](milestone-1.5.md)
+runs in one Flash page. See the [expression stack research](docs/milestone-1.5.md)
 for the Cabamap comparison, bit-5 tests and timings. Enter an expression with the ordinary keys
 and press ENTER. No program wrapper, custom tokens or new variables
 are needed.
 
-![TilEm LCD showing 2/3 + 1/7 as 17 over 21](sum.png)
+![TilEm LCD showing 2/3 + 1/7 as 17 over 21](docs/images/sum.png)
+
+Home follows the TI-89 convention of an infix entry on the left and
+a formatted answer on the right. TI-OS still edits the input on one
+line at a time. Only the result gets two-dimensional formatting.
+The RPN display in the Cabamap study belongs to Cabamap.
 
 ## Using the app
 
@@ -72,10 +77,26 @@ fraction structure and symbolic constants **do not survive in a native
 real**. Use ENTRY to edit or reuse the original expression for exact
 work. An expression ending in a store arrow uses TI-OS throughout.
 
+## Project layout
+
+| Directory | Contents |
+|---|---|
+| [src](src/) | Flash application, arithmetic and Z80 interfaces |
+| [tests](tests/) | Host checks, TilEm runner, keypad tests and probe |
+| [research](research/) | Reproducible Cabamap and TI-OS bit 5 experiments |
+| [docs](docs/) | Milestone reports and LCD captures |
+| [tools](tools/) | SDCC to Pasmo packaging |
+| `build/` | Local tools, generated binaries and logs, ignored by Git |
+
 ## Implementation and memory
 
-[plussix.asm](plussix.asm) owns the header, menu, hooks, memory and
-display. [arithmetic.c](arithmetic.c) is compiled to Z80 with SDCC.
+[plussix.asm](src/plussix.asm) owns the header, menu, hooks, memory and
+display. [arithmetic.c](src/arithmetic.c) is compiled to Z80 with SDCC.
+The assembly layer controls fixed addresses, register preservation
+and the hook's return flags. C lets the host tests run the same general
+parser and arithmetic as the calculator. The packed path calls the OS
+through inline assembly and is tested in TilEm. The shared workspace
+layout accounts for [810 bytes of the first fraction's reservation](docs/milestone-1.5.md#memory-accounting).
 No C runtime startup, heap, mutable global or recursive parser is
 needed. The compiler choice says nothing about TI's ROM source language.
 
@@ -84,7 +105,7 @@ needed. The compiler choice says nothing about TI's ROM source language.
    refer to the previous submission at this point. Check the length
    and reject archived or missing data.
 2. Choose a frame size. A pair of signed integer literals joined by
-   +, −, × or ÷ uses the [packed BCD prototype](limbs.h), with 873
+   +, −, × or ÷ uses the [packed BCD prototype](src/limbs.h), with 873
    to 1,359 bytes including formatting. For other input the general
    parser reserves 4,104 bytes. Ask [MemChk](../bcall-reference/calls/42.md#s42E5) for free space.
    Require the chosen size plus a 512-byte margin. Reserve whole
@@ -94,7 +115,7 @@ needed. The compiler choice says nothing about TI's ROM source language.
 3. Copy at most 128 token bytes into the reservation. The general
    operator stack has 32 slots and the value stack has ten. The C
    routine receives the workspace in HL and returns success in A.
-   [pack.py](pack.py) checks the linker map and packages ROM-only
+   [pack.py](tools/pack.py) checks the linker map and packages ROM-only
    code at $4400. IY is reserved for TI-OS.
 4. In the prototype path, set ES to FPS, encode two private chains of
    14-digit blocks and a full operator cell, then run native packed
@@ -113,7 +134,7 @@ needed. The compiler choice says nothing about TI's ROM source language.
    restore all 11 original OP1 bytes, and return NZ only for handled
    results. The OS owns history and scrolling.
 
-The [milestone 0 notes](milestone-0.md) record the original display
+The [milestone 0 notes](docs/milestone-0.md) record the original display
 probe. A temporary string also worked, but its allocation persisted
 into the next editor session. The release now pairs stack reservation
 and release within one callback. The separate Probe build still checks
@@ -145,14 +166,14 @@ Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 The suite covers 3,031 host checks, 90 targeted OS calls and 73 TilEm
 keypad sessions with 5,145 screen snapshots. The optional
 `make cabamap` runs three more isolated sessions with the author's
-ZIP in `build/cabamap.zip`. See [reproduction notes](milestone-1.5.md#reproduction).
+ZIP in `build/cabamap.zip`. See [reproduction notes](docs/milestone-1.5.md#reproduction).
 
-[check_math.py](check_math.py) runs deterministic host checks against
+[check_math.py](tests/check_math.py) runs deterministic host checks against
 Python Fraction and Decimal, including signed results, long operands,
-rounding to BCD and rejection at capacity. [test.py](test.py) boots
+rounding to BCD and rejection at capacity. [test.py](tests/test.py) boots
 each TilEm session from a fresh OS 1.16 image with boot 1.00. It
 decodes the actual signed package into the erased app page and uses
-the keypad. [runner.c](runner.c) records the LCD, text shadow, callback
+the keypad. [runner.c](tests/runner.c) records the LCD, text shadow, callback
 events, OP1 and FP boundaries. Logs and PBM captures are in `build/`.
 
 The suite checks scrolling, ENTRY, repeated evaluation, native errors,

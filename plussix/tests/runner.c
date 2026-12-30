@@ -1,6 +1,6 @@
 // Reuse TilEm support and allocator shims from the reference recorder.
 #define main reference_main
-#include "../bcall-reference/tools/apps.c"
+#include "../../bcall-reference/tools/apps.c"
 #undef main
 
 static unsigned word_at(unsigned addr) {
