@@ -88,7 +88,7 @@ waitKey:
         call $0050
         dw $4027
 version: db "2.53MP"
-onMsg:  db "P6MP: formal X",0
+onMsg:  db "P6MP: Home CAS",0
 offMsg: db "P6MP off",0
 badMsg: db "P6MP unavailable",0
 varName: db $15,"P6MPLNG",0
@@ -123,6 +123,8 @@ signature: dw 4+2*record
         db "P6M2"
 
 hook:   db $83
+resume: cp 3
+        jr z,handle
         cp 2
         jr z,handle
         or a
@@ -145,6 +147,19 @@ save:   ld e,(hl)
         ld a,c
         or a
         jr z,display
+        cp 3
+        jr nz,submitted
+        ; A trip through Classic can have no event 2 at all.
+        bit 5,(iy+$44)
+        jp nz,miss
+        call state
+        jp c,miss
+        ld (hl),0
+        ld de,record
+        add hl,de
+        ld (hl),0
+        jp miss
+submitted:
         ; Event 2 sees closed prgm# and a flattened token stream.
         ; Return NZ only for a completed CAS result, bypassing 38:7B4D.
         call submit
@@ -269,7 +284,7 @@ paint:  push bc
         call recall
         call release
         res 2,(iy+$49)
-        res 5,(iy+0)
+clearDone: res 5,(iy+0)
         ld a,1
         or a
         jp leave
@@ -343,8 +358,10 @@ submit: call state
         ld de,record
         add hl,de
         ld (hl),0
+        bit 0,(iy+20)           ; full-screen Home only, as in 4.9
+        jp nz,drop
         bit 5,(iy+$44)
-        jr z,drop
+        jp z,drop
         bcall $42e5
         ld de,frame+1024
         or a
@@ -368,10 +385,32 @@ scan:   ld a,b
         inc hl
         dec bc
         ld a,(hl)
+        cp 4                    ; allow a trailing STO X without a CAS frame
+        jr nz,operand
+        ld a,b
+        or a
+        jr nz,scan
+        ld a,c
+        cp 1
+        jr nz,scan
+        inc hl
+        ld a,(hl)
+        cp 'X'
+        jr z,drop
+        dec hl
+        jr scan
+operand:
         cp 'X'
         jr z,needRam
         cp $72
-        jr z,needRam
+        jr nz,other
+        pop de
+        push de
+        ld a,(de)               ; native Ans needs no CAS frame
+        or a
+        jr z,scan
+        jr needRam
+other:
         cp $bc
         jr z,needRam
         cp $83
@@ -414,6 +453,16 @@ evaluate:
         ret c
         ; The RAM trampoline and two arguments live in appBackUpScreen.
         ld ($989a),hl
+        ; An existing X belongs to TI. Never shadow a real or complex X.
+        ld hl,$5800
+        ld (op1),hl
+        ld hl,0
+        ld (op1+2),hl
+        bcall $42f1
+        ld a,0
+        jr c,unbound
+        inc a
+unbound: ld ($989c),a
         call current
 found:  jr c,forget
         ld a,b

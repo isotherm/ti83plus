@@ -24,8 +24,17 @@ def load():
     assert rom[40*PAGE+sym['hook']]==0x83
     return rom,sym
 
-def session(name,keys):
+def session(name,keys,control=None):
     rom,sym=load()
+    if control:
+        # Negative controls only. Disable one instruction sequence in the
+        # disposable image before boot, leaving the signed package intact.
+        addr=40*PAGE+sym[control]
+        if control=='resume':
+            assert rom[addr:addr+3]==bytes.fromhex('fe0328')
+        else:
+            assert control=='clearDone' and rom[addr:addr+4]==bytes.fromhex('fdcb00ae')
+        rom[addr:addr+4]=bytes(4)
     folder=out/('live-'+name)
     folder.mkdir(exist_ok=True)
     setup='29 0 29 f 37 4 4 4 4 4 4 9 1 36 37 f 27 1 9 9 f '
@@ -100,7 +109,7 @@ if __name__=='__main__':
           '02:587031 02:58f0327032587031 02:30 02:32')
     check('precedence','28 a 22 9 0 c 1a 9 0 36 11 2d 9 0','02:587031 02:32587032 02:3458f0327038587034')
     check('assigned','1a 2a 28 9 0 1d 28 a 22 15 2d 9 0 36 11 b 28 2d 9 0',
-          '00:32 02:58f0327032587031 02:32587031')
+          '00:32 00:39 00:35')
     check('recall','1d 28 a 22 15 2d 9 0 4 9 0 b 28 2d 9 0','02:58f0327032587031 02:32587031')
     check('numeric','28 a 22 9 0 1a a 12 9 0 36 11 c 1a 9 0','02:587031 00:35 00:3130')
     disable=' 27 1 9 9 f 36 11 a 22 9 0'

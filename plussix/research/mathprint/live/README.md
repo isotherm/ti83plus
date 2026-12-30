@@ -8,10 +8,12 @@ Each row is a separate cold boot. From left to right the columns show editing, t
 
 This is an experimental two-page Flash app named **P6MP**, built separately from PlusSix. The first page contains the [Home hook](app.asm). The second compiles the [PlusSix algebra engine](../../../src/surds.c) with a [small input and output adapter](adapter.c). It does not install the standard editor, menu hooks or other PlusSix features. Only the monochrome English 2.53MP fixture has been tested. Use a disposable emulator.
 
+See the [PlusSix 4.9 Home boundary](boundary.md) for mode transitions, assignment controls and the proposed shared CAS interface.
+
 ## Control flow on ENTER
 
 1. The hook passes key events to TI. MathPrint handles cursor movement, templates and history recall. The app checks the 2.53MP version string on launch and uses the MathPrint test at bit 5 of (IY+$44), as at 00:2090. Reopening P6MP releases its own hook. It declines to replace another Home hook.
-2. On event 2, read the temporary program named # through ChkFindSym. The editor has closed. A stacked fraction arrives as grouped token runs separated by EF 2E. Map that pair to division, and bind Ans as an algebraic value. Treat X as formal even if it has a numeric assignment. Ordinary arithmetic such as 2+3 stays native.
+2. On event 2, read the temporary program named # through ChkFindSym. The editor has closed. A stacked fraction arrives as grouped token runs separated by EF 2E. Map that pair to division, and bind Ans as an algebraic value. Use formal X only when ChkFindSym cannot find X. Delegate ordinary expressions with a bound X to TI. Ordinary arithmetic such as 2+3 stays native.
 3. Reserve 2,466 bytes on the floating-point stack after checking for another 1,024 bytes free. Save the 768 bytes of appBackUpScreen, run the second page through a RAM trampoline, restore the screen buffer and release the frame. The evaluator receives 1,692 work bytes. No app pointer into movable memory survives a relocation.
 4. A completed CAS result makes event 2 return NZ. At 38:7B4B this skips the native evaluator and still reaches event 0. A native fallback returns Z. Recognized expressions outside the algebra or display bounds go to ERR:INVALID. This avoids silently showing the value at a numeric X for a failed expansion.
 5. At event 0, promote the pending expression, synchronize an integer if possible, restore the saved OP1 and submit the native display bytes through [BCALL $53C8](../results.md). TI performs layout, drawing and history insertion. Clearing bit 5 of (IY+0) suppresses the extra Done result.
@@ -39,7 +41,7 @@ The 268-byte RAM AppVar P6MPLNG contains a four-byte P6M2 signature and two 132-
 - For a successful symbolic, radical or rational answer, remember the exact tokens. Parse the previous answer once into the existing Work.arg slot. Each Ans pushes a copy of that algebraic value using the parser’s substitution mechanism. The adapter reserves Z internally and rejects literal Z. This preserves precedence without growing the input line for each reference. The visible input and native history continue to say Ans.
 - For an integer, also convert its magnitude and sign to a real and call StoAns. In tests, √8 followed by Ans² produced 8. After releasing the hook, native Ans+1 gave 9. A negative result of −2 likewise gave −1.
 - A successful native numeric line supersedes the exact answer. The current prototype invalidates the old record at native submission, even if TI subsequently fails. A rejected CAS chain keeps the previous answer for retry.
-- Other applications, programs and Classic mode see native Ans. After 7 followed by X+1 and disabling P6MP, Ans+1 returned 8. No fake numeric value was assigned for X+1. A Classic submission clears the overlay. Reopening the app to activate it starts a new exact session.
+- Other applications, programs and Classic mode see native Ans. After 7 followed by X+1 and disabling P6MP, Ans+1 returned 8. No fake numeric value was assigned for X+1. Returning to Classic Home clears both records on event 3, even without a submission. A Classic submission also clears the overlay. Reopening the app to activate it starts a new exact session.
 
 This policy is specific to Home. It cannot detect every external edit to native Ans. A release should invalidate or verify the overlay on context changes, validate the full token stream and handle native assignments and program entry explicitly. Recalling an input containing Ans uses the current answer. To recover a particular old expression, recall its result instead.
 
@@ -51,9 +53,9 @@ Use the local [MathPrint fixtures](../README.md#replay), SDCC with Z80 libraries
 make -f research/mathprint/live/Makefile test
 ```
 
-The build writes build/mp/P6MP.8xk and verifies its signature. The [test runner](test.py) decodes both signed pages into free Flash in a fresh model 4 fixture and drives the keypad. It launches the second APPS item, accepts the activation message, and clears Home. There are no runtime code patches. This placement does not test transfer, installation or recovery on hardware. Generated traces and numbered PBM captures are under build/mp/live-*/.
+The build writes build/mp/P6MP.8xk and verifies its signature. The [test runner](test.py) decodes both signed pages into free Flash in a fresh model 4 fixture and drives the keypad. It launches the second APPS item, accepts the activation message, and clears Home. Two negative controls disable one instruction sequence each in a disposable image before boot. There are no runtime code patches. This placement does not test transfer, installation or recovery on hardware. Generated traces and numbered PBM captures are under build/mp/live-*/.
 
-The 21 cold sessions cover templates, radicals, fraction normalization, explicit and automatic Ans, repeated references, grouping, assigned X, edited history recall, signed integer synchronization, native takeover, disabling the hook, Classic, wide output, rejected chains, oversized output and RAM pressure. Checks include display bytes, normalized streams, selected LCD fingerprints, stack balance and a checksum of the borrowed screen area. The RAM test allocates lists of 999, 999 and 300 elements. X+1 reports ERR:MEMORY, then 2+3 still returns 5.
+The 21 core cold sessions cover templates, radicals, fraction normalization, explicit and automatic Ans, repeated references, grouping, assigned X, edited history recall, signed integer synchronization, native takeover, disabling the hook, Classic, wide output, rejected chains, oversized output and RAM pressure. Checks include display bytes, normalized streams, selected LCD fingerprints, stack balance and a checksum of the borrowed screen area. Seven additional [boundary sessions](boundary.py) include two deliberately modified negative controls. The RAM test allocates lists of 999, 999 and 300 elements. X+1 reports ERR:MEMORY, then 2+3 still returns 5.
 
 ## Limits
 
