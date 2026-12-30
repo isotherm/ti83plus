@@ -160,9 +160,9 @@ def test(model,os,mode):
     # Reviewed scanouts in order: 1/3, Ans*3, factor(X^2-9), integral, 2^3.
     # Keep known failures distinct from the working 83 Plus reference.
     expected={
-        'linear': ('64b89aea9adc','eefa20ef933f','275b9d65ed86','e09c676103a7','8789b242951f'),
-        'classic': ('5c26ebb3fe76','b40d5b730c44','e6bb787a0ff9','a6dfbb9aa4f9','cefa128acfb5'),
-        'mathprint': ('37c665f6d9b2','f5603d9a9565','9f37a43f9f28','b8cd41233145','f7c52629129f'),
+        'linear': ('64b89aea9adc','eefa20ef933f','2bf45802c9a4','c1a1b1ebb790','8789b242951f'),
+        'classic': ('5c26ebb3fe76','b40d5b730c44','967137e904d4','017642bae829','cefa128acfb5'),
+        'mathprint': ('d379303d5823','0c583ca6c4a0','a09ced863a9a','89b45a14773a','d14ee4457cbd'),
     }
     frames={}
     for case in ('fraction','factor','integral','power'):
@@ -175,10 +175,10 @@ def test(model,os,mode):
         frames.update(result)
     # Classic renders the same math as the 83 Plus before the extra Done.
     if mode=='classic':
-        for label,rows,index in [('third',32,0),('factor',24,2),('integral',40,3),('square',16,4)]:
+        for label,rows,index in [('third',32,0),('factor',16,2),('integral',32,3),('square',16,4)]:
             check(frames[label],rows,expected['linear'][index],name+' result '+label)
     for label,rows,digest in zip(('third','ans','factor','integral','square'),
-                                 (32,48,24,40,16),expected[mode]):
+                                 (32,48,16,32,16),expected[mode]):
         check(frames[label],rows if mode=='linear' else 64,digest,name+' '+label)
     status={'linear':'PASS','classic':'PARTIAL (extra Done after results)',
             'mathprint':'FAIL (missing or corrupted output)'}

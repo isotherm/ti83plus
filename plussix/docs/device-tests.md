@@ -1,8 +1,8 @@
 # One signed PlusSix build across monochrome calculators
 
 Freeze the release before changing speed, RAM use or rendering. At commit
-`98342b8` the local build of `PlusSix.8xk` had SHA-256
-`80360579bff96b5c84a81f4befb370f4c927066bd455ac7e5e9dd863857c8a76`.
+`3bd3622` the local build of `PlusSix.8xk` had SHA-256
+`e86c01ada36edafc185835b19bfa82e104a2a3d1dce9b546aabea0f34fd0370b`.
 Keep the matching symbols. Run serially from the PlusSix directory using
 the [reference fixtures](../../bcall-reference/reproduce.md).
 
