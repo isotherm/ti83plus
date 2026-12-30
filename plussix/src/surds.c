@@ -29,8 +29,8 @@ static void scale(Term *t,Z a,Z b) {
     Z g;
     if(!b) { desk->status=1; return; }
     if(b<0) { b=-b; a=-a; }
-    g=gcd(a,t->d); a/=g; t->d/=g;
-    g=gcd(t->n,b); b/=g; t->n/=g;
+    if(t->d!=1 && (g=gcd(a,t->d))!=1) { a/=g; t->d/=g; }
+    if(b!=1 && (g=gcd(t->n,b))!=1) { b/=g; t->n/=g; }
     t->n=times(t->n,a); t->d=times(t->d,b);
 }
 static I order(Term *a,Term *b) {
@@ -117,14 +117,11 @@ static U divide(Work *w,Sum *a,Sum *b) {
 }
 static U simpleRoot(Sum *s) {
     Term *t=s->t;
-    Z i=2,n,a=1;
+    Z i,n,a;
     if(!s->n) return 1;
     if(s->n!=1 || t->r!=1 || t->n<0 || t->degree) return 0;
     n=times(t->n,t->d);
-    while(i<=n/i) {
-        if(n%(i*i)) ++i;
-        else { n/=i*i; a*=i; }
-    }
+    a=squareFactors(&n);
     t->r=n; i=gcd(a,t->d); t->n=a/i; t->d/=i;
     return !desk->status;
 }

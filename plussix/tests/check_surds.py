@@ -1,5 +1,5 @@
 """Independent coefficient checks for the same portable bank used by the app."""
-import ctypes
+import ctypes, sys
 from random import Random
 from subprocess import run
 run(['cc','-std=c99','-O2','-Wall','-Wextra','-Werror','-fPIC','-shared',
@@ -18,6 +18,7 @@ evaluate=ctypes.CDLL('./build/surds.so').evaluate
 evaluate.argtypes=[ctypes.c_char_p,ctypes.c_ubyte,ctypes.c_ubyte,ctypes.c_char_p]
 evaluate.restype=ctypes.c_int
 table=str.maketrans('+-*/^~(),@.', ''.join(map(chr,[112,113,130,131,240,176,16,17,43,188,58])))
+linked=[]
 count=0
 def check(src,op,want):
     global count
@@ -26,6 +27,7 @@ def check(src,op,want):
     assert len(inp)<=128
     n=evaluate(inp,len(inp),op,buf)
     assert buf.raw[:n]==want.replace('@','\x10(').encode(),(src,op,buf.raw[:n],want)
+    linked.append((inp,op,buf.raw[:n]))
     count+=1
 
 for expr,expected in [
@@ -75,3 +77,7 @@ check('XY/2,Y',8,'XY^2/4+C')
 check('@2)X^2/3,X',7,'2X@2)/3')
 check('X^3,Z',7,'0')
 check('Y^6,Y',8,'')
+
+if '--linked' in sys.argv:
+    from linked import check_bank
+    check_bank('build/surds',0x4000,linked)

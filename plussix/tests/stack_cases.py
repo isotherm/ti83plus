@@ -49,6 +49,14 @@ def corpus():
             a,b=(rng.randrange(1,10**digits)*rng.choice((-1,1)) for _ in range(2))
             yield a,op,b
 
+    # Shorter multiplier on either side, full-cell carry chains, and
+    # equal-width Euclid steps through all three scratch positions.
+    yield from [(int('8'*50),'*',10**50-1),(10**49+1,'*',10**49+1),
+                (0,'*',10**15+3),(10**15+3,'*',0),
+                (10**14-1,'*',10**14-1),(9,'*',10**28-1),
+                (10**15+7,'/',10**15+7),(832040,'/',514229),
+                (832040*37,'/',514229*37),(10**28-1,'/',10**14-1)]
+
 def exercise(run,home,base):
     cases=list(corpus())
     for start in range(0,len(cases),8):
@@ -67,8 +75,7 @@ def exercise(run,home,base):
             assert int(frame[1])==n and bytes.fromhex(frame[2])==expected,expr
             size,cycles,adds,subs,shifts,reads,ok=map(int,stats[1:8])
             assert size==27+54*n and reads==1 and ok==1,(expr,stats)
-            assert adds+subs or op=='/',(expr,stats)
-            if op=='*' or (op=='/' and min(abs(a),abs(b))>1): assert shifts,(expr,stats)
+            assert adds==subs==shifts==0,(expr,stats)
             result={'+':a+b,'-':a-b,'*':a*b,'/':Fraction(a,b) if op=='/' else None}[op]
             assert bytes.fromhex(stats[8])==native(result),(expr,result,stats)
             num,den=str(result.numerator),str(result.denominator)

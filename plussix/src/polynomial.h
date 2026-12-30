@@ -34,20 +34,21 @@ static void printPoly(Poly *p) {
     if(start==desk->length) out('0');
 }
 static U multiply(Arena *w,Poly *a,const Poly *b) {
-    U i,j;
-    if(deg(a)+deg(b)>DEG) return 0;
+    U i,j,m=deg(a),n=deg(b);
+    if(m+n>DEG) return 0;
     clear(&w->tmp);
-    for(i=0;i<=DEG;i++) if(a->c[i])
-        for(j=0;j<=DEG-i;j++) if(b->c[j])
+    for(i=0;i<=m;i++) if(a->c[i])
+        for(j=0;j<=n;j++) if(b->c[j])
             w->tmp.c[i+j]=plus(w->tmp.c[i+j],times(a->c[i],b->c[j]));
     *a=w->tmp;
     return !desk->status;
 }
 static U power(Arena *w,Poly *a,Z e) {
     if(e<0 || e>DEG || (!e && !deg(a) && !a->c[0])) return 0;
+    if(!e) { clear(a); a->c[0]=1; return 1; }
+    if(e==1) return 1;
     w->r=*a;
-    clear(a); a->c[0]=1;
-    while(e--) if(!multiply(w,a,&w->r)) return 0;
+    while(--e) if(!multiply(w,a,&w->r)) return 0;
     return 1;
 }
 static U apply(Arena *w) {

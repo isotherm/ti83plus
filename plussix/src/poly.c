@@ -1,41 +1,66 @@
 #include "polynomial.h"
+/* Nonzero numerator and divisor. Zero signals a nonintegral result.
+ * SDCC 4.2 leaves the remainder magnitude in HL alongside DE. */
+#ifdef __SDCC
+static Z exactQuotient(Z a,Z b) __naked {
+    a; b;
+    __asm
+        ld a,d
+        or a
+        jr nz,quot_other
+        dec e
+        jr nz,quot_restore
+        ex de,hl
+        ret
+quot_restore:
+        inc e
+quot_other:
+        call __divsint
+        ld a,h
+        or l
+        ret z
+        ld de,#0
+        ret
+    __endasm;
+}
+#else
+static Z exactQuotient(Z a,Z b) { return a%b ? 0 : a/b; }
+#endif
 static U divide(Arena *w) {
     U d=deg(&w->q),n,i;
     Z b=w->q.c[d];
     if(!b) return 0;
     clear(&w->r);
     while((n=deg(&w->p))>=d && w->p.c[n]) {
-        Z a=w->p.c[n];
-        if(a%b) return 0;
-        n-=d; a/=b; w->r.c[n]=a;
-        for(i=0;i<=d;i++) w->p.c[n+i]=plus(w->p.c[n+i],-times(a,w->q.c[i]));
+        Z a=exactQuotient(w->p.c[n],b);
+        if(!a) return 0;
+        n-=d; w->r.c[n]=a;
+        w->p.c[n+d]=0; /* Exact leading term cancels. */
+        for(i=0;i<d;i++) w->p.c[n+i]=plus(w->p.c[n+i],-times(a,w->q.c[i]));
         if(desk->status) return 0;
     }
     printPoly(&w->r); text(" R "); printPoly(&w->p);
     return 1;
 }
 static void radical(Z x) {
-    Z a=1,i=2;
+    Z a;
     U imag=x<0;
     if(imag) x=-x;
     if(!x) { out('0'); return; }
-    while(i<=x/i) {
-        if(x%(i*i)==0) { x/=i*i; a*=i; }
-        else ++i;
-    }
+    a=squareFactors(&x);
     if(a!=1 || (x==1 && !imag)) num(a);
     if(imag) out('i');
     if(x!=1) { out(0x10); out('('); num(x); out(')'); }
 }
 static U solve(Poly *p) {
-    Z a=p->c[2],b=p->c[1],c=p->c[0],d,s=0;
+    Z a=p->c[2],b=p->c[1],c=p->c[0],d,s=0,square=0;
     if(deg(p)>2 || !deg(p)) return 0;
     text("X=");
     if(!a) { ratio(-c,b); return 1; }
     d=plus(times(b,b),-times(times(4,a),c));
-    while(s*s<absz(d)) ++s;
-    if(d>0 && s*s!=d) return 0; /* Reduce real roots in the surd bank. */
-    if(d<0 && s*s==-d) {
+    while(square<absz(d)) { square+=2*s+1; ++s; }
+    if(d>0 && square!=d) return 0; /* Reduce real roots in the surd bank. */
+    if(d<0 && square==-d) {
         Z q=times(2,a);
         if(!q) return 0;
         if(b) ratio(-b,q);
@@ -43,7 +68,7 @@ static U solve(Poly *p) {
         if(s!=absz(q)) ratio(s,absz(q));
         out('i'); return 1;
     }
-    if(s*s==d) {
+    if(square==d) {
         ratio(plus(-b,s),times(2,a));
         if(s) { out(','); ratio(plus(-b,-s),times(2,a)); }
     } else {
@@ -58,7 +83,7 @@ static U factor(Arena *w,Poly *p) {
     Z g=0,x;
     U i,d=deg(p);
     if(!d) return 0;
-    for(i=0;i<=d;i++) g=gcd(g,p->c[i]);
+    for(i=0;i<=d && g!=1;i++) g=gcd(g,p->c[i]);
     if(p->c[d]<0) g=-g;
     if(g!=1) {
         num(g);

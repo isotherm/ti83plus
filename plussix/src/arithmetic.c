@@ -37,6 +37,10 @@ static void small(Big *a, U n) {
     a->n = n ? 1 : 0;
     a->d[0] = n;
 }
+static U one(const Big *a) { return a->n==1 && get(a,0)==1; }
+#ifdef __SDCC
+#include "packed.h"
+#else
 static void copy(Big *to, const Big *a) {
     U i = ((to->n = a->n)+1)/2;
     while (i) { --i; to->d[i] = a->d[i]; }
@@ -44,7 +48,6 @@ static void copy(Big *to, const Big *a) {
 static void trim(Big *a) {
     while (a->n && !get(a,a->n-1)) --a->n;
 }
-static U one(const Big *a) { return a->n==1 && get(a,0)==1; }
 static I cmp(const Big *a, const Big *b) {
     U n = a->n;
     if (n!=b->n) return (I)(n-b->n);
@@ -94,11 +97,26 @@ static void sub(Big *a, const Big *b) {
     }
     trim(a);
 }
+#endif
+#ifdef __SDCC
+#include "multiply.h"
+#endif
 static U mul(Big *out, const Big *a, const Big *b) {
+#ifndef __SDCC
     U i,j,n;
+#endif
     if (!a->n || !b->n) { out->n=0; return 1; }
     if (one(a)) { copy(out,b); return 1; }
     if (one(b)) { copy(out,a); return 1; }
+#ifdef __SDCC
+    if (a->n+b->n>DIGITS+1) return 0;
+    if (a->n<b->n) { const Big *t=a; a=b; b=t; }
+    {
+        U p[51];
+        qs(p,a->d,b->d,a->n,b->n);
+        return finishQS(out,p,a->n+b->n);
+    }
+#else
     n=a->n+b->n;
     if (n>DIGITS+1) return 0;
     if (n>DIGITS) n=DIGITS;
@@ -119,19 +137,34 @@ static U mul(Big *out, const Big *a, const Big *b) {
     }
     trim(out);
     return 1;
+#endif
 }
 /* Long division by a nonzero magnitude. Each step takes <=9 subtractions. */
 static void divide(Work *w, const Big *a, const Big *b) {
     U i=a->n;
-    w->r.n=0;
+    if (i<=b->n) {
+        U d=0;
+        copy(&w->r,a);
+        while (cmp(&w->r,b)>=0) { sub(&w->r,b); ++d; }
+        small(&w->q,d);
+        return;
+    }
+    /* Seed with the largest whole-byte prefix strictly shorter than b.
+     * No quotient digit can be nonzero there, including during Euclid. */
+    U j=0;
+    i=i<b->n ? 0 : (i-b->n+2)&~1;
+    if (i>a->n) i=a->n;
+    w->r.n=a->n-i;
+    while (j<(w->r.n+1)/2) { w->r.d[j]=a->d[i/2+j]; ++j; }
     w->q.n=i;
+    if (i) w->q.d[(i-1)/2]=0;
     while (i) {
         U d=0;
         digit(&w->r,get(a,--i));
         while (cmp(&w->r,b)>=0) { sub(&w->r,b); ++d; }
         set(&w->q,i,d);
     }
-    trim(&w->q);
+    while (w->q.n && !get(&w->q,w->q.n-1)) --w->q.n;
 }
 static void unit(Rat *v) {
     small(&v->num,1); small(&v->den,1);
@@ -148,8 +181,15 @@ static U reduce(Work *w, Rat *v) {
         if (one(b)) return 1;
         if (!w->budget) return 0;
         --w->budget;
-        divide(w,a,b);
-        copy(a,&w->r); swap=a; a=b; b=swap;
+        /* Same digit count bounds the quotient by nine. No quotient
+         * storage, seed, digit shifts or remainder copy needed here. */
+        if (a->n<=b->n) {
+            while (cmp(a,b)>=0) sub(a,b);
+        } else {
+            divide(w,a,b);
+            copy(a,&w->r);
+        }
+        swap=a; a=b; b=swap;
     }
     divide(w,&v->num,a); copy(&v->num,&w->q);
     divide(w,&v->den,a); copy(&v->den,&w->q);
@@ -165,16 +205,25 @@ static U product(Work *w, Rat *a, Rat *b) {
     if (!mul(&w->x,&a->num,&b->num) || !mul(&w->y,&a->den,&b->den)) return 0;
     copy(&a->num,&w->x); copy(&a->den,&w->y);
     a->neg^=b->neg; a->pi=p; a->e=e;
-    return reduce(w,a);
+    return 1;
 }
 static U power(Work *w, Rat *v, U n) {
     Rat *b=&w->base;
-    if (!n && !v->num.n) return 0;
-    *b=*v; unit(v);
-    while (n) {
-        if ((n&1) && !product(w,v,b)) return 0;
-        n>>=1;
-        if (n && !product(w,b,b)) return 0;
+    U bit=1;
+    if (!n) {
+        if (!v->num.n) return 0;
+        unit(v);
+        return 1;
+    }
+    if (n==1) return 1;
+    /* The parser supplies a reduced fraction. All intermediate results
+     * are powers of it and therefore remain reduced. Start at the top
+     * set bit with v itself instead of multiplying by one. */
+    *b=*v;
+    while (bit<=n/2) bit<<=1;
+    while ((bit>>=1)) {
+        if (!product(w,v,v)) return 0;
+        if ((n&bit) && !product(w,v,b)) return 0;
     }
     return 1;
 }
@@ -198,7 +247,7 @@ static U apply(Work *w) {
         return power(w,a,n);
     }
     if (op==OVER) { if (!b->num.n) return 0; invert(w,b); }
-    if (op==TIMES || op==OVER) return product(w,a,b);
+    if (op==TIMES || op==OVER) return product(w,a,b) && reduce(w,a);
     if (op==MINUS) b->neg^=1;
     if (!b->num.n) return 1;
     if (!a->num.n) { *a=*b; return 1; }

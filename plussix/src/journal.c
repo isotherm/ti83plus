@@ -1,7 +1,6 @@
 /* Native values are authoritative. Exact forms are reusable only while
  * their nine-byte native fingerprints agree with the OS objects. */
-typedef unsigned char U;
-#include "journal.h"
+/* Included by language.c so both paths use one set of VAT routines. */
 static U *create(unsigned bytes) __naked {
     bytes;
     __asm

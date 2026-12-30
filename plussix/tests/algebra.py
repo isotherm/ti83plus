@@ -3,7 +3,7 @@ from emu import prepare,run,home,launch,Path
 prepare('PlusSix')
 
 def check(name,keys,want,*,native=False,picture=False):
-    s,e,_=run('alg-'+name,home+keys+' 0','history')
+    s,e,_=run('alg-'+name,home+keys+' 0','history-idle')
     last=s[-1]
     assert last.enabled!=native and last.active and last.sp=='ffe5',(name,last.sp)
     assert last.stacks[0]==last.stacks[1]

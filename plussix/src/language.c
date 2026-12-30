@@ -1,6 +1,7 @@
 #include "desk.h"
 __at (0x98a0) Desk activeDesk;
 #include "journal.h"
+#include "journal.c"
 #define REQUEST (*(volatile U *)0x989e)
 static U symbolic(void *scratch) __naked {
     scratch;
@@ -307,6 +308,17 @@ static U basic(void) {
 }
 U entry(void) {
     Journal *j;
+    /* The temporary gate holds the argument and result during this call. */
+    U **arg=(U**)0x9890;
+    switch(REQUEST) {
+    case 10: return initHome();
+    case 11: saveMode(MODE); return 0;
+    case 12: *arg=substitute(*arg); return 0;
+    case 13: *arg=publish(*arg); return 0;
+    case 14: *arg=answerPtr(); return 0;
+    case 15: finishReply(); return 0;
+    case 16: nativeHistory(); return 0;
+    }
     if(REQUEST==9) return basic();
     if(REQUEST==5) return prepareLine();
     j=journal();

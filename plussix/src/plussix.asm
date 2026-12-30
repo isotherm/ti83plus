@@ -723,7 +723,23 @@ submit:
         ld a,5
         call smallGate
         jr submitReady
+initHome: ld a,10
+        jr smallGate
+saveMode: ld a,11
+        jr smallGate
+substitute: ld a,12
+        jr smallGate
+publish: ld a,13
+        jr smallGate
+answerPtr: ld a,14
+        jr smallGate
+finishReply: ld a,15
+        jr smallGate
+nativeHistory: ld a,16
 smallGate:
+        push ix
+        push hl
+        pop ix
         ld c,a
         ; The pre-parser only needs the 46-byte RAM bank gate. Preserve
         ; its old contents on the hardware stack, even under pressure.
@@ -737,7 +753,9 @@ saveGate:
         push de
         djnz saveGate
         ld a,c
+        ld ($9890),ix
         call dispatch
+        ld ix,($9890)
         ld hl,$989f
         ld b,23
 restoreGate:
@@ -747,6 +765,9 @@ restoreGate:
         ld (hl),e
         dec hl
         djnz restoreGate
+        push ix
+        pop de
+        pop ix
         ret
 submitReady:
         or a

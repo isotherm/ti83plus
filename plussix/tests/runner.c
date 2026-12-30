@@ -210,7 +210,15 @@ static void press(int k) {
     // A scan hook can be on the stack at the exact sampling tick.
     // Wait at most 20k clocks for HALT, never normalize the observed SP.
     for(int j=0;j<200 && !calc->z80.halted;j++)run(100);
-    if(fixture && !strcmp(fixture,"history")) {
+    if(fixture && (!strcmp(fixture,"history") || !strcmp(fixture,"history-idle"))) {
+        // An idle sample can land inside the OS interrupt handler (PC
+        // 006e, return address still on stack). Observe the next HALT
+        // before checking Home SP. Bound the wait to 30,000 clocks.
+        if(!k && !strcmp(fixture,"history-idle")) {
+            unsigned begin=calc->z80.clock;
+            while(!calc->z80.halted && calc->z80.clock-begin<30000) run(1);
+            if(!calc->z80.halted) exit(24);
+        }
         int size=history_size();
         for(unsigned i=0x9d95;size && i<0xfc00;i++)
             if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && RAM(i+3)==2) {

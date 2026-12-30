@@ -27,10 +27,12 @@ build/Probe.8xk: build/Probe.bin
 .PHONY: all test
 .DELETE_ON_ERROR:
 test: all build/Probe.8xk
-	python3 tests/check_math.py
-	python3 tests/check_poly.py
+	python3 tests/check_kernels.py
+	python3 tests/check_math.py --linked
+	python3 research/bcd/bench.py --release
+	python3 tests/check_poly.py --linked
 	python3 tests/check_calculus.py
-	python3 tests/check_surds.py
+	python3 tests/check_surds.py --linked
 	python3 research/bit5.py
 	python3 research/home.py
 	python3 tests/test.py
@@ -43,9 +45,9 @@ test: all build/Probe.8xk
 	python3 tests/algebra.py
 	python3 tests/history.py
 
-build/core.bin: build/arithmetic.rel build/journal.rel tools/pack.py
+build/core.bin: build/multiply.rel build/arithmetic.rel tools/pack.py
 	mkdir -p build
-	sdcc -mz80 --reserve-regs-iy --opt-code-size --no-std-crt0 --code-loc 0x4400 -o build/core.ihx build/arithmetic.rel build/journal.rel
+	sdcc -mz80 --reserve-regs-iy --opt-code-size --no-std-crt0 --code-loc 0x4400 -o build/core.ihx build/multiply.rel build/arithmetic.rel
 	python3 tools/pack.py
 
 .PHONY: cabamap
@@ -63,7 +65,7 @@ build/poly.rel: src/polynomial.h src/calculus.h src/advanced.h
 # Bound SDCC register allocation time on the Home submission parser.
 build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
 build/desk.rel: src/glyphs.h src/names.h src/graph.h src/typeset.h src/viewport.h src/scroll.h src/journal.h src/home.h
-build/poly.rel build/surds.rel: src/checked.h
+build/poly.rel build/surds.rel build/calculus.rel: src/checked.h src/coeff.h
 build/language.rel: src/prepare.h src/names.h src/journal.h src/glyphs.h src/export.h src/calls.h
 build/language.rel: ZFLAGS += --max-allocs-per-node 1500
 build/surds.rel: src/partials.h
@@ -96,8 +98,13 @@ verify:
 	$(MAKE) test-119
 	$(MAKE) cabamap
 
-build/arithmetic.rel: src/limbs.h
-build/journal.rel: src/journal.h
+build/multiply.rel: src/multiply.asm tools/quarters.py
+	mkdir -p build
+	python3 tools/quarters.py
+	sdasz80 -plosgff $@ $<
+
+build/arithmetic.rel: src/limbs.h src/packed.h src/multiply.h
+build/language.rel: src/journal.c
 
 .PHONY: run
 run: all

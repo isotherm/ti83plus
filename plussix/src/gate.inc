@@ -15,7 +15,12 @@ dispatch:
         if defined BASIC_GATE
         ld a,4
         else
+        ld a,($989e)
+        cp 10
         ld a,1
+        jr c,toGate
+        ld a,4
+toGate:
         endif
         jp $9872
 gate:   ld c,a
