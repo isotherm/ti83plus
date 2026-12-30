@@ -221,6 +221,29 @@ static U command(Arena *w) {
     U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command;
     Poly *p=&w->p;
     if(!n || n>CAP) return 0;
+    if(op>=13 && op<=17) {
+        Z a,b;
+        k=find(s,n,0x2b);
+        if(!parse(w,p,s,k)) return 0;
+        if(op<=14) {
+            if(k<n) return 0;
+            if(op==14) diff(p);
+        } else {
+            if(k==n || !constant(w,s+k+1,n-k-1,&a)) return 0;
+            if(op==16) {
+                U i,j;
+                /* In-place Taylor shift, descending degree. */
+                for(i=deg(p);i;i--)
+                    for(j=i-1;j<deg(p);j++) p->c[j]=plus(p->c[j],times(a,p->c[j+1]));
+            } else {
+                b=value(p,a); diff(p);
+                if(op==17) { num(value(p,a)); return 1; }
+                b=plus(b,-times(a,value(p,a)));
+                a=value(p,a); clear(p); p->c[0]=b; p->c[1]=a;
+            }
+        }
+        printPoly(p); return 1;
+    }
     if(op>=7) return calculus(w,s,n,op);
     while(k<n && s[k]!=0x2b) ++k;
     if(!op && s[0]==0xbc) {

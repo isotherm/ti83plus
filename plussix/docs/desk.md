@@ -71,3 +71,28 @@ algebra bounds above. Trigonometric formulas assume radians.
 The comma separates arguments. Close parentheses explicitly. A rejected
 problem stays in the editor and displays Unevaluated. No numerical
 sampling is used to guess a limit or a symbolic identity.
+
+## Native graph workflow
+
+With an empty line press Y= and choose a digit to recall a short
+polynomial from the native function editor. With a nonempty line Y=
+opens the graph commands. Choose 1 to send a polynomial or 2 to add
+its derivative. For commands 3–5 enter P,a. They give the tangent at
+a, horizontal shift P(X+a) and slope at a. Command 6 solves P=0.
+Leave the desk, return to Home and press GRAPH.
+
+![Native graph of X squared and its derivative](images/overlay.png)
+
+Every export uses the first empty Y slot in Function mode. Existing
+curves stay selected or unselected as they were. A full editor, low
+memory or another graph mode declines export. The OS creates empty
+Y records at reset, so the app checks the size word and uses InsertMem
+at data+2. It updates the size, enables that equation with VAT bit 5,
+then calls SetTblGraphDraw. The next native graph rebuilds the table
+and curves. The graph test compares all 768 LCD bytes to a run that
+enters X^2 and 2X by hand.
+
+[Graph3's registrations](../../bcall-reference/applications.md) use
+the graph, Y=, WINDOW and application change hooks. PlusSix leaves
+these available by writing ordinary Y tokens. Edits or shifts generate
+independent equations. They do not update earlier exports automatically.

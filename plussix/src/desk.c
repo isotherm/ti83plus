@@ -157,6 +157,7 @@ static U algebra(U *w) __naked {
         jp 0x9872
     __endasm;
 }
+#include "graph.h"
 static U numeric(void) {
     U *w=reserve(),ok,i;
     if (!w) return 0;
@@ -169,6 +170,7 @@ static U numeric(void) {
     }
     if(!ok) ok=algebra(w);
     release();
+    if(ok && desk->command>=13 && desk->command<=16) ok=exportGraph();
     return ok;
 }
 static U token(U k) {
@@ -301,6 +303,7 @@ void entry(void) {
         draw();
         k=key();
         if(k==0x40 || (k==9 && !desk->edit.n)) break;
+        if(k==0x49 && !desk->edit.n) { recallY(); continue; }
         if(k==0x45) desk->book.mode^=1;
         else if(k==0x5a && desk->length>36) {
             desk->pan+=18;
@@ -311,8 +314,8 @@ void entry(void) {
         else if(k==4 && desk->age) recall(desk->age-1);
         else if(k==1 && desk->cursor<desk->edit.n) ++desk->cursor;
         else if(k==2 && desk->cursor) --desk->cursor;
-        else if((k==5 || k==0x32 || k==0x35) && desk->edit.n) {
-            desk->command=k==5?0:k==0x35?calcMenu():choose();
+        else if((k==5 || k==0x49 || k==0x32 || k==0x35) && desk->edit.n) {
+            desk->command=k==5?0:k==0x49?graphMenu():k==0x35?calcMenu():choose();
             if(desk->command==255) continue;
             desk->split=desk->length=desk->pan=0;
             desk->status=!numeric();

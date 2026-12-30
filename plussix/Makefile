@@ -41,3 +41,4 @@ build/%.bin: src/%.c src/desk.h tools/bank.py
 	sdcc -mz80 --reserve-regs-iy --opt-code-size --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
 	python3 tools/bank.py $*
 build/poly.bin: src/calculus.h
+build/desk.bin: src/graph.h

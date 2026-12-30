@@ -50,3 +50,15 @@ check('26 1a 28 15 17 1a',b'-cos(2X)/2+C')
 check('28 26 28 15 17 1a',b'-Xcos(X)+sin(X)+C')
 check('22 d 1d 28 a 22 15 17 1a',b'1ln|X+1|+C')
 check('28 2d 30 22 17 13',b'(2X)Y')
+screens,data=session('overlay','28 2d 35 22 35 1a f 35 22 9 f f 9 35 31 '+'0 '*24)
+assert result(data[10])==b'Y1 OK' and result(data[12])==b'Y2 OK'
+assert result(data[16])==b'X^2'
+# Compare the whole native graph to entering the same Y equations by hand.
+stock=run('manual-graph','35 28 e 1a 1 1a 28 31 '+'0 '*24)[0][-1]
+assert stock.active and stock.lcd==screens[-1].lcd
+Path('build/overlay.pbm').write_bytes(b'P4\n96 64\n'+stock.lcd)
+screens,data=session('tangent','28 2d 25 12 35 12 f 35 22 9')
+assert result(data[-1])==b'6X-9'
+screens,data=session('shift','28 2d 25 1a 35 23 f 35 22 9')
+assert result(data[-1])==b'X^2+4X+4'
+check('28 2d 25 12 35 1b',b'6')
