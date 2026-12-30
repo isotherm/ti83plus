@@ -1,6 +1,15 @@
 #include "desk.h"
 __at (0x98a0) Desk activeDesk;
-U symbolic(void *scratch);
+#include "journal.h"
+#define REQUEST (*(volatile U *)0x989e)
+static U symbolic(void *scratch) __naked {
+    scratch;
+    __asm
+        ex de,hl
+        ld a,#2
+        jp 0x9872
+    __endasm;
+}
 #define COL (*(volatile U *)0x86d7)
 #define ROW (*(volatile U *)0x86d8)
 static U key(void) __naked {
@@ -16,7 +25,7 @@ static void wipe(void) __naked {
     __asm
         push ix
         rst 0x28
-        .dw 0x4546
+        .dw 0x4540
         pop ix
         ret
     __endasm;
@@ -234,6 +243,7 @@ static U token(U k) {
 }
 static U character(U t) {
     switch(t) {
+    case 4:return 0x1c;
     case 0x70:return '+'; case 0x71:case 0xb0:return '-';
     case 0x82:return '*'; case 0x83:return '/';
     case 0xf0:return '^'; case 16:return '('; case 17:return ')';
@@ -252,6 +262,7 @@ static void drawTokens(void) {
         t=desk->edit.t[i];
         if(t==0xf0 && i+1<desk->edit.n && desk->edit.t[i+1]>='0' &&
            desk->edit.t[i+1]<='9') { raised=1; continue; }
+        if(t==0x72) { label(COL,16,"Ans"); continue; }
         if(t==0xbc) { put(0x10); put('('); continue; }
         if(t==0xc2 || t==0xc4 || t==0xbe) {
             label(COL,16,t==0xc2?"sin(":t==0xc4?"cos(":"ln(");
@@ -279,7 +290,7 @@ static void draw(void) {
     U n=desk->split,len=desk->length,d=len-n-1,width=n>d?n:d,i;
     wipe();
     label(0,0,"PlusSix");
-    label(42,0,desk->book.mode?"Exact":"Auto");
+    label(42,0,desk->book.mode==2?"Approx":desk->book.mode?"Exact":"Auto");
     if(desk->age) { at(82,0); put('0'+desk->age); }
     drawTokens();
     if(!desk->edit.n && !desk->status) {
@@ -303,7 +314,9 @@ static void draw(void) {
             if(len>desk->pan+15) segment(1,42,desk->pan+15,len-desk->pan-15);
         }
     }
-    label(0,55,len>30?"TRACE more   Up recall":"MATH algebra VARS calc");
+    if(REQUEST==3) label(0,55,desk->argument?"< Input   [Result]":"[Input]   Result >");
+    else if(REQUEST==4) label(0,55,"MATH   VARS   Y=   ZOOM");
+    else label(0,55,len>30?"TRACE more   Up recall":"MATH algebra VARS calc");
 }
 static void recall(U age) {
     if(age>desk->book.count) return;
@@ -357,10 +370,12 @@ static U choose(void) {
            "7 Evaluate F at x\0");
     return k>=0x8f && k<=0x95 ? k-0x8f : 255;
 }
-void entry(void) {
+#include "home.h"
+U entry(void) {
     Book *b;
     U k,t,i;
     zero((U*)desk,sizeof(Desk));
+    if(REQUEST) return home();
     desk->book.mode=1;
     b=storage(0);
     if(b && b->mode<=1 && b->count<=HISTORY && b->fn.n<=CAP) {
@@ -405,4 +420,5 @@ void entry(void) {
     b=storage(1);
     if(b) *b=desk->book;
     else { wipe(); label(0,24,"History not saved"); key(); }
+    return 0;
 }

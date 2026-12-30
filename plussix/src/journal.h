@@ -14,6 +14,7 @@ typedef struct {
     U destination,original,prepared,zero,t[128];
     Source source;
     U pending,handled;
+    Source fn;
 } Journal;
 #define OP ((U *)0x8478)
 static U *lookup(void) __naked {

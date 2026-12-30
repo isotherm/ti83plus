@@ -64,7 +64,7 @@ static void run(unsigned ticks) {
                 RAM(0x9b8e)=20;
                 if (*fixture=='a') { RAM(0x9b8c)^=1; RAM(0x9b8e)=21; }
             }
-            if(pc==START && fixture && !strcmp(fixture,"Omnicalc") && !(RAM(0x8a24)&16)) {
+            if(pc==START && fixture && (!strcmp(fixture,"Omnicalc") || !strcmp(fixture,"desk")) && !(RAM(0x8a24)&16)) {
                 RAM(0x8a24)|=16;
                 RAM(0x9b8c)=0xe6; RAM(0x9b8d)=0x5d; RAM(0x9b8e)=19;
             }

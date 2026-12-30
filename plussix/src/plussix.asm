@@ -4,7 +4,7 @@
         db $80,$12,1,4
         db $80,$21,1,$80,$31,5
         db $80,$47,"PlusSix"
-        db $80,$81,2,$80,$90
+        db $80,$81,3,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
         db 2,$0d,$40
         defs 64,0
@@ -71,7 +71,7 @@ menu:   bcall $4546
         ld hl,approxMsg
 show:   call print
         ld hl,choices
-        ld b,6
+        ld b,5
 nextMsg:
         push bc
         push hl
@@ -81,6 +81,9 @@ nextMsg:
         inc hl
         pop bc
         djnz nextMsg
+        bcall $452e
+        ld hl,exitMsg
+        call print
 waitKey:
         bcall $4972
         cp 5
@@ -88,8 +91,6 @@ waitKey:
         cp 9
         jr z,quit
         sub $8f
-        cp 4
-        jp z,openDesk
         cp 3
         jr z,disable
         jr nc,waitKey
@@ -133,6 +134,7 @@ autoMsg: db "Auto",0
 exactMsg: db "Exact",0
 approxMsg: db "Approx",0
 choices: db "1 Auto",0,"2 Exact",0,"3 Approx",0,"4 Disable",0
+        db "Up Hist Dn Math",0
 deskMsg: db "5 Math desk",0
 exitMsg: db "ENTER for Home",0
 offMsg: db "PlusSix off",0
@@ -142,6 +144,8 @@ busyMsg: db "Home hook busy",0
 ; results on full-screen Home. Keep mode local to our registered slot.
 hook:   db $83
         if not defined PROBE
+        cp 1
+        jp z,onKey
         cp 2
         jp z,onSubmit
         endif
@@ -150,6 +154,8 @@ hook:   db $83
         bit 0,(iy+20)
         jp nz,pass
         ld a,(mode)
+        bit 7,a
+        jp nz,reply
         cp 2
         jp nc,pass
         ld a,(op1)
@@ -454,11 +460,26 @@ glyph:  push bc
         defs $4400-$,0
         incbin "build/core.bin"
         include "src/gate.inc"
+; Only the two vertical arrows enter the Home overlay.
+onKey:
+        bit 0,(iy+20)
+        jp nz,pass
+        bit 2,(iy+1)
+        jp z,pass
+        ld a,b
+        cp 3
+        jr z,overlay
+        cp 4
+        jp nz,pass
+overlay:
+        ld a,1
 onSubmit:
+        push af
         push bc
         push de
         push hl
         push ix
+        ld c,a
         ld hl,op1
         ld b,6
 saveSubmission:
@@ -468,7 +489,76 @@ saveSubmission:
         inc hl
         push de
         djnz saveSubmission
+        ld a,c
+        cp 1
+        jr nz,submit
+        ld hl,($96f8)
+        ld de,($96f6)
+        or a
+        sbc hl,de
+        ld de,1024
+        or a
+        sbc hl,de
+        jr c,ignoreAction
+        ld hl,($96f8)
+        ld de,768
+        or a
+        sbc hl,de
+        push hl
+        ex de,hl
+        ld hl,$9872
+        ld bc,768
+        ldir
+        ld hl,21             ; saved B after six OP words and five pushes
+        add hl,sp
+        ld a,(hl)
+        ld hl,($86d7)
+        push hl
+        call dispatch
+        pop hl
+        ld ($86d7),hl
+        pop hl
+        push af
+        ld de,$9872
+        ld bc,768
+        ldir
+        pop af
+        jr finishAction
+submit:
         call prepareLine
+        or a
+        jr z,finishAction
+        bcall $42e5
+        ld de,1558
+        or a
+        sbc hl,de
+        jr c,ignoreAction
+        ld hl,774
+        bcall $43a8
+        call backupPtr
+        ex de,hl
+        ld hl,$9872
+        ld bc,768
+        ldir
+        ld a,2
+        call dispatch
+        push af
+        call backupPtr
+        ld de,$9872
+        ld bc,768
+        ldir
+        ld de,774
+        bcall $43a2
+        pop af
+        or a
+        jr z,finishAction
+        ld hl,mode
+        set 7,(hl)
+        jr finishAction
+ignoreAction:
+        xor a
+finishAction:
+        ld c,a
         ld hl,op1+11
         ld b,6
 restoreSubmission:
@@ -478,13 +568,61 @@ restoreSubmission:
         ld (hl),e
         dec hl
         djnz restoreSubmission
+        ld a,c
         pop ix
         pop hl
         pop de
         pop bc
-        ld a,2
+        or a
+        jr z,noAction
+        cp 5
+        jr nz,consume
+        ld b,5
+noAction:
+        pop af
         cp a
         ret
+consume:
+        pop af
+        or a
+        ret
+backupPtr:
+        ld hl,($9824)
+        ld de,774
+        or a
+        sbc hl,de
+        ret
+reply:
+        push af
+        and $7f
+        ld (mode),a
+        push hl
+        push de
+        push bc
+        push ix
+        ld hl,op1
+        ld b,6
+saveReply:
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push de
+        djnz saveReply
+        call answerPtr
+        ld a,d
+        or e
+        jr z,replyEnd
+        ld ix,-14
+        add ix,de
+        call drawResult
+replyEnd:
+        ld c,1
+        ld hl,op1+11
+        ld b,6
+        jp restoreSubmission
         defs $8000-$,$ff
         incbin "build/desk.bin"
+        defs $c000-$,$ff
+        incbin "build/poly.bin"
 

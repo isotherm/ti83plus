@@ -99,39 +99,43 @@ static U expand(Journal *j,U name,U pos) {
     return 0;
 }
 /* Capture dependencies before TI replaces Ans or the store destination. */
-void prepareLine(void) {
+U prepareLine(void) {
     Journal *j=journal();
     U *p,n,i,pos=0,dest=0,changed=0;
-    if(!j) return;
+    if(!j) return 0;
+    U cmd=j->pending;
+    j->pending=0;
     j->original=j->prepared=j->destination=j->handled=0;
     j->source.n=0;
     OP[0]=5; OP[1]='#'; OP[2]=OP[3]=0;
     p=lookup();
-    if(!p || p[1] || !*p || *p>128) return;
+    if(!p || p[1] || !*p || *p>128) return 0;
     n=j->original=*p; p+=2;
     if(n<=40) {
         j->source.n=n;
         for(i=0;i<n;i++) j->source.t[i]=p[i];
     }
+    if(cmd && cmd<=26 && n<=40) { j->handled=cmd; return 1; }
     if(n>2 && p[n-2]==4 && letter(p[n-1])) {
         dest=p[n-1]; n-=2; changed=1;
     }
     for(i=0;i<n;i++) {
         U t=p[i];
-        if(pos>=128) return;
+        if(pos>=128) return 0;
         if(letter(t) || t==0x72) {
             pos=expand(j,t,pos);
-            if(!pos) return;
+            if(!pos) return 0;
             changed=1;
         } else if((t>='0' && t<=0x3a) || t==16 || t==17 || t==0xb0 ||
                   t==0x70 || t==0x71 || t==0x82 || t==0x83 || t==0xf0 ||
                   t==12 || t==13 || t==15) j->t[pos++]=t;
-        else return;
+        else return 0;
     }
     if(changed) {
         j->destination=dest;
         j->zero=0; j->prepared=pos;
     }
+    return 0;
 }
 U *substitute(U *src) {
     Journal *j=journal();
@@ -176,4 +180,10 @@ void publish(U *w) {
         for(i=0;i<9;i++) if(p[i]!=w[i+5]) return;
         cache(j->cache+slot,dest,p,&r->output);
     }
+}
+U *answerPtr(void) {
+    Journal *j=journal();
+    if(!j || !j->handled || !j->t[0] || j->t[0]>105) return 0;
+    j->handled=0;
+    return j->t;
 }

@@ -1,0 +1,51 @@
+"""Full signed-app workflows, beginning at the native TI Home prompt."""
+from emu import Path,prepare,run,home,launch,third
+prepare('PlusSix')
+
+def session(name,seq):
+    screens=run('home-'+name,home+seq)[0][7:]
+    last=screens[-1]
+    assert last.enabled and last.active
+    assert last.sp=='ffe5' and last.stacks[0]==last.stacks[1],(name,last.sp,last.stacks)
+    return screens
+
+def compact(s):
+    return s.text.replace(b' ',b'').rstrip(b'\xe0')
+
+def picture(name,s):
+    Path('build/'+name+'.pbm').write_bytes(b'P4\n96 64\n'+s.lcd)
+
+s=session('result','1a d 12 a 22 d 24 9 4 3 9 a 22 9')
+assert s[8].lcd!=s[9].lcd and compact(s[10]).endswith(b'17/21')
+assert compact(s[-1]).endswith(b'17/21+138--21')
+picture('history-home',s[9])
+s=session('input',third+'4 9 2 23 9')
+assert compact(s[-1]).endswith(b'1/41-4')
+s=session('gap','22 d 12 2 1 38 23 9')
+assert compact(s[-1])==b'1/41-4'
+s=session('cancel',third+'28 2d 1 2f f f')
+assert s[-1].text==s[5].text and s[-1].lcd==s[5].lcd
+s=session('wrap',''.join(k+' 9 ' for k in '22 1a 12 23 1b 13 24'.split())+'4 '*8+'1 9')
+assert compact(s[-1]).endswith(b'3')
+s=session('derivative','12 2a 28 9 28 2d 1 17 22 36 11 a 28 9')
+assert compact(s[8]).endswith(b'2X') and compact(s[-1]).endswith(b'Ans+X6')
+picture('editor-home',s[6])
+s=session('factor','28 2d b 14 1 2f 1a 4 3 9 9')
+assert compact(s[6]).endswith(b'(X+3)(X-3)')
+assert compact(s[-1]).endswith(b'(X+3)(X-3)\x1a9')
+picture('factor-home',s[6])
+s=session('define','28 2d a 22 1 2f 13 23 1 2f 24 36 11 a 22 9')
+assert compact(s[-1]).endswith(b'17Ans+118')
+for name,seq,want in [
+    ('matrix','22 25 1a 25 12 25 23 1 33 22',b'-2'),
+    ('radical','36 2d 1c 15 1 2f 22',b'2\x10(2)'),
+    ('expand','1d 28 a 22 15 2d 1 2f 22',b'X^2+2X+1'),
+    ('unsupported','28 e 24 1 2f 22',b'Unevaluated'),
+    ('recall-y','28 2d 1 35 22 1 35 22 1',b'X^2'),
+    ('new','1 22 d 12 9',b'1/31-3')]:
+    s=session(name,seq+' 0')
+    assert compact(s[-1]).endswith(want),(name,compact(s[-1]))
+s=session('overlay','28 2d 1 35 22 28 2d 1 35 1a 35 31 '+'0 '*24)
+stock=run('manual-home-graph','35 28 e 1a 1 1a 28 31 '+'0 '*24)[0][-1]
+assert stock.lcd==s[-1].lcd
+print('Home recall, editing, menus, native Ans, variables and graph passed')

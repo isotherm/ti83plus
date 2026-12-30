@@ -2,6 +2,11 @@
 ; A = relative page, DE = argument. Return A. Page zero calls the
 ; Home arithmetic core. Other pages have a JP at $4000.
 openDesk:
+        xor a
+        call dispatch
+        jp start
+dispatch:
+        ld ($989e),a
         ld hl,gate
         ld de,$9872
         ld bc,gateEnd-gate
@@ -9,8 +14,7 @@ openDesk:
         in a,(6)
         ld ($989f),a
         ld a,1
-        call $9872
-        jp start
+        jp $9872
 gate:   ld c,a
         in a,(6)
         push af

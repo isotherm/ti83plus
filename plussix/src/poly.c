@@ -1,6 +1,9 @@
 /* Exact one-variable polynomial engine. All mutable algebra scratch lives
  * in the caller's FPS reservation. No recursion on the Z80 hardware stack. */
 #include "desk.h"
+#ifdef __SDCC
+__at (0x98a0) Desk activeDesk;
+#endif
 typedef short Z;
 #define DEG 6
 #define BOUND 30000
