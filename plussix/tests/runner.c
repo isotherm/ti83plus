@@ -37,6 +37,26 @@ static void run(unsigned ticks) {
         if(active_math && R(sp)<low_sp)low_sp=R(sp);
         if(active_math && pc<0x4000)observe_math(pc);
         if (pc>=0x4000 && pc<0x8000 && !peer && calc->mempagemap[1]==21) {
+            if(pc==HOOK+1 && fixture && !strncmp(fixture,"trace",5)) {
+                printf("edit %02x %04x %04x %04x %04x %04x %04x %02x ",
+                    R(af)>>8,R(bc),R(de),word_at(0x96f4),word_at(0x96f6),
+                    word_at(0x96f8),word_at(0x96fa),RAM(0x89f1));
+                for(int j=0;j<10;j++)printf("%02x",RAM(word_at(0x96f4)+j));
+                puts("");
+            }
+            if(pc==HOOK+1 && (R(af)>>8)==1 && fixture && !strncmp(fixture,"trace",5) && (R(bc)>>8)==0x90){
+                // Try event-1 return conventions in a disposable emulator.
+                byte *stub=calc->mem+21*16384+HOOK-0x4000+1;
+                if(fixture[5]) {
+                    static byte orig[6];
+                    memcpy(orig,stub,6);
+                    byte code[]={6,0x92,0x3e,0x93,fixture[5]=='Z'?0xbf:0xb7,0xc9};
+                    memcpy(stub,code,6);
+                    for(int j=0;j<4;j++)tilem_z80_run(calc,1,NULL);
+                    memcpy(stub,orig,6);
+                    continue;
+                }
+            }
             // Synthetic contention fixtures stop at the status screen.
             if (pc==START && fixture && (*fixture=='a' || *fixture=='p')) {
                 RAM(0x8a24)|=0x10;
