@@ -1,4 +1,4 @@
-# Milestone 2.5 · Native Home and symbolic Ans
+# Native Home and symbolic Ans
 
 Open **APPS → PlusSix → ENTER** once. Type expressions on the normal
 flat Home line. TI-OS owns the cursor, insertion, deletion, menus and
@@ -57,12 +57,14 @@ numeric Ans remains available to TI-BASIC and other applications.
 A purely formal answer leaves that real alone. Explicit formal commands
 treat X as a symbol even if assigned. Ordinary typing reads native X
 when present. For example, after storing 3 in X and differentiating
-X², `Ans+X` gives 2X+3. Real stores still go through TI-OS. A symbolic
-or indexed expression with a store arrow is unsupported.
+X², `Ans+X` gives 2X+3. Real stores still go through TI-OS. For a symbolic
+store, PlusSix keeps the exact expression with a fingerprint of the
+native real. [See assignment examples](milestone-3.md).
 
 For numeric results, bare Ans checks the current native real against
-a nine-byte fingerprint. Stored letters use their latest retained
-store record and the same check. A changed value invalidates reuse.
+a nine-byte fingerprint. Numeric letter stores use their latest
+retained store record. Symbolic bindings use the same check and survive
+history eviction. A changed value invalidates reuse.
 Rewriting the same bytes cannot be detected. Native integers with
 up to 14 digits can also be read without a previous record. Decimal
 fallback history uses TI's formatted precision. Bare numeric Ans can
@@ -72,8 +74,8 @@ History is a record of supported expressions. A graph confirmation,
 solution list, matrix display, error, unsupported tokens or program
 execution may produce no reusable expression. These do not supply a
 new indexed result. Indexed references outside the retained range
-display Unevaluated. General algebra on radicals, arbitrary functions
-and integration constants is still limited. The native editor can
+display Unevaluated. Nested radicals, arbitrary functions and
+integration constants have limited support. The native editor can
 accept longer input than PlusSix can process. The current CAS bounds
 are 128 input or expanded token bytes and 105 output glyphs. Most
 supported tokens are single-byte. See [algebra limits](desk.md).
@@ -92,7 +94,8 @@ are not imported. Disable an older hook before replacing the app.
 | First 1/3 pair | +9 |
 | Six 1/3 pairs, including overhead | 92 |
 | Function F(X) | Length of the current definition |
-| Native letter store | Nine additional bytes for the real |
+| Numeric letter store | Nine additional bytes for the real |
+| Pinned symbolic binding | 12 bytes plus the result tokens, independent of history |
 
 A pair consists of kind, input length, output length, the two native
 token streams, and an optional store fingerprint. The emulator reads
@@ -128,11 +131,11 @@ and re-enable the hook to retry installation after freeing space.
   text after an OS redraw.
 * Event 2 reads the completed temporary program #. Symbolic and indexed
   requests run before TI can evaluate X or multiply by the index.
-  For ordinary numeric input TI evaluates first. A literal square root
-  of up to four digits uses the successful real result from TI before
-  drawing a simplified form. Formal operations reserve 774 FPS bytes
-  for the screen backup, then 360 for algebra or 1,692 for general
-  arithmetic. The short bank switch saves 46 bytes on the CPU stack.
+  For ordinary numeric input TI evaluates first. The display hook
+  simplifies supported numeric radicals after TI produces a real.
+  Formal operations reserve 774 FPS bytes for the screen backup, then
+  360 for integer polynomials or 1,692 for general arithmetic and
+  sparse algebra. The short bank switch saves 46 bytes on the CPU stack.
 * InsertMem and DelMem relocate live FPS data. The numeric hook recovers
   its frame from the new FPS using the saved distance. The emulator
   checks the displacement of FPBase and FPS against the actual AppVar
@@ -146,11 +149,13 @@ and re-enable the hook to retry installation after freeing space.
 
 ## TilEm measurements
 
-The 44,399-byte unsigned application uses three Flash pages. The first
-contains assembly and 13,197 bytes of compiled numeric and history
-code. The Home bank uses 12,192 bytes and algebra uses 11,631 bytes.
-Removing the standalone editor freed 1,290 bytes before the other
-changes. All measurements use the signed build in TilEm.
+The current unsigned image occupies 59,038 bytes across four Flash
+pages. The first holds assembly and 13,731 bytes of compiled arithmetic
+and history code. The Home bank uses 15,762 bytes, the polynomial and
+calculus bank uses 12,002, and the sparse algebra bank uses 9,886.
+The fourth page adds 16 KiB to installed Flash usage. It does not
+reserve persistent RAM. See [Milestone 3](milestone-3.md) for the
+workspace bounds. The preceding three-page build used 44,399 bytes.
 
 On the clean fixture, MemChk reported 24,276 bytes at 1/3. Its packed
 kernel reserved 81 FPS bytes and took 36,813 emulator clocks. Forcing

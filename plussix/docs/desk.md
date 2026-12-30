@@ -10,7 +10,8 @@ the command list. CLEAR backs out without changing the native line.
 
 **MATH 1** expands and collects polynomials in the formal variable X,
 regardless of the value of native X. Ordinary ENTER uses an assigned X numerically and expands supported
-polynomials in unassigned X.
+polynomials in unassigned letters A through Z. See the
+[algebra guide](milestone-3.md) for worked examples.
 
 | Key | Input | Result |
 |---|---|---|
@@ -20,13 +21,14 @@ polynomials in unassigned X.
 | 4 | X²−1,X−1 | X+1 with remainder 0 |
 | 5 | X²+1,3 | 10 |
 | 6 | X²+1 | Save as F(X) immediately |
-| 7 | 4 | 17 with this definition |
+| 7 | 4 | 17 with this definition. You can also type F(4) on Home. |
 
-ENTER also simplifies literal square roots of up to four digits. Use the calculator's
+ENTER simplifies sums, products, powers and quotients of square roots. Use the calculator's
 negation key for negative inputs. Polynomial coefficients and intermediate
-integers are limited to ±30,000 and degree six. Division requires integral
-quotient coefficients. Factoring extracts common content and searches
-integer roots between −24 and 24. Residual factors may be reducible.
+integers are limited to ±30,000 and degree six. Division accepts rational and real radical
+coefficients. Factoring extracts common content and searches
+rational roots with numerator magnitude up to 24 and denominator up to 12.
+The quadratic path also factors over real square roots. Residual factors may be reducible.
 Solving accepts linear and quadratic equations in zero form.
 
 SDCC's 16-by-16 to 32-bit library multiply used IY even with the
@@ -45,7 +47,7 @@ algebra bounds above. Trigonometric formulas assume radians.
 | 2 | sin(2X) → −cos(2X)/2+C | Polynomials, sin and cos with affine arguments, ln(X), Xsin(X), Xcos(X), constant divided by a linear polynomial. |
 | 3 | X²,0,2 → 8/3 | Polynomial definite integral at integer endpoints |
 | 4 | (X²−1)/(X−1),1 → 2 | Polynomial or rational limit at an integer. Repeated differentiation resolves removable zeros. Group compound sides of a quotient. |
-| 5 | sin(X),5 → X−X³/6+X⁵/120 | Maclaurin polynomial through order 0–6 for polynomials, sin(X) and cos(X) |
+| 5 | sin(X),X,5 → X−X³/6+X⁵/120 | Taylor polynomial at zero, with optional fourth argument 0, through order 0–6 for polynomials, sin(X) and cos(X) |
 | 6 | X²Y → (2X)Y | Partial derivative in X of a product P(X)Y^m, with one digit m |
 
 The comma separates arguments. Close parentheses explicitly. A rejected

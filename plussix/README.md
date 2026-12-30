@@ -1,6 +1,6 @@
 # PlusSix · TI-83 Plus
 
-PlusSix is a three-page TI-83 Plus Flash app. Enter a flat expression
+PlusSix is a four-page TI-83 Plus Flash app. Enter a flat expression
 on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **↓** to
 choose a command. See [Home controls and persistence](docs/home.md).
@@ -13,6 +13,16 @@ Use **↓ VARS** for calculus, **↓ Y=** for graph operations and
 **↓ ZOOM** for advanced operations. Ordinary ENTER uses native X when assigned.
 Use [the command guide](docs/desk.md) for syntax and limits.
 See the [current compatibility and RAM measurements](docs/home.md#tilem-measurements).
+
+See [Milestone 3](docs/milestone-3.md) for native stores, symbolic
+substitution, user functions and the limits of exact radical algebra.
+
+## Try the latest build
+
+Run `make run` in this directory with TilEm 2 installed and the local
+test fixtures available. This builds the signed app, boots a disposable
+calculator, enables PlusSix and opens the TilEm GUI on Home. Close the
+window to discard that session. Your usual ROM and save file stay intact.
 
 ## Using the app
 
@@ -31,7 +41,7 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 **Home hook busy** means a different hook owns the slot. PlusSix will
 leave it alone. Disable the competing hook before enabling PlusSix.
 There is no standalone fallback. The new P6HIST AppVar stores mode,
-history and F(X). Older P6HOME and PLUS6H files are left untouched.
+history, symbolic bindings and F(X). Older P6HOME and PLUS6H files are left untouched.
 
 ### What works on Home
 
@@ -40,6 +50,9 @@ history and F(X). Older P6HOME and PLUS6H files are left untouched.
 | `(X+1)²` with unassigned X, then `Ans−1` | X²+2X+1, then X²+2X |
 | `1/3`, then `2`, then `Ans(2)+1` | 4/3 |
 | `√(8)` | 2√2 |
+| `X²+1→A` with unassigned X, then `A+1` | X²+2 |
+| `√(8)→A`, then `A²` | 8 |
+| `1/(1+√(2))` | −1+√2 |
 | `2/3+1/7` | 17/21 |
 | `1/3-1/2` | −1/6 |
 | `(2/3)²` | 4/9 |
@@ -66,7 +79,7 @@ digits the result fills seven rows and the input scrolls out of view.
 
 TI-OS evaluates ordinary numerical submissions first. Native parser
 errors, overflow and domain checks still apply. Programs, lists,
-matrices and split screens stay native. Unassigned X, symbolic Ans,
+matrices and split screens stay native. Unassigned letters, symbolic Ans,
 indexed Ans and explicit commands can take the formal path instead.
 Unsupported formal operations may return Unevaluated.
 
@@ -101,10 +114,11 @@ The assembly layer controls fixed addresses, register preservation
 and the hook's return flags. C lets the host tests run the same general
 parser and arithmetic as the calculator. The packed path calls the OS
 through inline assembly and is tested in TilEm. See the [packed evaluator measurements](docs/packed.md).
-The three pages need no C startup, heap or recursion. A versioned
-P6HIST AppVar holds variable-length history, mode and F(X).
+The four pages need no C startup, heap or recursion. A versioned
+P6HIST AppVar holds variable-length history, mode, symbolic bindings and F(X).
 [The Home hook](src/home.h) temporarily borrows appBackUpScreen
-and restores it on exit. The third bank holds symbolic commands.
+and restores it on exit. The third bank holds symbolic commands. The fourth bank handles
+sparse polynomials and exact radical arithmetic.
 See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice says nothing about TI's ROM source language.
 
 1. Event 2 captures the input before TI replaces Ans. Explicit math
@@ -166,13 +180,14 @@ make
 make -B test
 ```
 
-The release image before signing is 32,257 bytes with this toolchain.
+The release image before signing is 59,038 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
 Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 
-The host suites check 3,031 numeric and 1,808 symbolic cases. The
+The host suites check 3,031 numeric, 1,808 polynomial and calculus,
+and 787 sparse algebra cases. The
 default target also exercises 90 OS calls on 1.16, the signed app
 and the temporary-storage probe. [The emulator driver](tests/emu.py)
 decodes and checks the signed package, loads pages in descending
