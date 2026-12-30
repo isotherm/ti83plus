@@ -30,6 +30,8 @@ def suite():
     cubic='35 28 e 12 '+right+'b 12 28 '
     case('cubic',cubic+graph+menu+'12 9 9 '+menu+'23 9 9',
          [b'min (1,-2)\nmax (-1,2)',b'(0,0)'])
+    case('radical-turn',square+'a 36 2d 1a '+(right or '15 ')+'a 22 '+graph+menu+'12 9 9',
+         [b'min (0,1+\x10(2))'])
     case('none',square+'a 22 '+graph+menu+'22 9 9',[b'None'])
     case('stationary','35 28 e 12 '+graph+menu+'12 9 9',[b'None'])
     case('measure',square+graph+menu+'1c 9 21 9 1a 9 9 '+menu+'14 9 21 9 22 9 9',
@@ -55,7 +57,30 @@ def suite():
     assert f[-1]==ref('empty','35 ')
     case('empty-slot',square+graph+menu+'22 1a 9 0')
     case('full','35 '+('28 1 '*9)+'28 '+graph+menu+'1b 9 9',[b'Y slots full'])
+    extras()
     print(g.tag,'CALC checks passed',flush=True)
+
+def extras():
+    def ref(name,keys):
+        return case(name,keys+graph,stock=True)[-1]
+    linked=b'Y2=d(Y1,X)'
+    trig='35 26 28 15 '
+    f=case('trig',trig+graph+d+'35 f 1e 28 15 '+graph,[linked])
+    assert f[14]==ref('trig-ref',trig+'1 1e 28 15 ')
+    assert f[-1]==ref('cos-ref','35 1e 28 15 1 11 26 28 15 ')
+    scale='1a 2a 30 2f 9 35 30 2f 28 2d '
+    f=case('parameter',scale+graph+d,[linked])
+    assert f[-1]==ref('scaled-ref',scale+'1 1a 30 2f 28 ')
+    # The same link can grow and shrink with other records behind it.
+    many=square+graph+d+integral+'35 f 12 28 2d a 28 '+graph+'35 f 28 '+graph
+    f=case('resize',many,[linked,b'Y3=int(Y1,X)'])
+    assert f[-1]==ref('resize-ref','35 28 1 22 1 28 2d d 1a ')
+    # Keep TI's own calculations usable after a refused low-RAM operation.
+    def dim(n,k):
+        return n+' 2a 36 20 3 12 36 '+k+' 15 9 f '
+    pressure=dim('14 14 14','22')+dim('14 14 14','1a')+dim('12 21 21','12')
+    f=case('pressure',pressure+square+graph+menu+'1b 9 9 0 36 37 1a a 12 9 0')
+    assert f[-1]==case('pressure-ref',pressure+square+graph+'36 37 1a a 12 9 0')[-1]
 
 if __name__=='__main__':
     for tag in sys.argv[1:] or ['p','p119','s','s119','4','4c','z','zc']:

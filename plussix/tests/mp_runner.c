@@ -102,7 +102,12 @@ int main(int argc,char **argv) {
     c->hw.stateloaded(c,0);
     hook=strtoul(argv[2],NULL,16);
     run(c,1500000);
-    tilem_z80_add_breakpoint(c,TILEM_BREAK_MEM_EXEC,0,65535,~0u,observe,NULL);
+    /* Functional replays can skip per-instruction cost sampling.
+     * Still observe every reply at the real banked writer/return. */
+    if(getenv("PLUS_REPLAY")) {
+        tilem_z80_add_breakpoint(c,TILEM_BREAK_MEM_EXEC,0x6f36,0x6f36,~0u,observe,NULL);
+        if(reply) tilem_z80_add_breakpoint(c,TILEM_BREAK_MEM_EXEC,reply,reply,~0u,observe,NULL);
+    } else tilem_z80_add_breakpoint(c,TILEM_BREAK_MEM_EXEC,0,65535,~0u,observe,NULL);
     for(int i=3;i<argc;i++) {
         int k=strtol(argv[i],NULL,16);
         if(k) {

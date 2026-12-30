@@ -1,12 +1,13 @@
 """Cold signed-app graph sessions. Compare actual LCDs to native plots."""
 from pathlib import Path
+import os
 import subprocess
 import sys
 import emu
 from devices import image,PAGE
 from mp_image import mode
 
-out=Path('build/graph')
+out=Path(os.getenv('PLUS_GRAPH_DIR','build/graph'))
 out.mkdir(exist_ok=True)
 menu='2f 3 3 3 '
 overlay='35 28 2d 31 0 0 31 1b 1a 15 9 31 0 0 31 13 1a 15 9 0'

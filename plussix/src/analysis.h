@@ -1,18 +1,13 @@
 /* CALC uses the same rational/radical field as solve(). Its work area
  * is the ordinary 1692-byte sparse frame. All degrees refer to X. */
-static U changeDegree(Sum *s,U integral) {
+static U derivative(Sum *s) {
     U i;
-    if(!integral && s->n && !s->t[s->n-1].degree) --s->n;
+    /* Distinct radical constants occupy separate degree-zero terms. */
+    while(s->n && !s->t[s->n-1].degree) --s->n;
     for(i=0;i<s->n;i++) {
         Term *t=s->t+i;
-        if(integral) {
-            if(t->degree==DEG) return 0;
-            t->v[t->degree++]='X';
-            scale(t,1,t->degree);
-        } else {
-            scale(t,t->degree,1);
-            --t->degree;
-        }
+        scale(t,t->degree,1);
+        --t->degree;
     }
     return !desk->status;
 }
@@ -57,7 +52,7 @@ static U measure(Work *w,Sum *p,U arc) {
     if(!d) { text("0"); return 1; }
     if(arc && p->n && p->t->degree>=2) {
         Z m,h=0,x,y;
-        if(p->t->degree!=2 || !changeDegree(p,0)) return 0;
+        if(p->t->degree!=2 || !derivative(p)) return 0;
         if(p->n>2 || p->t->d!=1 || p->t->r!=1) return 0;
         m=p->t->n;
         if(p->n==2) {
@@ -68,9 +63,11 @@ static U measure(Work *w,Sum *p,U arc) {
         if(x>y) { Z z=x; x=y; y=z; }
         if(desk->status) return 0;
         out('(');
-        if(y) { if(y<0) text("-(");
+        if(y) {
+            if(y<0) text("-(");
             arcTerm(absz(y));
-            if(y<0) out(')'); }
+            if(y<0) out(')');
+        }
         if(x) {
             if(y || x>0) out(x<0?'+':'-');
             out('('); arcTerm(absz(x)); out(')');
@@ -89,9 +86,30 @@ static U measure(Work *w,Sum *p,U arc) {
     show(p);
     return !desk->status;
 }
+static U linkElementary(Work *w) __naked {
+    w;
+    __asm
+        ex de,hl
+        ld a,#5
+        jp 0x9872
+    __endasm;
+}
 static U analyze(Work *w,U op) {
     Sum *p=&w->q;
     U degree,sign,two;
+    if(op==5 || op==6) {
+        U n=desk->edit.n;
+        if(!partials(w,desk->edit.t,n,n,op+2)) {
+            U saved=desk->command,ok;
+            desk->command=0x90+op;
+            ok=linkElementary(w);
+            desk->command=saved;
+            return ok;
+        }
+        if(desk->status) return 0;
+        desk->length=0;
+        return graphTokens(&w->rem);
+    }
     if(!parse(w,p,desk->edit.t,desk->edit.n,0) || !univariate(p)) return 0;
     if(op>=8) return measure(w,p,op==9);
     if(op==2) {
@@ -100,9 +118,8 @@ static U analyze(Work *w,U op) {
         negate(&w->arg);
         if(!add(p,&w->arg)) return 0;
     }
-    if(op>=3 && !changeDegree(p,op==6)) return 0;
-    if(op==5 || op==6) return graphTokens(p);
-    if(op==4 && !changeDegree(p,0)) return 0;
+    if(op>=3 && !derivative(p)) return 0;
+    if(op==4 && !derivative(p)) return 0;
     if(!p->n || !p->t->degree) {
         if(op==2 && !p->n) text("Same curve");
         else if(op==1 && !p->n) text("All real X");

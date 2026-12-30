@@ -236,16 +236,19 @@ selectCurve:
         call text
         pop af
         pop de
-chooseCurve:
-        push de
-        push af
+        jr chooseCurve
+drawCurve:
         push af
         ld d,2
         ld (row),de
         add a,$80
         bcall $4501
         pop af
-        call curvePreview
+        jp curvePreview
+chooseCurve:
+        push de
+        push af
+        call drawCurve
         bcall $4972
         pop bc
         pop de
@@ -258,6 +261,10 @@ chooseCurve:
         sub $8e
         cp 10
         ccf
+        ret c
+        push af
+        call drawCurve
+        pop af
         ret
 useCurve:
         ld a,b
