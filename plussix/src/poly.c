@@ -1,0 +1,253 @@
+/* Exact one-variable polynomial engine. All mutable algebra scratch lives
+ * in the caller's FPS reservation. No recursion on the Z80 hardware stack. */
+#include "desk.h"
+typedef short Z;
+#define DEG 6
+#define BOUND 30000
+typedef struct { Z c[DEG+1]; } Poly;
+typedef struct {
+    Poly v[12],tmp,p,q,r;
+    U op[CAP],top,n;
+} Arena;
+typedef char fits_arena[sizeof(Arena)<=1692?1:-1];
+static void out(U c) {
+    if(desk->length<105) desk->answer[desk->length++]=c;
+    else desk->status=1;
+}
+static void text(const char *s) { while(*s) out(*s++); }
+static void num(Z n) {
+    U d[5],i=0;
+    if(n<0) { out('-'); n=-n; }
+    do { d[i++]=n%10+'0'; n/=10; } while(n);
+    while(i) out(d[--i]);
+}
+static Z absz(Z n) { return n<0?-n:n; }
+static Z gcd(Z x,Z y) {
+    x=absz(x); y=absz(y);
+    while(y) { Z t=x%y; x=y; y=t; }
+    return x;
+}
+static void ratio(Z x,Z y) {
+    Z g;
+    if (!y) { desk->status=1; return; }
+    if(y<0) { x=-x; y=-y; }
+    g=gcd(x,y); x/=g; y/=g;
+    num(x);
+    if(y!=1) { out('/'); num(y); }
+}
+static Z checked(long x) {
+    if(x>BOUND || x< -BOUND) { desk->status=1; return 0; }
+    return x;
+}
+static Z times(Z a,Z b) { if (b && absz(a)>BOUND/absz(b)) { desk->status=1; return 0; } return a*b; }
+static Z plus(Z a,Z b) { return checked((long)a+b); }
+static void clear(Poly *p) {
+    U i=DEG+1; while(i) p->c[--i]=0;
+}
+static U deg(const Poly *p) {
+    U n=DEG; while(n && !p->c[n]) --n;
+    return n;
+}
+static void printPoly(Poly *p) {
+    U i=DEG+1,start=desk->length;
+    while(i) {
+        Z a=p->c[--i];
+        if(!a) continue;
+        if(a<0) { out('-'); a=-a; }
+        else if(desk->length!=start) out('+');
+        if(!i || a!=1) num(a);
+        if(i) { out('X'); if(i>1) { out('^'); num(i); } }
+    }
+    if(start==desk->length) out('0');
+}
+static U multiply(Arena *w,Poly *a,const Poly *b) {
+    U i,j;
+    if(deg(a)+deg(b)>DEG) return 0;
+    clear(&w->tmp);
+    for(i=0;i<=DEG;i++) if(a->c[i])
+        for(j=0;j<=DEG-i;j++) if(b->c[j])
+            w->tmp.c[i+j]=plus(w->tmp.c[i+j],times(a->c[i],b->c[j]));
+    *a=w->tmp;
+    return !desk->status;
+}
+static U power(Arena *w,Poly *a,Z e) {
+    if(e<0 || e>DEG || (!e && !deg(a) && !a->c[0])) return 0;
+    w->r=*a;
+    clear(a); a->c[0]=1;
+    while(e--) if(!multiply(w,a,&w->r)) return 0;
+    return 1;
+}
+static U apply(Arena *w) {
+    U op=w->op[--w->top],i;
+    Poly *a,*b;
+    if(!w->n) return 0;
+    b=&w->v[w->n-1];
+    if(op==0xb0) {
+        for(i=0;i<=DEG;i++) b->c[i]=-b->c[i];
+        return 1;
+    }
+    if(w->n<2) return 0;
+    --w->n; a=b-1;
+    if(op==0xf0) return !deg(b) && power(w,a,b->c[0]);
+    if(op==0x82) return multiply(w,a,b);
+    for(i=0;i<=DEG;i++) a->c[i]=plus(a->c[i],op==0x70?b->c[i]:-b->c[i]);
+    return !desk->status;
+}
+static U prec(U op) {
+    if(op==16) return 0;
+    if(op==0xf0) return 4;
+    if(op==0xb0) return 3;
+    return op==0x82 ? 2 : 1;
+}
+static U push(Arena *w,U op) {
+    if(op!=16 && op!=0xb0)
+        while(w->top && prec(w->op[w->top-1])>=prec(op)) if(!apply(w)) return 0;
+    if(w->top==CAP) return 0;
+    w->op[w->top++]=op;
+    return 1;
+}
+static U digit(U t) { return t>='0' && t<='9'; }
+static U parse(Arena *w,Poly *dest,const U *s,U len) {
+    U i=0,need=1;
+    w->n=w->top=0;
+    while(i<len) {
+        U t=s[i++];
+        if(t==0xb0 && need) { if(!push(w,t)) return 0; }
+        else if(t=='X' || digit(t) || t==16) {
+            Poly *v;
+            if(!need && !push(w,0x82)) return 0;
+            if(t==16) { if(!push(w,t)) return 0; need=1; continue; }
+            if(w->n>=12) return 0;
+            v=&w->v[w->n++]; clear(v);
+            if(t=='X') v->c[1]=1;
+            else {
+                Z x=t-'0';
+                while(i<len && digit(s[i])) x=plus(times(x,10),s[i++]-'0');
+                v->c[0]=x;
+            }
+            need=0;
+        } else if(need) return 0;
+        else if(t==17) {
+            while(w->top && w->op[w->top-1]!=16) if(!apply(w)) return 0;
+            if(!w->top) return 0;
+            --w->top;
+        } else if(t==13 || t==15) {
+            if(!power(w,&w->v[w->n-1],t==13?2:3)) return 0;
+        } else if(t==0x70 || t==0x71 || t==0x82 || t==0xf0) {
+            if(!push(w,t)) return 0;
+            need=1;
+        } else return 0;
+    }
+    if(need) return 0;
+    while(w->top) if(w->op[w->top-1]==16 || !apply(w)) return 0;
+    if(w->n!=1 || desk->status) return 0;
+    *dest=w->v[0]; return 1;
+}
+static Z value(Poly *p,Z x) {
+    U i=deg(p); Z v=p->c[i];
+    while(i) v=plus(times(v,x),p->c[--i]);
+    return v;
+}
+static U divide(Arena *w) {
+    U d=deg(&w->q),n,i;
+    Z b=w->q.c[d];
+    if(!b) return 0;
+    clear(&w->r);
+    while((n=deg(&w->p))>=d && w->p.c[n]) {
+        Z a=w->p.c[n];
+        if(a%b) return 0;
+        n-=d; a/=b; w->r.c[n]=a;
+        for(i=0;i<=d;i++) w->p.c[n+i]=plus(w->p.c[n+i],-times(a,w->q.c[i]));
+        if(desk->status) return 0;
+    }
+    printPoly(&w->r); text(" R "); printPoly(&w->p);
+    return 1;
+}
+static void radical(Z x) {
+    Z a=1,i=2;
+    if(x<0) { out('i'); x=-x; }
+    if(!x) { out('0'); return; }
+    while(i<=x/i) {
+        if(x%(i*i)==0) { x/=i*i; a*=i; }
+        else ++i;
+    }
+    if(a!=1 || x==1) num(a);
+    if(x!=1) { out(0x10); out('('); num(x); out(')'); }
+}
+static U solve(Poly *p) {
+    Z a=p->c[2],b=p->c[1],c=p->c[0],d,s=0;
+    if(deg(p)>2 || !deg(p)) return 0;
+    text("X=");
+    if(!a) { ratio(-c,b); return 1; }
+    d=plus(times(b,b),-times(times(4,a),c));
+    while(s*s<d) ++s;
+    if(s*s==d) {
+        ratio(plus(-b,s),times(2,a));
+        if(s) { out(','); ratio(plus(-b,-s),times(2,a)); }
+    } else {
+        out('('); num(-b); text("+/-"); radical(d); text(")/("); num(times(2,a)); out(')');
+    }
+    return 1;
+}
+/* Extract content and bounded integer roots by synthetic division. */
+static U factor(Poly *p) {
+    Z g=0,x;
+    U i,d=deg(p);
+    if(!d) return 0;
+    for(i=0;i<=d;i++) g=gcd(g,p->c[i]);
+    if(p->c[d]<0) g=-g;
+    if(g!=1) {
+        num(g);
+        for(i=0;i<=d;i++) p->c[i]/=g;
+    }
+    for(x=-24;x<=24 && d;x++) {
+        if(x && p->c[0]%x) continue;
+        if(value(p,x)) { desk->status=0; continue; }
+        if(desk->status) { desk->status=0; continue; }
+        text("(X");
+        if(x) { if(x<0) out('+'); num(-x); }
+        out(')');
+        for(i=d;i;i--) p->c[i-1]=plus(p->c[i-1],times(p->c[i],x));
+        for(i=0;i<d;i++) p->c[i]=p->c[i+1];
+        p->c[d--]=0;
+        --x;
+    }
+    if(d) { out('('); printPoly(p); out(')'); }
+    else if(p->c[0]!=1) num(p->c[0]);
+    return 1;
+}
+static U command(Arena *w) {
+    U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command;
+    Poly *p=&w->p;
+    if(!n || n>CAP) return 0;
+    while(k<n && s[k]!=0x2b) ++k;
+    if(!op && s[0]==0xbc) {
+        if(s[n-1]==17) --n;
+        if(!parse(w,p,s+1,n-1) || deg(p)) return 0;
+        radical(p->c[0]); return 1;
+    }
+    if(!parse(w,p,s,k)) return 0;
+    if(k<n && !parse(w,&w->q,s+k+1,n-k-1)) return 0;
+    if(op==3 || op==4) {
+        if(k==n) return 0;
+        if(op==3) return divide(w);
+        if(deg(&w->q)) return 0;
+        num(value(p,w->q.c[0])); return 1;
+    }
+    if(k<n) return 0;
+    switch(op) {
+    case 0: printPoly(p); return 1;
+    case 1: return factor(p);
+    case 2: return solve(p);
+    case 5: desk->book.fn=desk->edit; text("F(X)="); printPoly(p); return 1;
+    case 6:
+        if(deg(p) || !desk->book.fn.n || !parse(w,&w->q,desk->book.fn.t,desk->book.fn.n)) return 0;
+        num(value(&w->q,p->c[0])); return 1;
+    }
+    return 0;
+}
+U entry(Arena *w) {
+    desk->length=desk->split=desk->status=0;
+    if(command(w) && !desk->status) return 1;
+    desk->length=0; return 0;
+}

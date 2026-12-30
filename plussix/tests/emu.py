@@ -89,4 +89,3 @@ def run(name, seq, busy=None):
     print(name, len(screens), 'screens,', len(events), 'events')
     return screens, events, probes
 
-

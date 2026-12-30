@@ -25,3 +25,31 @@ incompatible book is left alone and the desk reports a failed save.
 The active desk uses appBackUpScreen. A short RAM trampoline calls
 other Flash pages relative to the installed app page. The ordinary
 Home callback never needs the desk's RAM or history.
+
+## Algebra
+
+Enter an expression first. ENTER expands and collects polynomials in
+the independent variable X, regardless of the value of native X.
+MATH opens a command list.
+
+| Key | Input | Result |
+|---|---|---|
+| 1 | (X+1)² | X²+2X+1 |
+| 2 | X²−9 | (X+3)(X−3) |
+| 3 | X²−9 | X=3,−3 |
+| 4 | X²−1,X−1 | X+1 with remainder 0 |
+| 5 | X²+1,3 | 10 |
+| 6 | X²+1 | Save as F(X) on normal desk exit |
+| 7 | 4 | 17 with this definition |
+
+ENTER also simplifies square roots of integers. Use the calculator's
+negation key for negative inputs. Polynomial coefficients and intermediate
+integers are limited to ±30,000 and degree six. Division requires integral
+quotient coefficients. Factoring extracts common content and searches
+integer roots between −24 and 24. Residual factors may be reducible.
+Solving accepts linear and quadratic equations in zero form.
+
+SDCC's 16-by-16 to 32-bit library multiply used IY even with the
+compiler's IY reservation option. In TilEm this stopped the calculator
+during a square. The algebra code checks magnitude before using 16-bit
+multiply. The bank packer rejects the offending helper at link time.

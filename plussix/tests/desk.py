@@ -26,3 +26,18 @@ assert data[-1][4]==0 and not result(data[-1])
 screens,data=session('editing','22 12 2 a 9')
 assert result(data[-1])==b'4'
 print('Desk history, editing, fractional display and mode passed')
+
+def check(keys,expected):
+    screens,data=session('cas-'+str(check.index),keys)
+    check.index+=1
+    assert screens[-1].active and screens[-1].stacks==screens[-2].stacks,keys
+    assert result(data[-1])==expected,(keys,result(data[-1]),expected)
+check.index=0
+check('28 2d b 14 2f 1a',b'(X+3)(X-3)')
+check('28 2d b 14 2f 12',b'X=3,-3')
+check('1d 28 a 22 15 2d 9',b'X^2+2X+1')
+check('28 2d b 22 25 28 b 22 2f 23',b'X+1 R 0')
+check('28 2d a 22 25 12 2f 1b',b'10')
+check('36 2d 1c 15 9',b'2\x10(2)')
+check('28 2d a 22 2f 13 f f 1b 23 2f 24',b'17')
+check('28 e 24 9',b'')

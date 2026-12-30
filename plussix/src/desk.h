@@ -15,7 +15,11 @@ typedef struct {
     U command, status, pan, argument;
     U equation[110], size;
 } Desk;
+#ifdef __SDCC
 __at (0x98a0) Desk activeDesk;
+#else
+Desk activeDesk;
+#endif
 #define desk (&activeDesk)
 #define MODE (*(volatile U *)0x9b8f)
 typedef char fits[(sizeof(Desk)<=720 && sizeof(Book)==295) ? 1 : -1];

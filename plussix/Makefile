@@ -3,7 +3,7 @@ SIGN = rabbitsign $(if $(wildcard $(KEY)),-k $(KEY))
 export PATH := $(CURDIR)/build/usr/bin:$(PATH)
 all: build/PlusSix.8xk
 
-build/PlusSix.bin: src/plussix.asm src/gate.inc build/desk.bin build/core.bin
+build/PlusSix.bin: src/plussix.asm src/gate.inc build/desk.bin build/poly.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
 
@@ -11,7 +11,7 @@ build/PlusSix.8xk: build/PlusSix.bin
 	$(SIGN) -b -g -o $@ $<
 	$(SIGN) -c $@
 
-build/Probe.bin: src/plussix.asm src/gate.inc build/desk.bin tests/probe.inc build/core.bin
+build/Probe.bin: src/plussix.asm src/gate.inc build/desk.bin build/poly.bin tests/probe.inc build/core.bin
 	pasmo --bin --equ PROBE=1 $< $@ build/Probe.sym
 
 build/Probe.8xk: build/Probe.bin

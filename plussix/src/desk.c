@@ -149,16 +149,25 @@ static U compute(U *w) __naked {
         jp 0x9872
     __endasm;
 }
+static U algebra(U *w) __naked {
+    w;
+    __asm
+        ex de,hl
+        ld a,#2
+        jp 0x9872
+    __endasm;
+}
 static U numeric(void) {
     U *w=reserve(),ok,i;
     if (!w) return 0;
     w[0]=desk->book.mode; w[1]=desk->edit.n;
     *(U **)(w+2)=desk->edit.t;
-    ok=compute(w);
+    ok=desk->command ? 0 : compute(w);
     if (ok) {
         desk->length=w[14]; desk->split=w[15];
         for (i=0;i<desk->length;i++) desk->answer[i]=w[16+i];
     }
+    if(!ok) ok=algebra(w);
     release();
     return ok;
 }
@@ -230,7 +239,7 @@ static void draw(void) {
             if(len>desk->pan+18) segment(1,37,desk->pan+18,len-desk->pan-18);
         }
     }
-    label(0,55,len>36?"TRACE more   Up recall":"Up history   CLEAR exit");
+    label(0,55,len>36?"TRACE more   Up recall":"MATH tools  Up recall");
 }
 static void recall(U age) {
     if(age>desk->book.count) return;
@@ -247,6 +256,20 @@ static void remember(void) {
     for(i=desk->book.count-1;i;i--) desk->book.history[i]=desk->book.history[i-1];
     desk->book.history[0]=desk->edit;
     desk->age=1;
+}
+static U choose(void) {
+    U k;
+    wipe();
+    label(0,0,"Algebra");
+    label(0,8,"1 Expand / collect");
+    label(0,16,"2 Factor");
+    label(0,24,"3 Solve = 0");
+    label(0,32,"4 Divide P,Q");
+    label(0,40,"5 Value P,x");
+    label(0,48,"6 Define F(X)");
+    label(0,56,"7 Evaluate F at x");
+    k=key();
+    return k>=0x8f && k<=0x95 ? k-0x8f : 255;
 }
 void entry(void) {
     Book *b;
@@ -274,7 +297,9 @@ void entry(void) {
         else if(k==4 && desk->age) recall(desk->age-1);
         else if(k==1 && desk->cursor<desk->edit.n) ++desk->cursor;
         else if(k==2 && desk->cursor) --desk->cursor;
-        else if(k==5 && desk->edit.n) {
+        else if((k==5 || k==0x32) && desk->edit.n) {
+            desk->command=k==5?0:choose();
+            if(desk->command==255) continue;
             desk->split=desk->length=desk->pan=0;
             desk->status=!numeric();
             remember();

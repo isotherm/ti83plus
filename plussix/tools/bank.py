@@ -6,6 +6,7 @@ base=Path('build')/name
 m=base.with_suffix('.map').read_text()
 def addr(s):
     return int(re.search(r'^\s*([\dA-F]+)\s+'+s+r'\b',m,re.M)[1],16)
+assert "___muluint2ulong" not in m, "SDCC long multiplier clobbers TI-OS IY"
 assert not any(addr('l__'+s) for s in ('DATA','INITIALIZED','INITIALIZER'))
 code=bytearray([195])+addr('_entry').to_bytes(2,'little')
 for line in base.with_suffix('.ihx').read_text().splitlines():
