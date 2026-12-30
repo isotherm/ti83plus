@@ -298,3 +298,118 @@ for v in planes linear; do
     (cd "build/bcd/$v" && python3 ../../../tests/check_math.py --linked)
 done
 ```
+
+## Fewer saves and protected alternate registers
+
+[fast.py](fast.py) builds four more self-contained modules. The primary
+loop saves DE, HL and AF, then reuses DE for both table operands. BC
+stays live. After adding the incoming carry to the low pair, increment
+D on overflow and defer decimal correction to the final ADC and DAA.
+The raw high pair is at most 98. If INC leaves a low nibble of A, the
+second carry can only take it to B, so the final DAA still sees the
+required correction. Compact indexing can step back one page with DEC H.
+Packed indexing can select the high difference page directly with LD H,$46.
+
+The shadow loop exchanges AF to park the incoming carry and uses EXX
+to keep pointers and loop state separate from the lookup registers.
+Even including DI and EI, this saves exactly 15 T-states per active
+pair product over the corresponding primary loop. The benchmark checks
+the delta on each call, including skipped rows and early returns.
+
+Mean direct general-multiplier T-states, 32 deterministic samples per
+balanced width, with separate single sparse and repeated-nine cases
+
+| Digits | Packed old | Compact old | Packed primary | Compact primary | Packed shadow | Compact shadow |
+|---|---:|---:|---:|---:|---:|---:|
+| 14 × 14 | 20,165 | 21,190 | 18,359 | 19,288 | 17,631 | 18,559 |
+| 20 × 20 | 37,385 | 37,878 | 33,664 | 33,957 | 32,164 | 32,457 |
+| 28 × 28 | 68,417 | 67,595 | 61,204 | 59,994 | 58,297 | 57,087 |
+| 50 × 50 | 206,864 | 198,435 | 183,857 | 174,192 | 174,587 | 164,923 |
+| 50 nines squared | 208,187 | 199,590 | 184,486 | 174,639 | 175,111 | 165,264 |
+| (10^49 + 1)² | 23,085 | 28,288 | 21,235 | 26,338 | 20,485 | 25,588 |
+
+| Metric | mainb | mainc | shadowb | shadowc |
+|---|---:|---:|---:|---:|
+| Standalone bytes | 959 | 831 | 959 | 837 |
+| First page free | 370 | 498 | 370 | 492 |
+| Max direct stack bytes, general / ES | 99 / 48 | 165 / 114 | 93 / 42 | 159 / 108 |
+| Signed ES 15 × 14, OS 1.16 | 94,826 | 95,678 | 93,986 | 94,838 |
+| Signed ES 50 × 50, OS 1.16 | 359,456 | 349,609 | 350,081 | 339,273 |
+
+Compact pays for converting both operands once, then saves 26 clocks per
+active column. Its simpler two-page layout is attractive if the extra
+66 bytes of stack are available. Sparse multipliers skip whole rows,
+reducing the number of opportunities to recover the conversion cost.
+
+### TI-OS interrupt contract
+
+On the tested TI-83 Plus ROMs (1.16 and 1.19), $0038 jumps to $006A,
+which executes EX AF,AF' and EXX before jumping back to $003A. The
+return exchanges restore the interrupted primary registers. Alternate
+registers can contain OS scratch values. [irq.py](irq.py) records the
+alternate pairs at vector entry and compares them at the interrupted
+PC after return. On both ROMs the guarded runs observed changes to
+AF', BC' and HL' in aggregate. Never keep live values there across an IRQ.
+
+Each guarded column starts with DI and ends with EXX, EI, DJNZ. The
+EI delay covers DJNZ, leaving an interrupt opportunity before the next
+DI. The longest path through DJNZ is 269 T-states packed or 243 compact,
+about 45 or 41 microseconds at 6 MHz. In each guarded 50-digit test,
+all 625 columns entered enabled and three interrupts returned to column
+boundaries. Both the ES and forced general results matched. This is
+emulator evidence for these paths only. **The shadow entry requires
+interrupts enabled** since it executes EI unconditionally. Use the
+primary loop for callers with unknown interrupt state.
+
+After the aligned builds above, reproduce from the PlusSix directory
+
+```sh
+python3 -B research/bcd/fast.py
+python3 -B research/bcd/bench.py --fast
+python3 -B research/bcd/home.py --fast
+python3 -B research/bcd/irq.py
+PLUS_OS=119 python3 -B research/bcd/irq.py
+sh research/bcd/linked.sh mainb mainc shadowb shadowc
+```
+
+The direct runners mask timer sources because they have no OS vector.
+The signed keypad and interrupt runs leave the OS timers active.
+Each new multiplier passed 21,869 direct and 3,031 linked evaluator checks.
+
+## Division, Euclid and powers
+
+[ops.py](ops.py) builds cumulative experiments with the original
+multiplier so the timings isolate these changes. Run
+`python3 -B research/bcd/ops.py` after `python3 tests/check_kernels.py`,
+then `sh research/bcd/linked.sh both div`. Each column matched the
+baseline on 81 expressions. The two power builds also passed 3,031
+linked evaluator checks each.
+
+| General evaluator T-states | Baseline | + Euclid | + powers | + short division |
+|---|---:|---:|---:|---:|
+| Core bytes | 13,359 | 13,390 | 13,474 | 13,541 |
+| 9/7 | 97,280 | 88,985 | 89,039 | 86,297 |
+| 355/113 | 121,136 | 114,629 | 114,683 | 109,599 |
+| 832040/514229 | 319,439 | 182,824 | 182,878 | 176,872 |
+| 2^99 | 258,440 | 258,250 | 218,743 | 218,743 |
+| (2/3)^10 | 360,693 | 267,223 | 158,091 | 155,997 |
+| (17/23)^12 | 1,244,668 | 813,293 | 291,936 | 286,036 |
+| (2/3)^−9 | 314,205 | 242,055 | 146,735 | 146,823 |
+
+* If the dividend has at most as many digits as the divisor, the
+  quotient fits in one digit. Euclid can subtract in place and swap
+  pointers, skipping quotient construction and the remainder copy.
+  The Fibonacci example does this repeatedly. The final column applies
+  the same bound to ordinary division, returning a one-digit quotient
+  and a separate remainder. Its incremental benefit is smaller.
+* The original power routine already uses binary exponentiation.
+  Starting with the leading set bit eliminates the identity multiply.
+  Every power of a reduced fraction is reduced, including powers of its
+  reciprocal. Ordinary products and divisions still call reduce.
+  Avoiding redundant GCDs also leaves more of the 255-step Euclid
+  budget for later operations, so some formerly rejected expressions
+  may now succeed. The budget limit itself is unchanged.
+
+These are separate research images. The data favor the 31-byte Euclid
+change and the additional 84-byte power change ahead of the 67-byte
+general division shortcut.

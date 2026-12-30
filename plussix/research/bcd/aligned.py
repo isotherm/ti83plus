@@ -60,9 +60,9 @@ def check_module(root,env,expected):
     assert module==expected
     (out/'multiply.bin').write_bytes(module)
 
-def build(bcd):
+def build(bcd,name=None,tune=None):
     source=work/('256' if bcd else '100')
-    root=work/('planes' if bcd else 'linear')
+    root=work/(name or ('planes' if bcd else 'linear'))
     for sub in ('src','tools'):
         copytree(sub,root/sub,dirs_exist_ok=True)
     out=root/'build'
@@ -85,6 +85,7 @@ def build(bcd):
     i=rows.index('\tadd\ta,c\n')+len('\tadd\ta,c\n')
     j=rows.index('\tpop\tbc\n',i)
     rows=rows[:i]+index_code(bcd)+rows[j:]
+    if tune: rows=tune(rows,bcd)
     qs,finish,flat,scatter,zero=map(take,['qs','finishQS','flatten','scatter','zeroPairs'])
     words=quarters(256 if bcd else 100)
     stride=512 if bcd else 256

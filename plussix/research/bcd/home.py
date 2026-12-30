@@ -21,6 +21,8 @@ if not ref.exists(): ref.symlink_to((base/'../bcall-reference').resolve(),target
 variants=(0,10,100,256,'moved','short','dense') if '--gaps' in sys.argv else (0,10,100,256)
 if '--aligned' in sys.argv:
     variants=('short','dense','planes','linear')
+if "--fast" in sys.argv:
+    variants=("planes","linear","mainb","mainc","shadowb","shadowc")
 for variant in variants:
     os.chdir(base/'build/bcd'/str(variant))
     Path('tests').mkdir(exist_ok=True)

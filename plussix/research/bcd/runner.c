@@ -24,6 +24,7 @@ int main(int argc,char **argv) {
     if(argc!=4)return 1;
     calc=tilem_calc_new(TILEM_CALC_TI83P);
     tilem_calc_reset(calc);
+    calc->hw.z80_out(calc,3,0); // No OS vector. Mask timer sources for direct timing.
     calc->mempagemap[1]=20; calc->mempagemap[2]=33; calc->mempagemap[3]=32;
     FILE *fp=fopen(argv[1],"rb");
     if(!fp || !fread(calc->mem+20*16384+1024,1,15360,fp))return 2;
@@ -43,6 +44,7 @@ int main(int argc,char **argv) {
         R(sp)=SP; R(hl)=OUT; R(de)=a; R(ix)=0xaaaa; R(iy)=0x89f0;
         putword(SP,0); putword(SP+2,b); RAM(SP+4)=n;
         R(pc)=atoi(argv[n?3:2]);
+        calc->z80.r.iff1=calc->z80.r.iff2=1;
         unsigned start=calc->z80.clock,low=SP;
         while(R(pc)) {
             if(tilem_z80_run(calc,1,NULL) || calc->z80.clock-start>20000000)return 5;

@@ -57,10 +57,13 @@ for engine,label,n,a,b in cases:
     data.extend((n,m,k))
     data.extend(x+y)
 
+controls={'planes':'short','linear':'dense','shadowb':'mainb','shadowc':'mainc'}
 results={}
 variants=(0,10,100,256,'moved','short','dense') if '--gaps' in sys.argv else (0,10,100,256)
 if '--aligned' in sys.argv:
     variants=('short','dense','planes','linear')
+if "--fast" in sys.argv:
+    variants=("planes","linear","mainb","mainc","shadowb","shadowc")
 for variant in variants:
     d=work/str(variant)/'build'
     listing=(d/'arithmetic.lst').read_text()
@@ -81,15 +84,16 @@ for variant in variants:
         else: want=str(len(actual))+':'+'0'*(len(actual)%2)+actual
         assert want==product,(variant,case,want,product)
         stack[engine]=max(stack[engine],int(depth))
-        if variant in ('planes','linear'):
+        control=controls.get(variant)
+        if control in results:
             # Compare matching calls, including odd widths and zero rows.
             left,right=(a,b) if len(str(a))>=len(str(b)) else (b,a)
             active=a*b!=0 and (n or (right!=1 and left!=1 and
                                     len(str(a))+len(str(b))<=101))
             pairs=len(packed(left)[1])*sum(bool(v) for v in packed(right)[1])
-            control='short' if variant=='planes' else 'dense'
             before=results[control][engine,label][len(groups[engine,label])]
-            saving=60*pairs-10 if variant=='planes' else 61*pairs
+            saving={'planes':60*pairs-10,'linear':61*pairs,
+                    'shadowb':15*pairs,'shadowc':15*pairs}[variant]
             assert before-int(cycles)==(saving if active else 0),(variant,case,before,cycles)
         groups[engine,label].append(int(cycles))
     if variant=='moved': assert groups==results[256]
