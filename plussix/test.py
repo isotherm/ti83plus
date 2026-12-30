@@ -35,7 +35,8 @@ def prepare(name):
         sym[label] = int(address[:-1], 16)
     assert rom[0x50000 + sym['hook']] == 0x83
     flags = [f'-D{k}={sym.get(v, 0)}' for k, v in
-             [('HOOK', 'hook'), ('RENDER', 'render'), ('START', 'start'), ('DONE', 'done'),
+             [('SIZE_CHOSEN','sizeChosen'), ('MATH_ENTRY','evaluateStack'), ('GENERAL','general'), ('EVALUATED','evaluated'),
+              ('HOOK', 'hook'), ('RENDER', 'render'), ('START', 'start'), ('DONE', 'done'),
               ('MEM_RESULT','memResult'), ('CHECK', 'checkEntry'), ('PROBE_END', 'probeEnd')]]
     subprocess.run(['cc', '-O2', '-I'+str(emu), *flags, 'runner.c',
                     emu/'libtilemcore.a', '-lm', '-o', 'build/runner'], check=True)
@@ -70,6 +71,8 @@ def run(name, seq, busy=None):
             _, key, pc, sp, flags, ptr, active, fp, fps, buf, lcd = line.split()
             screens.append(Screen(key, sp, bool(int(flags, 16) & 16), int(ptr, 16),
                                   bool(int(active)), (fp, fps), bytes.fromhex(buf), bytes.fromhex(lcd)))
+        elif line.startswith(('math ', 'cells ')):
+            continue
         elif line.startswith('probe'):
             probes.append(line.split()[1:])
         else:
@@ -193,6 +196,13 @@ low, events, _ = run('low-memory',home+third,'low')
 assert low[-1].text.rstrip().endswith(b'.3333333333\xe0')
 assert not any(int(e[1],16)==sym['render'] for e in events)
 assert low[-1].stacks==first.stacks
+
+fraction(run('threshold',home+third,'threshold')[0][-1])
+fraction(run('nested-es',home+third,'nested')[0][-1])
+from stack_cases import exercise, benchmark, boundaries
+boundaries(run,home,third,fraction)
+benchmark(run,home)
+exercise(run,home,first)
 
 prepare('Probe')
 screens, events, probes = run('temporary', home+third+'9 '*15+ans3)

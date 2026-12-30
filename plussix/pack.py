@@ -18,4 +18,6 @@ for line in Path('build/core.ihx').read_text().splitlines():
     code.extend(row[4:-1])
 assert len(code)==address('l__CODE') and start+len(code)<0x7f80
 Path('build/core.bin').write_bytes(code)
-Path('build/core.inc').write_text(f"evaluate equ {address('_evaluate')}\n")
+Path('build/core.inc').write_text(''.join(
+    f"{name} equ {address('_'+name)}\n"
+    for name in ('evaluate','frameSize','evaluateStack')))

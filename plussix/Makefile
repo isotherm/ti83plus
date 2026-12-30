@@ -22,9 +22,14 @@ build/Probe.8xk: build/Probe.bin
 .DELETE_ON_ERROR:
 test: all build/Probe.8xk
 	python3 check_math.py
+	python3 bit5.py
 	python3 test.py
 
-build/core.bin: arithmetic.c pack.py
+build/core.bin: arithmetic.c limbs.h pack.py
 	mkdir -p build
 	sdcc -mz80 --reserve-regs-iy --opt-code-size --no-std-crt0 --code-loc 0x4400 -o build/core.ihx arithmetic.c
 	python3 pack.py
+
+.PHONY: cabamap
+cabamap:
+	python3 cabamap.py

@@ -2,7 +2,7 @@
         org $4000
         db $80,$0f,0,0,0,0
         db $80,$12,1,4
-        db $80,$21,1,$80,$31,1
+        db $80,$21,1,$80,$31,5
         db $80,$47,"PlusSix"
         db $80,$81,1,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
@@ -173,17 +173,31 @@ checkEntry:
         dec a
         cp 128
         jp nc,miss
-        inc hl
+        dec hl                ; prgm# length word
         push hl
         push bc
-        bcall $42e5           ; MemChk, leave headroom for OS work
+        if defined PROBE
+        ld de,workspace
+        else
+        call frameSize        ; DE = required multiple of nine
+        endif
+sizeChosen:
+        push de
+        bcall $42e5
 memResult:
-        ld de,workspace+512
+        pop de
+        ld bc,512
         or a
+        sbc hl,bc
+        jr c,shortage
         sbc hl,de
+shortage:
         pop bc
         pop hl
         jp c,miss
+        inc hl
+        inc hl
+        push de               ; balanced by release
         push hl
         push bc
         if defined PROBE
@@ -195,8 +209,8 @@ memResult:
         else
         ld hl,($9824)         ; base of this temporary FPS reservation
         push hl
-        ld hl,workspace
-        ld de,workspace
+        ld h,d
+        ld l,e
         bcall $43a8
         pop de
         endif
@@ -211,9 +225,28 @@ memResult:
         inc de
         pop hl
         ldir
+        pop de
+        push de
+        if not defined PROBE
+        ld hl,workspace
+        or a
+        sbc hl,de
+        jr z,general
+        ld hl,($9302)
+        push hl
+        bcall $4294           ; set ES to FPS for this frame only
         push ix
         pop hl
-        call evaluate         ; HL = Work*, result in A
+        call evaluateStack
+        pop hl
+        ld ($9302),hl
+        jr evaluated
+        endif
+general:
+        push ix
+        pop hl
+        call evaluate
+evaluated:
         or a
         jr z,release
         push ix
@@ -250,7 +283,9 @@ drawMore:
         add ix,de
         jr drawRow
 release:
-        if not defined PROBE
+        if defined PROBE
+        pop de
+        else
         ; Stage the rounded value in OP1 while the frame is still ours.
         ; A=0 passes through, 1 displays only, 2 also updates native Ans.
         or a
@@ -267,8 +302,8 @@ release:
         ld de,op1
         ld bc,9
         ldir
-free:   push af
-        ld de,workspace
+free:   pop de
+        push af
         bcall $43a2           ; DeallocFPS1 on success and fallback
         pop af
         cp 2

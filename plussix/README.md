@@ -1,7 +1,8 @@
 # PlusSix · TI-83 Plus
 
-PlusSix adds exact arithmetic to the native Home screen. Milestone 1
-runs in one Flash page. Enter an expression with the ordinary keys
+PlusSix adds exact arithmetic to the native Home screen. Milestone 1.5
+runs in one Flash page. See the [expression stack research](milestone-1.5.md)
+for the Cabamap comparison, bit-5 tests and timings. Enter an expression with the ordinary keys
 and press ENTER. No program wrapper, custom tokens or new variables
 are needed.
 
@@ -82,17 +83,24 @@ needed. The compiler choice says nothing about TI's ROM source language.
    current OS temporary program `#` with ChkFindSym. ENTRY can still
    refer to the previous submission at this point. Check the length
    and reject archived or missing data.
-2. Ask [MemChk](../bcall-reference/calls/42.md#s42E5) for free space.
-   Require 4,104 bytes plus a 512-byte margin. Reserve 456 nine-byte
-   entries with [AllocFPS1](../bcall-reference/calls/43.md#s43A8).
-   In the first fraction test FPS moves from $9DF8 to $AE00 and the
+2. Choose a frame size. A pair of signed integer literals joined by
+   +, −, × or ÷ uses the [packed BCD prototype](limbs.h), with 873
+   to 1,359 bytes including formatting. For other input the general
+   parser reserves 4,104 bytes. Ask [MemChk](../bcall-reference/calls/42.md#s42E5) for free space.
+   Require the chosen size plus a 512-byte margin. Reserve whole
+   nine-byte entries with [AllocFPS1](../bcall-reference/calls/43.md#s43A8).
+   In the first fraction test FPS moves from $9DF8 to $A161 and the
    FP base stays at $9DF8. No address in the free area is hard-coded.
-3. Copy at most 128 token bytes into the reservation. The iterative
+3. Copy at most 128 token bytes into the reservation. The general
    operator stack has 32 slots and the value stack has ten. The C
    routine receives the workspace in HL and returns success in A.
    [pack.py](pack.py) checks the linker map and packages ROM-only
    code at $4400. IY is reserved for TI-OS.
-4. Numerators and denominators have variable active lengths up to 100
+4. In the prototype path, set ES to FPS, encode two private chains of
+   14-digit blocks and a full operator cell, then run native packed
+   BCD routines. Restore the caller's ES before returning to shared
+   display code. The general path uses unpacked decimal arithmetic.
+   Numerators and denominators have variable active lengths up to 100
    decimal digits **including intermediate products**. Long division
    and Euclid reduce fractions. Powers use repeated squaring. A budget
    of 255 GCD division steps covers the whole input. The output limit
@@ -128,14 +136,16 @@ make
 make -B test
 ```
 
-The release image before signing is 7,922 bytes with this toolchain.
+The release image before signing is 11,326 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
-through the TilEm build, specifically `ti83plus.rom` and the TilEm 2.0
-headers and `libtilemcore.a`. No other installed app is required.
+through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
+the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
 Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 
-The clean rebuild passed 3,031 host checks and 50 TilEm sessions
-covering 829 screen snapshots.
+The suite covers 3,031 host checks, 90 targeted OS calls and 73 TilEm
+keypad sessions with 5,145 screen snapshots. The optional
+`make cabamap` runs three more isolated sessions with the author's
+ZIP in `build/cabamap.zip`. See [reproduction notes](milestone-1.5.md#reproduction).
 
 [check_math.py](check_math.py) runs deterministic host checks against
 Python Fraction and Decimal, including signed results, long operands,
@@ -148,8 +158,8 @@ events, OP1 and FP boundaries. Logs and PBM captures are in `build/`.
 The suite checks scrolling, ENTRY, repeated evaluation, native errors,
 graph transitions, power, mode selection, numeric fallback, 100-digit
 output, and corrected Ans both directly and through X. Busy-slot tests
-inject two conflicting descriptors. The low-memory test injects a
-MemChk result one byte below the threshold. These are synthetic
+inject two conflicting descriptors. Free-space tests inject
+MemChk results at and one byte below the threshold. These are synthetic
 boundary cases. The emulator runs an already installed page. Link
 transfer, actual hardware, other OS versions and live coexistence
 with third-party hook owners have not been verified.

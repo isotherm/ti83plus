@@ -16,9 +16,10 @@ typedef struct {
     U lines, text[7][17];           /* column, then 15 characters */
     U store, real[9];               /* offset 250, native Ans payload */
     U count, top, ops[OPS], budget;
-    Rat vals[VALUES], base;
-    Big x, y, z, q, r, gcdA, gcdB;
+    Big q, r;
     U buf[OUTPUT+1], pos;
+    Rat vals[VALUES], base;
+    Big x, y, z, gcdA, gcdB;
 } Work;
 typedef char check_size[sizeof(Work)<=LIMIT ? 1 : -1];
 
@@ -372,3 +373,7 @@ static U native(Work *w) {
 U evaluate(Work *w) {
     return w->mode<2 && w->len<=INPUT && parse(w) && format(w) && native(w);
 }
+
+#ifdef __SDCC
+#include "limbs.h"
+#endif

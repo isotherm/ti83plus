@@ -7,34 +7,75 @@ static unsigned word_at(unsigned addr) {
     return RAM(addr)+256*RAM(addr+1);
 }
 static byte saved_op1[11];
-static unsigned saved_fps, saved_base;
+static unsigned saved_fps, saved_base, saved_es, saved_ops, reserved;
+static unsigned started_at, in_hook, active_math, adds, subs, shifts, reads;
+static const char *fixture;
+static void observe_math(unsigned pc) {
+    if(pc==0x142d) ++adds;
+    if(pc==0x14a2) ++subs;
+    if(pc==0x1374) ++shifts;
+    if(pc!=0x296c)return;
+    ++reads;
+    unsigned es=word_at(0x9302), n=(reserved-819)/54;
+    if(es!=saved_fps+reserved || es!=word_at(0x9824) || n<1 || n>10)exit(17);
+    printf("cells %u ",n);
+    for(unsigned j=es-9-18*n;j<es;++j)printf("%02x",RAM(j));
+    puts("");
+}
 static void run(unsigned ticks) {
     unsigned begin=calc->z80.clock;
     while ((unsigned)(calc->z80.clock-begin)<ticks) {
         unsigned pc=R(pc);
+        if(active_math && pc<0x4000)observe_math(pc);
         if (pc>=0x4000 && pc<0x8000 && calc->mempagemap[1]==21) {
             // Synthetic contention fixtures stop at the status screen.
-            if (pc==START && getenv("BUSY") && *getenv("BUSY")!='l') {
+            if (pc==START && fixture && (*fixture=='a' || *fixture=='p')) {
                 RAM(0x8a24)|=0x10;
                 RAM(0x9b8c)=HOOK&255; RAM(0x9b8d)=HOOK>>8;
                 RAM(0x9b8e)=20;
-                if (*getenv("BUSY")=='a') { RAM(0x9b8c)^=1; RAM(0x9b8e)=21; }
+                if (*fixture=='a') { RAM(0x9b8c)^=1; RAM(0x9b8e)=21; }
             }
-            // Inject an insufficient MemChk return without damaging OS pointers.
-            if (pc==MEM_RESULT && getenv("BUSY") && *getenv("BUSY")=='l')
-                R(hl)=4615;
+            // Compare both kernels on the same page by forcing the general
+            // reservation in just the control run. No ROM bytes are patched.
+            if(pc==SIZE_CHOSEN && fixture && *fixture=='g') R(de)=4104;
+            // Inject boundary MemChk returns without damaging OS pointers.
+            if(pc==MEM_RESULT && fixture && *fixture=='l') R(hl)=1384;
+            if(pc==MEM_RESULT && fixture && *fixture=='t') R(hl)=1385;
+            if(pc==MATH_ENTRY || pc==GENERAL) {
+                in_hook=1;
+                reserved=word_at(0x9824)-saved_fps;
+                if (!PROBE_END && pc==GENERAL && reserved!=4104)exit(18);
+                if (pc==MATH_ENTRY && reserved!=819+54*(1+RAM(saved_fps+1)/14))exit(19);
+                started_at=calc->z80.clock;
+                active_math=1;
+                adds=subs=shifts=reads=0;
+            }
+            if(pc==EVALUATED) {
+                printf("math %u %u %u %u %u %u %u ",reserved,calc->z80.clock-started_at,
+                       adds,subs,shifts,reads,R(af)>>8);
+                for(int j=0;j<10;j++)printf("%02x",RAM(R(ix)+250+j));
+                puts("");
+                active_math=0;
+            }
             if (pc==HOOK+1 && (R(af)>>8)==0) {
                 for(int j=0;j<11;j++)saved_op1[j]=RAM(0x8478+j);
                 saved_fps=word_at(0x9824);
                 saved_base=word_at(0x9822);
+                if(fixture && *fixture=='n') {
+                    RAM(0x9302)=0x34; RAM(0x9303)=0x92;
+                }
+                saved_es=word_at(0x9302);
+                saved_ops=word_at(0x9828);
             }
             if (pc==DONE) {
+                in_hook=0;
                 for(int j=0;j<11;j++)if(saved_op1[j]!=RAM(0x8478+j))exit(14);
-                if (!PROBE_END && (saved_fps!=word_at(0x9824) ||
+                if (saved_es!=word_at(0x9302))exit(20);
+                if (!PROBE_END && (saved_ops!=word_at(0x9828) || saved_fps!=word_at(0x9824) ||
                                    saved_base!=word_at(0x9822)))exit(15);
             }
             if (!PROBE_END && pc==RENDER &&
-                (word_at(0x9824)!=saved_fps+4104 || word_at(0x9822)!=saved_base))
+                (word_at(0x9824)!=saved_fps+reserved || word_at(0x9822)!=saved_base))
                 exit(16);
             if (pc==PROBE_END) {
                 unsigned end=R(de);
@@ -62,6 +103,8 @@ static void press(int k) {
         tilem_keypad_release_key(calc,k);
     }
     run(1200000);
+    for(int j=0;in_hook && j<240;j++)run(1200000);
+    if(in_hook)exit(21);
     printf("screen %02x %04x %04x %02x %02x%02x%02x ",k,R(pc),R(sp),
            RAM(0x8a24),RAM(0x9b8e),RAM(0x9b8d),RAM(0x9b8c));
     printf("%u %04x %04x ",calc->lcd.active,word_at(0x9822),word_at(0x9824));
@@ -73,6 +116,7 @@ static void press(int k) {
     puts("");
 }
 int main(int argc,char **argv) {
+    fixture=getenv("BUSY");
     calc=tilem_calc_new(TILEM_CALC_TI83P);
     if(fread(calc->mem,1,524288,stdin)!=524288)return 2;
     tilem_calc_reset(calc);
