@@ -75,23 +75,24 @@ def row(screen,y):
     return int.from_bytes(screen.lcd[12*y:12*y+12],'big')
 
 # Both d and dY have their ink centered at column four. The
-# superscripts end at scanline six, leaving the OS separator clear.
+# original small digits rise two pixels without touching the separator.
 s=session('typeset-y','2f 3 3 22 28 2d 30 22 a 28 30 22 2d 25 30 22 15 9 0')
 def extent(first,last):
     ink=0
     for y in range(first,last+1):
         ink|=row(s[-1],y)>>87
     return 9-ink.bit_length(),9-(ink&-ink).bit_length()
-assert extent(2,6)==(3,5) and extent(10,14)==(1,7)
-assert row(s[-1],8)>>87==511
-assert row(s[-1],6) and not row(s[-1],7) and row(s[-1],8)
-# The two X glyphs must share all five rows, with a four-row power.
-assert [row(s[-1],y) for y in range(19,23)]==[0xc00000,0x200000,0x400000,0xe00000]
-assert all(((row(s[-1],y)>>24)&15)==((row(s[-1],y)>>7)&15) for y in range(24,29))
-assert not row(s[-1],29)
+assert extent(1,5)==(3,5) and extent(9,13)==(1,7)
+assert row(s[-1],7)>>87==511
+assert not row(s[-1],6) and not row(s[-1],8)>>87
+# Both Xs occupy rows 18..22. The 2 is the full five-row TI glyph.
+assert [(row(s[-1],y)>>20)&15 for y in range(16,21)]==[12,2,4,8,14]
+for shift in (24,7):
+    assert [(row(s[-1],y)>>shift)&15 for y in range(18,23)]==[10,10,4,10,10]
+assert not row(s[-1],23)
 s=session('typeset-wrapped','2f 3 3 1b 28 e 12 25 28 25 1a 25 22 15 9 0')
-assert row(s[-1],6) and row(s[-1],6).bit_count()==3
-assert not row(s[-1],7) and row(s[-1],8).bit_count()>8
+assert not any(s[-1].lcd[:96])
+assert row(s[-1],8).bit_count()==2 and row(s[-1],10).bit_count()>8
 
 s=session('bar','1a d 12 a 22 d 24 9 4 f 37 36 37')
 assert s[7].lcd==s[9].lcd
@@ -112,31 +113,32 @@ s=session('antiderivative','2f 3 3 1a 28 2d 25 28 15 9 0 36 11 1d 22 15 9')
 assert compact(s[-1]).endswith(b'Ans(1)X^3/3+C')
 picture('integral-home',s[10])
 print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')
-assert [row(s[10],y)>>91 for y in range(8,15)]==[3,5,4,4,4,20,24]
-assert row(s[10],32)==0x3ff030 and row(s[10],34)==0x60740  # bar, clear column, plus and C
+assert [row(s[10],y)>>91 for y in range(8)]==[3,5,4,4,4,4,20,24]
+assert row(s[10],16)==0x3ff030 and row(s[10],18)==0x60740  # bar, clear column, plus and C
 s=session('exponential','2f 3 3 22 36 2b 28 15 25 28 15 9 0')
-assert [row(s[-1],y) for y in range(18,23)]==[80,80,32,80,80]
-assert row(s[-1],23)==0 and row(s[-1],26)==0x500
+assert [row(s[-1],y)&255 for y in range(16,21)]==[80,80,32,80,80]
+assert row(s[-1],23)==0 and row(s[-1],20)==0x550
 s=session('explicit-series','2f 3 3 1b 26 28 15 25 28 25 1b 25 21 15 9 0')
 assert compact(s[-1]).endswith(b'X-X^3/6+X^5/120')
 s=session("missing-series-variable","2f 3 3 1b 26 28 15 25 1b 15 9 0")
 assert compact(s[-1]).endswith(b"Unevaluated")
 
-# SCREENUP moves seven scanlines per band. A full two-band result
-# must survive repeated OS scrolls without a single dropped pixel.
+# A full one-band result must survive repeated Home scrolls intact.
 s=session('scroll-powers','28 2d 9 '*5+'4 4 4 3 1 1 1')
 def band(screen,first,last):
     return screen.lcd[first*96:last*96]
-power=band(s[2],1,3)
+power=band(s[2],1,2)
 assert any(power)
 for i in (8,11,14):
-    assert band(s[i],2,4)==power and band(s[i],5,7)==power
+    end=6 if i==8 else 7
+    for n in range(3):
+        assert band(s[i],end-1-2*n,end-2*n)==power
     assert all(row(s[i],y)==0 for y in range(7,64,8))
-assert band(s[15],4,5)==bytes(x^255 for x in band(s[14],4,5))
-assert band(s[16],1,2)==bytes(x^255 for x in band(s[14],1,2))
-assert band(s[16],2,7)==band(s[14],2,7)
-assert band(s[17],2,4)==power
-assert band(s[18],2,4)==bytes(x^255 for x in power)
+assert band(s[15],5,6)==bytes(x^255 for x in band(s[14],5,6))
+assert band(s[16],3,4)==bytes(x^255 for x in band(s[14],3,4))
+assert band(s[16],4,7)==band(s[14],4,7)
+assert band(s[17],2,3)==power
+assert band(s[18],2,3)==bytes(x^255 for x in power)
 assert band(s[-1],0,7)==band(s[14],0,7)
 picture('scroll-home',s[14])
 picture('history-home',s[16])
@@ -145,10 +147,10 @@ assert s[2].lcd==s[1].lcd and compact(s[-1]).endswith(b'X^2')
 s=session('cancel-math','28 2d 9 28 2d 2f 3 f')
 assert s[-1].lcd==s[4].lcd
 picture('algebra-menu',s[6])
-s=session('integrate-x','2f 3 3 1a 28 2d 25 28 15 9 0 22 9 22 9')
+s=session('integrate-x','2f 3 3 1a 28 2d 25 28 15 9 0 22 9 22 9 22 9')
 assert compact(s[10]).endswith(b'X^3/3+C')
-assert band(s[10],0,5)==band(s[12],0,5)
-assert band(s[10],2,5)==band(s[14],0,3)
+assert band(s[10],0,3)==band(s[14],0,3)
+assert band(s[10],2,3)==band(s[16],0,1)
 picture('calc-menu',s[2])
 s=session('limits-x','2f 3 3 1a 28 2d 25 28 25 21 25 1a 15 9 0')
 assert compact(s[-1]).endswith(b'8-3')

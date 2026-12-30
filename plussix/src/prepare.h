@@ -11,7 +11,6 @@ static U integer(U *t,U *p) {
     return n;
 }
 static Record *stored(Journal *j,U name,U *real) {
-    U age;
     Record *r=(Record*)bindings(j,name);
     if(r) {
         if(real && same(real,VALUE(r)+r->out)) return r;
@@ -19,14 +18,8 @@ static Record *stored(Journal *j,U name,U *real) {
         VALUE(r)[r->out]=255; /* impossible real type */
         return 0;
     }
-    r=(Record*)FIRST(j);
-    for(age=0;age<j->count;age++) {
-        if((U*)r+3>END(j) || (U*)r+WIDTHOF(r)>END(j)) break;
-        if(r->kind==name)
-            return real && same(real,VALUE(r)+r->out)?r:0;
-        r=(Record*)((U*)r+WIDTHOF(r));
-    }
-    return 0;
+    r=seek(j,1,name);
+    return r && real && same(real,VALUE(r)+r->out)?r:0;
 }
 #include "names.h"
 /* Graph and advanced functions use complete native lower-case spellings.
@@ -76,12 +69,20 @@ U prepareLine(void) {
         if(cmd==30 && nameAt(p+i,n-i,&k)) { i+=k-1; continue; }
         if(!supported(p[i]) && !(cmd==30 && p[i]==0x6a)) return cmd?1:0;
         if(p[i]==0xbc && !cmd && MODE!=2) root=need=1;
+        /* A purely formal line is already a usable token stream.
+         * Defer F, bindings and all stores to the expansion pass. */
+        if(!cmd && MODE!=2 && letter(p[i]) && !need &&
+           !(p[i]=='F' && j->fnLength) && !bindings(j,p[i]) && !readReal(p[i])) {
+            formal=1;
+            continue;
+        }
         /* Calls can read # directly unless an argument needs substitution. */
         if(p[i]==0x72 || (!cmd && p[i]==4) ||
            (letter(p[i]) && (!cmd || cmd==7 || (p[i]!='X' && bindings(j,p[i]))))) need=1;
     }
     if(!cmd && MODE==2) return 0;
-    if(!need) { j->handled=cmd; return cmd; }
+    if(!need) { j->handled=formal?1:cmd; return j->handled; }
+    formal=0;
     if(!scratch(j,130)) {
         for(i=0;i<n;i++) if(p[i]==0x72) return 1;
         return cmd?1:0;

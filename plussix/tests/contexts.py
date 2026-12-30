@@ -91,7 +91,7 @@ print('Shadow repair, context keys, horizontal and vertical pixel shifts passed'
 
 s,e,_=run('contexts-busy',home+third+launch+'23 9 '+third,'foreignKeys')
 owners=[r[1:] for r in e if r[0]=='owner']
-assert owners and all(x[1:]==['7f80','13','63'] and int(x[0],16)&1 for x in owners)
+assert owners and all(x[1:]==['7e80','13','63'] and int(x[0],16)&1 for x in owners)
 assert s[10].text[30:64:16]==b'1-3' and not s[-1].enabled
 assert b'.3333333333' in s[-1].text and owners[-1][0]=='01'
 print('Retained a foreign GetCSC handler through install and disable')

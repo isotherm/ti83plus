@@ -3,7 +3,11 @@ SIGN = rabbitsign $(if $(wildcard $(KEY)),-k $(KEY))
 export PATH := $(CURDIR)/build/usr/bin:$(PATH)
 all: build/PlusSix.8xk
 
-build/contexts.bin: src/contexts.asm src/basic.inc src/gate.inc build/core.bin
+build/scroll.bin: src/scroll.asm
+	mkdir -p build
+	pasmo --bin $< $@ build/scroll.sym
+
+build/contexts.bin: src/contexts.asm src/prompt.inc build/scroll.bin src/basic.inc src/gate.inc build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
@@ -38,6 +42,7 @@ test: all build/Probe.8xk
 	python3 tests/test.py
 	python3 tests/desk.py
 	python3 tests/home.py
+	python3 tests/scroll.py
 	python3 tests/contexts.py
 	python3 tests/entry.py
 	python3 tests/basic.py
@@ -83,6 +88,7 @@ test-119: all build/Probe.8xk
 	PLUS_OS=119 python3 tests/test.py
 	PLUS_OS=119 python3 tests/desk.py
 	PLUS_OS=119 python3 tests/home.py
+	PLUS_OS=119 python3 tests/scroll.py
 	PLUS_OS=119 python3 tests/contexts.py
 	PLUS_OS=119 python3 tests/entry.py
 	PLUS_OS=119 python3 tests/basic.py
@@ -113,6 +119,7 @@ run: all
 .PHONY: benchmark
 benchmark: all
 	python3 tests/benchmark.py
+	python3 tests/history_bench.py
 
 .PHONY: device-speed
 device-speed:

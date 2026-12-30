@@ -15,7 +15,7 @@ def example(name,seq,want):
     return s[7:],r[-1]
 s,r=example('integral',integ+'28 2d 25 28 15 9',b'X^3/3+C')
 assert s[3].text.startswith(b'\x08(\xe0') and s[8].text.startswith(b'\x08(X\x12,X)\xe0')
-assert r[23:33]==bytes.fromhex('05 07 07 bb 6d 58 0d 2b 58 11')
+assert r[29:39]==bytes.fromhex('05 07 07 bb 6d 58 0d 2b 58 11')
 for i,name in [(8,'entry'),(-1,'integral')]:
     Path('build/call-'+name+'.pbm').write_bytes(b'P4\n96 64\n'+s[i].lcd)
 example('nested',factor+alg+'22 28 2d b 14 15 15 9',b'(X+3)(X-3)')

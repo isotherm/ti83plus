@@ -314,7 +314,7 @@ save:   ld e,(hl)
         or a
         jr nz,check
         ld a,c
-        cp 23
+        cp 29
         jr c,restore
 check:  ld de,magic
         ld b,4
@@ -380,7 +380,7 @@ text:   ld a,(hl)
         ld (row+1),a
         jr text
 name:   db $15,"P6HIST",0,0
-magic:  db "P6J",2
+magic:  db "P6J",3
 title:  db "MODE       2/2  ",0
 settingsText: db "CAS Home Classic",0,"1        2",0,"Auto Exact Apprx",0,"3    4     5",0," ",0,"ENTER Save",0,"CLEAR Cancel",0,0
 casText:db "CAS Home",0
@@ -396,6 +396,53 @@ which:  db "Y= number? 0-9",0
 ; Replay one translated key after the history callback has unwound.
 beforeScan:
         ld a,(state)
+        and $f8
+        cp $50
+        jr nz,checkScroll
+        ld a,(state)
+        push af
+        xor a
+        ld (state),a
+        pop af
+        bit 2,(iy+5)
+        jr z,replayScan
+        push hl
+        push de
+        push bc
+        push ix
+        and 7
+        push af
+        call promptRow
+        ld c,a
+        pop af
+        sub c
+        jr c,oneLine
+        jr z,oneLine
+        ld b,a
+recallLines:
+        set 2,(iy+5)
+        call $7f30
+        djnz recallLines
+oneLine:
+        pop ix
+        pop bc
+        pop de
+        pop hl
+checkScroll:
+        bit 2,(iy+5)
+        jr z,replayScan
+        ld a,($859a)
+        cp $40
+        jr nz,replayScan
+        ld a,(mode)
+        and $40
+        jr nz,replayScan
+        bit 0,(iy+20)
+        jr nz,replayScan
+        bit 2,(iy+1)
+        call nz,$7f30
+replayScan:
+        ld a,(state)
         cp $ff
         jr z,scan
         bit 7,a
@@ -410,6 +457,8 @@ beforeScan:
 scan:   ld a,$1a
         or a
         ret
+
+        include "src/prompt.inc"
 
 ; Only CAS Home uses these extended character tokens as function keys.
 ; Token strings have a length byte. TI pages our code out on return.
@@ -482,3 +531,6 @@ spellings:
         db 7,"expand(",7,"factor(",6,"solve(",7,"divide(",6,"value(",7,"define(",2,"F("
         db 2,"d(",2,8,"(",7,"defInt(",6,"limit(",7,"taylor(",8,"partial("
         include "src/basic.inc"
+
+        defs $7f00-$,$ff
+        incbin "build/scroll.bin"

@@ -12,7 +12,7 @@ static byte saved_op1[11], saved_backup[768];
 // against the AppVar length independently of the calculator code.
 static int history_size(void) {
     for(unsigned i=0x9d95;i<0xfc00;i++)
-        if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && RAM(i+3)==2)
+        if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && (RAM(i+3)==2 || RAM(i+3)==3))
             return word_at(i-2);
     return 0;
 }
@@ -114,8 +114,8 @@ static void run(unsigned ticks) {
             if(pc==START && fixture && !strcmp(fixture,"foreignKeys") &&
                     !(RAM(0x8a24)&16)) {
                 static const byte handler[]={0x83,0xfe,0x1b,0xc0,0x78,0xfe,0xff,0xc9};
-                memcpy(calc->mem+19*16384+0x3f80,handler,sizeof handler);
-                RAM(0x9b88)=0x80; RAM(0x9b89)=0x7f;
+                memcpy(calc->mem+19*16384+0x3e80,handler,sizeof handler);
+                RAM(0x9b88)=0x80; RAM(0x9b89)=0x7e;
                 RAM(0x9b8a)=19; RAM(0x9b8b)=0x63;
                 RAM(0x8a24)|=1;
             }
@@ -198,6 +198,7 @@ static void run(unsigned ticks) {
         }
 #ifdef GATE_LENGTH
         unsigned t=calc->z80.clock,pg=calc->mempagemap[1],stack=R(sp),a=R(af)>>8;
+        if(fixture && !strcmp(fixture,"scroll")) scroll_meter(pc,pg);
 #endif
         if(tilem_z80_run(calc,calc->z80.halted?100:1,NULL))exit(11);
 #ifdef GATE_LENGTH
@@ -230,7 +231,7 @@ static void press(int k) {
         }
         int size=history_size();
         for(unsigned i=0x9d95;size && i<0xfc00;i++)
-            if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && RAM(i+3)==2) {
+            if(RAM(i)=='P' && RAM(i+1)=='6' && RAM(i+2)=='J' && (RAM(i+3)==2 || RAM(i+3)==3)) {
                 printf("history ");
                 for(int j=0;j<size;j++)printf("%02x",RAM(i+j));
                 puts("");
@@ -246,7 +247,7 @@ static void press(int k) {
     putchar(' ');
     for(int i=0;i<768;i++)printf("%02x",lcd[i]);
     puts("");
-    if(fixture && !strcmp(fixture,"foreignKeys") && RAM(0x9b89)==0x7f) {
+    if(fixture && !strcmp(fixture,"foreignKeys") && RAM(0x9b89)==0x7e) {
         printf("owner %02x %04x %02x %02x\n",RAM(0x8a24),word_at(0x9b88),
                RAM(0x9b8a),RAM(0x9b8b));
     }
@@ -286,7 +287,22 @@ int main(int argc,char **argv) {
     reset_image();
     for(int i=1;i<argc;i++) {
         if(!strcmp(argv[i],"reset"))reset_image();
+        else if(!strcmp(argv[i],"legacy")) {
+            /* Simulate the v2 writer in the disposable calculator.
+             * Move the first pair over the six new cursor bytes.
+             * The spare capacity is legal v2 scratch. */
+            unsigned a=0x9d95;
+            while(a<0xfc00 && memcmp(&RAM(a),"P6J\003",4)) ++a;
+            if(a==0xfc00 || RAM(a+4)!=1 || word_at(a+21)!=38) return 37;
+            memmove(&RAM(a+23),&RAM(a+29),9);
+            RAM(a+3)=2;
+            RAM(a+21)=32;
+        }
         else press(strtol(argv[i],NULL,16));
+#ifdef GATE_LENGTH
+        if(fixture && !strcmp(fixture,"series") && !strcmp(argv[i],"9"))
+            printf("sample %u %u %d\n",callbacks,vat_ops,history_size());
+#endif
     }
 #ifdef GATE_LENGTH
     printf("timing %u %u %u %u\n",callbacks,gate_calls,gate_clocks,vat_ops);

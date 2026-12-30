@@ -1,5 +1,7 @@
 # Milestone 4.5 · Mathematical Home and Flash layout
 
+For the newer layout and history format, see [Milestone 4.75](milestone-4.75.md).
+
 Type into the TI editor as usual. Press **ENTER** to see the typeset
 expression on the left and its answer on the right. **↑** selects the
 last input. **TRACE** selects its result. **CLEAR** returns to editing.
