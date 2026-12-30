@@ -55,8 +55,14 @@ from MathPrint. PlusSix stays in its default Auto configuration.
 |---|---|---|
 | p, TI-83 Plus | 1.16 and 1.19 | Pass |
 | s, TI-83 Plus SE | 1.16 and 1.19 | Pass |
-| 4 and z, TI-84 Plus and SE | 2.53MP Classic | Partial. Math appears with an extra Done line |
-| 4 and z, TI-84 Plus and SE | 2.53MP MathPrint | Fail. Missing results and scattered glyphs |
+| 4 and z, TI-84 Plus and SE | 2.53MP Classic | Partial. Extra Done and stale pixels above some pairs |
+| 4 and z, TI-84 Plus and SE | 2.53MP MathPrint | Partial. Stale text above some results |
+
+In [4.9](milestone-4.9.md) the 83 Plus and SE match across all 56
+history rows. The bottom cursor blinks at different times. The 84
+checks retain the full frames because the affected rows differ by
+mode. Both modes now show math, but an extra Done or parts of older
+text can survive the incremental scroll. These remain known failures.
 
 All eight configurations launched the app, set the Home vector, reached
 the numeric callback and recovered stock fraction output after disable.

@@ -160,9 +160,9 @@ def test(model,os,mode):
     # Reviewed scanouts in order: 1/3, Ans*3, factor(X^2-9), integral, 2^3.
     # Keep known failures distinct from the working 83 Plus reference.
     expected={
-        'linear': ('64b89aea9adc','eefa20ef933f','2bf45802c9a4','c1a1b1ebb790','8789b242951f'),
-        'classic': ('5c26ebb3fe76','b40d5b730c44','967137e904d4','017642bae829','cefa128acfb5'),
-        'mathprint': ('d379303d5823','0c583ca6c4a0','a09ced863a9a','89b45a14773a','d14ee4457cbd'),
+        'linear': ('bf1fc7ad096f','c8b5eb5686e0','19278864e6bd','d7c644809e63','a26df9cd609b'),
+        'classic': ('1642a8774ecb','41e738d05d0c','e79d26e01e74','b20260c34635','f7c37cce608d'),
+        'mathprint': ('ea855bb11d71','9150283470b9','19183f7d0d34','8c817a6d70c6','1de5d3ad9ce4'),
     }
     frames={}
     for case in ('fraction','factor','integral','power'):
@@ -173,15 +173,12 @@ def test(model,os,mode):
         check(result['menu'],8,'fb4fcb3ae547',name+' menu')
         assert result['restored'][:192]==stock['third'][:192], (name,case,'disable')
         frames.update(result)
-    # Classic renders the same math as the 83 Plus before the extra Done.
-    if mode=='classic':
-        for label,rows,index in [('third',32,0),('factor',16,2),('integral',32,3),('square',16,4)]:
-            check(frames[label],rows,expected['linear'][index],name+' result '+label)
-    for label,rows,digest in zip(('third','ans','factor','integral','square'),
-                                 (32,48,16,32,16),expected[mode]):
-        check(frames[label],rows if mode=='linear' else 64,digest,name+' '+label)
-    status={'linear':'PASS','classic':'PARTIAL (extra Done after results)',
-            'mathprint':'FAIL (missing or corrupted output)'}
+    # The cursor blinks out of phase on the 83 Plus SE. Compare every
+    # history pixel on both models, and keep full failing 84 frames.
+    for label,digest in zip(('third','ans','factor','integral','square'),expected[mode]):
+        check(frames[label],56 if mode=='linear' else 64,digest,name+' '+label)
+    status={'linear':'PASS','classic':'PARTIAL (Done and stale text)',
+            'mathprint':'PARTIAL (stale text above results)'}
     return f'{name}: stock, launch, numeric hook and disable PASS | LCD {status[mode]}'
 
 if __name__=='__main__':
