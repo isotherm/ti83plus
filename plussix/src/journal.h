@@ -46,3 +46,9 @@ static Journal *journal(void) {
        j->count>KEEP || j->head>=KEEP) return 0;
     return j;
 }
+static U supported(U t) {
+    return (t>='0' && t<=0x3a) || (t>='A' && t<='Z') ||
+        t==0x70 || t==0x71 || t==0x72 || t==0x82 || t==0x83 ||
+        t==0xb0 || t==0xf0 || t==16 || t==17 || t==13 || t==0x2b ||
+        t==0xac || t==0xbc || t==0xc2 || t==0xc4 || t==0xbe || t==4;
+}

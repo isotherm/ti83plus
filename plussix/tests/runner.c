@@ -6,7 +6,7 @@
 static unsigned word_at(unsigned addr) {
     return RAM(addr)+256*RAM(addr+1);
 }
-static byte saved_op1[11];
+static byte saved_op1[11], saved_backup[768];
 static unsigned saved_fps, saved_base, saved_es, saved_ops, reserved;
 static unsigned started_at, in_hook, active_math, adds, subs, shifts, reads;
 static const char *fixture;
@@ -37,6 +37,17 @@ static void run(unsigned ticks) {
         if(active_math && R(sp)<low_sp)low_sp=R(sp);
         if(active_math && pc<0x4000)observe_math(pc);
         if (pc>=0x4000 && pc<0x8000 && !peer && calc->mempagemap[1]==21) {
+            // Check the entire borrowed appBackUpScreen, including the
+            // bank trampoline, on return from an editor or a submission.
+            if(pc==HOOK+1 && ((R(af)>>8)==2 ||
+                    ((R(af)>>8)==1 && ((R(bc)>>8)==3 || (R(bc)>>8)==4)))) {
+                for(unsigned j=0;j<sizeof saved_backup;j++)
+                    saved_backup[j]=RAM(0x9872+j);
+            }
+            if(pc==FINISH_ACTION) {
+                for(unsigned j=0;j<sizeof saved_backup;j++)
+                    if(saved_backup[j]!=RAM(0x9872+j))exit(22);
+            }
             if(pc==HOOK+1 && fixture && !strncmp(fixture,"trace",5)) {
                 printf("edit %02x %04x %04x %04x %04x %04x %04x %02x ",
                     R(af)>>8,R(bc),R(de),word_at(0x96f4),word_at(0x96f6),
@@ -107,7 +118,7 @@ static void run(unsigned ticks) {
                 for(int j=0;j<11;j++)if(saved_op1[j]!=RAM(0x8478+j))exit(14);
                 if (saved_es!=word_at(0x9302))exit(20);
                 if (!PROBE_END && (saved_ops!=word_at(0x9828) || saved_fps!=word_at(0x9824) ||
-                                   saved_base!=word_at(0x9822))){fprintf(stderr,"FPS %04x %04x base %04x %04x OPS %04x %04x\n",saved_fps,word_at(0x9824),saved_base,word_at(0x9822),saved_ops,word_at(0x9828));exit(15);}
+                                   saved_base!=word_at(0x9822)))exit(15);
             }
             if (!PROBE_END && pc==RENDER &&
                 (word_at(0x9824)!=saved_fps+reserved || word_at(0x9822)!=saved_base))

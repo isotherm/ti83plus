@@ -236,6 +236,7 @@ static U token(U k) {
     case 0x82:case 0x83:return k;
     case 0x84:return 0xf0; case 0x85:return 16; case 0x86:return 17;
     case 0x8b:return 0x2b; case 0x8c:return 0xb0; case 0x8d:return 0x3a;
+    case 0xc5:return 0x72; case 0x8a:return 4;
     case 0xb4:return 'X'; case 0xbd:return 13; case 0xbe:return 0xbc;
     case 0xb7:return 0xc2; case 0xb9:return 0xc4; case 0xbf:return 0xbe;
     default:return 0;
@@ -248,7 +249,7 @@ static U character(U t) {
     case 0x82:return '*'; case 0x83:return '/';
     case 0xf0:return '^'; case 16:return '('; case 17:return ')';
     case 0x3a:return '.'; case 0x2b:return ','; case 13:return '2';
-    case 0xbc:return 0x10;
+    case 0xac:return 0xc4; case 0xbc:return 0x10;
     default:return t;
     }
 }
@@ -286,7 +287,27 @@ static void segment(U x,U y,U start,U count) {
         put(t);
     }
 }
+/* Show the live fraction below the caret line. Only split an unambiguous
+ * quotient. A sum such as 1/2+3 must never appear as 1/(2+3). */
+static void preview(void) {
+    U i,n=desk->edit.n,slash=0,depth=0;
+    desk->length=desk->split=0;
+    if(n<3 || n>29) return;
+    for(i=0;i<n;i++) {
+        U t=desk->edit.t[i];
+        if(t==16) ++depth;
+        else if(t==17) { if(!depth) return; --depth; }
+        else if(t==0x83 && !depth && !slash) slash=i;
+        else if((t>='0' && t<=0x3a) || (t>='A' && t<='Z') || t==0xb0 || t==0xf0) {}
+        else if(!depth || (t!=0x70 && t!=0x71 && t!=0x82 && t!=0x83)) return;
+        desk->answer[i]=character(t);
+    }
+    if(!depth && slash && slash+1<n && slash<=14 && n-slash<=15) {
+        desk->length=n; desk->split=slash;
+    }
+}
 static void draw(void) {
+    if(REQUEST==4) preview();
     U n=desk->split,len=desk->length,d=len-n-1,width=n>d?n:d,i;
     wipe();
     label(0,0,"PlusSix");
@@ -294,10 +315,10 @@ static void draw(void) {
     if(desk->age) { at(82,0); put('0'+desk->age); }
     drawTokens();
     if(!desk->edit.n && !desk->status) {
-        label(0,28,"Up recall  MODE settings");
-        label(0,37,"Y= graph  ZOOM more");
+        label(0,28,REQUEST?"Type here   MODE cycles":"Up recall  MODE settings");
+        label(0,37,REQUEST?"Y= recall   Down edit":"Y= graph  ZOOM more");
         label(0,46,"CLEAR exit");
-    } else if(desk->status) label(1,35,"Unevaluated");
+    } else if(desk->status) label(1,35,REQUEST==3?"Cannot insert":"Unevaluated");
     else if(n && width<=14) {
         U top=measure(0,n),bottom=measure(n+1,d);
         width=top>bottom?top:bottom;
@@ -314,7 +335,7 @@ static void draw(void) {
             if(len>desk->pan+15) segment(1,42,desk->pan+15,len-desk->pan-15);
         }
     }
-    if(REQUEST==3) label(0,55,desk->argument?"< Input   [Result]":"[Input]   Result >");
+    if(REQUEST==3) label(0,55,desk->argument?"   Input     > Result":"> Input       Result");
     else if(REQUEST==4) label(0,55,"MATH   VARS   Y=   ZOOM");
     else label(0,55,len>30?"TRACE more   Up recall":"MATH algebra VARS calc");
 }

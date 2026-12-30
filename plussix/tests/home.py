@@ -45,6 +45,15 @@ for name,seq,want in [
     ('new','1 22 d 12 9',b'1/31-3')]:
     s=session(name,seq+' 0')
     assert compact(s[-1]).endswith(want),(name,compact(s[-1]))
+s=session('integral','28 2d 25 21 25 1a 1 17 12 36 11 a 22 9')
+assert compact(s[8]).endswith(b'8-3') and compact(s[-1]).endswith(b'11--3')
+s=session('decimal','19 1b 9 4 3 9 a 22 9')
+assert compact(s[-1]).endswith(b'.5+11.5')
+s=session('preview','22 d 12 1 f 9')
+picture('preview-home',s[3])
+assert s[2].lcd==s[4].lcd and s[2].lcd!=s[3].lcd
+s=session('setting','1 37 f 19 1b 9')
+assert compact(s[-1]).endswith(b'1-2')
 s=session('overlay','28 2d 1 35 22 28 2d 1 35 1a 35 31 '+'0 '*24)
 stock=run('manual-home-graph','35 28 e 1a 1 1a 28 31 '+'0 '*24)[0][-1]
 assert stock.lcd==s[-1].lcd

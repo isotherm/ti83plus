@@ -61,12 +61,6 @@ put_token:
         ret
     __endasm;
 }
-static U supported(U t) {
-    return (t>='0' && t<=0x3a) || (t>='A' && t<='Z') ||
-        t==0x70 || t==0x71 || t==0x72 || t==0x82 || t==0x83 ||
-        t==0xb0 || t==0xf0 || t==16 || t==17 || t==13 || t==0x2b ||
-        t==0xbc || t==0xc2 || t==0xc4 || t==0xbe || t==4;
-}
 static U loadLine(void) {
     U *p=PTR(0x96f4),*q=PTR(0x96f8),i=0;
     while(p<PTR(0x96f6)) {
@@ -96,6 +90,7 @@ static U toLine(void) {
         }
         else if(c=='(') c=16;
         else if(c==')') c=17;
+        else if(c=='.') c=0x3a;
         else if(c==0xc4) c=0xac;
         else if(c!='X' && c!='Y' && (c<'0'||c>'9')) return 0;
         desk->equation[n++]=c;
@@ -107,7 +102,7 @@ static U toLine(void) {
 }
 static void browse(Journal *j) {
     U age=0,result=0,i,k;
-    if(!j->count) { label(0,25,"History empty"); key(); return; }
+    if(!j->count) { wipe(); label(0,25,"History empty"); key(); return; }
     for(;;) {
         Record *r=j->history+(j->head+age)%KEEP;
         if(r->input.n>CAP || r->output.n>SHOW || r->split>=r->output.n) return;
@@ -121,7 +116,9 @@ static void browse(Journal *j) {
         if(k==9 || k==0x40) return;
         if(k==5) {
             if(result && !toLine()) { desk->status=1; continue; }
-            if(desk->edit.n) { replaceLine(); }
+            for(i=0;i<desk->edit.n;i++) if(!supported(desk->edit.t[i])) break;
+            if(i!=desk->edit.n) { desk->status=1; continue; }
+            if(desk->edit.n) replaceLine();
             return;
         }
         if(k==3 && age+1<j->count) ++age;
@@ -155,7 +152,7 @@ static U editHome(Journal *j) {
                 if(cmd==255) continue;
                 j->pending=cmd+1;
             }
-            if(changed) { replaceLine(); }
+            if(changed) replaceLine();
             return k==4?1:5;
         } else if(k==10 && desk->edit.n) {
             if(desk->cursor==desk->edit.n) --desk->cursor;
@@ -179,21 +176,33 @@ static void stoAns(void) __naked {
         ret
     __endasm;
 }
-static void scalar(void) {
+static U scalar(void) {
     U i,*w;
-    if(!toLine()) return;
+    if(!toLine()) return 1;
     for(i=0;i<desk->edit.n;i++) {
         U c=desk->edit.t[i];
-        if((c<'0'||c>'9') && c!=0xb0 && c!=0x83) return;
+        if((c<'0'||c>'9') && c!=0xb0 && c!=0x83) return 1;
     }
     w=reserve(1692);
-    if(!w) return;
+    if(!w) return 0;
     w[0]=1; w[1]=desk->edit.n; *(U **)(w+2)=desk->edit.t;
     if(compute(w) && w[4]) {
-        for(i=0;i<9;i++) OP[i]=w[i+5];
+        desk->split=w[15];
+        for(i=0;i<9;i++) desk->equation[i]=w[i+5];
         release(1692);
+        for(i=0;i<9;i++) OP[i]=desk->equation[i];
         stoAns();
+        Journal *j=journal();
+        if(j) {
+            Hint *h=j->cache;
+            h->name=0;
+            for(i=0;i<9;i++) h->real[i]=desk->equation[i];
+            h->exact.n=desk->length;
+            for(i=0;i<desk->length;i++) h->exact.t[i]=desk->answer[i];
+            h->name=0x72;
+        }
     } else release(1692);
+    return 1;
 }
 static U action(Journal *j) {
     U i,ok;
@@ -206,7 +215,9 @@ static U action(Journal *j) {
     desk->book.fn.n=j->fn.n;
     for(i=0;i<j->fn.n;i++) desk->book.fn.t[i]=j->fn.t[i];
     ok=numeric();
-    if(ok && desk->length) scalar();
+    if(ok && desk->length) {
+        if(!scalar()) { j->handled=1; return 1; }
+    }
     else {
         static const char msg[]="Unevaluated";
         desk->length=sizeof(msg)-1; desk->split=0;

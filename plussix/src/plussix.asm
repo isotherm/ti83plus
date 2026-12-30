@@ -1,4 +1,4 @@
-; PlusSix for the TI-83 Plus. Pasmo, Home page and desk page.
+; PlusSix for the TI-83 Plus. Pasmo, Home, editor and algebra banks.
         org $4000
         db $80,$0f,0,0,0,0
         db $80,$12,1,4
@@ -140,8 +140,8 @@ exitMsg: db "ENTER for Home",0
 offMsg: db "PlusSix off",0
 busyMsg: db "Home hook busy",0
 
-; Pass all submissions through TI-OS. Only override display of real
-; results on full-screen Home. Keep mode local to our registered slot.
+; Normal ENTER goes through TI-OS. Formal commands consume event 2.
+; Only handle full-screen results. The hook slot holds the live mode.
 hook:   db $83
         if not defined PROBE
         cp 1
@@ -156,8 +156,6 @@ hook:   db $83
         ld a,(mode)
         bit 7,a
         jp nz,reply
-        cp 2
-        jp nc,pass
         ld a,(op1)
         and $7f
         jp nz,pass
@@ -178,6 +176,9 @@ hook:   db $83
         push hl
         ld a,(op1+10)
         push af
+        ld a,(mode)
+        cp 2
+        jp nc,miss
         ld hl,$2305           ; prgm# is still current at display time
         ld (op1),hl
         ld hl,0
@@ -356,6 +357,9 @@ restore:
         ld (op1),hl
         ld a,c
         or a
+        if not defined PROBE
+        call z,recordNative
+        endif
 done:   pop ix
         pop bc
         pop de
@@ -460,6 +464,28 @@ glyph:  push bc
         defs $4400-$,0
         incbin "build/core.bin"
         include "src/gate.inc"
+recordNative:
+        ld hl,op1
+        ld b,6
+saveNative:
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push de
+        djnz saveNative
+        call nativeHistory
+        ld hl,op1+11
+        ld b,6
+restoreNative:
+        pop de
+        ld (hl),d
+        dec hl
+        ld (hl),e
+        dec hl
+        djnz restoreNative
+        xor a
+        ret
 ; Only the two vertical arrows enter the Home overlay.
 onKey:
         bit 0,(iy+20)
@@ -532,7 +558,7 @@ submit:
         ld de,1558
         or a
         sbc hl,de
-        jr c,ignoreAction
+        jr c,noWorkspace
         ld hl,774
         bcall $43a8
         call backupPtr
@@ -552,6 +578,8 @@ submit:
         pop af
         or a
         jr z,finishAction
+noWorkspace:
+        ld a,1
         ld hl,mode
         set 7,(hl)
         jr finishAction

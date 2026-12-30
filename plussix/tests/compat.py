@@ -19,6 +19,13 @@ for n in (291,426,466,491,496,501,506,516,526):
     assert (b'.3333333333' in s[-1].text)==(free[1]<593)
     assert s[-1].stacks==s[-6].stacks
 
+# A formal request should never accidentally evaluate X numerically when
+# there is room for an editor but insufficient space for the closed gate.
+s,_,_=run('pressure-command',home+dim(999,'22')+dim(999,'1a')+dim(426,'12')+
+          'f 28 2d 1 17 22 0 f '+third)
+assert b'No RAM' in s[-6].text and s[-6].stacks==s[-1].stacks
+assert s[-1].text[30:64:16]==b'1-3'
+
 # PRGM > NEW > A. Run it, then exercise the Home hook again.
 for name,body,want in [('frac','22 d 12',b'.3333333333'),('store','22 d 12 2a 28 9 28 c 12',b'1'),
                        ('power','1a e 22 21',b'1024'),('sum','1a d 12 a 22 d 24',b'.8095238095'),
@@ -27,7 +34,8 @@ for name,body,want in [('frac','22 d 12',b'.3333333333'),('store','22 d 12 2a 28
     stock=run('basic-native-'+name,seq)[0][-1]
     plus=run('basic-plus-'+name,home+seq+'f '+third)[0]
     assert stock.text.startswith(b'prgmA') and stock.text.rstrip().endswith(want+b'\xe0'),stock
-    assert stock.text==plus[-6].text and plus[-6].stacks[0]==plus[-6].stacks[1],name
+    assert stock.text==plus[-6].text,name
+    assert all(int(a,16)+13==int(b,16) for a,b in zip(plus[-6].stacks,stock.stacks)),name
     assert plus[-1].text[30:64:16]==b'1-3'
 
 # Memory management > AppVars > ENTER. Reset destroys RAM, retaining Flash.

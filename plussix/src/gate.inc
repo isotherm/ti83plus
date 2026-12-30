@@ -1,4 +1,4 @@
-; The active app owns appBackUpScreen. Run the page switch from RAM.
+; In Home the caller saves appBackUpScreen. The busy fallback owns it.
 ; A = relative page, DE = argument. Return A. Page zero calls the
 ; Home arithmetic core. Other pages have a JP at $4000.
 openDesk:

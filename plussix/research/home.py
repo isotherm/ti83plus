@@ -17,5 +17,5 @@ top,cursor,tail,end=map(lambda x:int(x,16),right[4:8])
 assert cursor-top==2 and end-tail==1
 assert [e[1] for e in ed if e[1]!='01']==['03','02','00','02','00']
 assert all((int(e[8],16)&4!=0)==(e[1]=='01') for e in ed)
-assert screens[-1].text.rstrip().endswith(b'1\xe0')
+assert screens[-1].text.rstrip().endswith(b'1 \xe0')
 print('Home key, gap, submit, store and native Ans passed')

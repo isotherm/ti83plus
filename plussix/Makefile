@@ -24,6 +24,7 @@ test: all build/Probe.8xk
 	python3 tests/check_math.py
 	python3 tests/check_poly.py
 	python3 research/bit5.py
+	python3 research/home.py
 	python3 tests/test.py
 	python3 tests/desk.py
 	python3 tests/home.py
@@ -53,6 +54,7 @@ compatibility: all
 	python3 tests/compat.py
 
 test-119: all build/Probe.8xk
+	PLUS_OS=119 python3 research/home.py
 	PLUS_OS=119 python3 tests/test.py
 	PLUS_OS=119 python3 tests/desk.py
 	PLUS_OS=119 python3 tests/home.py

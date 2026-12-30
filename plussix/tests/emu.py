@@ -49,6 +49,7 @@ def prepare(name):
     flags = [f'-D{k}={sym.get(v, 0)}' for k, v in
              [('SIZE_CHOSEN','sizeChosen'), ('MATH_ENTRY','evaluateStack'), ('GENERAL','general'), ('EVALUATED','evaluated'),
               ('HOOK', 'hook'), ('RENDER', 'render'), ('START', 'start'), ('DONE', 'done'),
+              ('FINISH_ACTION','finishAction'),
               ('MEM_RESULT','memResult'), ('CHECK', 'checkEntry'), ('PROBE_END', 'probeEnd')]]
     subprocess.run(['cc', '-O2', '-I'+str(emu), *flags, 'tests/runner.c',
                     emu/'libtilemcore.a', '-lm', '-o', 'build/runner'], check=True)

@@ -31,7 +31,8 @@ for case, seq, result in [
         assert actual.text.rstrip().endswith(result+b' \xe0')
     else:
         assert actual.text == control.text and actual.text.rstrip().endswith(result+b'\xe0')
-    assert actual.stacks==first.stacks or case in ('store','list')
+    # The journal's VAT entry costs 13 bytes even with the editor open.
+    assert all(int(a,16)+13==int(b,16) for a,b in zip(actual.stacks,control.stacks))
 
 # Reuse a fraction only while the real in TI's VAT still matches it.
 for label,store,read in [('Ans','','36 11 '),('A','2a 30 2f ','30 2f '),('X','2a 28 ','28 ')]:
@@ -121,6 +122,9 @@ s,_,_=run('cancellation',home+cancel+'36 11 a 22 9')
 assert s[-6].text.rstrip().endswith(b'1 \xe0') and s[-1].text.rstrip().endswith(b'2 \xe0')
 assert run('stock-cancellation',cancel)[0][-1].text.rstrip().endswith(b'0\xe0')
 
+# Disable the hook before reading X. A cached display cannot satisfy this.
+s,_,_=run('direct-store',home+cancel[:-2]+'2a 28 9 '+launch+'23 9 f 28 9')
+assert not s[-1].enabled and s[-1].text.rstrip().endswith(b'1\xe0')
 s,_,_=run('corrected-store',home+cancel+'36 11 2a 28 9 f 28 a 22 9')
 assert s[-1].text.rstrip().endswith(b'2 \xe0')
 s,_,_=run('modes',launch+'1a 9 27 1 9 12 9 27 1 9 22 9 f '+third)
