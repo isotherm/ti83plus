@@ -10,7 +10,7 @@ int evaluate(const U *s,U n,U op,U *out) {
     Arena w;
     desk->edit.n=n; desk->command=op;
     for(U i=0;i<n;i++) desk->edit.t[i]=s[i];
-    if(!entry(&w)) return 0;
+    if(!symbolic(&w)) return 0;
     for(U i=0;i<desk->length;i++) out[i]=desk->answer[i];
     return desk->length;
 }

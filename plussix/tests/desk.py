@@ -72,3 +72,12 @@ check('22 25 1a 25 1a 25 23 33 1a',b'')
 check('1a 28 2d a 28 b 22 2f 1a',b'(X+1)(2X-1)')
 check('22 d 1d 22 a 28 2d 15 17 1a',b'atan(X)+C')
 check('28 2d a 22 2f 12',b'X=+/-i')
+check('22 25 21 25 21 25 21 25 1a 25 21 25 21 25 21 25 12 33 22',b'6')
+check('28 a 28 30 22 17 13',b'')
+check('28 2d a 1a 28 35 1a f 35 22 9',b'2X+2')
+check('28 2d a 1a 28 35 24 f 35 22 9',b'X^2-2X')
+check('28 2d a 1a 28 35 1c f 35 22 9',b'X^2')
+screens,data=session('six-entries',''.join(k+' 9 f ' for k in '22 1a 12 23 1b 13 24'.split())+'4 '*7+'9')
+assert data[-1][5]==6 and result(data[-1])==b'2'
+screens,data=session('long-desk','22 21 e 14 14 9 '+'0 '*5+'32')
+assert result(data[-1])==b'1'+b'0'*99 and screens[-1].lcd!=screens[-2].lcd

@@ -324,38 +324,47 @@ static U format(Work *w) {
  * holds exact operands throughout. Leave symbolic constants to TI-OS. */
 static U native(Work *w) {
     Rat *v=w->vals;
-    U i=0, j, *digits=w->buf;
+    U i=0,j,d=0,integer;
     int exponent;
     w->store=0;
     if (v->pi || v->e) return 1;
     for (j=0;j<9;++j) w->real[j]=0;
     w->real[1]=0x80;
     if (v->num.n) {
-        if (one(&v->den)) copy(&w->q,&v->num);
+        integer=one(&v->den);
+        if (integer) copy(&w->q,&v->num);
         else divide(w,&v->num,&v->den);
-        exponent=(int)w->q.n-1;
         j=w->q.n;
-        while (i<15 && j) digits[i++]=get(&w->q,--j);
+        exponent=(int)j-1;
         while (i<15) {
-            U d=0;
-            if (!one(&v->den) && w->r.n) {
+            if (j) d=get(&w->q,--j);
+            else {
+                if (integer || !w->r.n) { d=0; break; }
                 if (!digit(&w->r,0)) return 0;
+                d=0;
                 while (cmp(&w->r,&v->den)>=0) { sub(&w->r,&v->den); ++d; }
+                if (!i && !d) {
+                    if (--exponent < -99) return 0;
+                    continue;
+                }
             }
-            if (!i && !d) {
-                if (--exponent < -99) return 0;
-            } else digits[i++]=d;
+            if (i==14) break;
+            w->real[2+i/2]|=i&1 ? d : d<<4;
+            ++i;
         }
-        if (digits[14]>=5) {
-            j=14;
-            while (j && digits[j-1]==9) digits[--j]=0;
-            if (j) ++digits[j-1];
-            else { digits[0]=1; ++exponent; }
+        if (d>=5) {
+            j=9;
+            while (--j>=2) {
+                U pair=w->real[j];
+                if (pair==0x99) { w->real[j]=0; continue; }
+                w->real[j]+=((pair&15)==9 ? 7 : 1);
+                break;
+            }
+            if (j==1) { w->real[2]=0x10; ++exponent; }
         }
         if (exponent>99) return 0;
         w->real[0]=v->neg ? 0x80 : 0;
         w->real[1]=128+exponent;
-        for (i=0;i<7;++i) w->real[i+2]=(digits[i*2]<<4)|digits[i*2+1];
     }
     w->store=1;
     return 1;

@@ -96,7 +96,7 @@ def benchmark(run,home):
     for expr,new,old in zip(samples,*data):
         assert new[6:8]==['1','1'] and old[6:8]==['0','1']
         assert new[8]==old[8] and old[1]=='1692'
-        print('benchmark',expr,new[1],new[2],old[2])
+        print('benchmark',expr,new[1],new[2],old[2],'SP',new[9],old[9])
 
 
 def boundaries(run,home,third,fraction):

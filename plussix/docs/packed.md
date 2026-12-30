@@ -1,6 +1,6 @@
 # Packed evaluator measurements
 
-Compare commit 788412e with the packed build on the same TI-83 Plus
+Compare commit 788412e with the packed build bcc43fa on the same TI-83 Plus
 OS 1.16 TilEm image. Run `make test` from the project root in each
 checkout. Read the benchmark rows and `build/bench-es.log`. Times are
 emulated Z80 clocks between evaluator entry and the hook's evaluated
@@ -16,6 +16,8 @@ StoAns. They measure neither key latency nor total CPU stack usage.
 | 10²⁸ as a literal, minus 1 | 981 → 189 | 110,915 → 88,809 |
 | 123456789012345 × 98765432109876 | 981 → 189 | 650,942 → 606,235 |
 | 100000000000000000001 / 100000000000001 | 981 → 189 | 3,827,026 → 3,987,181 |
+
+See [the later optimization pass](stabilization.md) for current timings.
 
 The unsigned one-page image shrank from 11,326 to 11,133 bytes.
 The last division got 4% slower. Computing guard digits with the

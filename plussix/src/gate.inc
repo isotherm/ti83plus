@@ -10,7 +10,7 @@ openDesk:
         ld ($989f),a
         ld a,1
         call $9872
-        jp menu
+        jp start
 gate:   ld c,a
         in a,(6)
         push af

@@ -1,10 +1,10 @@
-; PlusSix for the TI-83 Plus. Pasmo, single Flash page.
+; PlusSix for the TI-83 Plus. Pasmo, Home page and desk page.
         org $4000
         db $80,$0f,0,0,0,0
         db $80,$12,1,4
         db $80,$21,1,$80,$31,5
         db $80,$47,"PlusSix"
-        db $80,$81,3,$80,$90
+        db $80,$81,2,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
         db 2,$0d,$40
         defs 64,0
@@ -42,7 +42,10 @@ start:  bcall $4546           ; ClrScrnFull
         jr menu
 busy:   ld hl,busyMsg
         call print
-        jr waitExit
+        bcall $452e
+        ld hl,deskMsg
+        call print
+        jp waitExit
 install:
         in a,(6)
         ld hl,hook
@@ -101,7 +104,11 @@ waitExit:
         call print
 waitAgain:
         bcall $4972
-        cp 5
+        bit 4,(iy+$34)
+        jr z,exitOnly
+        cp $93
+        jp z,openDesk
+exitOnly: cp 5
         jr z,quit
         cp 9
         jr nz,waitAgain
@@ -120,7 +127,8 @@ title:  db "PlusSix ",0
 autoMsg: db "Auto",0
 exactMsg: db "Exact",0
 approxMsg: db "Approx",0
-choices: db "1 Auto",0,"2 Exact",0,"3 Approx",0,"4 Disable",0,"5 Math desk",0
+choices: db "1 Auto",0,"2 Exact",0,"3 Approx",0,"4 Disable",0
+deskMsg: db "5 Math desk",0
 exitMsg: db "ENTER for Home",0
 offMsg: db "PlusSix off",0
 busyMsg: db "Home hook busy",0
@@ -428,5 +436,3 @@ glyph:  push bc
         include "src/gate.inc"
         defs $8000-$,$ff
         incbin "build/desk.bin"
-        defs $c000-$,$ff
-        incbin "build/poly.bin"

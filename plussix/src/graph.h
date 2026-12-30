@@ -93,16 +93,14 @@ static U exportGraph(void) {
 }
 static U graphMenu(void) {
     U k;
-    wipe();
-    label(0,0,"Graph  /  free Y slot");
-    label(0,8,"1 Send polynomial");
-    label(0,16,"2 Send derivative");
-    label(0,24,"3 Tangent P,x");
-    label(0,32,"4 Shift P(X+a),a");
-    label(0,40,"5 Slope P,x");
-    label(0,48,"6 Roots");
-    label(0,56,"7 Mirror   8 Even part");
-    k=key();
+    k=menu("Graph  /  free Y slot\0"
+           "1 Send polynomial\0"
+           "2 Send derivative\0"
+           "3 Tangent P,x\0"
+           "4 Shift P(X+a),a\0"
+           "5 Slope P,x\0"
+           "6 Roots\0"
+           "7 Mirror   8 Even part\0");
     if(k==0x95 || k==0x96) return k-0x95+24;
     if(k==0x94) return 2;
     return k>=0x8f && k<=0x93 ? k-0x8f+13 : 255;

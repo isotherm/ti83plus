@@ -10,11 +10,16 @@ static byte saved_op1[11];
 static unsigned saved_fps, saved_base, saved_es, saved_ops, reserved;
 static unsigned started_at, in_hook, active_math, adds, subs, shifts, reads;
 static const char *fixture;
+static unsigned peer, peer_calls, low_sp, hook_sp;
+static unsigned target(unsigned call) {
+    byte *entry=calc->mem+0x68000+call;
+    return entry[0]+256*entry[1];
+}
 static void observe_math(unsigned pc) {
-    if(pc==0x142d) ++adds;
-    if(pc==0x14a2) ++subs;
-    if(pc==0x1374) ++shifts;
-    if(pc!=0x296c)return;
+    if(pc==target(0x41fe)) ++adds;
+    if(pc==target(0x4204)) ++subs;
+    if(pc==target(0x41e9)) ++shifts;
+    if(pc!=target(0x46b4))return;
     ++reads;
     unsigned es=word_at(0x9302), n=(reserved-27)/54;
     if(es!=saved_fps+reserved || es!=word_at(0x9824) || n<1 || n>10)exit(17);
@@ -26,8 +31,12 @@ static void run(unsigned ticks) {
     unsigned begin=calc->z80.clock;
     while ((unsigned)(calc->z80.clock-begin)<ticks) {
         unsigned pc=R(pc);
+        if(peer && pc>=0x4000 && pc<0x8000 && calc->mempagemap[1]==21 &&
+           (pc==0x4084 || pc==0x4088 || pc==0x408c || pc==0x47d1 || pc==0x5de7))
+            ++peer_calls;
+        if(active_math && R(sp)<low_sp)low_sp=R(sp);
         if(active_math && pc<0x4000)observe_math(pc);
-        if (pc>=0x4000 && pc<0x8000 && calc->mempagemap[1]==21) {
+        if (pc>=0x4000 && pc<0x8000 && !peer && calc->mempagemap[1]==21) {
             // Synthetic contention fixtures stop at the status screen.
             if (pc==START && fixture && (*fixture=='a' || *fixture=='p')) {
                 RAM(0x8a24)|=0x10;
@@ -35,6 +44,11 @@ static void run(unsigned ticks) {
                 RAM(0x9b8e)=20;
                 if (*fixture=='a') { RAM(0x9b8c)^=1; RAM(0x9b8e)=21; }
             }
+            if(pc==START && fixture && !strcmp(fixture,"Omnicalc") && !(RAM(0x8a24)&16)) {
+                RAM(0x8a24)|=16;
+                RAM(0x9b8c)=0xe6; RAM(0x9b8d)=0x5d; RAM(0x9b8e)=19;
+            }
+            if(pc==MEM_RESULT)printf("free %u\n",R(hl));
             // Compare both kernels on the same page by forcing the general
             // reservation in just the control run. No ROM bytes are patched.
             if(pc==SIZE_CHOSEN && fixture && *fixture=='g') R(de)=1692;
@@ -47,6 +61,7 @@ static void run(unsigned ticks) {
                 if (!PROBE_END && pc==GENERAL && reserved!=1692)exit(18);
                 if (pc==MATH_ENTRY && reserved!=27+54*(1+RAM(saved_fps+1)/14))exit(19);
                 started_at=calc->z80.clock;
+                low_sp=hook_sp=R(sp);
                 active_math=1;
                 adds=subs=shifts=reads=0;
             }
@@ -54,7 +69,7 @@ static void run(unsigned ticks) {
                 printf("math %u %u %u %u %u %u %u ",reserved,calc->z80.clock-started_at,
                        adds,subs,shifts,reads,R(af)>>8);
                 for(int j=0;j<10;j++)printf("%02x",RAM(R(ix)+4+j));
-                puts("");
+                printf(" %u\n",hook_sp-low_sp);
                 active_math=0;
             }
             if (pc==HOOK+1 && (R(af)>>8)==0) {
@@ -109,7 +124,7 @@ static void press(int k) {
     if(k==9 && !calc->z80.halted)run(800000);
     if(fixture && !strcmp(fixture,"desk")) {
         printf("desk ");
-        for(unsigned j=0;j<sizeof(byte)*600;j++)printf("%02x",RAM(0x98a0+j));
+        for(unsigned j=0;j<600;j++)printf("%02x",RAM(0x98a0+j));
         puts("");
     }
     printf("screen %02x %04x %04x %02x %02x%02x%02x ",k,R(pc),R(sp),
@@ -122,10 +137,7 @@ static void press(int k) {
     for(int i=0;i<768;i++)printf("%02x",lcd[i]);
     puts("");
 }
-int main(int argc,char **argv) {
-    fixture=getenv("BUSY");
-    calc=tilem_calc_new(TILEM_CALC_TI83P);
-    if(fread(calc->mem,1,524288,stdin)!=524288)return 2;
+static void reset_image(void) {
     tilem_calc_reset(calc);
     memset(calc->ram,0,32768);
     run(1200000);
@@ -134,6 +146,17 @@ int main(int argc,char **argv) {
     press(0x29);
     run(6500000);
     press(15);
-    for(int i=1;i<argc;i++)press(strtol(argv[i],NULL,16));
+}
+int main(int argc,char **argv) {
+    fixture=getenv("BUSY");
+    calc=tilem_calc_new(TILEM_CALC_TI83P);
+    if(fread(calc->mem,1,524288,stdin)!=524288)return 2;
+    peer=fixture && !strcmp(fixture,"peer");
+    reset_image();
+    for(int i=1;i<argc;i++) {
+        if(!strcmp(argv[i],"reset"))reset_image();
+        else press(strtol(argv[i],NULL,16));
+    }
+    if(peer)printf("peer %u %02x %02x %02x\n",peer_calls,RAM(0x8a24),RAM(0x8a25),RAM(0x8a26));
     tilem_calc_free(calc);
 }

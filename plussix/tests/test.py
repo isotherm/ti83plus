@@ -132,4 +132,4 @@ screens, events, probes = run('temporary', home+third+'9 '*15+ans3)
 assert probes == [['9df8','b5fa','b5fa','b5fa']]*17
 assert screens[-1].text.rstrip().endswith(b'1\xe0')
 assert screens[-1].stacks == ('fce9','fce9')
-print('PASS: signed PlusSix and temporary-storage probe on TI-83 Plus OS 1.16')
+print('PASS: signed PlusSix and temporary-storage probe on TI-83 Plus')

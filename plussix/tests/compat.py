@@ -1,0 +1,61 @@
+"""Measure OS integration through the real program, list and memory editors."""
+from pathlib import Path
+import emu
+from emu import prepare,run,launch,home,third,cache
+from stack_cases import keys
+
+prepare('PlusSix')
+def dim(n,k):
+    return ' '.join(keys[c] for c in str(n))+' 2a 36 20 3 12 36 '+k+' 15 9 f '
+for n in (425,560,600,625,630,635,640,650,660):
+    name='pressure'+str(n)
+    s,_,_=run(name,home+dim(999,'22')+dim(999,'1a')+dim(n,'12')+'1a d 12 a 22 d 24 9 f '+third)
+    free=[int(l.split()[1]) for l in Path('build/'+name+'.log').read_text().splitlines()
+          if l.startswith('free ')][-2:]
+    print('free',n,free)
+    assert (b'17' in s[-6].text)==(free[0]>=2204)
+    assert (b'.8095238095' in s[-6].text)==(free[0]<2204)
+    assert (s[-1].text[30:64:16]==b'1-3')==(free[1]>=593)
+    assert (b'.3333333333' in s[-1].text)==(free[1]<593)
+    assert s[-1].stacks==s[-6].stacks
+
+# PRGM > NEW > A. Run it, then exercise the Home hook again.
+for name,body,want in [('frac','22 d 12',b'.3333333333'),('store','22 d 12 2a 28 9 28 c 12',b'1'),
+                       ('power','1a e 22 21',b'1024'),('sum','1a d 12 a 22 d 24',b'.8095238095'),
+                       ('list','36 1d 22 25 1a 36 15',b'{1 2}')]:
+    seq='1f 3 3 9 2f 9 '+body+' 36 37 1f 9 9 '
+    stock=run('basic-native-'+name,seq)[0][-1]
+    plus=run('basic-plus-'+name,home+seq+'f '+third)[0]
+    assert stock.text.startswith(b'prgmA') and stock.text.rstrip().endswith(want+b'\xe0'),stock
+    assert stock.text==plus[-6].text and stock.stacks==plus[-6].stacks,name
+    assert plus[-1].text[30:64:16]==b'1-3'
+
+# Memory management > AppVars > ENTER. Reset destroys RAM, retaining Flash.
+archive='36 a 1a 4 4 9 9 0 0 '
+s,_,_=run('archive-history',launch+'1b 22 d 12 9 f f 9 '+archive+'reset '+archive+'36 37 '+launch+'1b 4 9','desk')
+assert b'*PLUS6H' in s[20].text and b'*PLUS6H' in s[31].text
+assert b' PLUS6H' in s[32].text and s[-1].lcd==s[10].lcd
+assert not s[31].enabled and s[-1].enabled
+# Abrupt interruption while editing an unsaved second entry.
+s,_,_=run('interrupted',launch+'1b 22 d 12 9 f f 9 '+archive+'36 37 '+launch+
+          '1b 1a a 12 9 reset '+archive+'36 37 '+launch+'1b 4 9','desk')
+assert s[-1].lcd==s[10].lcd
+print('TI-BASIC, pressure, archive and interrupted session passed')
+
+# The debugger image discovers a single externally supplied app reliably.
+# Launch each real app independently, then replay the conflicting descriptor.
+initial=emu.rom
+for name,seq in [('graph3','0 9 35 34 31 0 0 36 37 '),
+                 ('symbolic','0 0 9 9 9 f f '),('omnicalc','0 9 22 f f ')]:
+    other=(cache/(name+'.rom')).read_bytes()
+    emu.rom=initial[:21*16384]+other[21*16384:22*16384]+initial[22*16384:]
+    emu.rom[20*16384:21*16384]=emu.base[20*16384:21*16384]
+    screens,events,_=run('peer-'+name,launch+seq+'f 1a a 12 9 f '+third,'peer')
+    assert events[-1][0]=='peer' and int(events[-1][1])>0,(name,events[-1])
+    print(name,events[-1],hex(screens[-1].vector))
+    assert screens[-1].active and b'.3333333333' in screens[-1].text
+    assert screens[-1].enabled==(name=='omnicalc')
+    if name=='omnicalc': assert screens[-1].vector==0x155de6
+emu.rom=initial
+busy=run('peer-busy',launch+'1b 22 d 12 9 f f','Omnicalc')[0][-1]
+assert busy.text.startswith(b'Home hook busy') and busy.vector==0x135de6

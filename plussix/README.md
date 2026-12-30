@@ -1,17 +1,22 @@
 # PlusSix · TI-83 Plus
 
-PlusSix adds exact arithmetic to the native Home screen. The original milestone 1.5
-runs in one Flash page. See the [expression stack research](docs/milestone-1.5.md)
-for the Cabamap comparison, bit-5 tests and timings. Enter an expression with the ordinary keys
-and press ENTER. No program wrapper, custom tokens or new variables
-are needed.
+PlusSix is a two-page TI-83 Plus Flash application. On **Home**,
+enter ordinary infix arithmetic to get formatted fractions and long
+integer results. TI-OS still owns the input line, variables and Ans.
+Open **APPS → PlusSix → 5** for the [Math desk](docs/desk.md).
+It adds editable history, symbolic X, polynomial and calculus commands,
+graph export, small matrices and complex arithmetic.
 
 ![TilEm LCD showing 2/3 + 1/7 as 17 over 21](docs/images/sum.png)
 
-Home follows the TI-89 convention of an infix entry on the left and
-a formatted answer on the right. TI-OS still edits the input on one
-line at a time. Only the result gets two-dimensional formatting.
-The RPN display in the Cabamap study belongs to Cabamap.
+![Small-font editor in TilEm](docs/images/desk.png)
+
+In the desk, enter `X²−9` and press MATH then 2 to factor it. Press
+MATH then 3 to solve it. VARS opens calculus, Y= opens graph operations
+and ZOOM opens advanced operations. Up recalls an entry. CLEAR twice
+from a populated line saves the book and returns to the app menu.
+Use [the command guide](docs/desk.md) for syntax and limits.
+See the [compatibility report](docs/stabilization.md) before installing.
 
 ## Using the app
 
@@ -29,10 +34,10 @@ Choose a number, then press ENTER or CLEAR to return to Home.
 | 5 | [Math desk](docs/desk.md) | Open the proportional editor and recall previous entries. |
 
 **Home hook busy** means a different hook owns the slot. PlusSix will
-leave it alone. The mode lives in the fourth byte of the active hook
+leave it alone. Press 5 to use the desk independently. The Home mode lives in the fourth byte of the active hook
 slot. It is not a persistent setting across a RAM reset.
 
-### What works
+### What works on Home
 
 | Enter | Display |
 |---|---|
@@ -97,8 +102,10 @@ The assembly layer controls fixed addresses, register preservation
 and the hook's return flags. C lets the host tests run the same general
 parser and arithmetic as the calculator. The packed path calls the OS
 through inline assembly and is tested in TilEm. See the [packed evaluator measurements](docs/packed.md).
-No C runtime startup, heap, mutable global or recursive parser is
-needed. The compiler choice says nothing about TI's ROM source language.
+Neither page needs C startup, a heap or recursion. The desk uses
+appBackUpScreen only while active. It persists its own mode, six inputs
+and F(X) in the PLUS6H AppVar. Home remains independent of that book.
+See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice says nothing about TI's ROM source language.
 
 1. Home event 2 always proceeds. At event 0, save OP1 and find the
    current OS temporary program `#` with ChkFindSym. ENTRY can still
@@ -157,30 +164,27 @@ make
 make -B test
 ```
 
-The release image before signing is 11,133 bytes with this toolchain.
+The release image before signing is 32,257 bytes with this toolchain.
 The tests need the [reference cache](../bcall-reference/reproduce.md)
 through `tools/session.py`, specifically `ti83plus.rom`, `closed.ram`,
 the TilEm 2.0 headers and `libtilemcore.a`. No other installed app is required.
 Keep `build/Probe.8xk` in the emulator. It has the same internal name.
 
-The suite covers 3,031 host checks, 90 targeted OS calls and 74 TilEm
-keypad sessions with 5,312 screen snapshots. The optional
-`make cabamap` runs three more isolated sessions with the author's
-ZIP in `build/cabamap.zip`. See [reproduction notes](docs/milestone-1.5.md#reproduction).
+The host suites check 3,031 numeric and 1,808 symbolic cases. The
+default target also exercises 90 OS calls on 1.16, the signed app
+and the temporary-storage probe. [The emulator driver](tests/emu.py)
+decodes and checks the signed package, loads pages in descending
+order and boots TilEm. [The recorder](tests/runner.c) observes key
+events, the LCD, text shadow, OP1, stack boundaries and clocks.
 
-[check_math.py](tests/check_math.py) runs deterministic host checks against
-Python Fraction and Decimal, including signed results, long operands,
-rounding to BCD and rejection at capacity. [test.py](tests/test.py) boots
-each TilEm session from a fresh OS 1.16 image with boot 1.00. It
-decodes the actual signed package into the erased app page and uses
-the keypad. [runner.c](tests/runner.c) records the LCD, text shadow, callback
-events, OP1 and FP boundaries. Logs and PBM captures are in `build/`.
+Additional targets use the local research assets.
 
-The suite checks scrolling, ENTRY, repeated evaluation, native errors,
-graph transitions, power, mode selection, numeric fallback, 100-digit
-output, and corrected Ans both directly and through X. Busy-slot tests
-inject two conflicting descriptors. Free-space tests inject
-MemChk results at and one byte below the threshold. These are synthetic
-boundary cases. The emulator runs an already installed page. Link
-transfer, actual hardware, other OS versions and live coexistence
-with third-party hook owners have not been verified.
+| Target | Extra inputs and coverage |
+|---|---|
+| `make compatibility` | Graph3, Symbolic and Omnicalc ROM fixtures from the reference cache, TI-BASIC, real list pressure, RAM loss and archive round trips |
+| `make test-119` | The above fixtures, 7-Zip, the local family CD ISO and OS116.8Xu. Repeats Home, desk and compatibility on OS 1.19. |
+| `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
+| `make verify` | All groups in sequence. Logs and PBMs in `build/` are reused between OS versions. |
+
+Hardware and link installation remain unverified. Disable the old
+hook before changing the package. This is an experimental build.

@@ -10,13 +10,20 @@ Enter up to 40 tokens with the usual keys. ENTER evaluates. Left and
 right move the insertion point, DEL removes the current token or the
 last one at the end. Up and Down recall six recent submissions for
 editing. CLEAR empties the line, then exits. MODE toggles Exact and
-Auto for decimal input. TRACE pages through long answers.
+Auto for decimal input. TRACE advances one line through answers longer than 30 characters.
 
 TI-OS VPutMap draws proportional characters directly on the LCD. The
 editor raises literal powers and square tokens and draws a radical
-glyph. Results with a short numerator and denominator use three lines.
+glyph. SFont_Len supplies actual pixel widths for centering fractions
+and aligning short results. Results with sides up to 14 characters use
+three lines. The desk raises simple integer exponents on output.
 The input is a token editor, with linear division and parentheses.
 This is a bounded display, without arbitrary nested mathematical boxes.
+
+To preserve a book across RAM loss, exit the desk first. In TI-OS
+open 2nd → MEM → Mem Mgmt/Del → AppVars and press ENTER on PLUS6H.
+An asterisk marks the archived book. Unarchive it there before using
+it again. Changes made while the book is archived cannot be saved.
 
 A versioned 295-byte PLUS6H AppVar holds history, a definition slot
 and settings. It is created on normal desk exit. The app checks type,

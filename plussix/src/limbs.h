@@ -214,17 +214,23 @@ static U multiplyCells(Cell *out,Cell *a,Cell *b,U n) {
     return 1;
 }
 static U divmodCells(Cell *q,Cell *r,Cell *a,Cell *b,U n) {
-    U i=places(a,n);
-    if (!nonzero(b,n)) return 0;
+    U i=places(a,n),width=places(b,n),active;
+    if (!width) return 0;
+    /* r < b after each step. One more digit covers 10r+9. */
+    active=widthFor(width);
+    if (active>n) active=n;
     if (q) clearCells(q,n);
     clearCells(r,n);
     while (i) {
         U d=0;
-        if (timesTen(r,n,atDigit(a,--i))) return 0;
-        while (order(r,b,n)>=0) {
-            if (++d>9 || combine(r,b,n,1)) return 0;
+        if (timesTen(r,active,atDigit(a,--i))) return 0;
+        while (order(r,b,active)>=0) {
+            if (++d>9 || combine(r,b,active,1)) return 0;
         }
-        if (q && timesTen(q,n,d)) return 0;
+        if (q && d) {
+            U *pair=&q[i/14].d[6-(i%14)/2];
+            *pair|=i&1 ? d<<4 : d;
+        }
     }
     return 1;
 }
@@ -262,6 +268,10 @@ static U encode(Work *w,Cell *a,Cell *b,Cell *q,Cell *r,U n,U neg) {
         a=q;
     }
     j=places(a,n);
+    if (b) {
+        U width=widthFor(places(b,n));
+        if (n>width) n=width;
+    }
     if (j>100) return 0;
     exp=j-1;
     if (neg) real[0]=SIGN;

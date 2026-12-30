@@ -16,7 +16,7 @@ typedef struct {
     U equation[110], size;
 } Desk;
 #ifdef __SDCC
-__at (0x98a0) Desk activeDesk;
+extern __at (0x98a0) Desk activeDesk;
 #else
 Desk activeDesk;
 #endif

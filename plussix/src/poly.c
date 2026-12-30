@@ -9,7 +9,7 @@ typedef struct {
     Poly v[12],tmp,p,q,r;
     U op[CAP],top,n;
 } Arena;
-typedef char fits_arena[sizeof(Arena)<=1692?1:-1];
+typedef char fits_arena[sizeof(Arena)<=270?1:-1];
 static void out(U c) {
     if(desk->length<105) desk->answer[desk->length++]=c;
     else desk->status=1;
@@ -288,7 +288,8 @@ static U command(Arena *w) {
     }
     return 0;
 }
-U entry(Arena *w) {
+U symbolic(void *scratch) {
+    Arena *w=scratch;
     desk->length=desk->split=desk->status=0;
     if(command(w) && !desk->status) return 1;
     desk->length=0; return 0;

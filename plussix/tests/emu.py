@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-import subprocess
+import subprocess, os
 
 if not __debug__:
     raise SystemExit('Tests require assertions')
@@ -13,6 +13,9 @@ assert sha256(base).hexdigest() == '9ea2b4ea59af356007bb1eded2784112d85132b6f55b
 assert base[0x54000:0x58000] == b'\xff' * 16384
 
 
+if os.getenv('PLUS_OS')=='119':
+    from os_image import os119
+    base=os119(base,cache)
 sym={}
 def prepare(name):
     global rom, sym
@@ -80,7 +83,7 @@ def run(name, seq, busy=None):
             _, key, pc, sp, flags, ptr, active, fp, fps, buf, lcd = line.split()
             screens.append(Screen(key, sp, bool(int(flags, 16) & 16), int(ptr, 16),
                                   bool(int(active)), (fp, fps), bytes.fromhex(buf), bytes.fromhex(lcd)))
-        elif line.startswith(('math ', 'cells ', 'desk ')):
+        elif line.startswith(('math ', 'cells ', 'desk ', 'free ')):
             continue
         elif line.startswith('probe'):
             probes.append(line.split()[1:])

@@ -81,6 +81,15 @@ static U partial(Arena *w,U *s,U n) {
     U j=find(s,n,'Y'),k=j;
     if(j==n || !j) return 0;
     if(s[j-1]==0x82) --k;
+    /* A trailing Y multiplies the last term only unless grouped. */
+    {
+        U i,depth=0;
+        for(i=0;i<k;i++) {
+            if(s[i]==16) ++depth;
+            if(s[i]==17 && depth) --depth;
+            if(!depth && (s[i]==0x70 || s[i]==0x71)) return 0;
+        }
+    }
     if(!parse(w,&w->p,s,k)) return 0;
     diff(&w->p);
     if(j+1!=n && !(j+2==n && s[j+1]==13) &&

@@ -1,4 +1,6 @@
 #include "desk.h"
+__at (0x98a0) Desk activeDesk;
+U symbolic(void *scratch);
 #define COL (*(volatile U *)0x86d7)
 #define ROW (*(volatile U *)0x86d8)
 static U key(void) __naked {
@@ -28,6 +30,28 @@ static void glyph(U c) __naked {
         pop ix
         ret
     __endasm;
+}
+/* SFont_Len indexes the font by 8*glyph and returns pixels in B. */
+static U pixels(U c) __naked {
+    c;
+    __asm
+        push ix
+        ld l,a
+        ld h,#0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        rst 0x28
+        .dw 0x4786
+        ld a,b
+        pop ix
+        ret
+    __endasm;
+}
+static U measure(U pos,U count) {
+    U width=0;
+    while(count--) width+=pixels(desk->answer[pos++]);
+    return width;
 }
 static void at(U x,U y) { COL=x; ROW=y; }
 static void put(U c) { if (COL<=90) glyph(c); }
@@ -110,19 +134,29 @@ signature:
         .ascii "P6H1"
     __endasm;
 }
-static U *reserve(void) __naked {
+static U *reserve(unsigned size) __naked {
+    size;
     __asm
         push ix
+        push hl
         rst 0x28
         .dw 0x42e5
-        ld de,#2204
+        pop de
+        ld bc,#512
+        or a
+        sbc hl,bc
+        jr nc,check_size
+        ld hl,#0
+check_size:
         or a
         sbc hl,de
+        jr nc,available_space
         ld de,#0
-        jr c,not_enough
+        jr not_enough
+available_space:
         ld hl,(0x9824)
         push hl
-        ld hl,#1692
+        ex de,hl
         rst 0x28
         .dw 0x43a8
         pop de
@@ -131,10 +165,11 @@ not_enough:
         ret
     __endasm;
 }
-static void release(void) __naked {
+static void release(unsigned size) __naked {
+    size;
     __asm
         push ix
-        ld de,#1692
+        ex de,hl
         rst 0x28
         .dw 0x43a2
         pop ix
@@ -149,27 +184,38 @@ static U compute(U *w) __naked {
         jp 0x9872
     __endasm;
 }
-static U algebra(U *w) __naked {
-    w;
-    __asm
-        ex de,hl
-        ld a,#2
-        jp 0x9872
-    __endasm;
+/* Menu labels are zero-terminated strings in Flash. Keep the final
+ * empty string as a sentinel so short menus require no padding. */
+static U menu(const char *labels) {
+    U y=0;
+    wipe();
+    while(*labels) {
+        at(0,y);
+        while(*labels) put(*labels++);
+        ++labels;
+        y+=8;
+    }
+    return key();
 }
 #include "graph.h"
 static U numeric(void) {
-    U *w=reserve(),ok,i;
+    U *w,ok=0,i;
+    unsigned size=desk->command?270:1692;
+    for(i=0;i<desk->edit.n;i++) {
+        U t=desk->edit.t[i];
+        if(t=='X' || t=='Y' || t==0xbc) size=270;
+    }
+    w=reserve(size);
     if (!w) return 0;
     w[0]=desk->book.mode; w[1]=desk->edit.n;
     *(U **)(w+2)=desk->edit.t;
-    ok=desk->command ? 0 : compute(w);
+    if(size==1692) ok=compute(w);
     if (ok) {
         desk->length=w[14]; desk->split=w[15];
         for (i=0;i<desk->length;i++) desk->answer[i]=w[16+i];
     }
-    if(!ok) ok=algebra(w);
-    release();
+    if(!ok) ok=symbolic(w);
+    release(size);
     if(ok && ((desk->command>=13 && desk->command<=16) || desk->command>=24)) ok=exportGraph();
     return ok;
 }
@@ -204,7 +250,8 @@ static void drawTokens(void) {
         if(i==desk->cursor) put('|');
         if(i==desk->edit.n) break;
         t=desk->edit.t[i];
-        if(t==0xf0) { raised=1; continue; }
+        if(t==0xf0 && i+1<desk->edit.n && desk->edit.t[i+1]>='0' &&
+           desk->edit.t[i+1]<='9') { raised=1; continue; }
         if(t==0xbc) { put(0x10); put('('); continue; }
         if(t==0xc2 || t==0xc4 || t==0xbe) {
             label(COL,16,t==0xc2?"sin(":t==0xc4?"cos(":"ln(");
@@ -218,7 +265,15 @@ static void drawTokens(void) {
 }
 static void segment(U x,U y,U start,U count) {
     at(x,y);
-    while(count--) put(desk->answer[start++]);
+    while(count--) {
+        U t=desk->answer[start++];
+        if(t=='^' && count && desk->answer[start]>='0' && desk->answer[start]<='9') {
+            ROW=y-5;
+            continue;
+        }
+        if(t<'0' || t>'9') ROW=y;
+        put(t);
+    }
 }
 static void draw(void) {
     U n=desk->split,len=desk->length,d=len-n-1,width=n>d?n:d,i;
@@ -227,21 +282,28 @@ static void draw(void) {
     label(42,0,desk->book.mode?"Exact":"Auto");
     if(desk->age) { at(82,0); put('0'+desk->age); }
     drawTokens();
-    if(desk->status) label(1,35,"Unevaluated");
-    else if(n && width<=16) {
-        U left=92-width*5;
-        segment(left+(width-n)*2,26,0,n);
-        at(left,32);
-        for(i=0;i<width;i++) put('-');
-        segment(left+(width-d)*2,38,n+1,d);
+    if(!desk->edit.n && !desk->status) {
+        label(0,28,"Up recall  MODE settings");
+        label(0,37,"Y= graph  ZOOM more");
+        label(0,46,"CLEAR exit");
+    } else if(desk->status) label(1,35,"Unevaluated");
+    else if(n && width<=14) {
+        U top=measure(0,n),bottom=measure(n+1,d);
+        width=top>bottom?top:bottom;
+
+        i=90-width;
+        segment(i+(width-top)/2,26,0,n);
+        at(i,32);
+        while(COL<90) { U last=COL; put('-'); if(COL<=last) break; }
+        segment(i+(width-bottom)/2,38,n+1,d);
     } else if(len) {
-        if(len<=17) segment(92-5*len,34,0,len);
+        if(len<=15) segment(90-measure(0,len),34,0,len);
         else {
-            segment(1,28,desk->pan,18);
-            if(len>desk->pan+18) segment(1,37,desk->pan+18,len-desk->pan-18);
+            segment(1,29,desk->pan,15);
+            if(len>desk->pan+15) segment(1,42,desk->pan+15,len-desk->pan-15);
         }
     }
-    label(0,55,len>36?"TRACE more   Up recall":"MATH algebra VARS calc");
+    label(0,55,len>30?"TRACE more   Up recall":"MATH algebra VARS calc");
 }
 static void recall(U age) {
     if(age>desk->book.count) return;
@@ -261,44 +323,38 @@ static void remember(void) {
 }
 static U advancedMenu(void) {
     U k;
-    wipe();
-    label(0,0,"Advanced");
-    label(0,8,"1 Det 2x2 or 3x3");
-    label(0,16,"2 Inverse 2x2");
-    label(0,24,"3 Solve 2x3");
-    label(0,32,"4 Complex product");
-    label(0,40,"5 Complex quotient");
-    label(0,48,"6 Y'=aY+b, Y(0)=c");
-    label(0,56,"CLEAR cancel");
-    k=key();
+    k=menu("Advanced\0"
+           "1 Det 2x2 or 3x3\0"
+           "2 Inverse 2x2\0"
+           "3 Solve 2x3\0"
+           "4 Complex product\0"
+           "5 Complex quotient\0"
+           "6 Y'=aY+b, Y(0)=c\0"
+           "CLEAR cancel\0");
     return k>=0x8f && k<=0x94 ? k-0x8f+18 : 255;
 }
 static U calcMenu(void) {
     U k;
-    wipe();
-    label(0,0,"Calculus");
-    label(0,8,"1 Derivative P[,n]");
-    label(0,16,"2 Integral");
-    label(0,24,"3 Definite P,a,b");
-    label(0,32,"4 Limit P,x");
-    label(0,40,"5 Maclaurin P,n");
-    label(0,48,"6 Partial d/dX");
-    label(0,56,"CLEAR cancel");
-    k=key();
+    k=menu("Calculus\0"
+           "1 Derivative P[,n]\0"
+           "2 Integral\0"
+           "3 Definite P,a,b\0"
+           "4 Limit P,x\0"
+           "5 Maclaurin P,n\0"
+           "6 Partial d/dX\0"
+           "CLEAR cancel\0");
     return k>=0x8f && k<=0x94 ? k-0x8f+7 : 255;
 }
 static U choose(void) {
     U k;
-    wipe();
-    label(0,0,"Algebra");
-    label(0,8,"1 Expand / collect");
-    label(0,16,"2 Factor");
-    label(0,24,"3 Solve = 0");
-    label(0,32,"4 Divide P,Q");
-    label(0,40,"5 Value P,x");
-    label(0,48,"6 Define F(X)");
-    label(0,56,"7 Evaluate F at x");
-    k=key();
+    k=menu("Algebra\0"
+           "1 Expand / collect\0"
+           "2 Factor\0"
+           "3 Solve = 0\0"
+           "4 Divide P,Q\0"
+           "5 Value P,x\0"
+           "6 Define F(X)\0"
+           "7 Evaluate F at x\0");
     return k>=0x8f && k<=0x95 ? k-0x8f : 255;
 }
 void entry(void) {
@@ -319,9 +375,9 @@ void entry(void) {
         if(k==0x40 || (k==9 && !desk->edit.n)) break;
         if(k==0x49 && !desk->edit.n) { recallY(); continue; }
         if(k==0x45) desk->book.mode^=1;
-        else if(k==0x5a && desk->length>36) {
-            desk->pan+=18;
-            if(desk->pan+18>=desk->length) desk->pan=0;
+        else if(k==0x5a && desk->length>30) {
+            desk->pan+=15;
+            if(desk->pan+15>=desk->length) desk->pan=0;
         }
         else if(k==9) recall(0);
         else if(k==3) recall(desk->age+1);
