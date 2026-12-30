@@ -112,7 +112,7 @@ static U toLine(void) {
         else if(c==')') c=17;
         else if(c=='.') c=0x3a;
         else if(c==0xc4) c=0xac;
-        else if(c!='X' && c!='Y' && c!='C' && (c<'0'||c>'9')) return 0;
+        else if((c<'A'||c>'Z') && (c<'0'||c>'9')) return 0;
         desk->equation[n++]=c;
         neg=c==16 || c==0xf0 || c==0x83 || c==0x82;
     }

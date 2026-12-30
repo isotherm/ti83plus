@@ -2,6 +2,7 @@
 #define main reference_main
 #include "../../bcall-reference/tools/apps.c"
 #undef main
+void *tilem_malloc_atomic(size_t n) { return tilem_malloc(n); }
 
 static unsigned word_at(unsigned addr) {
     return RAM(addr)+256*RAM(addr+1);
@@ -209,5 +210,10 @@ int main(int argc,char **argv) {
         else press(strtol(argv[i],NULL,16));
     }
     if(peer)printf("peer %u %02x %02x %02x\n",peer_calls,RAM(0x8a24),RAM(0x8a25),RAM(0x8a26));
+    if(getenv("PLUS_STATE")) {
+        FILE *state=fopen(getenv("PLUS_STATE"),"wb");
+        if(!state || !(RAM(0x8a24)&16) || tilem_calc_save_state(calc,NULL,state)
+           || fclose(state))return 23;
+    }
     tilem_calc_free(calc);
 }

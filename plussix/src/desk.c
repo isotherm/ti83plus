@@ -10,6 +10,14 @@ static U symbolic(void *scratch) __naked {
         jp 0x9872
     __endasm;
 }
+static U extended(void *scratch) __naked {
+    scratch;
+    __asm
+        ex de,hl
+        ld a,#3
+        jp 0x9872
+    __endasm;
+}
 #define COL (*(volatile U *)0x86d7)
 #define ROW (*(volatile U *)0x86d8)
 static U key(void) __naked {
@@ -146,6 +154,12 @@ static U numeric(void) {
     }
     if(!ok) ok=symbolic(w);
     release(size);
+    if(!ok && desk->command<=6) {
+        w=reserve(1692);
+        if(!w) return 0;
+        ok=extended(w);
+        release(1692);
+    }
     if(ok && ((desk->command>=13 && desk->command<=16) || desk->command>=24)) ok=exportGraph();
     return ok;
 }

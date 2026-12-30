@@ -4,7 +4,7 @@
         db $80,$12,1,4
         db $80,$21,1,$80,$31,5
         db $80,$47,"PlusSix"
-        db $80,$81,3,$80,$90
+        db $80,$81,4,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
         db 2,$0d,$40
         defs 64,0
@@ -752,3 +752,4 @@ lowMsg: db "No RAM",0
         defs $c000-$,$ff
         incbin "build/poly.bin"
 
+        defs 0-$,$ff ; fourth bank appended by Make after address wrap
