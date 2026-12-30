@@ -268,6 +268,8 @@ static void press(int k) {
 }
 static void reset_image(void) {
     tilem_calc_reset(calc);
+    if(getenv("STRICT_LCD"))
+        calc->lcd.emuflags|=TILEM_LCD_REQUIRE_DELAY|TILEM_LCD_REQUIRE_LONG_DELAY;
     memset(calc->ram,0,32768);
     run(1200000);
     press(TILEM_KEY_ON);

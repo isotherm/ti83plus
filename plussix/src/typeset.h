@@ -98,11 +98,22 @@ static const char *callName(U code) {
     return code>=0xdb && code<=0xf4?names[code-0xdb]:"?(";
 }
 static U isCall(Record *r) { return r->in>=2 && r->t[0]==0xbb; }
+static U baseline(U *s,U n,U y) {
+    U i,base=y;
+    /* Close the gap without putting ink on a skipped eighth line.
+     * Root roofs already occupy that space. */
+    if(y>=8) for(i=0;i<n;i++) {
+        if(s[i]==0xbc) { base=y; break; }
+        if(s[i]==13 || s[i]==0xf0) base=y-2;
+    }
+    return base;
+}
 /* y=0 is a measuring pass. Draw radical roofs across the radicand,
  * and move a complete literal exponent above its base. */
 static int span(U *s,U n,int x,U y) {
     int origin=x,start[3];
     U i,up=0,roots=0,depth=0,level[3],roof[3];
+    U base=baseline(s,n,y);
     for(i=0;i<n;i++) {
         U c=s[i];
         const char *name=word(c);
@@ -142,8 +153,8 @@ static int span(U *s,U n,int x,U y) {
         }
         if(c==0x70 || c==0x71) ++x;
         if(name) {
-            while(*name) x+=letterAt(*name++,x,y);
-        } else x+=letterAt(character(c),x,up && y>=8?y-8:y);
+            while(*name) x+=letterAt(*name++,x,base);
+        } else x+=letterAt(character(c),x,up && y>=8?y-8:base);
         if(x>94 && !BUFFERED) return 96;
         if(s[i]==13) up=0;
     }
@@ -254,26 +265,34 @@ static U resultRows(Record *r) {
     if(frac) return power?4:3;
     return power || root || r->kind==INTEGRAL?2:1;
 }
+/* The two hooks and the stem fit in one seven-scanline band. */
+static void integralSign(U y) {
+    static const U sign[]={5,3,5,4,4,4,20,24};
+    stamp((unsigned)y<<8,sign);
+}
 static void inputMath(Record *r,U y) {
     U i=0,x,lo,hi,end;
     if(derivativeInput(r)) {
-        label(3,y+1,"d");
-        rule(0,y+11,10);
-        label(0,y+17,"d"); put(r->t[r->in-2]);
-        label(12,y+9,"(");
-        x=16+span(r->t+2,r->in-5,16,y+9);
-        at(x,y+9); put(')');
+        U v=r->t[r->in-2],d=pixels('d'),w=d+pixels(v)+1;
+        /* Glyph advances include the blank column on their right. */
+        label((w-d+1)/2,y+1,"d");
+        rule(0,y+10,w);
+        label(1,y+15,"d"); put(v);
+        U base=baseline(r->t+2,r->in-5,y+9);
+        x=w+2;
+        x+=letterAt('(',x,base);
+        x+=span(r->t+2,r->in-5,x,y+9);
+        letterAt(')',x,base);
         return;
     }
     if(limits(r,&lo,&hi,&end)) {
         U *t=r->t;
-        span(t+hi,end-hi,5,y+1);
-        span(t+lo,hi-lo-1,1,y+17);
-        rule(4,y+8,3); rule(3,y+9,2);
-        stem(3,y+10,y+12);
-        rule(2,y+13,2); rule(0,y+14,3);
-        x=12+span(t+2,lo-5,12,y+9);
-        label(x+2,y+9,"dX");
+        int a=span(t+hi,end-hi,5,y+1);
+        int b=span(t+lo,hi-lo-1,5,y+17);
+        integralSign(y+8);
+        x=7+(a>b?a:b);
+        x+=span(t+2,lo-5,x,y+9);
+        label(x+2,baseline(t+2,lo-5,y+9),"dX");
         if(end+1<r->in) span(t+end+1,r->in-end-1,COL+2,y+9);
         return;
     }
@@ -283,13 +302,10 @@ static void inputMath(Record *r,U y) {
     }
     while(i<r->in && r->t[i]!=0x2b) ++i;
     if(r->kind==INTEGRAL) {
-        /* A seven-pixel integral fits between the two skipped lines. */
-        rule(4,y+8,3); rule(3,y+9,2);
-        ink(((unsigned)(y+10)<<8)+3,((unsigned)(y+12)<<8)+3);
-        rule(2,y+13,2); rule(0,y+14,3);
+        integralSign(y+8);
         x=isCall(r)?2:0;
-        x=9+span(r->t+x,i-x-(x && i==r->in),9,y+9);
-        at(x+3,y+9); put('d');
+        x=7+span(r->t+x,i-x-(x && i==r->in),7,y+9);
+        at(x+3,baseline(r->t,i,y+9)); put('d');
         put(i+1<r->in && letter(r->t[i+1])?r->t[i+1]:'X');
     } else if(r->kind==TAYLOR) {
         label(0,y+1,"taylor(");
@@ -316,7 +332,7 @@ static U inputCells(Record *r) {
 static void pretty(void) {
     Journal *j=journal();
     Record *r;
-    U w,rows,need,in,decorate;
+    U w,rows,need,in,decorate,cells;
     if(!j || (j->handled!=FORMAL && j->handled!=NUMBER) ||
        !(r=record(j,1)) || (ISFORMAL(r->kind)?FORMAL:r->kind)!=j->handled) return;
     need=resultRows(r);
@@ -328,10 +344,12 @@ static void pretty(void) {
     if(rows>3) return;
     while(rows<need) { nextRow(); ++rows; }
     if(CUR<rows) return;
-    if(decorate && inputCells(r)<=15 && CUR>rows &&
+    cells=inputCells(r);
+    if(decorate && (cells<=15 || (cells>16 && cells<=30 && in>=2)) &&
+       CUR>=rows+(cells>16?2:1) &&
        span(r->t,r->in,0,0)<=(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) {
         U y;
-        if(in>=2) nextRow();
+        if(in>=2 && cells<=15) nextRow();
         if(in==3) nextRow();
         y=(CUR-rows-in)*8;
         blank((unsigned)y<<8,((unsigned)((CUR-rows)*8-1)<<8)+95);
@@ -357,20 +375,20 @@ static void restoreRules(void) {
 
 /* QUIT may reconstruct Home from textShadow alone. Only paint over
  * a matching pair. TI leaves the expanded result's spare rows blank. */
-static U matches(U *s,U n,U *row,U result) {
+static U matches(U *s,U n,U *row,U result,U width) {
     U i=0,col=0;
     if(result) while(col<15 && row[col]==' ') ++col;
-    while(i<n && col<15) {
+    while(i<n && col<width) {
         U c=s[i++];
         const char *p=word(c);
         if(c==0xbb && i<n) p=callName(s[i++]);
         if(c==0xbc) p="\x10(";
         if(p) {
-            while(*p) if(col>=15 || row[col++]!=*p++) return 0;
+            while(*p) if(col>=width || row[col++]!=*p++) return 0;
         } else if(row[col++]!=(!result && c==13?0x12:character(c))) return 0;
     }
     if(i<n || (result && col!=15)) return 0;
-    while(col<16) if(row[col++]!=' ') return 0;
+    while(col<=width) if(row[col++]!=' ') return 0;
     return 1;
 }
 static void repairMath(void) {
@@ -379,23 +397,24 @@ static void repairMath(void) {
     if(!j || end>7) return;
     while(end && age<=j->count) {
         Record *r=record(j,age++);
-        U in,out,start,w,i,*row;
+        U in,out,start,w,i,*row,lines;
         if(!r || !r->in || !r->out || r->out>15) return;
         in=inputRows(r); out=resultRows(r);
         if(in+out>end) return;
         start=end-in-out;
         row=(U*)0x8508+16*start;
-        if(!matches(r->t,r->in,row,0)) return;
+        lines=inputCells(r)>16?2:1;
+        if(lines>in || !matches(r->t,r->in,row,0,16*lines-1)) return;
         if(!ISFORMAL(r->kind) && !hasRoot(r) && !isCall(r)) {
             end=start;
             continue;
         }
-        if(!matches(VALUE(r),r->out,row+16,1)) return;
-        for(i=32;i<16*(in+out);i++) if(row[i]!=' ') return;
+        if(!matches(VALUE(r),r->out,row+16*lines,1,15)) return;
+        for(i=16*(lines+1);i<16*(in+out);i++) if(row[i]!=' ') return;
         w=formula(VALUE(r),r->out,0,0);
         if(!w || w>93) return;
         if(in==2 || r->kind==TAYLOR || isCall(r)) {
-            if(inputCells(r)>15 || span(r->t,r->in,0,0)>(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) return;
+            if(inputCells(r)>15*lines || span(r->t,r->in,0,0)>(r->kind==TAYLOR?62:r->kind==INTEGRAL?73:92)) return;
             blank((unsigned)start<<11,((unsigned)(start+in)*8-1)*256+95);
             inputMath(r,start*8);
         }

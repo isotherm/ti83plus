@@ -34,7 +34,7 @@ static void glyph(U c) __naked {
     __endasm;
 }
 /* SFont_Len indexes the font by 8*glyph and returns pixels in B. */
-static U pixels(U c) __naked {
+static U fontWidth(U c) __naked {
     c;
     __asm
         push ix
@@ -49,6 +49,12 @@ static U pixels(U c) __naked {
         pop ix
         ret
     __endasm;
+}
+/* TI-83 Plus 1.16 and 1.19 use a four-pixel advance for all
+ * decimal digits and capitals. Ask TI for variable-width glyphs. */
+static U pixels(U c) {
+    if((c>='0' && c<='9') || (c>='A' && c<='Z')) return 4;
+    return fontWidth(c);
 }
 static void at(U x,U y) { COL=x; ROW=y; }
 static void put(U c) { if (COL<=90) glyph(c); }

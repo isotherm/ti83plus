@@ -77,8 +77,10 @@ clear = 'f '
 
 
 def run(name, seq, busy=None):
+    env={'BUSY': busy} if busy else {}
+    if os.getenv('STRICT_LCD'): env['STRICT_LCD']='1'
     output = subprocess.check_output(['build/runner', *seq.split()], input=rom,
-                                     env={'BUSY': busy} if busy else {}, timeout=40)
+                                     env=env, timeout=40)
     Path(f'build/{name}.log').write_bytes(output)
     screens, events, probes = [], [], []
     for line in output.decode().splitlines():

@@ -74,6 +74,21 @@ print('Home recall, editing, menus, native Ans, variables and graph passed')
 def row(screen,y):
     return int.from_bytes(screen.lcd[12*y:12*y+12],'big')
 
+# Both d and dY have their ink centered at column four. The
+# superscripts end at scanline six, leaving the OS separator clear.
+s=session('typeset-y','2f 3 3 22 28 2d 30 22 a 28 30 22 2d 25 30 22 15 9 0')
+def extent(first,last):
+    ink=0
+    for y in range(first,last+1):
+        ink|=row(s[-1],y)>>87
+    return 9-ink.bit_length(),9-(ink&-ink).bit_length()
+assert extent(2,6)==(3,5) and extent(16,20)==(1,7)
+assert row(s[-1],10)>>87==511
+assert row(s[-1],6) and not row(s[-1],7) and row(s[-1],8)
+s=session('typeset-wrapped','2f 3 3 1b 28 e 12 25 28 25 1a 25 22 15 9 0')
+assert row(s[-1],6) and row(s[-1],6).bit_count()==2
+assert not row(s[-1],7) and row(s[-1],8).bit_count()>8
+
 s=session('bar','1a d 12 a 22 d 24 9 4 f 37 36 37')
 assert s[7].lcd==s[9].lcd
 assert row(s[7],19)==row(s[-1],19)==0xfff<<6
@@ -92,8 +107,7 @@ s=session('antiderivative','2f 3 3 1a 28 2d 25 28 15 9 0 36 11 1d 22 15 9')
 assert compact(s[-1]).endswith(b'Ans(1)X^3/3+C')
 picture('integral-home',s[10])
 print('Solid bars, typeset answers, symbolic replay and LCD restoration passed')
-assert row(s[10],8)>>89==7 and row(s[10],14)>>93==7
-assert all(row(s[10],y)&(1<<92) for y in range(10,13))
+assert [row(s[10],y)>>91 for y in range(8,15)]==[3,5,4,4,4,20,24]
 assert row(s[10],35)==0x3ff240  # bar, clear column, plus and C
 s=session('explicit-series','2f 3 3 1b 26 28 15 25 28 25 1b 25 21 15 9 0')
 assert compact(s[-1]).endswith(b'X-X^3/6+X^5/120')

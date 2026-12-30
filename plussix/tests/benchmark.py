@@ -1,6 +1,6 @@
 """Benchmark the signed app on a fresh calculator for each expression."""
 from emu import prepare,run,home,Path
-import re
+import re, os
 prepare('PlusSix',measure=True)
 cases=[
     ('third','22 d 12',b'1-3'),
@@ -17,6 +17,11 @@ for case,seq,expected in cases:
     values=[e[1:] for e in events if e[0]=='timing']
     assert len(values)==1 and int(values[0][0])
     print(case,*values[0])
+    if not os.getenv('STRICT_LCD'):
+        os.environ['STRICT_LCD']='1'
+        slow,_,_=run('slow-'+case,home+seq+' 9 0')
+        del os.environ['STRICT_LCD']
+        assert slow[-1].lcd==s[-1].lcd,case
     Path('build/meter-'+case+'.pbm').write_bytes(b'P4\n96 64\n'+s[-1].lcd)
 b=Path('build/PlusSix.bin').read_bytes()
 print('unsigned',len(b))
