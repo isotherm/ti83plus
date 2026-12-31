@@ -56,7 +56,7 @@ temporary object without a free-memory check on a clean test image.
 
 These observations are specific to TI-83 Plus OS 1.16, boot 1.00,
 in TilEm 2.0. See the [hook traces](../../bcall-reference/applications.md)
-and the earlier [cancellation experiment](../../check-cas-home.py).
+and the earlier [cancellation experiment](../research/check-cas-home.py).
 
 - The 408-byte unsigned image includes its header. The installed app
   occupies one 16 KiB page. In this fixture the entry is `15:406F`.

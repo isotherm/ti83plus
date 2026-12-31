@@ -23,7 +23,7 @@ A is $41 and Ans is $72. At event 2 the editor is closed and the gap
 has ceased to be scratch. The program # must be looked up afresh.
 In the store test the next editTop moved, and Ans times 3 returned 1.
 
-The [submission experiment](../../check-cas-home.py) also verified on
+The [submission experiment](../research/check-cas-home.py) also verified on
 1.16 that returning NZ at event 2 skips the parser, preserves the old
 Ans and still gives a display event. Suppressing event 0 hides Done.
 This is appropriate for explicit formal operations. Ordinary ENTER

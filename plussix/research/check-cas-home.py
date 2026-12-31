@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-root = Path(__file__).resolve().parent / 'bcall-reference'
+root = Path(__file__).resolve().parents[2] / 'bcall-reference'
 emu = root / '.cache/tilem-2.0/emu'
 rom = root / '.cache/omnicalc.rom'
 # Give the installed Home hook a temporary test body for one ENTER only.
