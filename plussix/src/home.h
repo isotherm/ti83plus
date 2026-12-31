@@ -116,7 +116,7 @@ static U browse(Journal *j) {
                     if(src[i]>=0xdb && src[i]<=0xe7) {
                         desk->edit.t[i]=shortNames[src[i]-0xdb]; continue;
                     }
-                } else if(!supported(src[i]) && src[i]!=0x6a) break;
+                } else if(!supported(src[i]) && src[i]!=0x6a && src[i]!=6 && src[i]!=7 && src[i]!=0x2c && src[i]!=0x5b) break;
                 desk->edit.t[i]=src[i];
             }
             if(!i || i!=desk->edit.n) { desk->status=1; continue; }

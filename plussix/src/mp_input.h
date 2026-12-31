@@ -12,7 +12,7 @@ static void mpInput(void) {
             if(++i==n) return;
             if(c==0xef && p[2+i]!=0x2e) return;
             if(c==0xbb) ++k;
-        } else if(!supported(c) && c!=0x6a) return;
+        } else if(!supported(c) && c!=0x6a && c!=6 && c!=7 && c!=0x2c) return;
     }
     if(k==n || k>MAXLINE) return;
     for(k=i=0;i<n;i++) {

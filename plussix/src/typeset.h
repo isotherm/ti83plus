@@ -78,7 +78,7 @@ static int span(U *s,U n,int x,U y) {
         if(name) {
             while(*name) x+=letterAt(*name++,x,y);
         } else if(up) x+=powerAt(character(c),x,y);
-        else x+=letterAt(character(c),x,y);
+        else x+=letterAt(c==6?0xc1:character(c),x,y);
 
         if(s[i]==13) up=0;
     }

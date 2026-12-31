@@ -4,11 +4,14 @@ import graph as g
 from stack_cases import keys
 
 
-keyboard=dict(keys,**{',':'25','(':'1d',')':'15','X':'28','²':'2d','^':'e','s':'26','>':'3'})
+keyboard=dict(keys,**{',':'25','(':'1d',')':'15','X':'28','²':'2d','^':'e','s':'26','>':'3','[':'36 c',']':'36 b','i':'36 19'})
 adv='2f 3 3 3 3 '
 alg='2f 3 '
 calc='2f 3 3 '
 cases=[
+    ('brackets',adv+'1a','[[1,2][3,4]]','[[-2,1][3/2,-1/2]]'),
+    ('product',adv+'23','[[1,2][3,4]],[[1][2]]','[[5][11]]'),
+    ('rectangular',adv+'1b','1+2i,3+4i','11/25+2i/25'),
     ('det',adv+'22','1/2,0,0,2','1'),
     ('inverse',adv+'1a','1,2,3,4','[[-2,1][3/2,-1/2]]'),
     ('pivot',adv+'1a','0,1,0,1,0,0,0,0,2','[[0,1,0][1,0,0][0,0,1/2]]'),
@@ -57,7 +60,7 @@ def modes(tag):
         name='polar' if polar else 'param'
         graph='31 0 0 0 '
         plot=g.menu+'22 '
-        expr='12 26 1a 28 15 ' if polar else '22 28 '
+        expr='1c 26 1a 28 15 ' if polar else '22 28 '
         keys=plot+expr+'15 9 0 '+('' if polar else plot+'28 2d 15 9 0 ')
         ref='35 '+expr+('' if polar else '1 28 2d ')
         f,t,w=g.run(name,mode+keys+'35 0 '+graph)
@@ -78,6 +81,16 @@ def run(tag):
             assert text.endswith(want.encode()),(tag,name,text)
         else:
             assert w==[native(want,len(tag)==1)],(tag,name,w,native(want,len(tag)==1))
+    # Consume a retained matrix directly and confirm bare Ans preserves
+    # both the matrix and the imaginary unit across both native writers.
+    for row in (cases[0],cases[2]):
+        f,t,w=g.run('adv-echo-'+row[0],sequence(row)+' 36 11 9 0')
+        if g.mp: assert w==[native(row[3],len(tag)==1)]*2,w
+        else: assert t[-1].replace(b' ',b'').rstrip(b'\xe0').endswith(b'Ans'+row[3].encode())
+    f,t,w=g.run('adv-square-inverse',sequence(cases[0])+' '+adv+'23 36 11 25 36 11 15 9 0')
+    square='[[11/2,-5/2][-15/4,7/4]]'
+    if g.mp: assert w[-1]==native(square,len(tag)==1),w
+    else: assert t[-1].replace(b' ',b'').rstrip(b'\xe0').endswith(square.encode())
     modes(tag)
     print(tag,'advanced checks passed',flush=True)
 if __name__=='__main__':

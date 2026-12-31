@@ -107,6 +107,10 @@ typedef char fits_boxes[sizeof(PairBox)*6<=CAP?1:-1];
 #include "matrix_view.h"
 static int layout(Record *r,U result,U y,int x) {
     U *s=result?VALUE(r):r->t,n=result?r->out:r->in,lo,hi,end;
+    if(!result && n>3 && s[n-2]==7) {
+        int width=matrixInput(s,n,x,y);
+        if(width) return width;
+    }
     if(result && n>3 && s[0]==6 && s[1]==6) return matrixView(s,n,x,y);
     if(result && r->kind==MESSAGE && !n) {
         const char *p="Unevaluated";

@@ -65,3 +65,17 @@ check_bank('build/advanced',0x4000,[
     (bytes.fromhex('c258110d2b58'),8,b'X/2-sin(2X)/4+C'),
     (bytes.fromhex('c4325811f032'),8,b'X/2+sin(4X)/8+C'),
 ])
+from linked import tokens
+def data(s):
+    return s.translate(tokens).translate(str.maketrans('[]i','\x06\x07\x2c')).encode('latin1')
+check_bank('build/advanced',0x4000,[
+    (data('[[1,2][3,4]]'),18,b'-2'),
+    (data('[[1/2,0][0,1/3]]'),19,b'[[2,0][0,3]]'),
+    (data('[[1,2][3]]'),19,b''),
+    (data('[[1,2][3,4]],[[1][2]]'),21,b'[[5][11]]'),
+    (data('[[1,2]],[[1,2]]'),21,b''),
+    (data('1+2i,3+4i'),22,b'11/25+2i/25'),
+    (data('1/2+i,2+i'),21,b'5i/2'),
+    (data('i,i'),21,b'-1'),
+    (data('i,0'),22,b''),
+])

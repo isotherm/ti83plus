@@ -5,6 +5,7 @@
 #include "polynomial.h"
 #endif
 #include "systems.h"
+#include "operands.h"
 
 static U parsePart(Arena *w,Poly *p,U *s,U n) {
     U saved=desk->command,ok;
@@ -108,6 +109,15 @@ static U dispatch(Arena *w) {
     Rat *v=(Rat*)desk->equation;
     if(op==8) return integrateMore(w,s,n);
     if(op<18) return 0;
+    for(count=0;count<n;count++) {
+        if(s[count]==6) return matrixCommand(w,s,n,op);
+        if(s[count]==0x2c && (op==21 || op==22)) {
+            U i=0;
+            while(i<n && s[i]!=0x2b) ++i;
+            return i<n && rectangular(s,i,v) && rectangular(s+i+1,n-i-1,v+2)
+                && gaussian(v,op);
+        }
+    }
     count=arguments(w,v,s,n);
     if(!count || desk->status) return 0;
     if(op<=20) return eliminate((Rat*)w,v,count,op);

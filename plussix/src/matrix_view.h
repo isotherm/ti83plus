@@ -44,3 +44,22 @@ static int matrixView(U *s,U n,int x,U y) {
     }
     return end-origin+1;
 }
+
+/* A two-row integer argument leaves room even for a two-row inverse
+ * with fractions. Larger inputs keep their editable bracket notation. */
+static int matrixInput(U *s,U n,int x,U y) {
+    U i,start,rows=0;
+    int w,left;
+    if(n<9 || s[n-1]!=17) return 0;
+    for(start=0;start<n && s[start]!=6;start++);
+    if(!start || start+4>=n || s[start-1]!=16) return 0;
+    for(i=start+1;i<n;i++) {
+        if(s[i]==6) ++rows;
+        if(s[i]==0x83) return 0;
+    }
+    if(rows!=2) return 0;
+    left=span(s,start,x,y+5);
+    w=matrixView(s+start,n-start-1,x+left+1,y);
+    if(!w) return 0;
+    return left+w+2+letterAt(')',x+left+w+2,y+5);
+}
