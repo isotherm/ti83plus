@@ -196,3 +196,7 @@ test-calc: all mp build/mp-runner
 .PHONY: calc-demo
 calc-demo: test-calc
 	python3 tests/graph_demo.py --calc
+
+.PHONY: home-demo
+home-demo: all
+	python3 tests/home_demo.py

@@ -5,6 +5,9 @@ on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **MATH** to
 choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
 
+[Watch the TI-83 Plus Home demo](docs/images/home-1-4.gif) for equation entry,
+history recall, exact fractions, symbolic algebra and calculus.
+
 On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
 [five-page 4.95 build](docs/milestone-4.95.md). The same CAS runs under
 TI's native Classic or MathPrint editor. Use **↑** then **ENTER** to
@@ -271,6 +274,7 @@ Additional targets use the local research assets.
 | `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
 | `make test-calc` | Exercise the native CALC tab, exact points and dependency updates on all eight configurations. |
+| `make home-demo` | Capture 11 TI-83 Plus Home examples and verify the animated GIF against TilEm. |
 | `make calc-demo` | Replay CALC and generate the linked-curve animation. |
 | `make test-trace` | Check cursor selection and typed points against native graphs. |
 | `make trace-demo` | Repeat the TRACE tests and generate the side-by-side GIF. |
