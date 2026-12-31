@@ -1,9 +1,14 @@
 # PlusSix · TI-83 Plus and monochrome TI-84 Plus
 
-The six-page TI-83 Plus Flash app accepts a flat expression
+The seven-page TI-83 Plus Flash app accepts a flat expression
 on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **MATH** to
 choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
+
+[Watch milestone 6 on a TI-83 Plus at 6 MHz](docs/images/advanced6.gif).
+Try `inv([[1,2][3,4]])`, `quot(1+2i,3+4i)` or `solve(X^3-X,X)`.
+The [advanced mathematics guide](docs/milestone-6.md) covers commands,
+supported forms, graph modes, memory and timing on both builds.
 
 [Watch the real-time TI-83 Plus demo](docs/images/home58.gif) for entry,
 history recall, fractions, symbolic algebra and calculus at 6 MHz.
@@ -11,7 +16,7 @@ history recall, fractions, symbolic algebra and calculus at 6 MHz.
 scrolling and measured costs on both builds.
 
 On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
-[five-page 4.95 build](docs/milestone-4.95.md). The same CAS runs under
+[six-page native build](docs/milestone-4.95.md). The same CAS runs under
 TI's native Classic or MathPrint editor. Use **↑** then **ENTER** to
 edit a result. Use **2nd ENTER** to retrieve the original input.
 
@@ -147,7 +152,8 @@ with **← / →**. The live editor uses the large TI font.
 
 TI-OS evaluates ordinary numerical submissions first. Native parser
 errors, overflow and domain checks still apply. Programs use TI-OS with the optional [two-argument real extension](docs/milestone-4.md#calling-calculus-from-a-program).
-Lists, matrices and split screens stay native. Unassigned letters, symbolic Ans,
+Lists, ordinary matrix expressions and split screens stay native.
+Explicit ADV calls accept exact matrix and complex literals. Unassigned letters, symbolic Ans,
 indexed Ans and explicit commands can take the formal path instead.
 Unsupported formal operations may return Unevaluated.
 
@@ -182,13 +188,15 @@ The assembly layer controls fixed addresses, register preservation
 and the hook's return flags. Host tests exercise the C parser and
 reference arithmetic. TilEm tests run the linked Z80 kernels and the
 signed application. See [arithmetic timings and tradeoffs](docs/arithmetic.md).
-The six pages need no C startup, heap or recursion. A versioned
+Neither build needs C startup, a heap or recursion. A versioned
 P6HIST AppVar holds variable-length history, mode, symbolic bindings and F(X).
 [The Home hook](src/home.h) temporarily borrows appBackUpScreen
 and restores it on exit. The third bank holds symbolic commands and the shared polynomial parser. The fourth bank handles
 sparse polynomials and exact radical arithmetic. The fifth prepares
 submissions, evaluates nested calls and records their results. The sixth
-holds the calculus kernel.
+holds the calculus kernel. The seventh provides rational matrix and
+complex operations, ODEs, additional integration rules and native graph
+slot selection. The 84+ omits the 83+ viewport bank.
 See the [Cabamap and bit 5 research](docs/milestone-1.5.md). The compiler choice says nothing about TI's ROM source language.
 
 1. Event 2 captures the input before TI replaces Ans. Explicit math
@@ -276,6 +284,8 @@ Additional targets use the local research assets.
 | `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
 | `make test-calc` | Exercise the native CALC tab, exact points and dependency updates on all eight configurations. |
+| `make test-advanced` | Run the exact arithmetic and advanced keypad suites for both builds. |
+| `make advanced-demo` | Capture the milestone 6 session and compare the final graph to TI-OS. |
 | `make realtime-demo` | Record one continuous 6 MHz session and verify every 20 ms LCD sample. |
 | `make home-demo` | Generate the paced tutorial from settled TI-83 Plus LCD snapshots. |
 | `make calc-demo` | Replay CALC and generate the linked-curve animation. |

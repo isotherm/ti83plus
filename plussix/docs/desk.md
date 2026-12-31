@@ -34,6 +34,8 @@ coefficients. Factoring extracts common content and searches
 rational roots with numerator magnitude up to 24 and denominator up to 12.
 The quadratic path also factors over real square roots. Residual factors may be reducible.
 Solving accepts linear and quadratic equations, including `solve(X²=9,X)`.
+[Milestone 6](milestone-6.md) adds higher-degree solving when the residual
+can be split into linear and quadratic factors.
 
 SDCC's 16-by-16 to 32-bit library multiply used IY even with the
 compiler's IY reservation option. In TilEm this stopped the calculator
@@ -73,9 +75,9 @@ Press ENTER to evaluate. After export, press GRAPH from Home.
 
 ![Native graph of X squared and its derivative](images/overlay.png)
 
-Every export uses the first empty Y slot in Function mode. Existing
-curves stay selected or unselected as they were. A full editor, low
-memory or another graph mode declines export. The OS creates empty
+Exports fill the first empty slot for the current mode. Use Y in Func,
+r in Pol and consecutive X/Y coordinates in Par. Existing curves keep
+their selection. A full editor, low memory or Seq mode declines export. The OS creates empty
 Y records at reset, so the app checks the size word and uses InsertMem
 at data+2. It updates the size, enables that equation with VAT bit 5,
 then calls SetTblGraphDraw. The next native graph rebuilds the table
@@ -96,20 +98,19 @@ that still contain it.
 
 ## Advanced menu
 
-Use **MATH → ADV** to insert a function, then enter comma-separated integers. Negative operands
-use the negation key. Standard coefficient and intermediate limits apply.
+Press **MATH**, then **Right** four times. Choose a function and enter
+its arguments. Use **(−)** for a negative operand. The short coefficient
+forms from previous releases still work.
 
-| Key | Argument order | Operation |
+| Key | Example | Result |
 |---|---|---|
-| 1 | `det(a,b,c,d)` or nine entries, row by row | Determinant |
-| 2 | `inv(a,b,c,d)` | Inverse of a 2×2 matrix |
-| 3 | `linear(a,b,c,d,e,f)` | Solve aX+bY=c and dX+eY=f |
-| 4 or 5 | `prod(a,b,c,d)` or `quot(a,b,c,d)` | Multiply or divide a+bi and c+di |
-| 6 | `deSol(a,b,c)` | Solve Y′=aY+b with Y(0)=c |
+| 1 | `det([[1,2][3,4]])` | −2 |
+| 2 | `inv([[1,2][3,4]])` | [[−2,1][3/2,−1/2]] |
+| 3 | `linear([[1,1,5][1,−1,1]])` | X=3, Y=2 |
+| 4 | `prod([[1,2][3,4]],[[1][2]])` | [[5][11]] |
+| 5 | `quot(1+2i,3+4i)` | 11/25 + 2i/25 |
+| 6 | `deSol(0,−4,1,0)` | Y=cos(2X) |
 
-Singular inverses, nonunique systems and zero divisors decline. Factor
-now tests coprime rational roots with numerator magnitude through 24
-and denominator through 12. Solve includes complex conjugate roots.
-The integral command also handles a linear numerator over 1+X².
-Graph options 7 and 8 export P(−X) and the even part of P respectively.
-These are transformations in native Function mode.
+Use `prod` for complex multiplication as well. See the [milestone 6
+guide](milestone-6.md) for matrix dimensions, differential equation
+conventions, the limits of the solvers and native graph modes.
