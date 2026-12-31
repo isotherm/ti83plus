@@ -10,7 +10,7 @@ def setup(fixture,mp=True,package='PlusSixMP',old=False):
         emu.load_package(package)
         hook=emu.sym['hook']+1
         end=len(rom)//PAGE-22
-        pages=5 if package=='PlusSixMP' else 6
+        pages=5 if package.split('/')[-1]=='PlusSixMP' else 6
         assert rom[(end-pages)*PAGE:end*PAGE]==b'\xff'*(pages*PAGE)
         rom[(end-pages)*PAGE:end*PAGE]=emu.rom[(22-pages)*PAGE:22*PAGE]
         init+='27 1 9 9 f '

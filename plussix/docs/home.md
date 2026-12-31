@@ -44,7 +44,7 @@ explicit multiplication sign for `Ans × (2)`.
 | **↑** | Highlight the latest input on Home. Up moves older, Down newer. |
 | **←** or **→** | Pan a wide selection or choose input or result. ENTER recalls it. |
 | **TRACE** | Switch between the input and result. |
-| **+** or **−** | Scroll four pixels toward older or newer history. |
+| **+** or **−** | Move one entry older or newer. |
 | **↓** | Return to the working line from the newest pair. Outside recall, TI handles Down. |
 | **MATH** | Right cycles through ALG, CALC, GRAPH and ADV. See [commands](desk.md). |
 | **MATH → GRAPH 9** on an empty line | Recall a native Y equation. |
@@ -63,12 +63,10 @@ the end of the line. Dots at either edge indicate hidden characters.
 Left and Right move by token, so a single step crosses `factor(`.
 Use **2nd DEL** for insertion. **2nd ENTER** recalls TI’s previous entry.
 
-The upper 56 pixels scroll by the height of each new pair. The top
-can show part of an older answer. A wide result can be panned in
-history. In the partial derivative above, the fraction bar and the
-center of the first X share scanline 39. The exponent in the answer
-occupies lines 48–52 and both Xs occupy 50–54. See the
-[4.9 measurements](milestone-4.9.md).
+The upper 56 pixels hold whole math lines. At the top an older
+answer may fit on its own. If even the answer would be cut, its rows
+stay blank. Pan a wide result horizontally in history. See the
+[5.8 measurements and real-time recording](milestone-5.8.md).
 
 ![Mixed heights](images/home49-mixed.png)
 ![Token history](images/home49-history.png)
@@ -101,11 +99,13 @@ up to 14 digits can also be read without a previous record. Decimal
 fallback history uses TI's formatted precision. Bare numeric Ans can
 therefore be more precise than a recalled decimal.
 
-History is a record of supported expressions. A graph confirmation,
-solution list, matrix display, error, unsupported tokens or program
-execution may produce no reusable expression. These do not supply a
-new indexed result. Indexed references outside the retained range
-display Unevaluated. Nested radicals, arbitrary functions and
+A solution list such as `X=3,−3` can be recalled with Ans on its
+own. It cannot serve as a scalar in a calculation. On the 83+ an
+Unevaluated notice keeps the input available for correction. Its
+position counts toward indexed history, but the notice has no reusable
+value. Bare Ans skips notices. An unavailable index gives Unevaluated.
+Graph confirmations, errors and programs may leave no reusable result.
+Nested radicals, arbitrary functions and
 integration constants have limited support. The native editor can
 accept longer input than PlusSix can process. The current CAS bounds
 are 128 input or expanded token bytes and 105 output glyphs. Most

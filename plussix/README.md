@@ -5,8 +5,10 @@ on native Home. Results use continuous fraction bars, superscripts and
 radical roofs. Press **↑** to recall an input or result and **MATH** to
 choose a command with the left and right arrows. See [Home controls and persistence](docs/home.md).
 
-[Watch the TI-83 Plus Home demo](docs/images/home-1-4.gif) for equation entry,
-history recall, exact fractions, symbolic algebra and calculus.
+[Watch the real-time TI-83 Plus demo](docs/images/home58.gif) for entry,
+history recall, fractions, symbolic algebra and calculus at 6 MHz.
+[Milestone 5.8](docs/milestone-5.8.md) covers solution recall, whole-line
+scrolling and measured costs on both builds.
 
 On **TI-84 Plus and Silver Edition with English 2.53MP**, use the
 [five-page 4.95 build](docs/milestone-4.95.md). The same CAS runs under
@@ -37,10 +39,10 @@ and [side-by-side TilEm demo](docs/images/graph5-entry.gif).
 
 **On the 83+**, press **MODE** again on the MODE screen to choose CAS
 Home or Classic. In history,
-use **TRACE** to switch lines, **← / →** to pan and **+ / −** for fine
-vertical scrolling. Live input scrolls horizontally in the bottom eight
+use **TRACE** to switch lines, **← / →** to pan and **+ / −** to move
+by entry. Live input scrolls horizontally in the bottom eight
 pixels. The remaining 56 pixels hold variable-height input and answer pairs.
-See [Home scrolling and measurements](docs/milestone-4.9.md).
+See [Home scrolling and measurements](docs/milestone-5.8.md).
 
 ![Fraction on the native LCD](docs/images/home49-bar.png)
 ![Series on the native LCD](docs/images/home49-series.png)
@@ -274,7 +276,8 @@ Additional targets use the local research assets.
 | `make benchmark` | Measure seven signed-app Home examples, compare LCD delays and time 120 submissions each of 1/3 and X². |
 | `make cabamap` | Three independent comparisons using [the author's ZIP](docs/milestone-1.5.md#reproduction) |
 | `make test-calc` | Exercise the native CALC tab, exact points and dependency updates on all eight configurations. |
-| `make home-demo` | Capture 11 TI-83 Plus Home examples and verify the animated GIF against TilEm. |
+| `make realtime-demo` | Record one continuous 6 MHz session and verify every 20 ms LCD sample. |
+| `make home-demo` | Generate the paced tutorial from settled TI-83 Plus LCD snapshots. |
 | `make calc-demo` | Replay CALC and generate the linked-curve animation. |
 | `make test-trace` | Check cursor selection and typed points against native graphs. |
 | `make trace-demo` | Repeat the TRACE tests and generate the side-by-side GIF. |
