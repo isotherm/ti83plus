@@ -1,0 +1,140 @@
+# Selector | display name (blank uses source) | practical role or evidence limit
+50EC||Call a service in a compatible Flash application by name, by offset or directly.
+50FB||Request a variable over USB and receive it into RAM. The entry checks the calculator model first.
+510A||Inspect the tokens in a variable to determine the OS compatibility version it requires.
+5110|SaveNineBytesInOP2|Preserve AF and DE before copying a nine-byte operand into OP2.
+5116|MoveToFirstPosition|Use the same cursor routine as $4939. Clear bit 2 of textFlags before moving left.
+5122||Toggle textInsMode between insert and overstrike. All other bits in textFlags survive.
+5128||Restore the calculator’s default settings.
+512B|StartWithZero|Start by putting a floating-point zero in OP1. The larger operation remains unidentified.
+512E||Use the zero-terminated text in OP3 as a heading and leave the first row above the scrolling window.
+5131||Enter the screen for creating a group of variables.
+5137|SaveOP1InOP4|Save the current operand in OP4 before further processing.
+5143|CheckClockArgument|Check for a positive integer and save the operand on the Floating Point Stack before reading the clock.
+5146|ClearClockFlag6|Clear bit 6 of the clock settings at $8A2F. The user-visible consequence is uncertain.
+5149|SetClockFlag6|Set bit 6 of $8A2F without disturbing the date and time format bits.
+514F||Read the calendar date. WikiTI places day, month and year on the Floating Point Stack, day on top.
+5152|FormatDateAtDE|Read the calendar fields and select the output order using the date-format bits. DE survives the initial conversion.
+5155||Return the date format as a TI Real in OP1. Low bits 00, 01, 10 and 11 of $8A2F yielded 1, 2, 1 and 3 respectively.
+5158|BuildDateString|Save the format flags and assemble an eight-byte date string through scratch space at $84AF.
+515B||Read the current time onto the Floating Point Stack. This shares the clock reader used by getDate.
+515E||Format the current time as text using the calculator’s hour display setting.
+5161||Return 12 or 24 as a TI Real in OP1 according to bit 2 of $8A2F.
+5164|BuildTimeString|Build a time string at $84AF and determine its length from the ending pointer.
+5167||Construct a Boolean result as a TI Real in OP1.
+516D||Check a date format argument for one of the three allowed choices. The historical name mentions only two.
+5173||Check a 12- or 24-hour selection and update the time format bit.
+5176||Convert a reading of the calculator’s 32-bit clock counter to a TI Real.
+5179|CheckPositiveClockInput|Reject a nonpositive or noninteger operand before working with the clock.
+517C||Read a list element into OP1 even when the list is archived.
+517F||Clear the window and reset the plot display and completed-program flags.
+5182||Select the TI-83 Plus family machine identifier for a link conversation.
+5185||Empty the built-in lists L₁ through L₆ that are in RAM.
+5191||Check whether the library hook is active before dispatching the request.
+519D||Select a Flash application as the provider of library services.
+51A0||Wait for ENTER or an ON interruption.
+51A6|SetQuestionPrompt|Put a question mark and a zero terminator in ioPrompt at $865F.
+51A9|ReadCountedTokens|Read the little-endian length at DE into BC and step through the following token stream.
+51B8||Test the name in OP1 for the regression residual list RESID.
+51BE|CancelAlphaBeforeAction|Leave ALPHA and insert mode before continuing the current activity.
+51C7||Display the MEM menu’s About screen.
+51CA||Check compatibility of the installed help hook.
+51CD||Print the 32-bit value at $839F in the large font.
+51DC||Draw the dividing lines in the table editor, accounting for vertical split mode.
+51FA|SaveGraphPen|Save penCol and penRow together before calling the display routine.
+51FD|SaveTextCursor|Save curRow and curCol before calling the display routine.
+5221||Sample battery status through port 2. WikiTI describes a level returned in A.
+5224|CheckFlag14Bit1|Return immediately when bit 1 at IY+$14 is clear. This shares its entire entry with $5299.
+5227|CheckFlag02Bit0|Return immediately when bit 0 at IY+2 is clear.
+5233||Position the text cursor and small-font pen on the bottom line.
+5236||Draw, erase or invert the border of a rectangular region.
+5242|LoadA6|Return A = 6. WikiTI’s LoadA5 name and value disagree with the two instructions on this image.
+5248||Prepare a named list reference in OP1 using the list token $5D.
+5251|FetchThirdStackOperand|Read FPS2 into OP1 without popping the two operands above it.
+5254|RegisterUSBCallback|Supply the callback page in A and its address in HL. EasyData passed $28:6EA7. A clear bit 4 on port $4D returned $FC with carry. With simulated USB status, $FE with carry returned the saved words at $9C16, $9C18 and $9C1A in BC, HL and DE. EasyData checks BC against $08F7 on this path. The ROM success path saves A:HL at $9C13–$9C15 and returns zero with carry clear. Callback execution remains untested.
+525A|StartUSBReportWrite|Pass a USB request record in HL. With simulated device status the OS saved HL at $9C1C, set (HL+2) to 1 and wrote the setup bytes 21 09 00 02 00 00 08 00 to port $A0. EasyData received A = 0 with carry clear. Clearing bit 3 of port $4C gave $FF with carry. Transfer completion needs a peer.
+525D|StartUSBReportRead|Pass a receive record in HL. With simulated device status the OS saved HL at $9C1E, set (HL+2) to 1 and wrote $20 to port $94. EasyData received A = 0 with carry clear. Clearing bit 3 of port $4C gave $FF with carry. Use $5260 to clear the pointer. No incoming data was tested.
+5284||Show the indicator for the active graph pane in vertical split mode.
+5287||Remove the indicator for the active graph pane in vertical split mode.
+528A||Install the USB activity callback. HL goes to $9BD4, A to $9BD6 and bit 0 of $8A2A becomes set. The usb8x app registered $29:4B18.
+528D||Disable USB activity callbacks by clearing bit 0 of $8A2A. The saved page remains intact. Nspire8x cleared the flag after its Dummy Test with usb8x installed.
+5299|CheckFlag14Bit1|Share the entry at $5224, including its early return when bit 1 at IY+$14 is clear.
+529C||Plot a line from its slope and intercept in the current graph window. A nonzero byte at $8634 causes an early return.
+52B1||Test for the table editor. Context $4A returns Z immediately. Context $40 requires an additional flag check.
+52BD||Find the name of a Flash application from its base page.
+52C9||Copy B rows of a bitmap at HL to the LCD starting at the top.
+52CF|ReadSixthStackOperand|Copy FPS5 into OP2 before continuing the calculation.
+52D2|BackUpThenReadFPS5|Decrement and save HL before reading FPS5 into OP2.
+52D5|FindSymbolEntry|Begin with the system symbol lookup at RST $10. The caller’s next use of the result is still under review.
+52E1|Test9C75Bit4|Return the byte at $9C75 in A with Z set if bit 4 is clear.
+52E4||Remove the variable’s Symbol Table entry. This operation concerns the name record.
+52E7||Search upward through application names without distinguishing upper and lower case.
+52EA||Search downward through application names without distinguishing upper and lower case.
+52ED||Scan installed applications for invalid headers and remove affected entries. Destructive behavior was not exercised.
+52F0||Delete an application during a link exchange and notify the other device. Destructive behavior was not exercised.
+52F6||Apply the selected application or program restrictions. A ≥ 5 returns immediately.
+52F9||Process removal of application restrictions. A zero argument returns immediately.
+52FF||Show the Press-to-Test restrictions screen.
+5302||Prepare TI-OS workspace for returning to the home screen.
+5314||Build a polar equation name in OP1. Inputs 1 and 2 produced the r₁ and r₂ codes $5E40 and $5E41.
+5317|ParametricXToOP1|Build the X equation name for a one-based parametric pair. Arguments 1 and 2 selected $5E20 and $5E22.
+531D||Collect the user’s choices on the Press-to-Test configuration screen.
+5320||Show the Reset Complete message and wait for a key.
+5326||Search installed applications by name using the supplied selection criteria.
+5329||Reset graph styles. The first 22 bytes at $9776 become zero and the next three become 6. Both neighboring bytes survived.
+532C|AdvanceParserInput|Advance the input cursor and fetch the next byte before interpreting it.
+5332|SubtractFieldWords|Read two words from a field record and subtract the second from the first. The result is in HL.
+5338|Call5341WithBit0|Set bit 0 of A and invoke $5341.
+533B|Clear8E67ThenCall5341|Clear $8E67 and call $5341 with A = 1.
+533E|CheckLineEndFirst|Check for a statement terminator before continuing the parser operation.
+5344|CheckLineEndAlternate|Begin with the same statement-end test as $533E.
+5350|MathPrintEditorKey|Handle one processed key in the structured editor. Save the current field pointer before dispatching navigation, digits or operators.
+5353|RefreshMathPrintEditor|Run the editor update sequence, clear bit 2 at IY−1 and enter the redraw code at $60BD.
+5356|CheckEditorState1F|Compare $8DB5 with $1F and return immediately for other values.
+535C|WaitForDisplayCommand|Disable interrupts and wait for the LCD controller before issuing a display command.
+5371|CopyTailToEditTop|Copy BC bytes from editTail to editTop, then update editCursor and editTail to the two ending addresses. A zero count does nothing.
+5377|DispatchKeyAtTableEnd|Handle A = 3 and A = 4 separately, matching up and down. This code starts at the first byte after the BCALL table.
+537D|OpenMathPrintExpression|Build the structured expression from an OP1 reference. The Home result path uses $FFFF and a pointer to a counted token stream. Carry signals an early exit after cleanup.
+5380|CloseMathPrintExpression|Restore editor state from $8DC4 and $8DC8 and clear bit 0 at IY+$2D after the structured expression is used.
+5386|UpdateActiveEditor|Skip the update when bit 2 at IY+1 is clear. Otherwise obtain the active edit pointers before moving data.
+5389|GetFieldOrCopyTail|Load the current field from $8DC2. Return it immediately if bit 2 at IY+1 is set. The other path can reach $5371.
+538C|CheckVerticalExtent|Compare the word at $9D15 plus BC with 63, the last LCD row. Return for a sum at or below this limit.
+538F|SetMathPrintViewport|Set the left edge to zero and the horizontal extent to 95. Top row 8 produced a vertical extent of 54. Clear the vertical offset at $8E04.
+539E|CloseExpressionFirst|Release the structured expression through $5380 before continuing.
+53AD|RelocateEditorPointers|Adjust the saved editor addresses at $8DBC, $8DBE and $8DC2 through the same relocation routine.
+53B0|MoveEditorBlock|Move the block ending at $8DBE from HL+BC toward HL and then adjust editor pointers.
+53B3|FindEditorTerminator|Look for a zero byte within 512 bytes starting at HL+1 and record the resulting scan pointer at $8E08.
+53B6|SetEditorTopRow|Derive the row used for both the text cursor and the top of the editor at $9D15.
+53B9|DrawRightScrollArrow|Mark hidden content to the right of the MathPrint viewport. The pen column is left + horizontal extent − 4.
+53BC|DrawLeftScrollArrow|Mark hidden content to the left. Start at the viewport’s left column and use the shared arrow drawing code.
+53C2|FindRequiredVariable|Clear the word at $9804 and look up the variable, raising an error for an undefined name.
+53C5|ShiftHorizontalView|Subtract BC from one horizontal offset, add it to the other and copy the new left offset to $8E02.
+53C8|WriteHomeResult|Write a result to the native Home display and history. In the tested fraction path A = $18, HL points at OP3 and BC counts source bytes before the zero terminator.
+53D1|FetchNineByteRecord|Use nine times HL as an offset into the table at $79DD. After reading the record, advance the original index by one.
+53D4|FormatBaseForEdit|Format with a field width of 20 and convert formatted punctuation to editor tokens through $49B7.
+53D7|PrepareBottomMarker|Place the pen four pixels before the bottom of the viewport and select a bitmap at $7182. Likely the lower scroll indicator.
+53DA|PrepareTopMarker|Place the pen at the top of the viewport and select a bitmap at $717D. Likely the upper scroll indicator.
+53DD|ResetDisplayFlagsFirst|Begin by clearing the low six bits at $89FE through $541C.
+53FB|LoadA46|Return $46 in A. Catalog Help calls this at $29:443D and compares the result with C. Its alternate path loads $45 directly.
+5407|CheckCursorRow|Read curRow and branch separately when the text cursor is on the first row.
+540D|PutAwayFirst|Invoke the current activity’s put-away handler before continuing.
+5416|OpenStackGap|Use the Floating Point Stack pointer and the word at $9828 as the two boundaries of an empty edit buffer.
+541C|ClearLowDisplayFlags|Clear the low six bits at $89FE and preserve the two high bits.
+5422|SaveEditBounds|Save editTop and read editBtm before working with the current input.
+5428|PrependEditTail|Make room before editTail by subtracting BC and copy the source bytes into that space.
+542B|DeleteHistoryEntry|Remove the one-based history entry in A. Look up the start of this entry and the next one with GetLastEntryPtr. Move later entries down over the gap if necessary, shorten the buffer at $8DA7 and decrement numLastEntries. See $542E for selection and program maintenance.
+5434|ResetMathPrintGap|Set editTop and editCursor from $8DBE, then editTail and editBtm from $8DB1. This makes the entire field an empty gap.
+543A|StoreCountedBlock|Store HL as a little-endian length at the pointer in $84D3, copy that many bytes from DE and save the ending address at $84D5.
+543D|DrawEightByteGlyph|Copy eight bytes from HL into ioPrompt and invoke the paged drawing routine. Both horizontal scroll arrows use this tail with A = 8.
+5440|CheckVerticalSplitFirst|Check for vertical split mode before selecting a display path.
+5443|ReturnZero|Clear A and carry, set Z and return.
+5446|ReturnCarry|Set carry and return without changing A.
+5449|ImmediateReturn|Return to the caller immediately. This is the last complete OS descriptor.
+51F1||Build a matrix name in OP1. A = 0 and 9 selected [A] and [J] with prefix $5C and a zero terminator.
+531A|ParametricYToOP1|Build the X name through $5317 and set the low bit of its index to select the corresponding Y equation.
+5200|IsMain5F99|Return Z if the current main handler cxMain is $5F99. HL contains the difference.
+5203|IsMain5D53|Return Z if the current main handler cxMain is $5D53. HL contains the difference.
+520F|ClearFlag0EBit1|Clear bit 1 at IY+$0E and return.
+530B|Set9C75Bit3|Set bit 3 of $9C75 exactly when A = 1. Clear it for other arguments.
+53EF|CopyModeFlag|Copy bit 2 at IY+$20 to bit 1 at IY+$44. The final zero flag reflects the source bit.
+53F5|SaveWindowInPrevData|Copy 54 bytes starting at Xmin into prevData. This preserves six nine-byte window settings.

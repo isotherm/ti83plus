@@ -1,6 +1,10 @@
 """Render the separately booted application trials alongside stock-image cases."""
 from pathlib import Path
 import json
+solver=json.loads(Path('app-solver.json').read_text())['selectors']
+branches=json.loads(Path('app-branches.json').read_text())['selectors']
+followup=json.loads(Path('app-routes.json').read_text())['selectors']
+study=json.loads(Path('app-sites.json').read_text())['selectors']
 apps=json.loads(Path('applications.json').read_text())
 ti=json.loads(Path("ti-applications.json").read_text())["apps"]
 hooks={'4F66':'raw key','4F7B':'GetCSC','4FAB':'home screen','4FB1':'window',
@@ -20,6 +24,26 @@ def callers(out,k,base):
 
 def render_apps(out,k):
     callers(out,k,'../')
+    row=study.get(k)
+    if row and row['sites']:
+        n=sum(s[1]=='3' for s in row['samples'])
+        text=f'OS 1.16 recorded {n} app dispatches to this ROM entry.' if n!=1 else 'OS 1.16 recorded one app dispatch to this ROM entry.'
+        if not n:
+            extra=branches.get(k,followup[k])
+            count=sum(run[0].split('-')[1]=='3' for run in extra['runs'])
+            detail=extra['check'] if count else ('Execution observed only on 2.53MP.' if extra['runs'] else extra.get('classification',extra.get('class'))+'. No dispatch observed.')
+            unit='sample' if count==1 else 'samples'
+            text=f'[Follow-up on 1.16](../app-routes.md#route{k}) · {count} {unit}. {detail}'
+            if k in branches:
+                if 'fixture' in extra:detail='Only the TI-84 Plus replacement boot page was exercised.'
+                text=f'[Branch trials on 1.16](../app-branches.md#gate{k}) · {count} {unit}. {detail}'
+            if k in solver:
+                result=solver[k]
+                label='Link peer' if result['class']=='link peer' else 'PlySmlt2 control with altered state'
+                count=sum(r[0].startswith('3-') for r in result['runs'])
+                detail=result['check'] if count else 'App execution observed only on 2.53MP.'
+                text=f'[{label}](../app-solver.md#solver{k}) · {count} samples on 1.16. {detail}'
+        print(f'**[235-app study](../app-callers.md#app{k})** {text}\n',file=out)
     intro={
         '4C51':'The OS launched all 37 applications through the APPS menu. The stored vector at $843C matched the first application PC in every run.',
         '4C4E':'A returned page $15 and HL matched the first instruction on all 37 launches. Names shorter than eight bytes require attention to the encoded field length.',
@@ -89,7 +113,7 @@ The recorder reads registers before each step. For the community apps, the check
         print("""
 ## TI-83 Plus family disc
 
-[Disc tests](tools/tiapps.py) · [Results and hashes](ti-applications.json)
+[Disc tests](tools/tiapps.py) · [Results and hashes](ti-applications.json) · [Freeware checks for all 71 disc files](live.md#disc)
 
 The English TI-83 Plus pages on TI’s Family 1.5 disc link 32 of the 71 application files. Each was installed separately. No Windows installer was run. For every launch the program recorded the lookup result, observed the transfer from 00:2BBC, and checked the bank and PC against the vector in RAM. The table records successful entry, without assuming that every feature works on OS 1.16.
 

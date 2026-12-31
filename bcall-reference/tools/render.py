@@ -1,6 +1,7 @@
 """Render physical-address and RAM indexes from firmware evidence."""
 import json
 import appdocs
+from labels import primary
 from collections import defaultdict
 from pathlib import Path
 from relations import targets, ram, title, link, pos, DATA
@@ -9,7 +10,7 @@ info=json.loads(Path('relations.json').read_text())
 semantics=json.loads(Path('findings.json').read_text())
 
 def call_link(id,base):
-    label=title(id).lstrip('_') if title(id)!='Unnamed' else semantics.get(id,{}).get('name','Unnamed')
+    label=title(id)
     return f'[`${id} {label}`]({base}{id[:2]}.md#s{id})'
 
 
@@ -29,7 +30,9 @@ def indexes():
         for addr,ids in sorted(targets.items()):
             r=info[ids[0]]
             print(f'<a id="{rom_anchor(addr)}"></a>\n### `{addr}` · offset `${r["file"]}`\n',file=out)
-            print(group(call_link(k,'calls/') for k in ids)+'\n',file=out)
+            print('| Selector and name | Provenance |\n|---|---|',file=out)
+            for k in ids:print(f'| {call_link(k,"calls/")} | {primary(k)[1]} |',file=out)
+            print(file=out)
             for k in ids:appdocs.callers(out,k,'')
             if not r['incoming']:
                 print('No incoming transfer resolved in the static ROM walk.\n',file=out)
@@ -39,6 +42,8 @@ def indexes():
                     text+=f' `{e["via"]}`'
                 if e['owners']:
                     text+=' · '+group(call_link(k,'calls/') for k in e['owners'])
+                if e['site']=='1D:5C2D' and '80AE' in ids:
+                    text+=' · [About via 01:6543 → 00:3C73 → 1D:5C08](live.md#about)'
                 print(text,file=out)
             print(file=out)
     for id,r in info.items():

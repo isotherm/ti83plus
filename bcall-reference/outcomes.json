@@ -1,0 +1,147 @@
+{
+  "4F2D": {
+    "command": "06",
+    "type": "25",
+    "pc": "21:9D8D",
+    "sp": "FF00",
+    "data_frames": 283,
+    "bytes_per_frame": 232,
+    "transmitted": 68510,
+    "received": 2276,
+    "protected_reads": 5,
+    "request_control": {
+      "command": "A2",
+      "type": "27",
+      "reply": "ACK VAR",
+      "var_length": 0,
+      "entered": false
+    }
+  },
+  "804E": [
+    {
+      "pc": "21:9D98",
+      "sp": "FF00",
+      "af": "FF90",
+      "steps": 40142919,
+      "key": "0",
+      "scans": 0,
+      "protected_reads": 16402,
+      "flash_unchanged": true
+    }
+  ],
+  "80AE": [
+    {
+      "pc": "21:9D98",
+      "sp": "FF00",
+      "af": "1F08",
+      "steps": 40078375,
+      "key": "0",
+      "scans": 0,
+      "protected_reads": 16396,
+      "flash_unchanged": true
+    }
+  ],
+  "8081": [
+    {
+      "pc": "00:0AA8",
+      "sp": "FFC5",
+      "af": "112B",
+      "steps": 41374635,
+      "key": "0",
+      "scans": 100,
+      "protected_reads": 2,
+      "flash_unchanged": true
+    },
+    {
+      "pc": "00:0AA8",
+      "sp": "FFC5",
+      "af": "112B",
+      "steps": 233897,
+      "key": "9",
+      "scans": 1,
+      "protected_reads": 2,
+      "flash_unchanged": true
+    },
+    {
+      "pc": "00:0AA8",
+      "sp": "FFC5",
+      "af": "112B",
+      "steps": 233897,
+      "key": "F",
+      "scans": 1,
+      "protected_reads": 2,
+      "flash_unchanged": true
+    }
+  ],
+  "50CB": {
+    "request_bytes": 16,
+    "receive_calls": 17,
+    "reply_bytes": 7,
+    "status": "23",
+    "sp": "FFE5",
+    "counter": {
+      "inputs": 256,
+      "zero": 50,
+      "one": 0,
+      "three": 2,
+      "first_saturated": 51,
+      "maximum": 50
+    },
+    "home": {
+      "pc": "9D8D",
+      "sp": "FFE5",
+      "af": "2320",
+      "errNo": "23",
+      "intermediate": "9F",
+      "target": "1D:76C6",
+      "flash_unchanged": true
+    }
+  },
+  "dispatch8081": {
+    "direct": "1F:5B22",
+    "bcall": "1C:596D",
+    "command": "C9",
+    "field": "8681",
+    "comparison": "25",
+    "os_command": "06",
+    "os_type": "23",
+    "app_type": "24"
+  },
+  "native8081": {
+    "sender": "synthetic 68k-style RTS",
+    "caller": "1C:596D",
+    "target": "1F:5D05",
+    "sp": "FFBD",
+    "af": "FF90",
+    "bc": "FCF1",
+    "de": "0A10",
+    "hl": "6001",
+    "ix": "0000",
+    "iy": "89F0",
+    "first_read": "00",
+    "protected_reads": 0,
+    "flash_readable": true,
+    "initially_locked": true,
+    "access_changes": 1,
+    "flash_unchanged": true,
+    "replay_steps": 149162,
+    "stop": "1F:567B",
+    "reply": "7356000073090700",
+    "payload_sent": false
+  },
+  "image": {
+    "sha256": "9ea2b4ea59af356007bb1eded2784112d85132b6f55b00c9db77d0f5542a3123",
+    "loader_identical": true,
+    "page": "1E",
+    "erased_bytes": 16380,
+    "page_size": 16384,
+    "areaform_page_identical": true
+  },
+  "reset": {
+    "app": "AreaForm",
+    "cleared_bytes": 16384,
+    "visits": [],
+    "expression": "2+3",
+    "answer": 5
+  }
+}

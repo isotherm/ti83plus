@@ -497,7 +497,7 @@
   },
   "4F2D": {
     "name": "TransferFieldSequence",
-    "summary": "Starts with the certificate location and reads field sizes through boot routines. Computes a span before entering the link-transfer path. Exact packet semantics require a connected peer. Before calling the link helper on this image, stages $73 as device ID, $E8 as length and $25 as type."
+    "summary": "Send a sequence of fields over the calculator link. The routine starts at the certificate location, computes the span, announces type $25 and sends 232-byte data packets. It returns after the receiver acknowledges the end command. The debugger cannot establish valid certificate contents."
   },
   "4F42": {
     "name": "StageOSPacket",
@@ -685,7 +685,7 @@
   },
   "50CB": {
     "name": "PrepareFlashOperation",
-    "summary": "Start a link operation with the option in C, a buffer at $8000 and length $0100. Save C at $8437, clear $843B and errNo, and install a temporary error handler. With no sender the link error $9F becomes status $23 in A and errNo. The successful Flash operation remains unverified."
+    "summary": "Receive numbered blocks into a 256-byte buffer at $8000. C sets the initial retry counter to C minus one for 1 through 51, or 50 otherwise. With C=3 and no sender the temporary error handler converts link error $9F to status $23. A standard AreaForm request also produces $23. The successful request format remains unknown."
   },
   "50D7": {
     "name": "DispatchParserTable",
@@ -717,7 +717,7 @@
   },
   "804E": {
     "name": "InspectBootFields",
-    "summary": "Preserves HL, DE and BC on entry, calls a boot predicate and follows a path through certificate location and field-reading routines. The exact high-level decision is unverified. The first field query in the predicate used DE=$0A00 at HL=$6000."
+    "summary": "Inspect boot fields and return a status to the caller. The test observed a field query for $0A00. The caller’s BC, DE and HL survive. The high-level decision remains unresolved."
   },
   "8066": {
     "name": "FindNestedField0310",
@@ -729,15 +729,15 @@
   },
   "8081": {
     "name": "ReceiveOSContinuation",
-    "summary": "Internal path reached by ReceiveOS. Locates the certificate area, reads from page $1E and branches on a zero byte before loading a word from $867D. Requires transfer state. No successful update is asserted. The debugger fixture returned $FF on the initial read. TilEm reports reads from a protected sector, so this result is emulator-specific."
+    "summary": "Handle a request to receive certificate data. TI-OS calls this routine for a 68k-style Request to Send ($C9) with type $25. The calculator replies Clear to Send. An isolated call with Flash locked leads to the shutdown prompt."
   },
   "8096": {
-    "name": "ReadOSHeaderField8010",
-    "summary": "Uses HL=$4000 and DE=$8010 for an OS-header subfield lookup. Later paths query the field size and copy from Flash. Called by the application key setup path. Pages 0 and 1 both returned NZ. They left HL at $42BF and $44B5 respectively, preserving DE and BC."
+    "name": "FindAppKeyHeader",
+    "summary": "Find a certificate key header for the application on Flash page A. Copy the application’s developer-key field into appID ($838D), then search standard and custom app key headers. NZ means no match on the tested pages. BC and DE are preserved."
   },
   "80AE": {
     "name": "ProcessBootFieldRange",
-    "summary": "Saves DE and BC and calls 1F:642A. Subsequent code performs field lookup and invokes digest routines. The purpose of the returned status is unresolved. At the first $0A20 lookup the MD5 initialization vector and zero bit count were present in RAM."
+    "summary": "Process a range of boot fields. The observed path initializes the digest state and begins a lookup for field $0A20. The About screen can reach this routine after a successful serial lookup and a second field check. The meaning of the return status remains open."
   },
   "80B4": {
     "name": "ScanTaggedFields",

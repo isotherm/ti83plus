@@ -1,6 +1,7 @@
 {
   "4000": {
     "sdk": 95,
+    "sdk_name": "JErrorNo",
     "ti": [
       "_JErrorNo"
     ],
@@ -24,6 +25,7 @@
   },
   "4009": {
     "sdk": 395,
+    "sdk_name": "LdHLInd",
     "ti": [
       "_LdHLind"
     ],
@@ -35,6 +37,7 @@
   },
   "400C": {
     "sdk": 448,
+    "sdk_name": "CpHLDE",
     "ti": [
       "_CpHLDE"
     ],
@@ -46,6 +49,7 @@
   },
   "400F": {
     "sdk": 193,
+    "sdk_name": "DivHLBy10",
     "ti": [
       "_DivHLBy10"
     ],
@@ -57,6 +61,7 @@
   },
   "4012": {
     "sdk": 194,
+    "sdk_name": "DivHLByA",
     "ti": [
       "_DivHLByA"
     ],
@@ -74,6 +79,7 @@
   },
   "4018": {
     "sdk": 206,
+    "sdk_name": "GetCSC",
     "ti": [
       "_GetCSC"
     ],
@@ -109,6 +115,7 @@
   },
   "4027": {
     "sdk": 459,
+    "sdk_name": "JForceCmdNoChar",
     "ti": [
       "_JForceCmdNoChar"
     ],
@@ -156,6 +163,7 @@
   },
   "403C": {
     "sdk": 474,
+    "sdk_name": "PutAway",
     "ti": [
       "_PutAway"
     ],
@@ -191,6 +199,7 @@
   },
   "404B": {
     "sdk": 444,
+    "sdk_name": "AppInit",
     "ti": [
       "_AppInit"
     ],
@@ -217,6 +226,7 @@
   },
   "4054": {
     "sdk": 304,
+    "sdk_name": "Min",
     "ti": [
       "_Min"
     ],
@@ -228,6 +238,7 @@
   },
   "4057": {
     "sdk": 303,
+    "sdk_name": "Max",
     "ti": [
       "_Max"
     ],
@@ -239,6 +250,7 @@
   },
   "405A": {
     "sdk": 228,
+    "sdk_name": "AbsO1PAbsO2",
     "ti": [
       "_AbsO1PAbsO2"
     ],
@@ -247,6 +259,7 @@
   },
   "405D": {
     "sdk": 296,
+    "sdk_name": "Intgr",
     "ti": [
       "_Intgr"
     ],
@@ -255,6 +268,7 @@
   },
   "4060": {
     "sdk": 333,
+    "sdk_name": "Trunc",
     "ti": [
       "_Trunc"
     ],
@@ -266,6 +280,7 @@
   },
   "4063": {
     "sdk": 300,
+    "sdk_name": "InvSub",
     "ti": [
       "_InvSub"
     ],
@@ -277,6 +292,7 @@
   },
   "4066": {
     "sdk": 329,
+    "sdk_name": "Times2",
     "ti": [
       "_Times2"
     ],
@@ -288,6 +304,7 @@
   },
   "4069": {
     "sdk": 310,
+    "sdk_name": "Plus1",
     "ti": [
       "_Plus1"
     ],
@@ -299,6 +316,7 @@
   },
   "406C": {
     "sdk": 305,
+    "sdk_name": "Minus1",
     "ti": [
       "_Minus1"
     ],
@@ -310,6 +328,7 @@
   },
   "406F": {
     "sdk": 291,
+    "sdk_name": "FPSub",
     "ti": [
       "_FPSub"
     ],
@@ -321,6 +340,7 @@
   },
   "4072": {
     "sdk": 286,
+    "sdk_name": "FPAdd",
     "ti": [
       "_FPAdd"
     ],
@@ -332,6 +352,7 @@
   },
   "4075": {
     "sdk": 282,
+    "sdk_name": "DToR",
     "ti": [
       "_DToR"
     ],
@@ -343,6 +364,7 @@
   },
   "4078": {
     "sdk": 318,
+    "sdk_name": "RToD",
     "ti": [
       "_RToD"
     ],
@@ -354,6 +376,7 @@
   },
   "407B": {
     "sdk": 278,
+    "sdk_name": "Cube",
     "ti": [
       "_Cube"
     ],
@@ -365,6 +388,7 @@
   },
   "407E": {
     "sdk": 330,
+    "sdk_name": "TimesPt5",
     "ti": [
       "_TimesPt5"
     ],
@@ -376,6 +400,7 @@
   },
   "4081": {
     "sdk": 290,
+    "sdk_name": "FPSquare",
     "ti": [
       "_FPSquare"
     ],
@@ -387,6 +412,7 @@
   },
   "4084": {
     "sdk": 288,
+    "sdk_name": "FPMult",
     "ti": [
       "_FPMult"
     ],
@@ -404,6 +430,7 @@
   },
   "408A": {
     "sdk": 298,
+    "sdk_name": "InvOP1SC",
     "ti": [
       "_InvOP1SC"
     ],
@@ -415,6 +442,7 @@
   },
   "408D": {
     "sdk": 297,
+    "sdk_name": "InvOP1S",
     "ti": [
       "_InvOP1S"
     ],
@@ -426,6 +454,7 @@
   },
   "4090": {
     "sdk": 299,
+    "sdk_name": "InvOP2S",
     "ti": [
       "_InvOP2S"
     ],
@@ -437,6 +466,7 @@
   },
   "4093": {
     "sdk": 292,
+    "sdk_name": "Frac",
     "ti": [
       "_Frac"
     ],
@@ -448,6 +478,7 @@
   },
   "4096": {
     "sdk": 289,
+    "sdk_name": "FPRecip",
     "ti": [
       "_FPRecip"
     ],
@@ -459,6 +490,7 @@
   },
   "4099": {
     "sdk": 287,
+    "sdk_name": "FPDiv",
     "ti": [
       "_FPDiv"
     ],
@@ -470,6 +502,7 @@
   },
   "409C": {
     "sdk": 324,
+    "sdk_name": "SqRoot",
     "ti": [
       "_SqRoot"
     ],
@@ -481,6 +514,7 @@
   },
   "409F": {
     "sdk": 315,
+    "sdk_name": "RndGuard",
     "ti": [
       "_RndGuard"
     ],
@@ -492,6 +526,7 @@
   },
   "40A2": {
     "sdk": 316,
+    "sdk_name": "RnFx",
     "ti": [
       "_RnFx"
     ],
@@ -503,6 +538,7 @@
   },
   "40A5": {
     "sdk": 295,
+    "sdk_name": "Int",
     "ti": [
       "_Int"
     ],
@@ -514,6 +550,7 @@
   },
   "40A8": {
     "sdk": 317,
+    "sdk_name": "Round",
     "ti": [
       "_Round"
     ],
@@ -525,6 +562,7 @@
   },
   "40AB": {
     "sdk": 301,
+    "sdk_name": "LnX",
     "ti": [
       "_LnX"
     ],
@@ -536,6 +574,7 @@
   },
   "40AE": {
     "sdk": 302,
+    "sdk_name": "LogX",
     "ti": [
       "_LogX"
     ],
@@ -553,6 +592,7 @@
   },
   "40B4": {
     "sdk": 283,
+    "sdk_name": "EToX",
     "ti": [
       "_EToX"
     ],
@@ -564,6 +604,7 @@
   },
   "40B7": {
     "sdk": 327,
+    "sdk_name": "TenX",
     "ti": [
       "_TenX"
     ],
@@ -575,6 +616,7 @@
   },
   "40BA": {
     "sdk": 321,
+    "sdk_name": "SinCosRad",
     "ti": [
       "_SinCosRad"
     ],
@@ -585,6 +627,7 @@
   },
   "40BD": {
     "sdk": 320,
+    "sdk_name": "Sin",
     "ti": [
       "_Sin"
     ],
@@ -595,6 +638,7 @@
   },
   "40C0": {
     "sdk": 268,
+    "sdk_name": "Cos",
     "ti": [
       "_Cos"
     ],
@@ -606,6 +650,7 @@
   },
   "40C3": {
     "sdk": 325,
+    "sdk_name": "Tan",
     "ti": [
       "_Tan"
     ],
@@ -616,6 +661,7 @@
   },
   "40C6": {
     "sdk": 323,
+    "sdk_name": "SinHCosH",
     "ti": [
       "_SinHCosH"
     ],
@@ -626,6 +672,7 @@
   },
   "40C9": {
     "sdk": 326,
+    "sdk_name": "TanH",
     "ti": [
       "_TanH"
     ],
@@ -636,6 +683,7 @@
   },
   "40CC": {
     "sdk": 269,
+    "sdk_name": "CosH",
     "ti": [
       "_CosH"
     ],
@@ -646,6 +694,7 @@
   },
   "40CF": {
     "sdk": 322,
+    "sdk_name": "SinH",
     "ti": [
       "_SinH"
     ],
@@ -656,6 +705,7 @@
   },
   "40D2": {
     "sdk": 231,
+    "sdk_name": "ACosRad",
     "ti": [
       "_ACosRad"
     ],
@@ -666,6 +716,7 @@
   },
   "40D5": {
     "sdk": 240,
+    "sdk_name": "ATanRad",
     "ti": [
       "_ATanRad"
     ],
@@ -676,6 +727,7 @@
   },
   "40D8": {
     "sdk": 238,
+    "sdk_name": "ATan2Rad",
     "ti": [
       "_ATan2Rad"
     ],
@@ -687,6 +739,7 @@
   },
   "40DB": {
     "sdk": 235,
+    "sdk_name": "ASinRad",
     "ti": [
       "_ASinRad"
     ],
@@ -697,6 +750,7 @@
   },
   "40DE": {
     "sdk": 229,
+    "sdk_name": "ACos",
     "ti": [
       "_ACos"
     ],
@@ -707,6 +761,7 @@
   },
   "40E1": {
     "sdk": 236,
+    "sdk_name": "ATan",
     "ti": [
       "_ATan"
     ],
@@ -717,6 +772,7 @@
   },
   "40E4": {
     "sdk": 233,
+    "sdk_name": "ASin",
     "ti": [
       "_ASin"
     ],
@@ -727,6 +783,7 @@
   },
   "40E7": {
     "sdk": 237,
+    "sdk_name": "ATan2",
     "ti": [
       "_ATan2"
     ],
@@ -737,6 +794,7 @@
   },
   "40EA": {
     "sdk": 239,
+    "sdk_name": "ATanH",
     "ti": [
       "_ATanH"
     ],
@@ -747,6 +805,7 @@
   },
   "40ED": {
     "sdk": 234,
+    "sdk_name": "ASinH",
     "ti": [
       "_ASinH"
     ],
@@ -757,6 +816,7 @@
   },
   "40F0": {
     "sdk": 230,
+    "sdk_name": "ACosH",
     "ti": [
       "_ACosH"
     ],
@@ -767,6 +827,7 @@
   },
   "40F3": {
     "sdk": 311,
+    "sdk_name": "PToR",
     "ti": [
       "_PToR"
     ],
@@ -777,6 +838,7 @@
   },
   "40F6": {
     "sdk": 319,
+    "sdk_name": "RToP",
     "ti": [
       "_RToP"
     ],
@@ -787,6 +849,7 @@
   },
   "40F9": {
     "sdk": 293,
+    "sdk_name": "HLTimes9",
     "ti": [
       "_HLTimes9"
     ],
@@ -797,6 +860,7 @@
   },
   "40FC": {
     "sdk": 251,
+    "sdk_name": "CkOP1Cplx",
     "ti": [
       "_CkOP1Cplx"
     ],
@@ -807,6 +871,7 @@
   },
   "40FF": {
     "sdk": 254,
+    "sdk_name": "CkOP1Real",
     "ti": [
       "_CkOP1Real"
     ],
@@ -817,6 +882,7 @@
   },
   "4102": {
     "sdk": 232,
+    "sdk_name": "Angle",
     "ti": [
       "_Angle"
     ],
@@ -827,6 +893,7 @@
   },
   "4105": {
     "sdk": 267,
+    "sdk_name": "COP1Set0",
     "ti": [
       "_COP1Set0"
     ],
@@ -837,6 +904,7 @@
   },
   "4108": {
     "sdk": 271,
+    "sdk_name": "CpOP4OP3",
     "ti": [
       "_CpOP4OP3"
     ],
@@ -847,6 +915,7 @@
   },
   "410B": {
     "sdk": 466,
+    "sdk_name": "Mov9OP2Cp",
     "ti": [
       "_Mov9OP2Cp"
     ],
@@ -857,6 +926,7 @@
   },
   "410E": {
     "sdk": 227,
+    "sdk_name": "AbsO1O2Cp",
     "ti": [
       "_AbsO1O2Cp"
     ],
@@ -867,6 +937,7 @@
   },
   "4111": {
     "sdk": 270,
+    "sdk_name": "CpOP1OP2",
     "ti": [
       "_CpOP1OP2"
     ],
@@ -877,6 +948,7 @@
   },
   "4114": {
     "sdk": 472,
+    "sdk_name": "OP3ToOP4",
     "ti": [
       "_OP3ToOP4"
     ],
@@ -887,6 +959,7 @@
   },
   "4117": {
     "sdk": 472,
+    "sdk_name": "OP1ToOP4",
     "ti": [
       "_OP1ToOP4"
     ],
@@ -897,6 +970,7 @@
   },
   "411A": {
     "sdk": 472,
+    "sdk_name": "OP2ToOP4",
     "ti": [
       "_OP2ToOP4"
     ],
@@ -907,6 +981,7 @@
   },
   "411D": {
     "sdk": 472,
+    "sdk_name": "OP4ToOP2",
     "ti": [
       "_OP4ToOP2"
     ],
@@ -917,6 +992,7 @@
   },
   "4120": {
     "sdk": 472,
+    "sdk_name": "OP3ToOP2",
     "ti": [
       "_OP3ToOP2"
     ],
@@ -924,6 +1000,7 @@
   },
   "4123": {
     "sdk": 472,
+    "sdk_name": "OP1ToOP3",
     "ti": [
       "_OP1ToOP3"
     ],
@@ -934,6 +1011,7 @@
   },
   "4126": {
     "sdk": 472,
+    "sdk_name": "OP5ToOP2",
     "ti": [
       "_OP5ToOP2"
     ],
@@ -944,6 +1022,7 @@
   },
   "4129": {
     "sdk": 472,
+    "sdk_name": "OP5ToOP6",
     "ti": [
       "_OP5ToOP6"
     ],
@@ -954,6 +1033,7 @@
   },
   "412C": {
     "sdk": 472,
+    "sdk_name": "OP5ToOP4",
     "ti": [
       "_OP5ToOP4"
     ],
@@ -964,6 +1044,7 @@
   },
   "412F": {
     "sdk": 472,
+    "sdk_name": "OP1ToOP2",
     "ti": [
       "_OP1ToOP2"
     ],
@@ -974,6 +1055,7 @@
   },
   "4132": {
     "sdk": 472,
+    "sdk_name": "OP6ToOP2",
     "ti": [
       "_OP6ToOP2"
     ],
@@ -984,6 +1066,7 @@
   },
   "4135": {
     "sdk": 472,
+    "sdk_name": "OP6ToOP1",
     "ti": [
       "_OP6ToOP1"
     ],
@@ -994,6 +1077,7 @@
   },
   "4138": {
     "sdk": 472,
+    "sdk_name": "OP4ToOP1",
     "ti": [
       "_OP4ToOP1"
     ],
@@ -1004,6 +1088,7 @@
   },
   "413B": {
     "sdk": 472,
+    "sdk_name": "OP5ToOP1",
     "ti": [
       "_OP5ToOP1"
     ],
@@ -1014,6 +1099,7 @@
   },
   "413E": {
     "sdk": 472,
+    "sdk_name": "OP3ToOP1",
     "ti": [
       "_OP3ToOP1"
     ],
@@ -1024,6 +1110,7 @@
   },
   "4141": {
     "sdk": 472,
+    "sdk_name": "OP6ToOP5",
     "ti": [
       "_OP6ToOP5"
     ],
@@ -1034,6 +1121,7 @@
   },
   "4144": {
     "sdk": 472,
+    "sdk_name": "OP4ToOP5",
     "ti": [
       "_OP4ToOP5"
     ],
@@ -1044,6 +1132,7 @@
   },
   "4147": {
     "sdk": 472,
+    "sdk_name": "OP3ToOP5",
     "ti": [
       "_OP3ToOP5"
     ],
@@ -1054,6 +1143,7 @@
   },
   "414A": {
     "sdk": 472,
+    "sdk_name": "OP2ToOP5",
     "ti": [
       "_OP2ToOP5"
     ],
@@ -1064,6 +1154,7 @@
   },
   "414D": {
     "sdk": 472,
+    "sdk_name": "OP2ToOP6",
     "ti": [
       "_OP2ToOP6"
     ],
@@ -1074,6 +1165,7 @@
   },
   "4150": {
     "sdk": 472,
+    "sdk_name": "OP1ToOP6",
     "ti": [
       "_OP1ToOP6"
     ],
@@ -1084,6 +1176,7 @@
   },
   "4153": {
     "sdk": 472,
+    "sdk_name": "OP1ToOP5",
     "ti": [
       "_OP1ToOP5"
     ],
@@ -1094,6 +1187,7 @@
   },
   "4156": {
     "sdk": 472,
+    "sdk_name": "OP2ToOP1",
     "ti": [
       "_OP2ToOP1"
     ],
@@ -1110,6 +1204,7 @@
   },
   "415C": {
     "sdk": 464,
+    "sdk_name": "Mov10B",
     "ti": [
       "_Mov10B"
     ],
@@ -1120,6 +1215,7 @@
   },
   "415F": {
     "sdk": 464,
+    "sdk_name": "Mov9B",
     "ti": [
       "_Mov9B"
     ],
@@ -1135,6 +1231,7 @@
   },
   "4165": {
     "sdk": 464,
+    "sdk_name": "Mov8B",
     "ti": [
       "_Mov8B"
     ],
@@ -1145,6 +1242,7 @@
   },
   "4168": {
     "sdk": 464,
+    "sdk_name": "Mov7B",
     "ti": [
       "_Mov7B"
     ],
@@ -1160,6 +1258,7 @@
   },
   "416E": {
     "sdk": 472,
+    "sdk_name": "OP2ToOP3",
     "ti": [
       "_OP2ToOP3"
     ],
@@ -1170,6 +1269,7 @@
   },
   "4171": {
     "sdk": 472,
+    "sdk_name": "OP4ToOP3",
     "ti": [
       "_OP4ToOP3"
     ],
@@ -1180,6 +1280,7 @@
   },
   "4174": {
     "sdk": 472,
+    "sdk_name": "OP5ToOP3",
     "ti": [
       "_OP5ToOP3"
     ],
@@ -1190,6 +1291,7 @@
   },
   "4177": {
     "sdk": 472,
+    "sdk_name": "OP4ToOP6",
     "ti": [
       "_OP4ToOP6"
     ],
@@ -1200,6 +1302,7 @@
   },
   "417A": {
     "sdk": 467,
+    "sdk_name": "Mov9ToOP1",
     "ti": [
       "_Mov9ToOP1"
     ],
@@ -1211,6 +1314,7 @@
   },
   "417D": {
     "sdk": 465,
+    "sdk_name": "Mov9OP1OP2",
     "ti": [
       "_Mov9OP1OP2"
     ],
@@ -1221,6 +1325,7 @@
   },
   "4180": {
     "sdk": 468,
+    "sdk_name": "Mov9ToOP2",
     "ti": [
       "_Mov9ToOP2"
     ],
@@ -1231,6 +1336,7 @@
   },
   "4183": {
     "sdk": 469,
+    "sdk_name": "MovFrOP1",
     "ti": [
       "_MovFrOP1"
     ],
@@ -1241,6 +1347,7 @@
   },
   "4186": {
     "sdk": 307,
+    "sdk_name": "OP4Set1",
     "ti": [
       "_OP4Set1"
     ],
@@ -1251,6 +1358,7 @@
   },
   "4189": {
     "sdk": 307,
+    "sdk_name": "OP3Set1",
     "ti": [
       "_OP3Set1"
     ],
@@ -1261,6 +1369,7 @@
   },
   "418C": {
     "sdk": 308,
+    "sdk_name": "OP2Set8",
     "ti": [
       "_OP2Set8"
     ],
@@ -1271,6 +1380,7 @@
   },
   "418F": {
     "sdk": 307,
+    "sdk_name": "OP2Set5",
     "ti": [
       "_OP2Set5"
     ],
@@ -1281,6 +1391,7 @@
   },
   "4192": {
     "sdk": 309,
+    "sdk_name": "OP2SetA",
     "ti": [
       "_OP2SetA"
     ],
@@ -1291,6 +1402,7 @@
   },
   "4195": {
     "sdk": 307,
+    "sdk_name": "OP2Set4",
     "ti": [
       "_OP2Set4"
     ],
@@ -1301,6 +1413,7 @@
   },
   "4198": {
     "sdk": 307,
+    "sdk_name": "OP2Set3",
     "ti": [
       "_OP2Set3"
     ],
@@ -1311,6 +1424,7 @@
   },
   "419B": {
     "sdk": 307,
+    "sdk_name": "OP1Set1",
     "ti": [
       "_OP1Set1"
     ],
@@ -1321,6 +1435,7 @@
   },
   "419E": {
     "sdk": 307,
+    "sdk_name": "OP1Set4",
     "ti": [
       "_OP1Set4"
     ],
@@ -1331,6 +1446,7 @@
   },
   "41A1": {
     "sdk": 307,
+    "sdk_name": "OP1Set3",
     "ti": [
       "_OP1Set3"
     ],
@@ -1341,6 +1457,7 @@
   },
   "41A4": {
     "sdk": 307,
+    "sdk_name": "OP3Set2",
     "ti": [
       "_OP3Set2"
     ],
@@ -1351,6 +1468,7 @@
   },
   "41A7": {
     "sdk": 307,
+    "sdk_name": "OP1Set2",
     "ti": [
       "_OP1Set2"
     ],
@@ -1361,6 +1479,7 @@
   },
   "41AA": {
     "sdk": 307,
+    "sdk_name": "OP2Set2",
     "ti": [
       "_OP2Set2"
     ],
@@ -1371,6 +1490,7 @@
   },
   "41AD": {
     "sdk": 307,
+    "sdk_name": "OP2Set1",
     "ti": [
       "_OP2Set1"
     ],
@@ -1381,6 +1501,7 @@
   },
   "41B0": {
     "sdk": 338,
+    "sdk_name": "Zero16D",
     "ti": [
       "_Zero16D"
     ],
@@ -1391,6 +1512,7 @@
   },
   "41B3": {
     "sdk": 307,
+    "sdk_name": "OP5Set0",
     "ti": [
       "_OP5Set0"
     ],
@@ -1401,6 +1523,7 @@
   },
   "41B6": {
     "sdk": 307,
+    "sdk_name": "OP4Set0",
     "ti": [
       "_OP4Set0"
     ],
@@ -1411,6 +1534,7 @@
   },
   "41B9": {
     "sdk": 307,
+    "sdk_name": "OP3Set0",
     "ti": [
       "_OP3Set0"
     ],
@@ -1421,6 +1545,7 @@
   },
   "41BC": {
     "sdk": 307,
+    "sdk_name": "OP2Set0",
     "ti": [
       "_OP2Set0"
     ],
@@ -1431,6 +1556,7 @@
   },
   "41BF": {
     "sdk": 307,
+    "sdk_name": "OP1Set0",
     "ti": [
       "_OP1Set0"
     ],
@@ -1447,6 +1573,7 @@
   },
   "41C5": {
     "sdk": 340,
+    "sdk_name": "ZeroOP1",
     "ti": [
       "_ZeroOP1"
     ],
@@ -1457,6 +1584,7 @@
   },
   "41C8": {
     "sdk": 340,
+    "sdk_name": "ZeroOP2",
     "ti": [
       "_ZeroOP2"
     ],
@@ -1467,6 +1595,7 @@
   },
   "41CB": {
     "sdk": 340,
+    "sdk_name": "ZeroOP3",
     "ti": [
       "_ZeroOP3"
     ],
@@ -1477,6 +1606,7 @@
   },
   "41CE": {
     "sdk": 339,
+    "sdk_name": "ZeroOP",
     "ti": [
       "_ZeroOP"
     ],
@@ -1487,6 +1617,7 @@
   },
   "41D1": {
     "sdk": 262,
+    "sdk_name": "ClrLp",
     "ti": [
       "_ClrLp"
     ],
@@ -1587,6 +1718,7 @@
   },
   "4207": {
     "sdk": 471,
+    "sdk_name": "OP2ExOP6",
     "ti": [
       "_OP2ExOP6"
     ],
@@ -1597,6 +1729,7 @@
   },
   "420A": {
     "sdk": 471,
+    "sdk_name": "OP5ExOP6",
     "ti": [
       "_OP5ExOP6"
     ],
@@ -1607,6 +1740,7 @@
   },
   "420D": {
     "sdk": 471,
+    "sdk_name": "OP1ExOP5",
     "ti": [
       "_OP1ExOP5"
     ],
@@ -1617,6 +1751,7 @@
   },
   "4210": {
     "sdk": 471,
+    "sdk_name": "OP1ExOP6",
     "ti": [
       "_OP1ExOP6"
     ],
@@ -1627,6 +1762,7 @@
   },
   "4213": {
     "sdk": 471,
+    "sdk_name": "OP2ExOP4",
     "ti": [
       "_OP2ExOP4"
     ],
@@ -1637,6 +1773,7 @@
   },
   "4216": {
     "sdk": 471,
+    "sdk_name": "OP2ExOP5",
     "ti": [
       "_OP2ExOP5"
     ],
@@ -1647,6 +1784,7 @@
   },
   "4219": {
     "sdk": 471,
+    "sdk_name": "OP1ExOP3",
     "ti": [
       "_OP1ExOP3"
     ],
@@ -1657,6 +1795,7 @@
   },
   "421C": {
     "sdk": 471,
+    "sdk_name": "OP1ExOP4",
     "ti": [
       "_OP1ExOP4"
     ],
@@ -1667,6 +1806,7 @@
   },
   "421F": {
     "sdk": 471,
+    "sdk_name": "OP1ExOP2",
     "ti": [
       "_OP1ExOP2"
     ],
@@ -1677,6 +1817,7 @@
   },
   "4222": {
     "sdk": 380,
+    "sdk_name": "ExLp",
     "ti": [
       "_ExLp"
     ],
@@ -1687,6 +1828,7 @@
   },
   "4225": {
     "sdk": 250,
+    "sdk_name": "CkOP1C0",
     "ti": [
       "_CkOP1C0"
     ],
@@ -1697,6 +1839,7 @@
   },
   "4228": {
     "sdk": 252,
+    "sdk_name": "CkOP1FP0",
     "ti": [
       "_CkOP1FP0"
     ],
@@ -1707,6 +1850,7 @@
   },
   "422B": {
     "sdk": 255,
+    "sdk_name": "CkOP2FP0",
     "ti": [
       "_CkOP2FP0"
     ],
@@ -1717,6 +1861,7 @@
   },
   "422E": {
     "sdk": 473,
+    "sdk_name": "PosNo0Int",
     "ti": [
       "_PosNo0Int"
     ],
@@ -1727,6 +1872,7 @@
   },
   "4231": {
     "sdk": 258,
+    "sdk_name": "CkPosInt",
     "ti": [
       "_CkPosInt"
     ],
@@ -1737,6 +1883,7 @@
   },
   "4234": {
     "sdk": 248,
+    "sdk_name": "CkInt",
     "ti": [
       "_CkInt"
     ],
@@ -1747,6 +1894,7 @@
   },
   "4237": {
     "sdk": 249,
+    "sdk_name": "CkOdd",
     "ti": [
       "_CkOdd"
     ],
@@ -1784,6 +1932,7 @@
   },
   "424F": {
     "sdk": 284,
+    "sdk_name": "ExpToHex",
     "ti": [
       "_ExpToHex"
     ],
@@ -1794,6 +1943,7 @@
   },
   "4252": {
     "sdk": 306,
+    "sdk_name": "OP1ExpToDec",
     "ti": [
       "_OP1ExpToDec"
     ],
@@ -1804,6 +1954,7 @@
   },
   "4255": {
     "sdk": 256,
+    "sdk_name": "CkOP2Pos",
     "ti": [
       "_CkOP2Pos"
     ],
@@ -1814,6 +1965,7 @@
   },
   "4258": {
     "sdk": 253,
+    "sdk_name": "CkOP1Pos",
     "ti": [
       "_CkOP1Pos"
     ],
@@ -1824,6 +1976,7 @@
   },
   "425B": {
     "sdk": 13,
+    "sdk_name": "ClrOP2S",
     "ti": [
       "_ClrOP2S"
     ],
@@ -1834,6 +1987,7 @@
   },
   "425E": {
     "sdk": 263,
+    "sdk_name": "ClrOP1S",
     "ti": [
       "_ClrOP1S"
     ],
@@ -1856,6 +2010,7 @@
   },
   "4267": {
     "sdk": 281,
+    "sdk_name": "DecO1Exp",
     "ti": [
       "_DecO1Exp"
     ],
@@ -1878,6 +2033,7 @@
   },
   "4270": {
     "sdk": 259,
+    "sdk_name": "CkValidNum",
     "ti": [
       "_CkValidNum"
     ],
@@ -1893,6 +2049,7 @@
   },
   "4276": {
     "sdk": 294,
+    "sdk_name": "HTimesL",
     "ti": [
       "_HTimesL"
     ],
@@ -1903,6 +2060,7 @@
   },
   "4279": {
     "sdk": 451,
+    "sdk_name": "EOP1NotReal",
     "ti": [
       "_EOP1NotReal"
     ],
@@ -1913,6 +2071,7 @@
   },
   "427C": {
     "sdk": 328,
+    "sdk_name": "ThetaName",
     "ti": [
       "_ThetaName"
     ],
@@ -1923,6 +2082,7 @@
   },
   "427F": {
     "sdk": 314,
+    "sdk_name": "RName",
     "ti": [
       "_RName"
     ],
@@ -1945,6 +2105,7 @@
   },
   "4288": {
     "sdk": 334,
+    "sdk_name": "XName",
     "ti": [
       "_XName"
     ],
@@ -1955,6 +2116,7 @@
   },
   "428B": {
     "sdk": 336,
+    "sdk_name": "YName",
     "ti": [
       "_YName"
     ],
@@ -1965,6 +2127,7 @@
   },
   "428E": {
     "sdk": 331,
+    "sdk_name": "TName",
     "ti": [
       "_TName"
     ],
@@ -2007,6 +2170,7 @@
   },
   "42A3": {
     "sdk": 458,
+    "sdk_name": "IsA2ByteTok",
     "ti": [
       "_IsA2ByteTok"
     ],
@@ -2070,6 +2234,7 @@
   },
   "42C4": {
     "sdk": 452,
+    "sdk_name": "Equ_or_NewEqu",
     "ti": [
       "_Equ_or_NewEqu"
     ],
@@ -2080,6 +2245,7 @@
   },
   "42C7": {
     "sdk": 71,
+    "sdk_name": "ErrD_OP1NotPos",
     "ti": [
       "_ErrD_OP1NotPos"
     ],
@@ -2090,6 +2256,7 @@
   },
   "42CA": {
     "sdk": 70,
+    "sdk_name": "ErrD_OP1Not_R",
     "ti": [
       "_ErrD_OP1Not_R"
     ],
@@ -2100,6 +2267,7 @@
   },
   "42CD": {
     "sdk": 72,
+    "sdk_name": "ErrD_OP1NotPosInt",
     "ti": [
       "_ErrD_OP1NotPosInt"
     ],
@@ -2110,6 +2278,7 @@
   },
   "42D0": {
     "sdk": 69,
+    "sdk_name": "ErrD_OP1_LE_0",
     "ti": [
       "_ErrD_OP1_LE_0"
     ],
@@ -2120,6 +2289,7 @@
   },
   "42D3": {
     "sdk": 68,
+    "sdk_name": "ErrD_OP1_0",
     "ti": [
       "_ErrD_OP1_0"
     ],
@@ -2140,6 +2310,7 @@
   },
   "42DC": {
     "sdk": 439,
+    "sdk_name": "Rcl_StatVar",
     "ti": [
       "_Rcl_StatVar"
     ],
@@ -2150,6 +2321,7 @@
   },
   "42DF": {
     "sdk": 257,
+    "sdk_name": "CkOP2Real",
     "ti": [
       "_CkOP2Real"
     ],
@@ -2165,6 +2337,7 @@
   },
   "42E5": {
     "sdk": 398,
+    "sdk_name": "MemChk",
     "ti": [
       "_MemChk"
     ],
@@ -2191,6 +2364,7 @@
   },
   "42F1": {
     "sdk": 350,
+    "sdk_name": "ChkFindSym",
     "ti": [
       "_ChkFindSym"
     ],
@@ -2202,6 +2376,7 @@
   },
   "42F4": {
     "sdk": 389,
+    "sdk_name": "FindSym",
     "ti": [
       "_FindSym"
     ],
@@ -2213,6 +2388,7 @@
   },
   "42F7": {
     "sdk": 393,
+    "sdk_name": "InsertMem",
     "ti": [
       "_InsertMem"
     ],
@@ -2230,6 +2406,7 @@
   },
   "42FD": {
     "sdk": 378,
+    "sdk_name": "EnoughMem",
     "ti": [
       "_EnoughMem"
     ],
@@ -2261,6 +2438,7 @@
   },
   "430C": {
     "sdk": 358,
+    "sdk_name": "CreateCplx",
     "ti": [
       "_CreateCplx"
     ],
@@ -2272,6 +2450,7 @@
   },
   "430F": {
     "sdk": 364,
+    "sdk_name": "CreateReal",
     "ti": [
       "_CreateReal"
     ],
@@ -2289,6 +2468,7 @@
   },
   "4315": {
     "sdk": 365,
+    "sdk_name": "CreateRList",
     "ti": [
       "_CreateRList"
     ],
@@ -2306,6 +2486,7 @@
   },
   "431B": {
     "sdk": 357,
+    "sdk_name": "CreateCList",
     "ti": [
       "_CreateCList"
     ],
@@ -2320,6 +2501,7 @@
   },
   "4321": {
     "sdk": 366,
+    "sdk_name": "CreateRMat",
     "ti": [
       "_CreateRMat"
     ],
@@ -2337,6 +2519,7 @@
   },
   "4327": {
     "sdk": 367,
+    "sdk_name": "CreateStrng",
     "ti": [
       "_CreateStrng"
     ],
@@ -2348,6 +2531,7 @@
   },
   "432A": {
     "sdk": 355,
+    "sdk_name": "Create0Equ",
     "ti": [
       "_Create0Equ"
     ],
@@ -2365,6 +2549,7 @@
   },
   "4330": {
     "sdk": 359,
+    "sdk_name": "CreateEqu",
     "ti": [
       "_CreateEqu"
     ],
@@ -2376,6 +2561,7 @@
   },
   "4333": {
     "sdk": 361,
+    "sdk_name": "CreatePict",
     "ti": [
       "_CreatePict"
     ],
@@ -2393,6 +2579,7 @@
   },
   "4339": {
     "sdk": 362,
+    "sdk_name": "CreateProg",
     "ti": [
       "_CreateProg"
     ],
@@ -2440,6 +2627,7 @@
   },
   "4351": {
     "sdk": 374,
+    "sdk_name": "DelVar",
     "ti": [
       "_DelVar"
     ],
@@ -2456,6 +2644,7 @@
   },
   "4357": {
     "sdk": 372,
+    "sdk_name": "DelMem",
     "ti": [
       "_DelMem"
     ],
@@ -2489,6 +2678,7 @@
   },
   "4369": {
     "sdk": 369,
+    "sdk_name": "DataSizeA",
     "ti": [
       "_DataSizeA"
     ],
@@ -2499,6 +2689,7 @@
   },
   "436C": {
     "sdk": 368,
+    "sdk_name": "DataSize",
     "ti": [
       "_DataSize"
     ],
@@ -2509,6 +2700,7 @@
   },
   "436F": {
     "sdk": 107,
+    "sdk_name": "PopMCplxO1",
     "ti": [
       "_PopMCplxO1"
     ],
@@ -2529,6 +2721,7 @@
   },
   "4378": {
     "sdk": 108,
+    "sdk_name": "PopOP5",
     "ti": [
       "_PopOP5"
     ],
@@ -2539,6 +2732,7 @@
   },
   "437B": {
     "sdk": 108,
+    "sdk_name": "PopOP3",
     "ti": [
       "_PopOP3"
     ],
@@ -2549,6 +2743,7 @@
   },
   "437E": {
     "sdk": 108,
+    "sdk_name": "PopOP1",
     "ti": [
       "_PopOP1"
     ],
@@ -2559,6 +2754,7 @@
   },
   "4381": {
     "sdk": 110,
+    "sdk_name": "PopRealO6",
     "ti": [
       "_PopRealO6"
     ],
@@ -2569,6 +2765,7 @@
   },
   "4384": {
     "sdk": 110,
+    "sdk_name": "PopRealO5",
     "ti": [
       "_PopRealO5"
     ],
@@ -2579,6 +2776,7 @@
   },
   "4387": {
     "sdk": 110,
+    "sdk_name": "PopRealO4",
     "ti": [
       "_PopRealO4"
     ],
@@ -2589,6 +2787,7 @@
   },
   "438A": {
     "sdk": 110,
+    "sdk_name": "PopRealO3",
     "ti": [
       "_PopRealO3"
     ],
@@ -2599,6 +2798,7 @@
   },
   "438D": {
     "sdk": 110,
+    "sdk_name": "PopRealO2",
     "ti": [
       "_PopRealO2"
     ],
@@ -2609,6 +2809,7 @@
   },
   "4390": {
     "sdk": 110,
+    "sdk_name": "PopRealO1",
     "ti": [
       "_PopRealO1"
     ],
@@ -2620,6 +2821,7 @@
   },
   "4393": {
     "sdk": 109,
+    "sdk_name": "PopReal",
     "ti": [
       "_PopReal"
     ],
@@ -2645,6 +2847,7 @@
   },
   "439F": {
     "sdk": 370,
+    "sdk_name": "DeallocFPS",
     "ti": [
       "_DeallocFPS"
     ],
@@ -2655,6 +2858,7 @@
   },
   "43A2": {
     "sdk": 371,
+    "sdk_name": "DeallocFPS1",
     "ti": [
       "_DeallocFPS1"
     ],
@@ -2665,6 +2869,7 @@
   },
   "43A5": {
     "sdk": 97,
+    "sdk_name": "AllocFPS",
     "ti": [
       "_AllocFPS"
     ],
@@ -2675,6 +2880,7 @@
   },
   "43A8": {
     "sdk": 98,
+    "sdk_name": "AllocFPS1",
     "ti": [
       "_AllocFPS1"
     ],
@@ -2685,6 +2891,7 @@
   },
   "43AB": {
     "sdk": 114,
+    "sdk_name": "PushRealO6",
     "ti": [
       "_PushRealO6"
     ],
@@ -2695,6 +2902,7 @@
   },
   "43AE": {
     "sdk": 114,
+    "sdk_name": "PushRealO5",
     "ti": [
       "_PushRealO5"
     ],
@@ -2705,6 +2913,7 @@
   },
   "43B1": {
     "sdk": 114,
+    "sdk_name": "PushRealO4",
     "ti": [
       "_PushRealO4"
     ],
@@ -2715,6 +2924,7 @@
   },
   "43B4": {
     "sdk": 114,
+    "sdk_name": "PushRealO3",
     "ti": [
       "_PushRealO3"
     ],
@@ -2725,6 +2935,7 @@
   },
   "43B7": {
     "sdk": 114,
+    "sdk_name": "PushRealO2",
     "ti": [
       "_PushRealO2"
     ],
@@ -2735,6 +2946,7 @@
   },
   "43BA": {
     "sdk": 114,
+    "sdk_name": "PushRealO1",
     "ti": [
       "_PushRealO1"
     ],
@@ -2746,6 +2958,7 @@
   },
   "43BD": {
     "sdk": 113,
+    "sdk_name": "PushReal",
     "ti": [
       "_PushReal"
     ],
@@ -2756,6 +2969,7 @@
   },
   "43C0": {
     "sdk": 112,
+    "sdk_name": "PushOP5",
     "ti": [
       "_PushOP5"
     ],
@@ -2766,6 +2980,7 @@
   },
   "43C3": {
     "sdk": 112,
+    "sdk_name": "PushOP3",
     "ti": [
       "_PushOP3"
     ],
@@ -2776,6 +2991,7 @@
   },
   "43C6": {
     "sdk": 111,
+    "sdk_name": "PushMCplxO3",
     "ti": [
       "_PushMCplxO3"
     ],
@@ -2786,6 +3002,7 @@
   },
   "43C9": {
     "sdk": 112,
+    "sdk_name": "PushOP1",
     "ti": [
       "_PushOP1"
     ],
@@ -2796,6 +3013,7 @@
   },
   "43CC": {
     "sdk": 111,
+    "sdk_name": "PushMCplxO1",
     "ti": [
       "_PushMCplxO1"
     ],
@@ -2818,6 +3036,7 @@
   },
   "43D5": {
     "sdk": 379,
+    "sdk_name": "Exch9",
     "ti": [
       "_Exch9"
     ],
@@ -2828,6 +3047,7 @@
   },
   "43D8": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS11",
     "ti": [
       "_CpyTo1FPS11"
     ],
@@ -2838,6 +3058,7 @@
   },
   "43DB": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPS5",
     "ti": [
       "_CpyTo2FPS5"
     ],
@@ -2848,6 +3069,7 @@
   },
   "43DE": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS5",
     "ti": [
       "_CpyTo1FPS5"
     ],
@@ -2858,6 +3080,7 @@
   },
   "43E1": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPS6",
     "ti": [
       "_CpyTo2FPS6"
     ],
@@ -2868,6 +3091,7 @@
   },
   "43E4": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS6",
     "ti": [
       "_CpyTo1FPS6"
     ],
@@ -2878,6 +3102,7 @@
   },
   "43E7": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPS7",
     "ti": [
       "_CpyTo2FPS7"
     ],
@@ -2888,6 +3113,7 @@
   },
   "43EA": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS7",
     "ti": [
       "_CpyTo1FPS7"
     ],
@@ -2898,6 +3124,7 @@
   },
   "43ED": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS8",
     "ti": [
       "_CpyTo1FPS8"
     ],
@@ -2908,6 +3135,7 @@
   },
   "43F0": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPS8",
     "ti": [
       "_CpyTo2FPS8"
     ],
@@ -2918,6 +3146,7 @@
   },
   "43F3": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS10",
     "ti": [
       "_CpyTo1FPS10"
     ],
@@ -2928,6 +3157,7 @@
   },
   "43F6": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS9",
     "ti": [
       "_CpyTo1FPS9"
     ],
@@ -2938,6 +3168,7 @@
   },
   "43F9": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPS4",
     "ti": [
       "_CpyTo2FPS4"
     ],
@@ -2948,6 +3179,7 @@
   },
   "43FC": {
     "sdk": 101,
+    "sdk_name": "CpyTo6FPS3",
     "ti": [
       "_CpyTo6FPS3"
     ],
@@ -2958,6 +3190,7 @@
   },
   "43FF": {
     "sdk": 101,
+    "sdk_name": "CpyTo6FPS2",
     "ti": [
       "_CpyTo6FPS2"
     ],
@@ -2968,6 +3201,7 @@
   },
   "4402": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPS3",
     "ti": [
       "_CpyTo2FPS3"
     ],
@@ -2983,6 +3217,7 @@
   },
   "4408": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS3",
     "ti": [
       "_CpyTo1FPS3"
     ],
@@ -2998,6 +3233,7 @@
   },
   "440E": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS4",
     "ti": [
       "_CpyTo1FPS4"
     ],
@@ -3008,6 +3244,7 @@
   },
   "4411": {
     "sdk": 101,
+    "sdk_name": "CpyTo3FPS2",
     "ti": [
       "_CpyTo3FPS2"
     ],
@@ -3018,6 +3255,7 @@
   },
   "4414": {
     "sdk": 101,
+    "sdk_name": "CpyTo5FPST",
     "ti": [
       "_CpyTo5FPST"
     ],
@@ -3028,6 +3266,7 @@
   },
   "4417": {
     "sdk": 101,
+    "sdk_name": "CpyTo6FPST",
     "ti": [
       "_CpyTo6FPST"
     ],
@@ -3038,6 +3277,7 @@
   },
   "441A": {
     "sdk": 101,
+    "sdk_name": "CpyTo4FPST",
     "ti": [
       "_CpyTo4FPST"
     ],
@@ -3048,6 +3288,7 @@
   },
   "441D": {
     "sdk": 101,
+    "sdk_name": "CpyTo3FPST",
     "ti": [
       "_CpyTo3FPST"
     ],
@@ -3058,6 +3299,7 @@
   },
   "4420": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPST",
     "ti": [
       "_CpyTo2FPST"
     ],
@@ -3068,6 +3310,7 @@
   },
   "4423": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPST",
     "ti": [
       "_CpyTo1FPST"
     ],
@@ -3083,6 +3326,7 @@
   },
   "4429": {
     "sdk": 99,
+    "sdk_name": "CpyStack",
     "ti": [
       "_CpyStack"
     ],
@@ -3093,6 +3337,7 @@
   },
   "442C": {
     "sdk": 101,
+    "sdk_name": "CpyTo3FPS1",
     "ti": [
       "_CpyTo3FPS1"
     ],
@@ -3103,6 +3348,7 @@
   },
   "442F": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPS1",
     "ti": [
       "_CpyTo2FPS1"
     ],
@@ -3113,6 +3359,7 @@
   },
   "4432": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS1",
     "ti": [
       "_CpyTo1FPS1"
     ],
@@ -3128,6 +3375,7 @@
   },
   "4438": {
     "sdk": 101,
+    "sdk_name": "CpyTo2FPS2",
     "ti": [
       "_CpyTo2FPS2"
     ],
@@ -3138,6 +3386,7 @@
   },
   "443B": {
     "sdk": 101,
+    "sdk_name": "CpyTo1FPS2",
     "ti": [
       "_CpyTo1FPS2"
     ],
@@ -3153,6 +3402,7 @@
   },
   "4441": {
     "sdk": 100,
+    "sdk_name": "CpyO3ToFPST",
     "ti": [
       "_CpyO3ToFPST"
     ],
@@ -3163,6 +3413,7 @@
   },
   "4444": {
     "sdk": 100,
+    "sdk_name": "CpyO2ToFPST",
     "ti": [
       "_CpyO2ToFPST"
     ],
@@ -3173,6 +3424,7 @@
   },
   "4447": {
     "sdk": 100,
+    "sdk_name": "CpyO6ToFPST",
     "ti": [
       "_CpyO6ToFPST"
     ],
@@ -3183,6 +3435,7 @@
   },
   "444A": {
     "sdk": 100,
+    "sdk_name": "CpyO1ToFPST",
     "ti": [
       "_CpyO1ToFPST"
     ],
@@ -3193,6 +3446,7 @@
   },
   "444D": {
     "sdk": 102,
+    "sdk_name": "CpyToFPST",
     "ti": [
       "_CpyToFPST"
     ],
@@ -3203,6 +3457,7 @@
   },
   "4450": {
     "sdk": 106,
+    "sdk_name": "CpyToStack",
     "ti": [
       "_CpyToStack"
     ],
@@ -3213,6 +3468,7 @@
   },
   "4453": {
     "sdk": 100,
+    "sdk_name": "CpyO3ToFPS1",
     "ti": [
       "_CpyO3ToFPS1"
     ],
@@ -3223,6 +3479,7 @@
   },
   "4456": {
     "sdk": 100,
+    "sdk_name": "CpyO5ToFPS1",
     "ti": [
       "_CpyO5ToFPS1"
     ],
@@ -3233,6 +3490,7 @@
   },
   "4459": {
     "sdk": 100,
+    "sdk_name": "CpyO2ToFPS1",
     "ti": [
       "_CpyO2ToFPS1"
     ],
@@ -3243,6 +3501,7 @@
   },
   "445C": {
     "sdk": 100,
+    "sdk_name": "CpyO1ToFPS1",
     "ti": [
       "_CpyO1ToFPS1"
     ],
@@ -3253,6 +3512,7 @@
   },
   "445F": {
     "sdk": 103,
+    "sdk_name": "CpyToFPS1",
     "ti": [
       "_CpyToFPS1"
     ],
@@ -3263,6 +3523,7 @@
   },
   "4462": {
     "sdk": 100,
+    "sdk_name": "CpyO2ToFPS2",
     "ti": [
       "_CpyO2ToFPS2"
     ],
@@ -3273,6 +3534,7 @@
   },
   "4465": {
     "sdk": 100,
+    "sdk_name": "CpyO3ToFPS2",
     "ti": [
       "_CpyO3ToFPS2"
     ],
@@ -3283,6 +3545,7 @@
   },
   "4468": {
     "sdk": 100,
+    "sdk_name": "CpyO6ToFPS2",
     "ti": [
       "_CpyO6ToFPS2"
     ],
@@ -3293,6 +3556,7 @@
   },
   "446B": {
     "sdk": 100,
+    "sdk_name": "CpyO1ToFPS2",
     "ti": [
       "_CpyO1ToFPS2"
     ],
@@ -3303,6 +3567,7 @@
   },
   "446E": {
     "sdk": 104,
+    "sdk_name": "CpyToFPS2",
     "ti": [
       "_CpyToFPS2"
     ],
@@ -3313,6 +3578,7 @@
   },
   "4471": {
     "sdk": 100,
+    "sdk_name": "CpyO5ToFPS3",
     "ti": [
       "_CpyO5ToFPS3"
     ],
@@ -3323,6 +3589,7 @@
   },
   "4474": {
     "sdk": 100,
+    "sdk_name": "CpyO2ToFPS3",
     "ti": [
       "_CpyO2ToFPS3"
     ],
@@ -3333,6 +3600,7 @@
   },
   "4477": {
     "sdk": 100,
+    "sdk_name": "CpyO1ToFPS3",
     "ti": [
       "_CpyO1ToFPS3"
     ],
@@ -3343,6 +3611,7 @@
   },
   "447A": {
     "sdk": 105,
+    "sdk_name": "CpyToFPS3",
     "ti": [
       "_CpyToFPS3"
     ],
@@ -3353,6 +3622,7 @@
   },
   "447D": {
     "sdk": 100,
+    "sdk_name": "CpyO1ToFPS6",
     "ti": [
       "_CpyO1ToFPS6"
     ],
@@ -3363,6 +3633,7 @@
   },
   "4480": {
     "sdk": 100,
+    "sdk_name": "CpyO1ToFPS7",
     "ti": [
       "_CpyO1ToFPS7"
     ],
@@ -3373,6 +3644,7 @@
   },
   "4483": {
     "sdk": 100,
+    "sdk_name": "CpyO1ToFPS5",
     "ti": [
       "_CpyO1ToFPS5"
     ],
@@ -3383,6 +3655,7 @@
   },
   "4486": {
     "sdk": 100,
+    "sdk_name": "CpyO2ToFPS4",
     "ti": [
       "_CpyO2ToFPS4"
     ],
@@ -3393,6 +3666,7 @@
   },
   "4489": {
     "sdk": 100,
+    "sdk_name": "CpyO1ToFPS4",
     "ti": [
       "_CpyO1ToFPS4"
     ],
@@ -3403,6 +3677,7 @@
   },
   "448C": {
     "sdk": 85,
+    "sdk_name": "ErrNotEnoughMem",
     "ti": [
       "_ErrNotEnoughMem"
     ],
@@ -3424,6 +3699,7 @@
   },
   "4495": {
     "sdk": 86,
+    "sdk_name": "ErrOverflow",
     "ti": [
       "_ErrOverflow"
     ],
@@ -3434,6 +3710,7 @@
   },
   "4498": {
     "sdk": 76,
+    "sdk_name": "ErrDivBy0",
     "ti": [
       "_ErrDivBy0"
     ],
@@ -3444,6 +3721,7 @@
   },
   "449B": {
     "sdk": 88,
+    "sdk_name": "ErrSingularMat",
     "ti": [
       "_ErrSingularMat"
     ],
@@ -3454,6 +3732,7 @@
   },
   "449E": {
     "sdk": 77,
+    "sdk_name": "ErrDomain",
     "ti": [
       "_ErrDomain"
     ],
@@ -3464,6 +3743,7 @@
   },
   "44A1": {
     "sdk": 78,
+    "sdk_name": "ErrIncrement",
     "ti": [
       "_ErrIncrement"
     ],
@@ -3474,6 +3754,7 @@
   },
   "44A4": {
     "sdk": 83,
+    "sdk_name": "ErrNon_Real",
     "ti": [
       "_ErrNon_Real"
     ],
@@ -3484,6 +3765,7 @@
   },
   "44A7": {
     "sdk": 91,
+    "sdk_name": "ErrSyntax",
     "ti": [
       "_ErrSyntax"
     ],
@@ -3494,6 +3776,7 @@
   },
   "44AA": {
     "sdk": 73,
+    "sdk_name": "ErrDataType",
     "ti": [
       "_ErrDataType"
     ],
@@ -3504,6 +3787,7 @@
   },
   "44AD": {
     "sdk": 65,
+    "sdk_name": "ErrArgument",
     "ti": [
       "_ErrArgument"
     ],
@@ -3514,6 +3798,7 @@
   },
   "44B0": {
     "sdk": 75,
+    "sdk_name": "ErrDimMismatch",
     "ti": [
       "_ErrDimMismatch"
     ],
@@ -3524,6 +3809,7 @@
   },
   "44B3": {
     "sdk": 74,
+    "sdk_name": "ErrDimension",
     "ti": [
       "_ErrDimension"
     ],
@@ -3534,6 +3820,7 @@
   },
   "44B6": {
     "sdk": 93,
+    "sdk_name": "ErrUndefined",
     "ti": [
       "_ErrUndefined"
     ],
@@ -3544,6 +3831,7 @@
   },
   "44B9": {
     "sdk": 82,
+    "sdk_name": "ErrMemory",
     "ti": [
       "_ErrMemory"
     ],
@@ -3554,6 +3842,7 @@
   },
   "44BC": {
     "sdk": 79,
+    "sdk_name": "ErrInvalid",
     "ti": [
       "_ErrInvalid"
     ],
@@ -3564,6 +3853,7 @@
   },
   "44BF": {
     "sdk": 67,
+    "sdk_name": "ErrBreak",
     "ti": [
       "_ErrBreak"
     ],
@@ -3574,6 +3864,7 @@
   },
   "44C2": {
     "sdk": 89,
+    "sdk_name": "ErrStat",
     "ti": [
       "_ErrStat"
     ],
@@ -3584,6 +3875,7 @@
   },
   "44C5": {
     "sdk": 87,
+    "sdk_name": "ErrSignChange",
     "ti": [
       "_ErrSignChange"
     ],
@@ -3594,6 +3886,7 @@
   },
   "44C8": {
     "sdk": 80,
+    "sdk_name": "ErrIterations",
     "ti": [
       "_ErrIterations"
     ],
@@ -3604,6 +3897,7 @@
   },
   "44CB": {
     "sdk": 66,
+    "sdk_name": "ErrBadGuess",
     "ti": [
       "_ErrBadGuess"
     ],
@@ -3614,6 +3908,7 @@
   },
   "44CE": {
     "sdk": 92,
+    "sdk_name": "ErrTolTooSmall",
     "ti": [
       "_ErrTolTooSmall"
     ],
@@ -3624,6 +3919,7 @@
   },
   "44D1": {
     "sdk": 90,
+    "sdk_name": "ErrStatPlot",
     "ti": [
       "_ErrStatPlot"
     ],
@@ -3634,6 +3930,7 @@
   },
   "44D4": {
     "sdk": 81,
+    "sdk_name": "ErrLinkXmit",
     "ti": [
       "_ErrLinkXmit"
     ],
@@ -3644,6 +3941,7 @@
   },
   "44D7": {
     "sdk": 94,
+    "sdk_name": "JError",
     "ti": [
       "_JError"
     ],
@@ -3670,6 +3968,7 @@
   },
   "44E3": {
     "sdk": 484,
+    "sdk_name": "StrCopy",
     "ti": [
       "_StrCopy"
     ],
@@ -3728,6 +4027,7 @@
   },
   "4501": {
     "sdk": 34,
+    "sdk_name": "PutMap",
     "ti": [
       "_PutMap"
     ],
@@ -3739,6 +4039,7 @@
   },
   "4504": {
     "sdk": 33,
+    "sdk_name": "PutC",
     "ti": [
       "_PutC"
     ],
@@ -3750,6 +4051,7 @@
   },
   "4507": {
     "sdk": 18,
+    "sdk_name": "DispHL",
     "ti": [
       "_DispHL"
     ],
@@ -3760,6 +4062,7 @@
   },
   "450A": {
     "sdk": 39,
+    "sdk_name": "PutS",
     "ti": [
       "_PutS"
     ],
@@ -3771,6 +4074,7 @@
   },
   "450D": {
     "sdk": 37,
+    "sdk_name": "PutPSB",
     "ti": [
       "_PutPSB"
     ],
@@ -3781,6 +4085,7 @@
   },
   "4510": {
     "sdk": 35,
+    "sdk_name": "PutPS",
     "ti": [
       "_PutPS"
     ],
@@ -3837,6 +4142,7 @@
   },
   "452E": {
     "sdk": 31,
+    "sdk_name": "NewLine",
     "ti": [
       "_NewLine"
     ],
@@ -3873,6 +4179,7 @@
   },
   "4540": {
     "sdk": 12,
+    "sdk_name": "ClrLCDFull",
     "ti": [
       "_ClrLCDFull"
     ],
@@ -3884,6 +4191,7 @@
   },
   "4543": {
     "sdk": 11,
+    "sdk_name": "ClrLCD",
     "ti": [
       "_ClrLCD"
     ],
@@ -3895,6 +4203,7 @@
   },
   "4546": {
     "sdk": 15,
+    "sdk_name": "ClrScrnFull",
     "ti": [
       "_ClrScrnFull"
     ],
@@ -3906,6 +4215,7 @@
   },
   "4549": {
     "sdk": 14,
+    "sdk_name": "ClrScrn",
     "ti": [
       "_ClrScrn"
     ],
@@ -3917,6 +4227,7 @@
   },
   "454C": {
     "sdk": 16,
+    "sdk_name": "ClrTxtShd",
     "ti": [
       "_ClrTxtShd"
     ],
@@ -3933,6 +4244,7 @@
   },
   "4552": {
     "sdk": 22,
+    "sdk_name": "EraseEOL",
     "ti": [
       "_EraseEOL"
     ],
@@ -3960,6 +4272,7 @@
   },
   "455E": {
     "sdk": 49,
+    "sdk_name": "VPutMap",
     "ti": [
       "_VPutMap"
     ],
@@ -3971,6 +4284,7 @@
   },
   "4561": {
     "sdk": 50,
+    "sdk_name": "VPutS",
     "ti": [
       "_VPutS"
     ],
@@ -3982,6 +4296,7 @@
   },
   "4564": {
     "sdk": 52,
+    "sdk_name": "VPutSN",
     "ti": [
       "_VPutSN"
     ],
@@ -4002,6 +4317,7 @@
   },
   "456D": {
     "sdk": 44,
+    "sdk_name": "RunIndicOn",
     "ti": [
       "_RunIndicOn"
     ],
@@ -4013,6 +4329,7 @@
   },
   "4570": {
     "sdk": 43,
+    "sdk_name": "RunIndicOff",
     "ti": [
       "_RunIndicOff"
     ],
@@ -4074,6 +4391,7 @@
   },
   "4591": {
     "sdk": 456,
+    "sdk_name": "GetTokLen",
     "ti": [
       "_GetTokLen"
     ],
@@ -4084,6 +4402,7 @@
   },
   "4594": {
     "sdk": 457,
+    "sdk_name": "Get_Tok_Strng",
     "ti": [
       "_Get_Tok_Strng"
     ],
@@ -4120,6 +4439,7 @@
   },
   "45A6": {
     "sdk": 60,
+    "sdk_name": "DispEOL",
     "ti": [
       "_DispEOL"
     ],
@@ -4150,6 +4470,7 @@
   },
   "45B5": {
     "sdk": 17,
+    "sdk_name": "DispDone",
     "ti": [
       "_DispDone"
     ],
@@ -4171,6 +4492,7 @@
   },
   "45BE": {
     "sdk": 58,
+    "sdk_name": "CursorOff",
     "ti": [
       "_CursorOff"
     ],
@@ -4187,6 +4509,7 @@
   },
   "45C4": {
     "sdk": 59,
+    "sdk_name": "CursorOn",
     "ti": [
       "_CursorOn"
     ],
@@ -4203,6 +4526,7 @@
   },
   "45CA": {
     "sdk": 62,
+    "sdk_name": "KeyToString",
     "ti": [
       "_KeyToString"
     ],
@@ -4295,6 +4619,7 @@
   },
   "4606": {
     "sdk": 343,
+    "sdk_name": "AdrMRow",
     "ti": [
       "_AdrMRow"
     ],
@@ -4305,6 +4630,7 @@
   },
   "4609": {
     "sdk": 342,
+    "sdk_name": "AdrMEle",
     "ti": [
       "_AdrMEle"
     ],
@@ -4330,6 +4656,7 @@
   },
   "4615": {
     "sdk": 344,
+    "sdk_name": "GetMToOP1",
     "ti": [
       "_GetMToOP1"
     ],
@@ -4350,6 +4677,7 @@
   },
   "461E": {
     "sdk": 345,
+    "sdk_name": "PutToMat",
     "ti": [
       "_PutToMat"
     ],
@@ -4380,6 +4708,7 @@
   },
   "462D": {
     "sdk": 211,
+    "sdk_name": "AdrLEle",
     "ti": [
       "_AdrLEle"
     ],
@@ -4400,6 +4729,7 @@
   },
   "4636": {
     "sdk": 217,
+    "sdk_name": "GetLToOP1",
     "ti": [
       "_GetLToOP1"
     ],
@@ -4430,6 +4760,7 @@
   },
   "4645": {
     "sdk": 222,
+    "sdk_name": "PutToL",
     "ti": [
       "_PutToL"
     ],
@@ -4465,6 +4796,7 @@
   },
   "4657": {
     "sdk": 332,
+    "sdk_name": "ToFrac",
     "ti": [
       "_ToFrac"
     ],
@@ -4490,6 +4822,7 @@
   },
   "4663": {
     "sdk": 421,
+    "sdk_name": "BinOPExec",
     "ti": [
       "_BinOPExec"
     ],
@@ -4520,6 +4853,7 @@
   },
   "4672": {
     "sdk": 432,
+    "sdk_name": "UnOPExec",
     "ti": [
       "_UnOPExec"
     ],
@@ -4530,6 +4864,7 @@
   },
   "4675": {
     "sdk": 430,
+    "sdk_name": "ThreeExec",
     "ti": [
       "_ThreeExec"
     ],
@@ -4545,6 +4880,7 @@
   },
   "467B": {
     "sdk": 425,
+    "sdk_name": "FourExec",
     "ti": [
       "_FourExec"
     ],
@@ -4555,6 +4891,7 @@
   },
   "467E": {
     "sdk": 423,
+    "sdk_name": "FiveExec",
     "ti": [
       "_FiveExec"
     ],
@@ -4956,6 +5293,7 @@
   },
   "476E": {
     "sdk": 56,
+    "sdk_name": "CloseEditBufNoR",
     "ti": [
       "_CloseEditBufNoR"
     ],
@@ -4966,6 +5304,7 @@
   },
   "4771": {
     "sdk": 63,
+    "sdk_name": "ReleaseBuffer",
     "ti": [
       "_ReleaseBuffer"
     ],
@@ -5001,6 +5340,7 @@
   },
   "4783": {
     "sdk": 30,
+    "sdk_name": "Load_SFont",
     "ti": [
       "_Load_SFont"
     ],
@@ -5011,6 +5351,7 @@
   },
   "4786": {
     "sdk": 47,
+    "sdk_name": "SFont_Len",
     "ti": [
       "_SFont_Len"
     ],
@@ -5027,6 +5368,7 @@
   },
   "478C": {
     "sdk": 480,
+    "sdk_name": "SetXXOP1",
     "ti": [
       "_SetXXOP1"
     ],
@@ -5037,6 +5379,7 @@
   },
   "478F": {
     "sdk": 481,
+    "sdk_name": "SetXXOP2",
     "ti": [
       "_SetXXOP2"
     ],
@@ -5047,6 +5390,7 @@
   },
   "4792": {
     "sdk": 482,
+    "sdk_name": "SetXXXXOP2",
     "ti": [
       "_SetXXXXOP2"
     ],
@@ -5057,6 +5401,7 @@
   },
   "4795": {
     "sdk": 176,
+    "sdk_name": "UCLineS",
     "ti": [
       "_UCLineS"
     ],
@@ -5067,6 +5412,7 @@
   },
   "4798": {
     "sdk": 124,
+    "sdk_name": "CLine",
     "ti": [
       "_CLine"
     ],
@@ -5077,6 +5423,7 @@
   },
   "479B": {
     "sdk": 126,
+    "sdk_name": "CLineS",
     "ti": [
       "_CLineS"
     ],
@@ -5087,6 +5434,7 @@
   },
   "479E": {
     "sdk": 335,
+    "sdk_name": "XRootY",
     "ti": [
       "_XRootY"
     ],
@@ -5097,6 +5445,7 @@
   },
   "47A1": {
     "sdk": 337,
+    "sdk_name": "YToX",
     "ti": [
       "_YToX"
     ],
@@ -5107,6 +5456,7 @@
   },
   "47A4": {
     "sdk": 188,
+    "sdk_name": "ZmStats",
     "ti": [
       "_ZmStats"
     ],
@@ -5182,6 +5532,7 @@
   },
   "47CE": {
     "sdk": 410,
+    "sdk_name": "StoGDB2",
     "ti": [
       "_StoGDB2"
     ],
@@ -5192,6 +5543,7 @@
   },
   "47D1": {
     "sdk": 400,
+    "sdk_name": "RclGDB2",
     "ti": [
       "_RclGDB2"
     ],
@@ -5202,6 +5554,7 @@
   },
   "47D4": {
     "sdk": 121,
+    "sdk_name": "CircCmd",
     "ti": [
       "_CircCmd"
     ],
@@ -5212,6 +5565,7 @@
   },
   "47D7": {
     "sdk": 150,
+    "sdk_name": "GrphCirc",
     "ti": [
       "_GrphCirc"
     ],
@@ -5222,6 +5576,7 @@
   },
   "47DA": {
     "sdk": 464,
+    "sdk_name": "Mov18B",
     "ti": [
       "_Mov18B"
     ],
@@ -5232,6 +5587,7 @@
   },
   "47DD": {
     "sdk": 133,
+    "sdk_name": "DarkLine",
     "ti": [
       "_DarkLine"
     ],
@@ -5243,6 +5599,7 @@
   },
   "47E0": {
     "sdk": 154,
+    "sdk_name": "ILine",
     "ti": [
       "_ILine"
     ],
@@ -5254,6 +5611,7 @@
   },
   "47E3": {
     "sdk": 159,
+    "sdk_name": "IPoint",
     "ti": [
       "_IPoint"
     ],
@@ -5284,6 +5642,7 @@
   },
   "47F2": {
     "sdk": 135,
+    "sdk_name": "DarkPnt",
     "ti": [
       "_DarkPnt"
     ],
@@ -5294,6 +5653,7 @@
   },
   "47F5": {
     "sdk": 131,
+    "sdk_name": "CPointS",
     "ti": [
       "_CPointS"
     ],
@@ -5309,6 +5669,7 @@
   },
   "47FB": {
     "sdk": 179,
+    "sdk_name": "VtoWHLDE",
     "ti": [
       "_VtoWHLDE"
     ],
@@ -5319,6 +5680,7 @@
   },
   "47FE": {
     "sdk": 181,
+    "sdk_name": "Xitof",
     "ti": [
       "_Xitof"
     ],
@@ -5329,6 +5691,7 @@
   },
   "4801": {
     "sdk": 182,
+    "sdk_name": "YftoI",
     "ti": [
       "_YftoI"
     ],
@@ -5339,6 +5702,7 @@
   },
   "4804": {
     "sdk": 180,
+    "sdk_name": "XftoI",
     "ti": [
       "_XftoI"
     ],
@@ -5444,6 +5808,7 @@
   },
   "4840": {
     "sdk": 170,
+    "sdk_name": "SetFuncM",
     "ti": [
       "_SetFuncM"
     ],
@@ -5454,6 +5819,7 @@
   },
   "4843": {
     "sdk": 173,
+    "sdk_name": "SetSeqM",
     "ti": [
       "_SetSeqM"
     ],
@@ -5464,6 +5830,7 @@
   },
   "4846": {
     "sdk": 172,
+    "sdk_name": "SetPolM",
     "ti": [
       "_SetPolM"
     ],
@@ -5474,6 +5841,7 @@
   },
   "4849": {
     "sdk": 171,
+    "sdk_name": "SetParM",
     "ti": [
       "_SetParM"
     ],
@@ -5484,6 +5852,7 @@
   },
   "484C": {
     "sdk": 185,
+    "sdk_name": "ZmInt",
     "ti": [
       "_ZmInt"
     ],
@@ -5494,6 +5863,7 @@
   },
   "484F": {
     "sdk": 183,
+    "sdk_name": "ZmDecml",
     "ti": [
       "_ZmDecml"
     ],
@@ -5504,6 +5874,7 @@
   },
   "4852": {
     "sdk": 186,
+    "sdk_name": "ZmPrev",
     "ti": [
       "_ZmPrev"
     ],
@@ -5514,6 +5885,7 @@
   },
   "4855": {
     "sdk": 190,
+    "sdk_name": "ZmUsr",
     "ti": [
       "_ZmUsr"
     ],
@@ -5529,6 +5901,7 @@
   },
   "485B": {
     "sdk": 184,
+    "sdk_name": "ZmFit",
     "ti": [
       "_ZmFit"
     ],
@@ -5539,6 +5912,7 @@
   },
   "485E": {
     "sdk": 187,
+    "sdk_name": "ZmSquare",
     "ti": [
       "_ZmSquare"
     ],
@@ -5549,6 +5923,7 @@
   },
   "4861": {
     "sdk": 189,
+    "sdk_name": "ZmTrig",
     "ti": [
       "_ZmTrig"
     ],
@@ -5564,6 +5939,7 @@
   },
   "4867": {
     "sdk": 191,
+    "sdk_name": "ZooDefault",
     "ti": [
       "_ZooDefault"
     ],
@@ -5574,6 +5950,7 @@
   },
   "486A": {
     "sdk": 149,
+    "sdk_name": "GrBufCpy",
     "ti": [
       "_GrBufCpy"
     ],
@@ -5590,6 +5967,7 @@
   },
   "4870": {
     "sdk": 42,
+    "sdk_name": "RestoreDisp",
     "ti": [
       "_RestoreDisp"
     ],
@@ -5605,6 +5983,7 @@
   },
   "4876": {
     "sdk": 118,
+    "sdk_name": "AllEq",
     "ti": [
       "_AllEq"
     ],
@@ -5650,6 +6029,7 @@
   },
   "488E": {
     "sdk": 168,
+    "sdk_name": "Regraph",
     "ti": [
       "_Regraph"
     ],
@@ -5692,6 +6072,7 @@
   },
   "48A3": {
     "sdk": 163,
+    "sdk_name": "PDspGrph",
     "ti": [
       "_PDspGrph"
     ],
@@ -5702,6 +6083,7 @@
   },
   "48A6": {
     "sdk": 151,
+    "sdk_name": "HorizCmd",
     "ti": [
       "_HorizCmd"
     ],
@@ -5712,6 +6094,7 @@
   },
   "48A9": {
     "sdk": 178,
+    "sdk_name": "VertCmd",
     "ti": [
       "_VertCmd"
     ],
@@ -5722,6 +6105,7 @@
   },
   "48AC": {
     "sdk": 161,
+    "sdk_name": "LineCmd",
     "ti": [
       "_LineCmd"
     ],
@@ -5732,6 +6116,7 @@
   },
   "48AF": {
     "sdk": 177,
+    "sdk_name": "UnLineCmd",
     "ti": [
       "_UnLineCmd"
     ],
@@ -5742,6 +6127,7 @@
   },
   "48B2": {
     "sdk": 165,
+    "sdk_name": "PointCmd",
     "ti": [
       "_PointCmd"
     ],
@@ -5752,6 +6138,7 @@
   },
   "48B5": {
     "sdk": 164,
+    "sdk_name": "PixelTest",
     "ti": [
       "_PixelTest"
     ],
@@ -5767,6 +6154,7 @@
   },
   "48BB": {
     "sdk": 175,
+    "sdk_name": "TanLnF",
     "ti": [
       "_TanLnF"
     ],
@@ -5782,6 +6170,7 @@
   },
   "48C1": {
     "sdk": 140,
+    "sdk_name": "DrawCmd",
     "ti": [
       "_DrawCmd"
     ],
@@ -5797,6 +6186,7 @@
   },
   "48C7": {
     "sdk": 156,
+    "sdk_name": "InvCmd",
     "ti": [
       "_InvCmd"
     ],
@@ -5822,6 +6212,7 @@
   },
   "48D3": {
     "sdk": 55,
+    "sdk_name": "CloseEditBuf",
     "ti": [
       "_CloseEditBuf"
     ],
@@ -5978,6 +6369,7 @@
   },
   "492D": {
     "sdk": 61,
+    "sdk_name": "IsEditEmpty",
     "ti": [
       "_IsEditEmpty"
     ],
@@ -6071,6 +6463,7 @@
   },
   "4960": {
     "sdk": 41,
+    "sdk_name": "PutTokString",
     "ti": [
       "_PutTokString"
     ],
@@ -6096,6 +6489,7 @@
   },
   "496C": {
     "sdk": 57,
+    "sdk_name": "CloseEditEqu",
     "ti": [
       "_CloseEditEqu"
     ],
@@ -6111,6 +6505,7 @@
   },
   "4972": {
     "sdk": 209,
+    "sdk_name": "GetKey",
     "ti": [
       "_GetKey"
     ],
@@ -6171,6 +6566,7 @@
   },
   "4990": {
     "sdk": 27,
+    "sdk_name": "FormEReal",
     "ti": [
       "_FormEReal"
     ],
@@ -6186,6 +6582,7 @@
   },
   "4996": {
     "sdk": 25,
+    "sdk_name": "FormDCplx",
     "ti": [
       "_FormDCplx"
     ],
@@ -6196,6 +6593,7 @@
   },
   "4999": {
     "sdk": 28,
+    "sdk_name": "FormReal",
     "ti": [
       "_FormReal"
     ],
@@ -6350,6 +6748,7 @@
   },
   "49F0": {
     "sdk": 9,
+    "sdk_name": "CheckSplitFlag",
     "ti": [
       "_CheckSplitFlag"
     ],
@@ -6376,6 +6775,7 @@
   },
   "49FC": {
     "sdk": 46,
+    "sdk_name": "SetNorm_Vals",
     "ti": [
       "_SetNorm_Vals"
     ],
@@ -6410,6 +6810,7 @@
   },
   "4A14": {
     "sdk": 202,
+    "sdk_name": "SendVarCmd",
     "ti": [
       "_SendVarCmd"
     ],
@@ -6433,6 +6834,7 @@
   },
   "4A20": {
     "sdk": 437,
+    "sdk_name": "DelRes",
     "ti": [
       "_DelRes"
     ],
@@ -6443,6 +6845,7 @@
   },
   "4A23": {
     "sdk": 213,
+    "sdk_name": "ConvLcToLr",
     "ti": [
       "_ConvLcToLr"
     ],
@@ -6454,6 +6857,7 @@
   },
   "4A26": {
     "sdk": 405,
+    "sdk_name": "RedimMat",
     "ti": [
       "_RedimMat"
     ],
@@ -6464,6 +6868,7 @@
   },
   "4A29": {
     "sdk": 218,
+    "sdk_name": "IncLstSize",
     "ti": [
       "_IncLstSize"
     ],
@@ -6474,6 +6879,7 @@
   },
   "4A2C": {
     "sdk": 220,
+    "sdk_name": "InsertList",
     "ti": [
       "_InsertList"
     ],
@@ -6484,6 +6890,7 @@
   },
   "4A2F": {
     "sdk": 215,
+    "sdk_name": "DelListEl",
     "ti": [
       "_DelListEl"
     ],
@@ -6494,6 +6901,7 @@
   },
   "4A32": {
     "sdk": 377,
+    "sdk_name": "EditProg",
     "ti": [
       "_EditProg"
     ],
@@ -6504,6 +6912,7 @@
   },
   "4A35": {
     "sdk": 353,
+    "sdk_name": "CloseProg",
     "ti": [
       "_CloseProg"
     ],
@@ -6514,6 +6923,7 @@
   },
   "4A38": {
     "sdk": 128,
+    "sdk_name": "ClrGraphRef",
     "ti": [
       "_ClrGraphRef"
     ],
@@ -6524,6 +6934,7 @@
   },
   "4A3B": {
     "sdk": 391,
+    "sdk_name": "FixTempCnt",
     "ti": [
       "_FixTempCnt"
     ],
@@ -6544,6 +6955,7 @@
   },
   "4A44": {
     "sdk": 383,
+    "sdk_name": "FindAlphaUp",
     "ti": [
       "_FindAlphaUp"
     ],
@@ -6554,6 +6966,7 @@
   },
   "4A47": {
     "sdk": 381,
+    "sdk_name": "FindAlphaDn",
     "ti": [
       "_FindAlphaDn"
     ],
@@ -6564,6 +6977,7 @@
   },
   "4A4A": {
     "sdk": 354,
+    "sdk_name": "CmpSyms",
     "ti": [
       "_CmpSyms"
     ],
@@ -6579,6 +6993,7 @@
   },
   "4A50": {
     "sdk": 352,
+    "sdk_name": "CleanAll",
     "ti": [
       "_CleanAll"
     ],
@@ -6595,6 +7010,7 @@
   },
   "4A56": {
     "sdk": 214,
+    "sdk_name": "ConvLrToLc",
     "ti": [
       "_ConvLrToLc"
     ],
@@ -6691,6 +7107,7 @@
   },
   "4A8C": {
     "sdk": 84,
+    "sdk_name": "ErrNonReal",
     "ti": [
       "_ErrNonReal"
     ],
@@ -6722,6 +7139,7 @@
   },
   "4A9B": {
     "sdk": 427,
+    "sdk_name": "ParseInp",
     "ti": [
       "_ParseInp"
     ],
@@ -6762,6 +7180,7 @@
   },
   "4AB0": {
     "sdk": 307,
+    "sdk_name": "OP2Set60",
     "ti": [
       "_OP2Set60"
     ],
@@ -6787,6 +7206,7 @@
   },
   "4ABC": {
     "sdk": 415,
+    "sdk_name": "StoSysTok",
     "ti": [
       "_StoSysTok"
     ],
@@ -6797,6 +7217,7 @@
   },
   "4ABF": {
     "sdk": 409,
+    "sdk_name": "StoAns",
     "ti": [
       "_StoAns"
     ],
@@ -6807,6 +7228,7 @@
   },
   "4AC2": {
     "sdk": 417,
+    "sdk_name": "StoTheta",
     "ti": [
       "_StoTheta"
     ],
@@ -6817,6 +7239,7 @@
   },
   "4AC5": {
     "sdk": 414,
+    "sdk_name": "StoR",
     "ti": [
       "_StoR"
     ],
@@ -6827,6 +7250,7 @@
   },
   "4AC8": {
     "sdk": 419,
+    "sdk_name": "StoY",
     "ti": [
       "_StoY"
     ],
@@ -6837,6 +7261,7 @@
   },
   "4ACB": {
     "sdk": 411,
+    "sdk_name": "StoN",
     "ti": [
       "_StoN"
     ],
@@ -6847,6 +7272,7 @@
   },
   "4ACE": {
     "sdk": 416,
+    "sdk_name": "StoT",
     "ti": [
       "_StoT"
     ],
@@ -6857,6 +7283,7 @@
   },
   "4AD1": {
     "sdk": 418,
+    "sdk_name": "StoX",
     "ti": [
       "_StoX"
     ],
@@ -6867,6 +7294,7 @@
   },
   "4AD4": {
     "sdk": 412,
+    "sdk_name": "StoOther",
     "ti": [
       "_StoOther"
     ],
@@ -6877,6 +7305,7 @@
   },
   "4AD7": {
     "sdk": 476,
+    "sdk_name": "RclAns",
     "ti": [
       "_RclAns"
     ],
@@ -6888,6 +7317,7 @@
   },
   "4ADA": {
     "sdk": 404,
+    "sdk_name": "RclY",
     "ti": [
       "_RclY"
     ],
@@ -6898,6 +7328,7 @@
   },
   "4ADD": {
     "sdk": 401,
+    "sdk_name": "RclN",
     "ti": [
       "_RclN"
     ],
@@ -6908,6 +7339,7 @@
   },
   "4AE0": {
     "sdk": 403,
+    "sdk_name": "RclX",
     "ti": [
       "_RclX"
     ],
@@ -6918,6 +7350,7 @@
   },
   "4AE3": {
     "sdk": 402,
+    "sdk_name": "RclVarSym",
     "ti": [
       "_RclVarSym"
     ],
@@ -6929,6 +7362,7 @@
   },
   "4AE6": {
     "sdk": 429,
+    "sdk_name": "RclSysTok",
     "ti": [
       "_RclSysTok"
     ],
@@ -6939,6 +7373,7 @@
   },
   "4AE9": {
     "sdk": 408,
+    "sdk_name": "StMatEl",
     "ti": [
       "_StMatEl"
     ],
@@ -6954,6 +7389,7 @@
   },
   "4AEF": {
     "sdk": 487,
+    "sdk_name": "ConvOP1",
     "ti": [
       "_ConvOP1"
     ],
@@ -6965,6 +7401,7 @@
   },
   "4AF2": {
     "sdk": 216,
+    "sdk_name": "Find_Parse_Formula",
     "ti": [
       "_Find_Parse_Formula"
     ],
@@ -6983,6 +7420,7 @@
   },
   "4B0D": {
     "sdk": 360,
+    "sdk_name": "CreatePair",
     "ti": [
       "_CreatePair"
     ],
@@ -7079,6 +7517,7 @@
   },
   "4B43": {
     "sdk": 212,
+    "sdk_name": "ConvDim",
     "ti": [
       "_ConvDim"
     ],
@@ -7089,6 +7528,7 @@
   },
   "4B46": {
     "sdk": 447,
+    "sdk_name": "ConvDim00",
     "ti": [
       "_ConvDim00"
     ],
@@ -7114,6 +7554,7 @@
   },
   "4B52": {
     "sdk": 445,
+    "sdk_name": "AnsName",
     "ti": [
       "_AnsName"
     ],
@@ -7186,6 +7627,7 @@
   },
   "4B79": {
     "sdk": 313,
+    "sdk_name": "Random",
     "ti": [
       "_Random"
     ],
@@ -7196,6 +7638,7 @@
   },
   "4B7C": {
     "sdk": 483,
+    "sdk_name": "StoRand",
     "ti": [
       "_StoRand"
     ],
@@ -7206,6 +7649,7 @@
   },
   "4B7F": {
     "sdk": 312,
+    "sdk_name": "RandInit",
     "ti": [
       "_RandInit"
     ],
@@ -7223,6 +7667,7 @@
   },
   "4B85": {
     "sdk": 285,
+    "sdk_name": "Factorial",
     "ti": [
       "_Factorial"
     ],
@@ -7273,6 +7718,7 @@
   },
   "4BA3": {
     "sdk": 438,
+    "sdk_name": "OneVar",
     "ti": [
       "_OneVar"
     ],
@@ -7308,6 +7754,7 @@
   },
   "4BB2": {
     "sdk": 32,
+    "sdk_name": "OutputExpr",
     "ti": [
       "_OutputExpr"
     ],
@@ -7364,6 +7811,7 @@
   },
   "4BD0": {
     "sdk": 148,
+    "sdk_name": "GrBufClr",
     "ti": [
       "_GrBufClr"
     ],
@@ -7436,6 +7884,7 @@
   },
   "4BF7": {
     "sdk": 21,
+    "sdk_name": "DispOP1A",
     "ti": [
       "_DispOP1A"
     ],
@@ -7456,6 +7905,7 @@
   },
   "4C00": {
     "sdk": 174,
+    "sdk_name": "SetTblGraphDraw",
     "ti": [
       "_SetTblGraphDraw"
     ],
@@ -7508,6 +7958,7 @@
   },
   "4C30": {
     "sdk": 462,
+    "sdk_name": "MemClear",
     "ti": [
       "_MemClear"
     ],
@@ -7519,6 +7970,7 @@
   },
   "4C33": {
     "sdk": 463,
+    "sdk_name": "MemSet",
     "ti": [
       "_MemSet"
     ],
@@ -7529,6 +7981,7 @@
   },
   "4C36": {
     "sdk": 477,
+    "sdk_name": "ReloadAppEntryVecs",
     "ti": [
       "_ReloadAppEntryVecs"
     ],
@@ -7539,6 +7992,7 @@
   },
   "4C39": {
     "sdk": 167,
+    "sdk_name": "PointOn",
     "ti": [
       "_PointOn"
     ],
@@ -7555,6 +8009,7 @@
   },
   "4C3F": {
     "sdk": 485,
+    "sdk_name": "StrLength",
     "ti": [
       "_StrLength"
     ],
@@ -7574,6 +8029,7 @@
   },
   "4C48": {
     "sdk": 388,
+    "sdk_name": "FindAppUp",
     "ti": [
       "_FindAppUp"
     ],
@@ -7584,6 +8040,7 @@
   },
   "4C4B": {
     "sdk": 387,
+    "sdk_name": "FindAppDn",
     "ti": [
       "_FindAppDn"
     ],
@@ -7594,6 +8051,7 @@
   },
   "4C4E": {
     "sdk": 385,
+    "sdk_name": "FindApp",
     "ti": [
       "_FindApp"
     ],
@@ -7613,6 +8071,7 @@
   },
   "4C60": {
     "sdk": 152,
+    "sdk_name": "IBounds",
     "ti": [
       "_IBounds"
     ],
@@ -7623,6 +8082,7 @@
   },
   "4C63": {
     "sdk": 158,
+    "sdk_name": "IOffset",
     "ti": [
       "_IOffset"
     ],
@@ -7633,6 +8093,7 @@
   },
   "4C66": {
     "sdk": 138,
+    "sdk_name": "DrawCirc2",
     "ti": [
       "_DrawCirc2"
     ],
@@ -7643,6 +8104,7 @@
   },
   "4C69": {
     "sdk": 205,
+    "sdk_name": "CanAlphIns",
     "ti": [
       "_CanAlphIns"
     ],
@@ -7658,6 +8120,7 @@
   },
   "4C6F": {
     "sdk": 453,
+    "sdk_name": "GetBaseVer",
     "ti": [
       "_GetBaseVer"
     ],
@@ -7674,6 +8137,7 @@
   },
   "4C75": {
     "sdk": 197,
+    "sdk_name": "AppGetCbl",
     "ti": [
       "_AppGetCbl"
     ],
@@ -7684,6 +8148,7 @@
   },
   "4C78": {
     "sdk": 196,
+    "sdk_name": "AppGetCalc",
     "ti": [
       "_AppGetCalc"
     ],
@@ -7694,6 +8159,7 @@
   },
   "4C7B": {
     "sdk": 45,
+    "sdk_name": "SaveDisp",
     "ti": [
       "_SaveDisp"
     ],
@@ -7714,6 +8180,7 @@
   },
   "4C84": {
     "sdk": 449,
+    "sdk_name": "DisableApd",
     "ti": [
       "_DisableApd"
     ],
@@ -7725,6 +8192,7 @@
   },
   "4C87": {
     "sdk": 450,
+    "sdk_name": "EnableApd",
     "ti": [
       "_EnableApd"
     ],
@@ -7746,6 +8214,7 @@
   },
   "4C93": {
     "sdk": 204,
+    "sdk_name": "ApdSetup",
     "ti": [
       "_ApdSetup"
     ],
@@ -7789,6 +8258,7 @@
   },
   "4CB1": {
     "sdk": 29,
+    "sdk_name": "LoadPattern",
     "ti": [
       "_LoadPattern"
     ],
@@ -7799,6 +8269,7 @@
   },
   "4CB4": {
     "sdk": 48,
+    "sdk_name": "SStringLength",
     "ti": [
       "_SStringLength"
     ],
@@ -7820,6 +8291,7 @@
   },
   "4CED": {
     "sdk": 10,
+    "sdk_name": "ClearRow",
     "ti": [
       "_ClearRow"
     ],
@@ -7879,6 +8351,7 @@
   },
   "4D5C": {
     "sdk": 123,
+    "sdk_name": "ClearRect",
     "ti": [
       "_ClearRect"
     ],
@@ -7889,6 +8362,7 @@
   },
   "4D5F": {
     "sdk": 157,
+    "sdk_name": "InvertRect",
     "ti": [
       "_InvertRect"
     ],
@@ -7899,6 +8373,7 @@
   },
   "4D62": {
     "sdk": 144,
+    "sdk_name": "FillRect",
     "ti": [
       "_FillRect"
     ],
@@ -7935,6 +8410,7 @@
   },
   "4D7D": {
     "sdk": 141,
+    "sdk_name": "DrawRectBorder",
     "ti": [
       "_DrawRectBorder"
     ],
@@ -7956,6 +8432,7 @@
   },
   "4D86": {
     "sdk": 143,
+    "sdk_name": "EraseRectBorder",
     "ti": [
       "_EraseRectBorder"
     ],
@@ -7967,6 +8444,7 @@
   },
   "4D89": {
     "sdk": 146,
+    "sdk_name": "FillRectPattern",
     "ti": [
       "_FillRectPattern"
     ],
@@ -7977,6 +8455,7 @@
   },
   "4D8C": {
     "sdk": 142,
+    "sdk_name": "DrawRectBorderClear",
     "ti": [
       "_DrawRectBorderClear"
     ],
@@ -7990,6 +8469,7 @@
   },
   "4D98": {
     "sdk": 153,
+    "sdk_name": "IBoundsFull",
     "ti": [
       "_IBoundsFull"
     ],
@@ -8000,6 +8480,7 @@
   },
   "4D9B": {
     "sdk": 19,
+    "sdk_name": "DisplayImage",
     "ti": [
       "_DisplayImage"
     ],
@@ -8010,6 +8491,7 @@
   },
   "4DC8": {
     "sdk": 129,
+    "sdk_name": "CPoint",
     "ti": [
       "_CPoint"
     ],
@@ -8174,6 +8656,7 @@
   },
   "4E6A": {
     "sdk": 356,
+    "sdk_name": "CreateAppVar",
     "ti": [
       "_CreateAppVar"
     ],
@@ -8185,6 +8668,7 @@
   },
   "4E6D": {
     "sdk": 363,
+    "sdk_name": "CreateProtProg",
     "ti": [
       "_CreateProtProg"
     ],
@@ -8220,6 +8704,7 @@
   },
   "4E85": {
     "sdk": 275,
+    "sdk_name": "CSub",
     "ti": [
       "_CSub"
     ],
@@ -8227,6 +8712,7 @@
   },
   "4E88": {
     "sdk": 242,
+    "sdk_name": "CAdd",
     "ti": [
       "_CAdd"
     ],
@@ -8234,6 +8720,7 @@
   },
   "4E8B": {
     "sdk": 274,
+    "sdk_name": "CSquare",
     "ti": [
       "_CSquare"
     ],
@@ -8241,6 +8728,7 @@
   },
   "4E8E": {
     "sdk": 265,
+    "sdk_name": "CMult",
     "ti": [
       "_CMult"
     ],
@@ -8248,6 +8736,7 @@
   },
   "4E91": {
     "sdk": 272,
+    "sdk_name": "CRecip",
     "ti": [
       "_CRecip"
     ],
@@ -8255,6 +8744,7 @@
   },
   "4E94": {
     "sdk": 243,
+    "sdk_name": "CDiv",
     "ti": [
       "_CDiv"
     ],
@@ -8262,6 +8752,7 @@
   },
   "4E97": {
     "sdk": 241,
+    "sdk_name": "CAbs",
     "ti": [
       "_CAbs"
     ],
@@ -8269,6 +8760,7 @@
   },
   "4E9D": {
     "sdk": 273,
+    "sdk_name": "CSqRoot",
     "ti": [
       "_CSqRoot"
     ],
@@ -8276,6 +8768,7 @@
   },
   "4EA0": {
     "sdk": 260,
+    "sdk_name": "CLN",
     "ti": [
       "_CLN"
     ],
@@ -8283,6 +8776,7 @@
   },
   "4EA3": {
     "sdk": 261,
+    "sdk_name": "CLog",
     "ti": [
       "_CLog"
     ],
@@ -8290,6 +8784,7 @@
   },
   "4EA6": {
     "sdk": 276,
+    "sdk_name": "CTenX",
     "ti": [
       "_CTenX"
     ],
@@ -8297,6 +8792,7 @@
   },
   "4EA9": {
     "sdk": 245,
+    "sdk_name": "CEtoX",
     "ti": [
       "_CEtoX"
     ],
@@ -8304,6 +8800,7 @@
   },
   "4EAC": {
     "sdk": 279,
+    "sdk_name": "CXrootY",
     "ti": [
       "_CXrootY"
     ],
@@ -8311,6 +8808,7 @@
   },
   "4EB2": {
     "sdk": 280,
+    "sdk_name": "CYtoX",
     "ti": [
       "_CYtoX"
     ],
@@ -8318,6 +8816,7 @@
   },
   "4EB5": {
     "sdk": 266,
+    "sdk_name": "Conj",
     "ti": [
       "_Conj"
     ],
@@ -8325,6 +8824,7 @@
   },
   "4EB8": {
     "sdk": 264,
+    "sdk_name": "CMltByReal",
     "ti": [
       "_CMltByReal"
     ],
@@ -8332,6 +8832,7 @@
   },
   "4EBB": {
     "sdk": 244,
+    "sdk_name": "CDivByReal",
     "ti": [
       "_CDivByReal"
     ],
@@ -8339,6 +8840,7 @@
   },
   "4EBE": {
     "sdk": 277,
+    "sdk_name": "CTrunc",
     "ti": [
       "_CTrunc"
     ],
@@ -8346,6 +8848,7 @@
   },
   "4EC1": {
     "sdk": 246,
+    "sdk_name": "CFrac",
     "ti": [
       "_CFrac"
     ],
@@ -8353,6 +8856,7 @@
   },
   "4EC4": {
     "sdk": 247,
+    "sdk_name": "CIntgr",
     "ti": [
       "_CIntgr"
     ],
@@ -8390,6 +8894,7 @@
   },
   "4EE5": {
     "sdk": 201,
+    "sdk_name": "SendAByte",
     "ti": [
       "_SendAByte"
     ],
@@ -8416,6 +8921,7 @@
   },
   "4EFA": {
     "sdk": 198,
+    "sdk_name": "Rec1stByte",
     "ti": [
       "_Rec1stByte"
     ],
@@ -8423,6 +8929,7 @@
   },
   "4EFD": {
     "sdk": 199,
+    "sdk_name": "Rec1stByteNC",
     "ti": [
       "_Rec1stByteNC"
     ],
@@ -8433,6 +8940,7 @@
   },
   "4F03": {
     "sdk": 200,
+    "sdk_name": "RecAByteIO",
     "ti": [
       "_RecAByteIO"
     ],
@@ -8452,6 +8960,7 @@
   },
   "4F0F": {
     "sdk": 407,
+    "sdk_name": "SrchVLstUp",
     "ti": [
       "_SrchVLstUp"
     ],
@@ -8462,6 +8971,7 @@
   },
   "4F12": {
     "sdk": 407,
+    "sdk_name": "SrchVLstDn",
     "ti": [
       "_SrchVLstDn"
     ],
@@ -8511,6 +9021,7 @@
   },
   "4F45": {
     "sdk": 137,
+    "sdk_name": "Disp",
     "ti": [
       "_Disp"
     ],
@@ -8608,6 +9119,7 @@
   },
   "4FA8": {
     "sdk": 8,
+    "sdk_name": "Bit_VertSplit",
     "ti": [
       "_Bit_VertSplit"
     ],
@@ -8643,6 +9155,7 @@
   },
   "4FC6": {
     "sdk": 375,
+    "sdk_name": "DelVarArc",
     "ti": [
       "_DelVarArc"
     ],
@@ -8654,6 +9167,7 @@
   },
   "4FC9": {
     "sdk": 376,
+    "sdk_name": "DelVarNoArc",
     "ti": [
       "_DelVarNoArc"
     ],
@@ -8664,6 +9178,7 @@
   },
   "4FCC": {
     "sdk": 169,
+    "sdk_name": "SetAllPlots",
     "ti": [
       "_SetAllPlots"
     ],
@@ -8683,6 +9198,7 @@
   },
   "4FD8": {
     "sdk": 349,
+    "sdk_name": "Arc_Unarc",
     "ti": [
       "_Arc_Unarc"
     ],
@@ -8732,6 +9248,7 @@
   },
   "5002": {
     "sdk": 461,
+    "sdk_name": "JForceGraphNoKey",
     "ti": [
       "_JForceGraphNoKey"
     ],
@@ -8742,6 +9259,7 @@
   },
   "5005": {
     "sdk": 460,
+    "sdk_name": "JForceGraphKey",
     "ti": [
       "_JForceGraphKey"
     ],
@@ -8776,6 +9294,7 @@
   },
   "5017": {
     "sdk": 392,
+    "sdk_name": "FlashToRam",
     "ti": [
       "_FlashToRam"
     ],
@@ -8787,6 +9306,7 @@
   },
   "501A": {
     "sdk": 397,
+    "sdk_name": "LoadDEIndPaged",
     "ti": [
       "_LoadDEIndPaged"
     ],
@@ -8797,6 +9317,7 @@
   },
   "501D": {
     "sdk": 396,
+    "sdk_name": "LoadCIndPaged",
     "ti": [
       "_LoadCIndPaged"
     ],
@@ -8807,6 +9328,7 @@
   },
   "5020": {
     "sdk": 406,
+    "sdk_name": "SetupPagedPtr",
     "ti": [
       "_SetupPagedPtr"
     ],
@@ -8817,6 +9339,7 @@
   },
   "5023": {
     "sdk": 399,
+    "sdk_name": "PagedGet",
     "ti": [
       "_PagedGet"
     ],
@@ -8881,6 +9404,7 @@
   },
   "5071": {
     "sdk": 120,
+    "sdk_name": "BufCpy",
     "ti": [
       "_BufCpy"
     ],
@@ -8891,6 +9415,7 @@
   },
   "5074": {
     "sdk": 119,
+    "sdk_name": "BufClr",
     "ti": [
       "_BufClr"
     ],
@@ -8921,6 +9446,7 @@
   },
   "508F": {
     "sdk": 435,
+    "sdk_name": "ForceFullScreen",
     "ti": [
       "_ForceFullScreen"
     ],
@@ -8941,6 +9467,7 @@
   },
   "509B": {
     "sdk": 386,
+    "sdk_name": "FindAppNumPages",
     "ti": [
       "_FindAppNumPages"
     ],
@@ -8963,6 +9490,7 @@
   },
   "50AA": {
     "sdk": 23,
+    "sdk_name": "FormBase",
     "ti": [
       "_FormBase"
     ],
@@ -8976,6 +9504,7 @@
   },
   "50B3": {
     "sdk": 446,
+    "sdk_name": "Chk_Batt_Low",
     "ti": [
       "_Chk_Batt_Low"
     ],
@@ -8999,6 +9528,7 @@
   },
   "50BF": {
     "sdk": 478,
+    "sdk_name": "SetExSpeed",
     "ti": [
       "_SetExSpeed"
     ],
@@ -9024,6 +9554,7 @@
   },
   "50D4": {
     "sdk": 440,
+    "sdk_name": "TwoVarSet",
     "ti": [
       "_TwoVarSet"
     ],
@@ -9034,6 +9565,7 @@
   },
   "50DD": {
     "sdk": 454,
+    "sdk_name": "GetSysInfo",
     "ti": [
       "_GetSysInfo"
     ],
@@ -9045,6 +9577,7 @@
   },
   "50E0": {
     "sdk": 470,
+    "sdk_name": "NZIf83Plus",
     "ti": [
       "_NZIf83Plus"
     ],

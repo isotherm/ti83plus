@@ -1,0 +1,58 @@
+{
+  "update_sha256": "f28ae5ac0390590f20d30d04bce3fa1a443155126024fe4338ba912f365adecb",
+  "snapshot_sha256": "f95deb511962ac3be7eb27a04102f3f9c1f0c436e4c43631da4a85daa77646d6",
+  "version": "1.19",
+  "expression": "2+3",
+  "answer": 5,
+  "matched_replay": true,
+  "os": {
+    "blocks": 898,
+    "sent": 253240,
+    "received": 10780,
+    "visits": {
+      "4F2D": 0,
+      "50CB": 0,
+      "802A": 0,
+      "804E": 0,
+      "8072": 898,
+      "8081": 0,
+      "8093": 1,
+      "8099": 1,
+      "80A5": 0,
+      "80AE": 0
+    },
+    "returns": {
+      "8093": [
+        "7D813",
+        "FFD3"
+      ],
+      "8099": [
+        "7DCDB",
+        "FFD5"
+      ]
+    }
+  },
+  "areaform": {
+    "blocks": 128,
+    "sent": 19716,
+    "received": 1540,
+    "visits": {
+      "4F2D": 0,
+      "50CB": 0,
+      "802A": 0,
+      "804E": 0,
+      "8072": 0,
+      "8081": 0,
+      "8093": 0,
+      "8099": 0,
+      "80A5": 1,
+      "80AE": 0
+    },
+    "returns": {
+      "80A5": [
+        "02B9E",
+        "FFCD"
+      ]
+    }
+  }
+}

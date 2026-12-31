@@ -1,0 +1,591 @@
+{
+  "iso_sha256": "6f99f68c482642bd4153a4dec90866e17c5d7cc827cb021c98fab25738582ca9",
+  "files": {
+    "Dansk_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "Deutsch_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "EasyData_DA.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_DE.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_ES.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_FI.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_FR.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_IT.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_NL.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_NO.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_PT.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "EasyData_SV.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "Espanol_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "Francais_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "Italiano_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "Nederlan_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "Norsk_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "NoteFlio.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "PlySmlt2.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "Portug_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "SmartPad_v21.8xk": {
+      "identifier": "010A",
+      "catalogs": [],
+      "freeware_z": false
+    },
+    "Suomi_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "Svenska_v240.8xk": {
+      "identifier": "010A",
+      "catalogs": [
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": false
+    },
+    "a_cbl.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "areaform.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "cabrijr200.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "chihelp.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "conicgrz.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "ctlghelp.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "dan83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "datamin1.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "datamin2.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "decdfend.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "dut83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "easydata.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_danish.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_dutch.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_finnish.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_french.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_german.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_italian.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_norwegian.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_portuguese.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_spanish.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "easydata_swedish.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "fin83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "fra83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "ger83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "guescoef019.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "ita83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "learnchk.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "magyar.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "nor83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "polski.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "por83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "probsi83.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "puzzpack.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "scitools.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "sctooldk.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "sctooles.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "sctoolfr.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "sctoolnl.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "sctoolpt.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "sctoolse.8xk": {
+      "identifier": "0104",
+      "catalogs": [],
+      "freeware_z": true
+    },
+    "solveit.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "spa83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "startup.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "studycrd.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "swe83f.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus"
+      ],
+      "freeware_z": true
+    },
+    "timespan.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    },
+    "worldgeo.8xk": {
+      "identifier": "0104",
+      "catalogs": [
+        "83plus",
+        "84plus",
+        "84plusse"
+      ],
+      "freeware_z": true
+    }
+  },
+  "community": [
+    "cramers",
+    "eea",
+    "graph3",
+    "omnicalc",
+    "symbolic"
+  ],
+  "extra_peer_skips": [
+    "EasyData_DA.8xk",
+    "EasyData_DE.8xk",
+    "EasyData_ES.8xk",
+    "EasyData_FI.8xk",
+    "EasyData_FR.8xk",
+    "EasyData_IT.8xk",
+    "EasyData_NL.8xk",
+    "EasyData_NO.8xk",
+    "EasyData_PT.8xk",
+    "EasyData_SV.8xk",
+    "a_cbl.8xk",
+    "decdfend.8xk",
+    "easydata_danish.8xk",
+    "easydata_dutch.8xk",
+    "easydata_finnish.8xk",
+    "easydata_french.8xk",
+    "easydata_german.8xk",
+    "easydata_italian.8xk",
+    "easydata_norwegian.8xk",
+    "easydata_portuguese.8xk",
+    "easydata_spanish.8xk",
+    "easydata_swedish.8xk",
+    "sctooldk.8xk",
+    "sctooles.8xk",
+    "sctoolfr.8xk",
+    "sctoolnl.8xk",
+    "sctoolpt.8xk",
+    "sctoolse.8xk"
+  ]
+}

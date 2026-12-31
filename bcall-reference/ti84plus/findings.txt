@@ -1,0 +1,58 @@
+401B 401E|Follow the monitor handoff to $00:0539.
+4027 402A|Follow the context handoff to $00:0786.
+4048|Monitor destination moved to $00:04F9.
+404E|RAM initialization leaves bit 6 of $8A2F set. Checked through $00:0BE1.
+42A6|The history has moved. With XY followed by abc on RAM page 3, advancing from entry 1 copied the second record to $86EC and set currLastEntry to 2.
+42A9|History now starts at RAM page 3, address $577E. Index 2 skips a two-byte length and its payload. Lengths 2 and 1 produced $577E, $5782 and $5785 for indices 1–3.
+44F2 44F8|The old inline descriptor points into different code. Substituting $0269 restored the expected transfer.
+4597|HL moved by +$02D2. The length byte and all bytes of the selected string match.
+45D3|MenuCurrent ($85DE) changes from $45 to $46 for CATALOG.
+45DF|The zero-filled menu example did not return. With the [installed model and native home RAM](menu_query.h), both menus cleared bit 1 of $8A05 and selected 1 or $FF at the expected cursor positions.
+474A|Native WINDOW call from $03:4056 with IX = $5654 wrote Xmin=−10 to row 1, cursor (1,6), matching the older display despite the snapshot mismatch.
+4789|The saved callback now contains 12 bytes from $03:5632 followed by page $03.
+482B 49E4|The saved error address changes to $27F2, still the implementation of $44DA.
+48C4 4BFA|With the 2.53MP limit raised from 3 to 15 million instructions, the graph point, final X and Y and Floating Point Stack matched the original checks. IX differed. The earlier stop was a timeout.
+4984 4987 498A 498D|Retarget the shared continuation to $06:547D.
+49F6|The saved banked pointer now selects $02:681C.
+49F9|MODE uses IX = $63A8 for its first descriptor in a call from $37:5BD0. It returned with cursor bytes 0,0 and spaces in textShadow. The old Normal text assertion does not describe this path.
+4A11 4C75 4C78|Retarget the continuation to $3C:4E76.
+4A20|Invalidating 53 statistics values now resets every nine-byte slot to $0E $80 and seven zeros. On 1.16 only their type bytes changed. Do not recover stale digits from an invalid result.
+4A65|The recall handler constant is $5B49. The preceding, matching and following addresses give HL = −1, 0, 1. Only a match sets Z.
+4A6E|The original recall assertions passed with either model 4 home snapshot. The old RAM image caused the failure.
+4A89 4A8C|The successful stack checks left HL = $43D9 after using banked scratch space. The older tests expected addresses on the Floating Point Stack. The error cases still matched.
+4AA7|SAVEPARSE pushes the extra byte at $9CCD as well as the 16-bit position. Starting at $B000, the stack pointer at $9828 ends at $AFFD. The nine-byte source name still goes on the Floating Point Stack.
+4AA4|GETPARSE consumes the extra byte. At $38:5AE3, $9CCD held the saved value and BC held the position for three distinct records. The subsequent Y1 lookup can change $9CCD again.
+4AFE|The captured parser path now reaches $38:5FFD.
+4B3D|The parser checks BC against $5AC1 and $5AB9. Both set Z. The old constants $5A67 and $5A5F now clear it.
+4B9A|Dispatch table at $3A:5D2F indexed by 2 × (E − $22). Checked selected handler addresses and HL.
+4B9D|Dispatch table at $3A:5EFA indexed by byte offset A. Checked selected handler addresses and HL.
+4C36 4C54|Handler bytes copied from the new page $3B match the model-specific record.
+4C6F|GetBaseVer now returns 2 and 53 decimal in A and B respectively, previously 1 and 16.
+4CA5 4CDB|The selected callbacks now use page $3B with addresses $6036 and $6850 respectively.
+4E1F|The stored return address is the new banked-call return at $2B5A.
+4E7C|The 1.16 program record failed. Creating ABC through $4339 on the [installed model](menu_query.h) let it run in both modes. It wrote 42 to appBackUpScreen ($9872), returned and freed its temporary allocation. The test uses the native VAT and a different marker address.
+4EFA 4EFD 4F00|The six link bytes matched in A and C. B ended at $12 instead of zero with the test inputs. The peer waited at the new receive instructions.
+4F03|The six link bytes matched in A and C. B ended at $08 instead of zero. Do not use BC as a zero-extended result.
+4F21|With bit 5 at IY+$25 set, the first ACK reached $3C:6240. Waiting for each complete outgoing packet allowed the full directory transfer. All 126 bytes matched, including six list headers and the end command. Eight ACKs led to $00:073F, SP = $FEFA.
+4F2A 50E6|The first instruction is RET. Neither selector performs its former link operation. Two independent register patterns were preserved.
+4FC3|The new continuation is $03:5581 and the copied record begins at $03:5632.
+4FD8 50B9|Both [archive round trips](archive.h) stored real Q = 7 at $08:4001 on this image instead of $0C:4001. Nine bytes of RAM became available, then recall restored the value and changed the record status from $FC to $F0. Only $4FD8 set bit 0 of $8A14.
+4FDB|[ArchiveVar](archive.h) moved Q = 7 to $08:4001, updated its Symbol Table entry and reduced the Floating Point Stack pointer by nine. The entire 22-byte page prefix matched in both modes.
+4FDE|[UnarchiveVar](archive.h) restored the nine-byte real Q = 7 and its original RAM address, cleared the VAT page and changed the Flash status byte to $F0 in both modes.
+5008|Follow the handoff to $00:0A51. TilEm warned about a port read.
+5011|The base-page table moves from $8230 to RAM page 3 offset zero. On an empty application area the OS wrote indices 8 through 41 and returned DE = $8007. Both neighboring sentinel bytes survived.
+5014|The empty archive count at $839F is 557,056 bytes (34 pages), previously 163,840 bytes (10 pages). This is the test image capacity.
+501D 5098|The example reads a byte from ROM. The 2.53MP result matches the byte at the selected page and offset in this image.
+5062 5065|The returned menu pointers moved by −$0495.
+5080|The first variable display passed with native home RAM. The second required the installed image in this setup. Both cases passed their original assertions in Classic and MathPrint with that image.
+50B0|A and B returned the top application page $29 instead of $15 on the empty image.
+50B3 50B6|TilEm warned about port input. These examples cannot establish physical battery behavior.
+50BC|Read the application base page from RAM page 3 at the supplied index. With different bytes in the old table, indices 0–2 returned the banked values and HL = $8000 + index.
+50C2|Reached $07:5B08 with SP = $FEF6. Both the continuation and stack depth changed.
+50CB|The new dispatcher branches on A. Codes 0–6 have separate targets. The test with $34 reached $3D:6E36 before the error transfer. This checks rejection only.
+50DA|Parser table at $38:4FDB indexed by 2 × A. Checked selected handler addresses and HL.
+4345 4348|The pointer adjustment also covers $9D1E. DE = $A100 and BC = 3 moved $A101 to $A0FE only on 2.53MP. Values equal to or below DE stayed put on both models.
+49EA|AF and the saved flags matched but the LCD differed. With bit 0 at $89F9 clear, 2.53MP copied the display from RAM page 3 offset $1A7E. Nonzero $858A restored only the bottom half from $1BFE.
+4F72|ResetHookBytes copies 24 hook pages instead of 23. It now copies the USB activity hook page at $9BD6 to $9BD7. The old tests only covered the first 23 descriptors.
+4F75|AdjustAllHooks now includes the USB activity descriptor at $9BD4. With A = 15 and C = 3, pages 8 and 12 moved up by 3, page 15 became $FF and pages 7 and 16 stayed put.
+4C4E|The missing application still returns carry. A changed from $16 to $2A, one above the top application page on each image.

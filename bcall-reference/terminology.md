@@ -2,6 +2,17 @@
 
 [Reference](README.md) · [Worked examples](analysis.md) · [RAM names](ram.md) · [ROM addresses](rom.md)
 
+<a id="bcalls"></a>
+## Why use a BCALL?
+
+The Z80 can address 64 KiB at a time. TI-OS and Flash applications occupy more than that, so different Flash pages can appear at the same CPU address. A BCALL lets an assembly program name a service by its selector while TI-OS handles the page change and, for a normal return, restores the caller’s page. The usual encoding is `RST $28` followed by a little-endian selector. For example, `EF 04 45` requests [PutC](calls/45.md#s4504). The bytes `04 45` identify the service. They do not give its physical location.
+
+Sharing the calculator’s own routines also saves application space and keeps behavior familiar. [PutC](calls/45.md#s4504) advances the text cursor as it prints. [PutMap](calls/45.md#s4501) leaves it in place, which is convenient when repeatedly updating one character. Both rely on the existing font and screen state. Inside the ROM, code that already has the correct page mapped can call the implementation directly. Follow the ROM address in the [quick reference](quick-reference.md) to see those callers.
+
+Some entries are steps in a larger operation. [DispatchParserToken](calls/4A.md#s4AFE) expects an expression already being evaluated. [The π/2 entry](calls/42.md#s4243) points to data. Having a selector alone tells you neither that it is safe to call nor that TI documented it for application use.
+
+**Programming context** gives practical uses and interpretations of the observed behavior. TI’s original reason for publishing a particular selector is often unknown. **Provenance** identifies sources for the name. **ROM evidence** on research entries records the observations behind the description. Check the test inputs and exit conditions before relying on a particular branch.
+
 <a id="real"></a>
 ## What is a real?
 

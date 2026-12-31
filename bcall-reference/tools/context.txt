@@ -1,0 +1,817 @@
+# Start selector and programming context. Each paragraph covers consecutive related entries up to the next start.
+4000 Use the error already recorded by TI-OS when a handler needs to pass the failure back to the enclosing calculation.
+4003 A font hook lets an application supply the shape of a character while the OS continues to lay out the text.
+4006 A language application can translate a message just before TI-OS displays it, without replacing the screen that requested it.
+4009 Follow a pointer stored in RAM. For example, bytes $34 and $12 at HL give a new HL of $1234.
+400C Use the comparison flags to check a buffer boundary or put two addresses in order. The words are unsigned.
+400F Repeated division by ten gives the decimal digits of an unsigned integer, units first.
+4012 Use the quotient to count whole groups and the remainder to find the position within a group. Check the documented range before choosing the divisor.
+4015 The keyboard contacts can change several times during one press. Scanning and debouncing let the OS recognize a single key event.
+4018 Poll for a physical key while a program keeps running. Reading the scan code consumes it, so save it if more than one part of the program needs it.
+401B The monitor is TI-OS’s keyboard and screen event loop. This is the transition from a screen’s setup code to processing user input.
+401E Give the active screen control of the keyboard again. Arrange for the monitor to resume a valid context before handing it control.
+4021 This lets a screen change take effect before the OS handles the key that caused it.
+4024 A key can mean different things on the home screen and in an editor. The current context supplies the handler.
+4027 Return to a clean command line when the key that closed the previous screen has already served its purpose.
+402A Return to the command line and let the same key begin a new command.
+402D An error can leave unfinished calls on the hardware stack. The saved monitor stack gives the OS a known point from which to resume.
+4030 A context is the active screen and its handlers. Use the entry that discards the key when it belongs only to the outgoing screen.
+4033 Keep the pending key when it should be handled by the new screen.
+4036 The outgoing editor or prompt may own temporary text, cursor state or a partially entered value. Its put-away handler can finish that work before the screen changes.
+403F A screen may have to share the LCD with a menu or graph. Its sizing callback establishes the area available for text.
+4042 The active screen knows where to put the cursor and what to redraw when a command fails.
+4045 This lets the monitor invoke the active application’s main handler without knowing its ROM address.
+4048 An error raised inside an editor needs a route back to keyboard processing after the error screen closes.
+404B An application can participate in normal TI-OS key handling by supplying a table of screen callbacks.
+404E This is system startup work. Live programs, their variables and their return addresses can occupy the RAM being initialized.
+4051 Use this before direct LCD access when the previous command may still be in progress.
+4054 Select an endpoint without writing a separate comparison and copy. Both candidates are TI floating-point values.
+405A Useful when measuring total magnitude. For example, −3 and 2 contribute 3 + 2, giving 5.
+405D This is the floor operation. For −2.7 it gives −3. Trunc gives −2.
+4060 Dropping the fractional digits gives −2 for −2.7. Use Intgr if the result must be the next lower integer.
+4063 Use this operand order when the value to subtract is already in OP1. With OP1 = 2 and OP2 = 5 the result is 3.
+4066 Double a TI Real without loading a second operand with 2.
+4069 These entries step a floating-point counter while keeping the constant 1 out of the caller’s operand setup.
+406F With OP1 = 2 and OP2 = 5 the result is −3. InvSub reverses the operands.
+4072 Use this to accumulate a TI Real total in OP1. The Z80 ADD instruction operates on binary integers.
+4075 Convert a degree measurement before calling a routine whose input is always in radians.
+4078 Convert a result in radians for a degree readout. A half turn becomes 180°.
+407B A fixed power avoids preparing a general exponent in a second operand register.
+407E Use this after adding two values to compute their midpoint.
+4081 Squaring a difference is a common step in distance and variance calculations.
+4084 Use this when both factors are already in TI floating-point format, including factors with fractional parts.
+4087 After subtraction cancels leading digits, the mantissa may need to move left and the exponent must follow it.
+408A A complex operand occupies two registers. Negating the number reverses both signs, whereas conjugation reverses only the imaginary sign.
+408D Negate the operand in place when changing the sign of a term before adding it.
+4093 For −2.75 the signed fractional part is −0.75. Adding it back to the truncated integer reconstructs the input.
+4096 Compute 1/x once if several later products will use the same reciprocal.
+4099 Operand order matters. For OP1 = 3 and OP2 = 4, the quotient is 0.75.
+409C Convert a squared distance back to a length. A negative real input needs separate handling if complex results are intended.
+409F Intermediate calculations can keep digits beyond the precision of a stored Real. This step uses those extra digits when rounding.
+40A2 Use the calculator’s Fix setting when the rounded value should follow the user’s chosen precision.
+40A5 Separate the whole-number part from the signed fractional part. For negative inputs the result moves toward zero.
+40A8 Choose the precision for this calculation explicitly, independently of how many digits are later displayed.
+40AB Use ln for calculations involving continuous growth. EToX is its inverse for positive real inputs.
+40AE Use log for powers of ten. For example, log(1000) is 3.
+40B1 Keep the extra digits available when another arithmetic step will follow normalization.
+40B4 Compute continuous growth or undo a natural logarithm.
+40B7 Convert a base-ten logarithm back to its original scale.
+40BA A rotation needs both components of the same angle. This entry computes them together with the input in radians.
+40BD Use these circular functions when the calculator’s Degree or Radian setting should govern the input angle.
+40C6 Hyperbolic functions use a numerical argument. The Degree and Radian settings apply to circular angles.
+40D2 Use the radian entry when the next calculation expects radians regardless of the user’s current setting.
+40D8 Keeping both components lets TI-OS select the quadrant even when two vectors have the same ratio. The D input matters on this ROM.
+40DB Use the radian entry when the result will feed another calculation expressed in radians.
+40DE Use the current angle mode when returning an angle to the user, as a home-screen calculation would.
+40E7 Keeping both components distinguishes opposite directions. For a mode-independent radian result see $40D8.
+40EA Use the inverse hyperbolic function to recover the argument of the corresponding hyperbolic function, within its real domain.
+40F3 Convert a distance and direction to the horizontal and vertical components needed for plotting.
+40F6 Recover a distance and direction from horizontal and vertical coordinates.
+40F9 Stored TI Real values occupy nine bytes each. An offset of three entries therefore advances 27 bytes.
+40FC Check the operand’s type before deciding whether the calculation needs one real component or two.
+4102 A direction depends on the signs of both coordinates. A single ratio loses that information.
+4105 Initialize a complex accumulator before adding the first term.
+4108 Compare values where they already reside so that an intermediate result in OP1 can remain available.
+410B Use a stored number directly as one side of a comparison, for example while scanning a real list.
+410E Compare sizes regardless of sign. For example, −5 has greater magnitude than 3.
+4111 Branch on the numerical ordering of two TI Real values. A bytewise comparison of the stored records would mishandle signs.
+4114 Operand moves copy the entire 11-byte register. The extra two bytes matter when saving intermediate results.
+4159 Use the size that matches the record. A TI Real in a list takes nine bytes, while a complete OP register takes eleven.
+416E Move an intermediate result into the operand register expected by the next calculation.
+417A Use the stored nine-byte representation when reading a real list element or writing a numeric variable.
+4186 Build a floating-point constant directly in its destination register before arithmetic.
+4192 A is interpreted as packed decimal digits. Passing binary 45 would supply a different pair of digits.
+4195 Build a floating-point constant directly in its destination register before arithmetic.
+41B0 Sixteen packed digits occupy eight bytes. Clearing them initializes the arithmetic workspace without changing an adjacent exponent.
+41B3 A zero value is useful for starting a sum. Clearing the entire operand register is a different operation.
+41C2 Use a pointer to initialize a numeric field that is outside the fixed OP registers.
+41C5 Clearing all eleven bytes also removes any guard digits left by an earlier calculation.
+41D1 Use the caller’s byte count when clearing a workspace whose size varies.
+41D4 Packed binary-coded decimal (BCD) stores two decimal digits per byte. A four-bit shift moves one digit between the two halves.
+41DA A one-digit shift aligns decimal places before arithmetic. The different widths include different amounts of working precision.
+41EC The floating-point routines shift the mantissa to align values or make room for a carry.
+41F2 Rounding a trailing 9 may change earlier digits. For example, carrying into 1.999 can produce 2.000.
+41FB These operations work on packed decimal digits. The calling arithmetic code handles the number’s sign and exponent separately.
+4207 Reorder the operands for a calculation such as subtraction without losing either value.
+4222 Exchange two equal-length records in place, for example while sorting.
+4225 Both the real and imaginary parts must vanish for a complex number to be zero.
+4228 Check for zero before a division or reciprocal. A TI Real’s exponent alone cannot answer this question.
+422E A one-based list subscript must be a positive integer. Zero is outside the valid range.
+4231 A count may be zero, even when a one-based index cannot be.
+4234 Test whether a floating-point argument can be used as a whole-number count without rounding.
+4237 Parity determines the sign of a negative base raised to an integer power.
+423A This is a digit-level test. The caller must account separately for the sign and exponent.
+423D Fetch a ROM constant by index instead of embedding a decimal approximation in an application.
+4243 The selector identifies a location in a constant table. Read the value as data. Executing the bytes as Z80 instructions is unsafe.
+4249 A mantissa supplies digits only. A caller constructing a full TI Real also needs the sign, type and exponent.
+424F The exponent byte is biased by $80. For example, $82 represents a power of ten of 2.
+4255 Check the sign independently of magnitude when deciding how to combine two real operands.
+425B Removing a minus sign leaves the decimal digits and exponent intact.
+4261 Scaling by a power of ten shifts the decimal point. Dividing by 100, for example, turns a percentage into a fraction.
+4267 These entries change the exponent directly. The caller needs to account for zero and the range of representable exponents.
+4270 Use this check before treating the operand as a number.
+4273 A decimal exponent of zero puts the leading significant digit in the units position.
+4276 Use this for an integer size or offset when both factors fit in one byte.
+4279 A calculation that accepts only Real arguments must reject other object types before using the numerical bytes.
+427C A name in OP1 identifies the variable for a later lookup, store or recall. Constructing the name does not fetch its value.
+4294 The parser needs to remember where the current expression’s operands begin as nested operations add more entries.
+4297 TI-OS needs to distinguish disposable intermediate results from the user’s named variables during cleanup.
+429A The difference between decimal exponents tells the arithmetic code how far apart the significant digits are.
+42A0 Poll for the ON key during long calculations so the user can interrupt them.
+42A3 Check the prefix before moving through a TI-BASIC program. Stepping one byte at a time can leave the cursor inside a token.
+42A6 The home screen stores expressions as variable-length records. ENTRY recalls previous input, whereas Ans holds a result.
+42AC Clear old change indicators before tracking which settings a subsequent operation modifies.
+42AF Split-screen mode changes the rows available to text. The top row can differ from row zero.
+42B2 Select the direction in which the LCD controller advances when reading or writing a run of screen bytes.
+42B8 Check the object type or name prefix before interpreting the remaining bytes as a list or program name.
+42C1 List growth must respect both the calculator’s element limit and the RAM available for the new data.
+42C4 An editor may need to recognize both an existing equation and one still being created.
+42C7 These checks let a numeric operation report a TI-OS domain error before it tries to calculate with an invalid argument.
+42D6 Decide how much storage is needed to copy the variable’s value once its name has been resolved.
+42D9 Statistics commands and the VARS menu share named results. A selects which result the caller wants to store or recall.
+42DF Check the second operand before choosing real or complex arithmetic.
+42E2 An index list lets the statistics code visit values in a different order while leaving the original list intact.
+42E5 The Floating Point Stack and Operator Stack grow toward one another. The gap between them limits new allocations.
+42E8 Program names vary in length. TI-OS needs the actual length to locate the next part of the Symbol Table entry.
+42EE Use the program lookup when the object must be executable rather than an arbitrary variable with a matching name.
+42F1 Start with a name in OP1. A successful Symbol Table lookup connects that name to its type, storage location and data.
+42F7 Opening space in packed variable storage can move existing objects. Look up any saved data pointers again after the move.
+42FA This entry leaves the Symbol Table adjustment to its caller. It belongs in code that already manages relocation.
+42FD Check available space before expanding an object. The data and the Symbol Table entry both consume RAM.
+4303 The program’s name length affects how much room its Symbol Table entry requires.
+4309 Fixed-length names have a predictable entry size, unlike program names.
+430C A complex scalar occupies two nine-byte components. Reserve space for both before storing the value.
+430F Allocate a named scalar before writing the nine-byte TI Real into its data area.
+4312 A list has a dimension word followed by its elements. A complex element takes twice the space of a Real element.
+431E A matrix stores its row and column counts before the numbers. Both dimensions determine the allocation size.
+4324 A string stores a length followed by its contents, so the allocation must allow for both.
+432A Equation data consists of TI tokens. An editor can start with an empty equation and enlarge it as the user types.
+4333 Pictures save pixels. Graph databases save settings and equations so the graph can be drawn again.
+4339 Allocate space for a tokenized TI-BASIC program under its program name.
+433C Check whether the selected object can be deleted before moving any variable data.
+4342 Moving RAM can leave the parser pointing into the wrong expression. Adjust the saved addresses as part of the same move.
+4345 The math workspace shares RAM with other objects. These entries keep its boundaries in step with a relocation.
+434B Close a hole in a packed data area so the space at the free end becomes available again.
+434E Variable-length names affect where the next Symbol Table entry begins.
+4351 Deleting the named variable removes its entry and makes the occupied bytes available to other variables.
+4357 Reclaim part of an allocation when an object shrinks. Pointers into the shifted area can become stale.
+435A These entries update allocation boundaries. Check which data movement the surrounding operation has already performed.
+4363 Determine how to step over the name when walking the Symbol Table.
+4366 Remove the name record as part of deletion. The variable’s stored value occupies a separate area.
+4369 The size depends on the object type. For example, a matrix’s dimensions determine how many Real values follow its header.
+436F A complex number has two components. Keep the matching pair together when taking it off the Floating Point Stack.
+4375 Copy both components when the calculation needs a separate complex operand.
+4378 Recover a saved floating-point operand after another calculation used its register.
+4396 Discard intermediate results that are no longer needed. The old bytes may remain in RAM after the stack pointer moves.
+439F Return temporary stack space to TI-OS. An entry count and a byte count have different units.
+43A5 Reserve workspace before using stack slots for intermediate values. One Real occupies nine bytes.
+43AB Save an operand before a nested calculation reuses its register.
+43BD Save a stored value without first moving it to an OP register.
+43C0 Preserve a working operand before calling another math routine. Complex values require both components.
+43D2 Reuse the top stack position without allocating a second temporary record.
+43D5 Swap two values of the same size without changing their storage locations.
+43D8 Read a saved operand without popping entries above it. The caller must already have that many slots on the stack.
+4441 Update a saved operand in place. The destination slot must already exist.
+448C Use the memory error path when TI-OS cannot fit the requested object in available RAM.
+448F Use nine-byte steps when walking an array or stack of stored Real values.
+4495 A result can exceed the largest exponent a TI Real can store even when both arguments fit.
+4498 Check the divisor before a division if the caller can recover locally or offer another input.
+449B A matrix with two identical rows has no inverse. An operation that requires its inverse cannot continue.
+449E For example, an argument of 2 is outside the real domain of sin⁻¹.
+44A1 A zero step cannot advance a sequence toward its stopping value.
+44A4 A square root of −1 needs a complex result. The calculator’s Real mode cannot represent it.
+44A7 A missing operand after a plus sign leaves the parser without a complete expression.
+44AA For example, a matrix name cannot stand in for a program name in a command that runs a program.
+44AD An argument list can be wrong even when each individual value is valid, as when a required parameter is missing.
+44B0 Adding a two-element list to a three-element list leaves an unmatched element.
+44B3 Check the requested size of one object. For a mismatch between two objects, see $44B0.
+44B6 A name can be a valid variable token even when no value has been stored under it.
+44B9 A calculation needs RAM for intermediate results as well as its final answer.
+44BC Use the calculator’s invalid-operation error when the requested action is unavailable in the current context.
+44BF A user can interrupt a running calculation with ON. A program that checks for interruption can pass that break to TI-OS.
+44C2 A statistical calculation can fail even for numeric input, for example when it has too few observations.
+44C5 A search that brackets a root by sign needs opposite signs at the ends of the interval. A root that only touches zero can escape this test.
+44C8 Stop an iterative calculation that has exhausted its allowed steps before converging.
+44CB A different starting value can let a numerical solver approach the desired root.
+44CE Asking for a smaller error than the available precision permits can prevent a numerical calculation from finishing.
+44D1 Check the selected statistical plots as well as the equations in Y= when graphing fails.
+44D4 A link command may need to report a failed exchange to the same handler that catches other calculator errors.
+44D7 Use this general entry when the error number is known only at run time.
+44DA Resume the existing handler setup without reporting another failure.
+44DD Install a local recovery point before an operation that may raise a TI-OS error. Remove it on the normal path with popErrorHandleR.
+44E0 After a protected calculation succeeds, remove its handler so later errors go to the enclosing handler.
+44E3 Build a text message in RAM. Reserve room for the terminating zero as well as the visible characters.
+44E9 Test a key or character against a small set, such as the punctuation allowed in an input field.
+44EC Build the name used to look up the selected graph equation. The current graph mode determines which equation family is active.
+44F2 Cross a ROM page boundary using the OS calling convention. These entries depend on the surrounding instruction stream or stack.
+44FB Use the returned page to locate an application in banked Flash.
+44FE The LCD controller buffers reads. The first read primes the controller and the following read supplies the pixel data.
+4501 Use PutMap to replace a character in place, for example when animating a marker at a fixed text position.
+4504 Use PutC for successive large-font characters. PutMap leaves the cursor on the character just drawn.
+4507 Print a binary counter or memory size without first constructing a TI Real in OP1.
+450A Use PutS for a message terminated by a zero byte. PutPS expects a count at the front of the string.
+450D A leading count tells TI-OS where the message ends. This works for adjacent strings in a table.
+4513 Keep output inside the active text window so a title or menu can remain visible.
+4516 An ellipsis tells the user that more of the expression exists beyond the visible field.
+451C The window cursor lets an editor print inside a bounded part of the screen.
+4522 Refresh the part of an edited line that changed without repainting the whole window.
+4528 The top of a text window can be below a title or menu. Use the window origin when starting output there.
+452B A numeric field can occupy only part of a line. Its starting cursor position establishes the available space.
+452E Use this between lines of output when reaching the bottom should scroll the existing text.
+4531 Moving the cursor changes where the next character appears. Scrolling moves the text already on screen.
+4537 Reserve part of the screen for another display area by reducing the space available to text.
+453A Moving the cursor changes where the next character appears. Scrolling moves the text already on screen.
+4540 Use a full LCD clear when no part of the previous image should remain visible. The saved text in RAM has its own clear operation.
+4543 Respect the current screen layout when clearing pixels. A later restore from the text shadow can bring characters back.
+4546 Use this before replacing all large-font text, including the saved copy that TI-OS uses for redraws.
+4549 Use this when starting a fresh text screen within the current layout.
+454C The text shadow is the character grid used to reconstruct the display. Clearing it does not itself draw a new image.
+454F Clear the working area while leaving text outside the window intact.
+4552 After replacing a long message with a shorter one, erase the old characters beyond the new end.
+4555 Leave the text above the cursor intact and clear the rest of the window.
+4558 Start a new message at the upper left. Repositioning the cursor does not erase the previous text.
+455B Use the cursor’s position to locate the character that a later redraw will restore.
+455E The small font uses pixel positions in penCol and penRow. Characters can have different widths, so a text column count is insufficient.
+4561 Use the small font for graph labels and compact messages. A zero byte ends the string.
+4564 A count lets an application draw a substring without inserting a terminator into the source.
+456D The run indicator tells the user that a calculation is in progress. Turn it off before drawing in its corner of the LCD.
+4573 Save the command screen before temporarily replacing it with a menu or prompt.
+4579 Recover the characters obscured by a temporary display. The partial entries let the caller redraw only the affected rows.
+4588 This corner can be covered by the busy indicator. Saving and restoring it keeps the underlying image intact.
+458E An editor may need to turn a stored token back into the key action that produces it.
+4591 A token’s stored length and the width of its printed spelling are different. Check the units before advancing a pointer or drawing text.
+4594 A single TI-BASIC token can stand for several printed characters, as in sin(. Expand tokens before displaying a program listing.
+459A The edit buffer has a gap at the cursor. Render the occupied text without printing the unused bytes inside the gap.
+45A3 Use this when a character may wrap onto a new row at the bottom of the window.
+45A6 Insertion or deletion can move every character after the cursor. Redrawing the remaining text keeps the displayed line in sync.
+45AC The LCD controller addresses pixel rows. A large-font character row occupies several of them.
+45AF Limit the copied text to the conversion buffer before formatting or displaying it.
+45B2 TI-BASIC Prompt uses the variable’s own name to tell the user which value to enter.
+45B5 A home-screen command can finish successfully without producing a value to display.
+45BB The editor controls whether the cursor is enabled separately from whether it is currently visible during a blink.
+45BE Disable blinking when the output screen no longer accepts input.
+45C1 Hide the cursor while repainting the character underneath it.
+45C4 Enable the cursor when a prompt is ready to accept input.
+45C7 Redisplay the cursor after temporarily hiding it for a redraw.
+45CA A key code may represent a function name or a symbol. Use the OS spelling when displaying the user’s selection.
+45CD The active menu determines whether a key moves the highlight, opens a submenu or returns a selection.
+45D3 The CATALOG and matrix menus share keyboard handling with other contexts. These entries select or check the relevant context.
+45D9 Open the requested menu and, where supported, restore the user’s previous selection.
+45DF Keep the selection and the editor in sync when the user confirms an item or searches by character.
+45E8 A menu temporarily changes cursor and application flags. Save the previous values on entry and restore them on exit.
+45F4 The calculator can display a list by its token even when the printed name occupies several characters.
+45F7 A complete LCD image occupies 768 bytes. Use a screen image when the content includes graphics that the text shadow cannot reproduce.
+45FD Use the stored name when a user-defined list has no single built-in display token.
+4600 Before returning from a menu or prompt, determine which screen should handle the next key.
+4606 A matrix starts with its dimensions. These address calculations skip that header and use one-based row and column numbers.
+460C Matrix calculations can keep the current matrix and its indices in OS workspace. Select the entry that matches where those inputs are stored.
+4615 Read a particular cell when the caller already has the matrix data address. Row 1, column 1 is the first element.
+4618 Write the result in OP1 back into a matrix without rebuilding the other cells.
+4621 Combine corresponding cells of two matrices. This is useful for operations such as matrix subtraction.
+4624 Apply the same numeric operation throughout a matrix, as when changing the sign of every element.
+4627 Row reduction is the elimination step used in solving linear systems. Keep a copy if the original matrix will be needed later.
+462D A real list begins with a two-byte count. Its first nine-byte number follows that count.
+4630 Access a list that the OS has already selected. A saved index lets a loop continue with the current element.
+4636 Use this when the caller has the list’s data address. HL = 1 selects the first element.
+4639 Load a second operand for arithmetic while a value is already in OP1.
+463F Read the corresponding value from the second list when processing pairs of observations.
+4642 Store a calculated value back into one element while leaving the rest of the list intact.
+4648 An index identifies where the extreme occurred, which matters when another list contains the matching labels or observations.
+4651 Use a range sum when only the final total is needed.
+4654 A cumulative sum keeps every intermediate total. For example, {2,3,4} gives {2,5,9}.
+4657 The two returned numbers let a caller format or continue calculating with the numerator and denominator separately.
+465A A recurrence can depend on earlier terms. The solver needs the current and previous indices before advancing to the next term.
+4660 A sentinel marks the end of the operand sequence. Counting up to it gives the number of available arguments.
+4663 The parser can evaluate a token such as + after the left operand has been stacked and the right operand is in OP1.
+4666 Reduce a list of observations to its arithmetic average.
+4669 Resolve names once before a loop that will visit many list elements or matrix cells.
+466F Keep an intermediate list out of the user’s named lists while a larger expression is evaluated.
+4672 Dispatch the operation specified by the token when the function is chosen at run time.
+4675 A function such as nDeriv( needs an expression, a variable and an evaluation point.
+4678 Temporary work during error recovery may change the error number. Restore the original failure before passing control onward.
+467B A distribution calculation can take lower and upper bounds plus two distribution parameters.
+467E Numerical integration needs the expression, variable, bounds and tolerance to be available together.
+4681 Access a pending argument relative to the expression stack pointer. The caller must already have established the expression frame.
+470E ES4 is 45 bytes below the expression stack pointer at $9302. The T suffix indicates the top and counting starts with ES1 immediately below it.
+4711 Access a pending argument relative to the expression stack pointer. The caller must already have established the expression frame.
+4741 A graph evaluator can use the same expression machinery for several graph modes. The independent variable changes with the mode.
+4744 Read a pending key when the program is also doing other work. GetKey waits for a processed key instead.
+4747 Keep a title visible while the rows underneath it scroll.
+474A The WINDOW editor pairs a variable name such as Xmin with its formatted value.
+474D When reopening a field, make its text visible and put the insertion point at the beginning.
+4750 The numeric editor uses a temporary equation named @ so the user can type a complete expression in a numeric field.
+4756 Share standard editing keys across fields. The preserve-AF entry also keeps the caller’s key code and flags.
+475C Coordinate changes to the insertion point, tokens and display. A two-byte token must stay together during an edit.
+476E Close the gap when the edited text must survive. ReleaseBuffer deletes the temporary numeric editor object.
+4771 Use this when the numeric field is finished and the temporary equation can be discarded.
+4774 Reconstruct a name for a lookup or display when the caller has a Symbol Table pointer rather than a name in OP1.
+477A Preserve the field’s cursor and layout while a menu covers the editor, then restore them when input resumes.
+4780 Show the offending input again so the user can correct the expression.
+4783 Small-font characters vary in width. Measure them before centering a label or fitting it into a narrow field.
+4789 The monitor needs the numeric editor’s key and redraw handlers before it can give the field control.
+478C Convert a Z80 integer before passing it to routines that work on TI Real operands.
+4795 This entry erases a graph line using the same endpoints used to draw it.
+4798 Choose the entry that matches the location of the four coordinates. ILine works directly with pixel positions.
+479E The root index goes in OP1. For the cube root of 8, use 3 in OP1 and 8 in OP2.
+47A1 The exponent goes in OP1. For 2³, put 3 in OP1 and 2 in OP2.
+47A4 Fit the window to the selected data so the user can see the statistical plots without entering new bounds.
+47A7 A statistical plot converts each selected list entry to a point or mark in graph coordinates.
+47AD TRACE needs both the current observation number and the point’s coordinates to move through a statistical plot.
+47B9 A box plot traces summary positions such as the median and quartiles rather than individual observations.
+47BC Change which plot owns the trace cursor and retire temporary values from the previous plot.
+47C5 Sorting element positions keeps related lists aligned. The same permutation can be used to read several lists in order.
+47CE A graph database (GDB) preserves settings and equations for later use. A picture stores only the pixels.
+47D4 The command entry handles a parsed Circle( request. The graph drawing entry works with the prepared circle.
+47DA Two stored Real values occupy 18 bytes, as do the components of a complex variable.
+47DD Use integer drawing when the endpoints are already in screen coordinates.
+47E3 Use this after converting a mathematical point to a pixel. B and C specify the screen position.
+47E6 These entries operate on marked stack values during graph processing. The exact numerical transformation has not been identified.
+47EC Check visibility before converting or plotting a mathematical point outside the current window.
+47F2 Plot a mathematical point using the graph window to place it on the screen.
+47F8 A graph equation produces X and Y in window units. The LCD needs an integer column and row.
+47FB Recover a mathematical position from the cursor’s screen location. A single pixel can represent many nearby real values.
+4801 Map a mathematical coordinate to the current window’s pixel grid before drawing.
+4807 End interactive tracing when leaving the graph or switching to another operation.
+480A The graph screen may need refreshing after an equation, window setting or display option changes.
+4810 A polar graph can label a point with r and θ, while a function graph normally shows X and Y.
+4819 Keep a calculated expression available to the graph code even when it has no permanent equation name.
+481C Draw axis labels after the axes have been positioned for the current window.
+481F Clipping keeps a computed coordinate inside the screen. Test visibility separately if an off-screen point must be rejected.
+4825 Save the previous range before zooming so the user can undo the change with ZoomPrev.
+4828 Changing the window can leave a saved trace position outside the new graph.
+482B A context switch must leave the graph and its flags ready for the next redraw.
+4831 Reset the ranges when a new graph needs a known starting window. This also affects the saved user window.
+4834 Zooming about the center changes the scale while keeping the central point fixed.
+4837 Separate X and Y factors let the user stretch or compress just one axis.
+483A TRACE and graph sampling need to know the change in a coordinate for a one-pixel step.
+4840 The graph mode determines the equation names, independent variable and interpretation of each plotted point.
+484C An integer grid makes it easy to trace values at whole-number coordinates.
+484F A tenth of a unit per pixel gives predictable decimal values as the trace cursor moves.
+4852 ZoomPrev lets the user alternate between the last two views.
+4855 The user window provides a reusable set of scales and bounds independent of the most recent zoom.
+485B Fit the vertical range to the functions over the current horizontal interval.
+485E Equal units per pixel keep a circle from appearing as an ellipse.
+4861 A trigonometric window needs different numerical bounds in Degree and Radian modes.
+4864 Set the horizontal interval before recalculating sampling increments.
+4867 Restore a familiar starting window after a zoom has moved the graph out of view.
+486A Build the graph in RAM first, then display it in one operation.
+486D A divider makes the boundary between graph and text areas visible in split-screen mode.
+4870 Recover a saved image after a menu or prompt has obscured the LCD.
+4873 Find the equation or iterate over the selected equations when graphing or moving TRACE between curves.
+4882 The graph cursor is drawn over an existing image. Moving or blinking it must preserve the curve underneath.
+4888 Distinguish overlapping statistical plots by giving their observations different marks.
+488B Graph text uses a pixel position, which may need checking after the graph is redrawn.
+488E Recalculate the graph when stored pixels no longer describe the equations or window.
+4891 Recompute dependent quantities after the user changes the graph range.
+4894 Sequence graphs need an initial index before TI-OS can evaluate successive terms.
+4897 The resolution setting controls how often the graphing code samples the function across the screen.
+489A Ceiling gives 3 for 2.2 and −2 for −2.2. It is useful when a partial unit requires another whole unit.
+489D Show the values associated with the graph cursor and identify the equation being traced.
+48A3 Reuse the saved graph image when the equations and window have not changed.
+48A6 Draw a reference line through one value of Y or X on the graph.
+48AC TI-BASIC Line( supplies two endpoints. The drawing operation determines whether the existing pixels are set or cleared.
+48B2 A point on the graph uses mathematical coordinates. A pixel operation uses the display’s row and column.
+48B5 Check a pixel before drawing when existing image content matters.
+48B8 Pixel commands address a row and column directly, independently of Xmin and Ymin.
+48BB The tangent uses the function’s slope at the chosen X while the supplied point fixes where the line passes.
+48BE Set up the graph window and working values before sampling an expression for a DRAW command.
+48C1 Plot a supplied expression without requiring the user to store it as a selected Y= equation.
+48C4 The two expressions define the lower and upper boundaries of a shaded region.
+48C7 An inverse graph exchanges the roles of X and Y. The current test covers an interrupted draw.
+48CA Statistical shading illustrates a selected area under a distribution curve. Completion of the drawing still needs verification.
+48CD Matrix and list editors display only a window onto the underlying data. Scrolling changes which cells are visible.
+48D3 Closing the gap compacts the tokens. Evaluating those tokens is a separate step.
+48D6 A numeric field may contain an expression such as 2+3. The editor needs its value before storing the setting.
+48D9 Record the message in the saved text grid so the OS can redraw it later.
+48DC The TABLE screen needs the visible rows, selected cell and position of the independent-variable column.
+48E2 Clear old table state or mark values for a fresh evaluation after an equation changes.
+48E8 Redraw just the part of TABLE affected by a scroll or selection change.
+48F1 Insert spacing in a small-font label without measuring another glyph.
+48F4 Coordinate the selected plot with the row or observation currently being traced.
+48F7 Built-in lists and user-named lists use different name encodings. These entries prepare the name the user sees.
+4900 The prompt stays on screen while the cursor marks the next place the user can type.
+4903 Move the editing position through the buffer. Screen cursor movement has separate entries starting at $4939.
+4909 A TI-BASIC command can occupy one or two token bytes even when its printed name takes several columns.
+4915 Inspect nearby input before deciding what to edit. A peek lets the editor look at a token without deleting it.
+4921 Jump to the end when appending to an existing expression.
+4924 An equation already in memory can become the editor’s working expression.
+4927 Start reading or editing at the beginning of the buffer.
+492A Check available text or space before attempting an edit at a boundary.
+4936 Start a new line of input with no old text left in the buffer.
+4939 The visible cursor follows printed token widths. For example, moving past a function name may cross several display columns at once.
+494E After an edit, redraw the affected portion of a line, including text brought into view by scrolling.
+4960 Expand stored tokens into their printed spellings for the display.
+4963 These entries manage the lifetime of an edit. Opening a command line, starting an empty equation and closing a field require different buffer state.
+496F To back up one token, the editor must account for two-byte tokens.
+4972 Use GetKey for an interactive key wait. GetCSC lets a program check the keyboard while continuing other work.
+4975 The indicator shares the LCD with application text and can obscure a character.
+4978 Use this when returning to a screen that should be visible again.
+497B The argument that gives the minimum and the value of the expression there are different results.
+497E A result can take more space than one screen, especially a matrix. Formatting prepares it for display.
+4984 Scroll the visible portion of a result while keeping the underlying value intact.
+4990 Choose a representation for the destination. A number shown on the LCD and a number inserted into an editable expression have different encodings.
+499C Keep track of which part of a long formatted result the user can see.
+49A5 Recall puts a copy into the line being edited so the user can change it before pressing ENTER.
+49B7 The editor expects calculator tokens even when the source was formatted for display.
+49BA Show the bounds together so the user can read the interval as a single result.
+49BD A built-in list such as L₁ and a named list such as SCORE have different stored names.
+49C3 An equation field holds an expression that can be reopened and edited later.
+49C9 Selection determines which equations participate in graphing.
+49CC The end of an expression supplies a stopping point when displaying a field.
+49D2 Find where the next item can begin after a variable-length object.
+49D5 Keep the expression and its prompt aligned as the visible text changes.
+49DB Measure a small-font label in pixels before placing or centering it.
+49DE Error handling can interrupt an editor. TI-OS needs both the error display and a way to recover the previous activity.
+49E7 Save the display mode flags across a change of activity. To copy the actual LCD pixels, see SaveDisp at $4C7B.
+49F0 A split screen leaves fewer rows available for output.
+49F3 Solver puts its choices on the bottom row so the user can select an action without leaving the equation.
+49F9 Use the same item spelling the calculator shows in its menus.
+49FC Full-screen and split-screen layouts have different vertical limits.
+4A02 A key code describes a keyboard action. A token is the byte sequence saved in an equation or program. The mapping depends on the active key table.
+4A0E Tell the other calculator how to proceed when a variable cannot be accepted.
+4A11 Variable transfers use a command to identify the object before its contents are sent.
+4A17 A link partner can request the current display without knowing which application drew it.
+4A1A Service incoming link activity while the calculator is waiting for keyboard input.
+4A1D Start a fresh selection in the link menu without deleting the variables themselves.
+4A20 A reserved object takes up variable storage until TI-OS removes it.
+4A23 A complex list needs room for both components of each element. Changing its type affects the layout of the whole list.
+4A26 Change the matrix dimensions while accounting for the space occupied by its elements.
+4A29 Inserting or deleting a list element changes the length and can shift every later element.
+4A32 The program editor needs access to the token stream while the program is open for editing.
+4A38 Changing a graph dependency can make the previous graph obsolete.
+4A3B TI-OS keeps track of temporary objects so it can reclaim their storage after evaluation.
+4A3E A saved copy lets an editor undo changes to a variable.
+4A44 Navigate variable names in alphabetical order even when their Symbol Table entries are stored in another order.
+4A4A Use this test when looking for an exact variable name. The comparison count matters because a final Z flag alone does not establish equality.
+4A4D Intermediate results need storage even when the user has given them no permanent name.
+4A53 Variable names can have different lengths, so successive Symbol Table entries need not be a fixed distance apart.
+4A56 A real list can acquire imaginary components once it is stored in complex format.
+4A59 Move through more rows than fit in the visible part of the screen.
+4A65 RCL inserts an existing value or equation at the editing position. The user can continue editing before evaluation.
+4A6E The calculator keeps the most recent fitted equation in RegEQ. Recall lets the user reuse it in an expression.
+4A74 A name prompt collects a variable identifier separately from the expression that will use it.
+4A7A CATALOG lets the user insert a command by its printed name.
+4A80 Allow output to continue on the next line when the current line fills up.
+4A83 Numerical integration estimates the area with sign between the curve and the horizontal axis over a selected interval.
+4A89 Real-only operations need to reject inputs or results that require a complex component.
+4A8F The small font leaves more horizontal room for the equation.
+4A92 Sequence evaluation depends on the starting index and any previously computed terms.
+4A95 Graphing and input prompts both need the expression evaluator, but obtain their tokens from different places.
+4A9E Keep the position and flags of the current parse so evaluation can stop, scan ahead or resume.
+4AAD A command that still expects an argument needs to distinguish a line ending from another token.
+4AB0 Prepare the TI floating-point constant 60, for example when converting minutes to seconds.
+4AB3 A statistics calculation can refer to a result by its location in the statistics workspace.
+4AB9 System variables have predefined meanings. The token identifies which calculator setting or result to access.
+4ABF Save a value under the same name a TI-BASIC expression uses. For example, a function graph evaluates Y₁ with a particular X.
+4AD7 Retrieve a stored calculator value for the next operation. Ans holds the previous answer.
+4AE3 The expression evaluator needs to resolve both ordinary variable names and system tokens.
+4AE9 Update one indexed value in an existing matrix or list.
+4AEF Convert the operand before passing it to a routine that requires a particular representation.
+4AF2 A list can have an attached formula. Evaluating the formula supplies values for the list.
+4AF8 Locate the limits of the current expression before advancing to the next one.
+4AFE TI-OS reaches this dispatcher with a parse already in progress. A token alone does not supply the current expression, stacks or return context.
+4B01 Choose an entry according to whether the evaluator is starting a new token stream or continuing a saved one.
+4B07 The calculator can run a temporary sequence of tokens without asking the user for a program name.
+4B0A Reject an operand type that the current command cannot use.
+4B0D An expression can produce intermediate operands before the pending operation is ready to consume them.
+4B13 A command handler needs to distinguish a missing argument, a missing comma and the end of a statement.
+4B1F A command may take an equation or a destination variable where an ordinary numeric expression would otherwise appear.
+4B2B Inspect the next byte before deciding how to parse it.
+4B2E Decode a variable reference so the evaluator can look up the name or use it as a destination.
+4B37 A comma can end one argument while more of the command remains. End-of-line and end-of-expression tests answer different questions.
+4B40 A store operation needs a destination of an appropriate type.
+4B43 List lengths and matrix dimensions must be converted from calculator numbers to integer counts.
+4B49 Look ahead to decide how to interpret the following tokens before consuming them.
+4B52 Construct a reference to Ans when the previous answer is the implicit operand.
+4B55 Real and complex values occupy different amounts of storage.
+4B58 Read one byte without advancing DE. The caller controls when to move on.
+4B5B The Operator Stack holds pending operations while higher-priority subexpressions are evaluated. Some operators require two token bytes.
+4B67 A syntactically valid name can refer to a variable that has never been stored.
+4B6A Preserve the original tokens when an argument will be evaluated more than once.
+4B6D Find the next statement boundary in a tokenized program.
+4B70 The parser tracks its place in the input as it fetches tokens and checks for interruption.
+4B79 The random-number generator keeps state between calls. A repeatable starting state is useful when testing a simulation.
+4B82 Discard pending work when starting evaluation afresh. A calculation that still needs its saved operands cannot resume normally after a reset.
+4B85 Evaluate the calculator’s postfix factorial operation.
+4B88 An equation can stay in Y= while being excluded from the next graph.
+4B8E A numerical solver needs a starting guess and may use bounds to select one root among several.
+4B9A Select the appropriate handler from a table instead of testing every possible operation in turn.
+4BA0 Working with the logarithm lets a calculation represent values for which the gamma function itself would be very large.
+4BA3 For 1-Var Stats, each observation can count once or have a frequency supplied separately.
+4BA9 The median and quartiles depend on where values fall in sorted order.
+4BAC Prepare the labels the user sees alongside calculated statistics.
+4BAF ANOVA separates variation between groups from variation within groups. The result table labels these rows Factor and Error.
+4BB2 Present a computed result on the calculator display.
+4BB5 Start from the middle of the graph when no particular point has been selected.
+4BB8 Graph text uses pixel positions so a label can sit next to a plotted point.
+4BBB A statistics results screen can replace an earlier text display.
+4BBE TRACE needs the value of the selected function at the current cursor position.
+4BC1 In sequence mode the independent variable is an index, and earlier terms may be needed to find the current value.
+4BC7 Leave the graph activity and return control to the monitor.
+4BCA A graph step determines the change in the independent variable between samples.
+4BD0 The graph buffer is a bitmap in RAM. Clearing the bitmap and copying it to the LCD are separate operations.
+4BD6 Skip equations that are defined but turned off in Y=.
+4BD9 Clear the previous point’s coordinate display before showing another one.
+4BDC The style next to an equation in Y= controls how TI-OS draws its graph.
+4BDF Plotting samples the independent variable and marks the corresponding points on the graph.
+4BE5 Axes provide a frame of reference when the window includes zero.
+4BE8 The X, Y and T readouts occupy different positions. Set the text pen before printing the corresponding number.
+4BF1 Show the equation of the tangent line at the selected point.
+4BF4 Display a calculated value using the calculator’s numeric formatting.
+4BFA A tangent line uses both the function value and the slope at the selected point.
+4BFD Finish the drawing activity so normal graph interaction can resume.
+4C00 A change in a table entry can require the corresponding graph to be drawn again.
+4C03 Use a dialog to collect several related settings before returning to the application.
+4C09 Use OP1 to read or change a dialog’s numeric field. GetDialogNumHL gives the address of the field for direct access.
+4C12 An inclusive range accepts either endpoint. For example, a choice from 1 through 5 includes 5.
+4C15 The application can give a key a special meaning while a dialog is open, or supply a key programmatically.
+4C1E The dialog handles navigation while it waits for the user to accept or change a field.
+4C24 A callback lets the application respond to dialog events while TI-OS manages the input loop.
+4C2D Reuse a number already entered in another field.
+4C30 Initialize a block of RAM, for example a blank bitmap or a table of identical starting values.
+4C36 The monitor uses entry vectors to transfer control to the active application.
+4C39 Mark a single point without redrawing the graph.
+4C3C Hand a program to TI-OS for execution in its program environment.
+4C3F Count stored bytes before copying a string. Pixel width depends on the font.
+4C42 Draw a small-font character as part of a line of text.
+4C45 Chinese Help calls from its second page. A returned $14 on 1.16 and $28 on 2.53MP, one page below the header in each image.
+4C48 Browse the installed Flash applications or look one up by name before launching it.
+4C51 Starting another application hands control to its entry point.
+4C54 The monitor is the part of TI-OS that routes keys and display requests to the current activity.
+4C57 The parser records where its input comes from, including whether it is reading a protected program.
+4C5D Compare an input byte against a choice in a dialog.
+4C60 Before touching a pixel, check that it is in bounds and locate the byte and bit that contain it.
+4C66 Draw a circle from its geometric parameters using the graph drawing code.
+4C69 Clear ALPHA and insert state so that the next field starts in normal entry mode.
+4C6C Ask the current activity to redraw itself after another screen has covered it.
+4C6F Check the installed system version before relying on features added in a later release.
+4C72 Initialize a numeric field in place without using an entire 11-byte operand register.
+4C75 A data collection application can request readings or variables from a device on the link port.
+4C7B Keep a copy of the screen while temporarily displaying something else.
+4C7E Decide whether the current key has been consumed or should be handled again by the monitor.
+4C84 Automatic Power Down (APD) can interrupt a long operation with no keypresses. Restore it when that operation finishes.
+4C8A Return keyboard handling to the monitor.
+4C8D This is a change to monitor state. The meaning of the individual bit is uncertain.
+4C90 Switch back to the calculator’s command line.
+4C93 Prepare the inactivity timer used by Automatic Power Down.
+4C96 Recognize a digit key before adding it to a numeric field.
+4C99 Prepare the application to receive events from TI-OS.
+4C9C A calculator waiting for a key may also need to answer its link partner.
+4C9F Let the monitor resume its normal key processing.
+4CA2 When editing ends, make the small editor’s working storage available again.
+4CA5 The small-font editor fits an editable line inside an application screen.
+4CAB Pass the key in A to the active editor. The observed apps used B_JUMP, handing control back to the editor without a local return.
+4CAE A token may expand to several characters, each with its own small-font width and bitmap.
+4CB7 Restore the drawing position or display state after temporarily changing where text is printed.
+4CBD A callback slot can point here when the application has no work to do for that event.
+4CC0 Returning to a suspended editor requires its original stack frame, including the saved return address.
+4CC3 Save the screen and text pen before another activity borrows the display.
+4CC6 Prepare an input field before accepting the first key.
+4CCC Inserting or removing a token can change the position of every character to its right and leave old pixels at the line end.
+4CD5 A stored token can expand to several printed characters. Their combined width determines where the next token starts.
+4CD8 Position the editor at the input responsible for a parser error.
+4CDB A box gives the small editor room to wrap text across multiple lines.
+4CDE Recover the saved editor image after another screen temporarily covered it.
+4CE1 Use an empty callback when the calling code expects a hook address.
+4CE4 Return to an edit already in progress using the caller’s saved frame.
+4CE7 Keep the bitmap and pen position together so later text lines up with the restored screen.
+4CEA Begin editing a stored equation as a sequence of calculator tokens.
+4CED Remove old text before reusing a display row.
+4CF0 Backing up one visible token can require stepping over more than one stored byte.
+4CF3 Match the cursor to the current edit position before displaying it.
+4CF6 Enter the editor with the mode needed for this field.
+4CF9 Work backward from a known position to redraw text to the left of the cursor.
+4CFC Jump to either end of a field without simulating repeated arrow keys.
+4D02 When the cursor moves or a token is inserted, redraw the text that changes position.
+4D0E A counted field can be part of a longer message because its first byte tells the renderer where to stop.
+4D11 Line breaks and wraps can move the insertion point outside the visible box. The editor keeps the current line in view.
+4D20 After scrolling, draw the newly exposed text and clear any space left over.
+4D26 Move the visible screen through content that spans more than one page.
+4D2C Decide whether the previous display state needs to be put back.
+4D2F Choose a single line or a multiline box, then supply the starting contents from a variable or OP1.
+4D3B Replace the editor’s current input with a supplied sequence of tokens.
+4D3E Open a dialog with a particular item selected.
+4D41 An application can explain an error in its own words while using the calculator’s normal error display.
+4D47 Here “mouse” means an on-screen pointer controlled by the calculator keys.
+4D4A Keep the cursor visible while the editor waits for input.
+4D50 A mask selects which pixels may change without disturbing nearby text.
+4D53 The pointer covers existing pixels. Moving it requires keeping track of the image underneath.
+4D59 For example, index 3 gives an offset of 36 bytes. The caller must still supply the base address.
+4D5C Use a rectangular area to erase a field, highlight a choice or paint a solid background.
+4D65 Move the on-screen pointer while preserving the drawing under it.
+4D68 Apply changes only to the pixels selected by the editor’s masks.
+4D6B Resume text output at the saved position after a drawing operation.
+4D6E A cell is a selectable region in a dialog or application screen. Its record tells the display code where to draw it.
+4D7A Supply application-specific behavior for a cell in the standard interface.
+4D7D A border can mark the limits of a field while leaving its contents visible.
+4D80 Change the appearance of one field while keeping the rest of the dialog in place.
+4D86 A field can be outlined separately from the pattern used to fill its interior.
+4D8F Use the cursor pattern associated with this editor state while waiting for input.
+4D92 A drawn segment can use a style that affects which points appear.
+4D95 A vertical line can form a column divider or the side of a box.
+4D98 The full LCD includes edge pixels excluded by the graph area test at $4C60.
+4D9B A small bitmap can overlap parts of several display bytes. Masks preserve pixels outside the image.
+4DA1 A drawing operation can borrow the text pen position and then put it back.
+4DA7 A pointer moving by one pixel may straddle two display bytes. Its saved image must stay aligned with the screen.
+4DB0 Clipping keeps the visible part of an image on screen when the rest extends past the edge.
+4DB6 Eight adjacent horizontal pixels share a display byte. Reading that byte lets the caller preserve the bits it does not intend to change.
+4DBC Check the edge of the screen when drawing a partly visible object.
+4DBF The pointer’s position determines which display columns its mask covers.
+4DC8 A point specified in graph units must be scaled to the current graph window before drawing.
+4DCB Removing an installed Flash application is separate from deleting a RAM variable.
+4DCE Recover the previous on-screen pointer position after a move.
+4DD1 A mode cell represents a setting. Its flag records the choice independently of how the cell is drawn.
+4DDD The cell manager uses the selected cell’s record to position the cursor and route user actions.
+4DEC A cell can use the standard drawing code or an application-supplied callback.
+4DF2 Work on the cell that already has focus without looking it up by number again.
+4DFE Blinking marks the active choice. Some entries look up a cell, others use an existing record or the current selection.
+4E19 Locate the part of the bitmap that represents the current cell.
+4E1C Let the user move between fields and choose one.
+4E1F Return from editing a field to the enclosing input loop.
+4E22 Turn the choice the user made in a box into the same kind of input the editor receives from the keyboard.
+4E25 In the Norwegian CATALOG character picker, Right from cell 1 stages cell 2 at $816C. Down from cell 2 stages cell 10. A returns $28. The active cell at $8162 changes in $4E28.
+4E28 The Norwegian character picker calls $4E25 first. That lets it check the proposed move before updating the highlighted cell.
+4E2B Check input from an alphabetic field before accepting it.
+4E2E Rebuild the set of selectable fields after a change to the screen.
+4E31 The Norwegian character picker passes A = 1 and gets the table’s count of 23 in A and at $812B. It passes that count to $4E34.
+4E34 The Norwegian character picker passes 23 in both A and B. The routine stores 23 at $8170 and clears the active selection at $8162.
+4E3D Read the setting represented by the selected cell.
+4E40 Look up a label by number even when the preceding strings have different lengths.
+4E43 Set up a field in which the user can choose alphabetic characters.
+4E46 Find a record from its index and the current table location.
+4E4C Change the visible state of the blinking selection without redrawing the whole box.
+4E55 Keyboard input can move an on-screen pointer in an application.
+4E5E TI-BASIC treats input for a string differently from input for a numeric variable. In a numeric prompt, typing 2+3 can store 5.
+4E64 Keep a program result visible until the user is ready to continue.
+4E67 Draw a row separator or one edge of a box.
+4E6A Choose a variable type according to how TI-OS should treat the data. An AppVar holds application data and a protected program contains executable program text or code.
+4E73 A hexadecimal assembly listing takes two characters per byte. Packing it produces the byte stream used for execution.
+4E7C The program name must identify an object TI-OS can execute.
+4E85 A complex operand uses two TI floating-point components. Carry both through the operation even if only one happens to be nonzero.
+4E97 For 3+4i the magnitude is 5 and its square is 25. Comparing squared magnitudes saves a square root.
+4E9D Complex arithmetic allows a square root such as √(−1) to have a result.
+4EA0 Logarithms and exponentials can produce a complex result whose imaginary component represents an angle.
+4EAC Complex powers and roots can have several mathematical values. These entries follow the calculator’s choice of branch.
+4EB5 Changing the sign of the imaginary part turns 3+4i into 3−4i.
+4EB8 When the scale factor is real, the same factor applies to both parts of the complex number.
+4EBE For a component of −2.7, iPart gives −2, fPart gives −0.7 and int gives −3.
+4EC7 Start a transfer by identifying the object to the receiving calculator.
+4ECA Stop the exchange so the other end does not keep waiting for data.
+4ECD A screen transfer sends the LCD image as a bitmap.
+4ED0 A RAM variable transfer separates the command describing the variable from the packet containing its bytes.
+4ED6 Use packet-level operations when the caller already knows which link command is next.
+4ED9 Wait for the other end to confirm the last packet before proceeding.
+4EDC Short link commands such as acknowledgments have a four-byte header and no data payload.
+4EDF These entries send part of a packet. The caller is responsible for the surrounding exchange.
+4EEB The packet header tells the receiver how much data to expect.
+4EF1 Tell the sender that the preceding packet was accepted.
+4EF4 Choose the four-byte read when the entire header is still on the wire. Use the three-byte read if the caller already has the device ID.
+4F00 Read a byte from the link port when the caller is already managing the packet exchange.
+4F06 Receiving a variable involves agreeing on its name and size before copying the data into calculator storage.
+4F0F Browse variables in the list used to choose what to send.
+4F15 Transfer a selected variable using the calculator’s link protocol.
+4F18 The four-byte header identifies the sender, command and data length. The payload follows separately.
+4F1E The receiving calculator stores each real in nine bytes even when its link partner uses ten.
+4F21 A link partner can list the available variables before requesting one by name.
+4F24 Let the other end know the calculator is ready to proceed.
+4F27 Use this conversion for one number. The related entry at $4F1E handles a sequence.
+4F2A The calculator may finish checking the request without opening a data transfer.
+4F2D This exchange concerns the certificate records associated with the transfer. The debugger image limits what the test can establish about a physical unit.
+4F30 An installed application occupies Flash pages and travels over the link differently from a RAM variable.
+4F33 An OS transfer starts with a header and continues with the contents of individual Flash pages.
+4F3C Return Flash to its normal state after a write operation.
+4F3F Send the command portion of a link exchange.
+4F42 Prepare part of an OS transfer in RAM before sending it.
+4F45 Let subsequent lines scroll into view when output reaches the last row.
+4F48 A link partner can request a keypress as part of an interactive exchange.
+4F4B Signal that the requested link operation cannot proceed.
+4F4E Check the electrical state of the two link lines before attempting communication.
+4F51 The $83 marker identifies a hook entry. The executable callback begins one byte later.
+4F54 A pointer into banked Flash needs a page number as well as a CPU address.
+4F57 Let an installed application participate when TI-OS updates the cursor.
+4F5A A library hook lets another routine request an application service.
+4F5D A raw key hook sees keyboard activity early in key processing.
+4F60 A cursor hook lets an application change the appearance or behavior of the cursor.
+4F63 Other code can request a service through the installed library hook.
+4F66 A raw key hook can intercept a key before the usual key handling is complete.
+4F69 Remove the cursor callback when TI-OS should draw the cursor normally again.
+4F6C Stop routing library requests to the application.
+4F6F Return raw key handling to TI-OS.
+4F72 Hook addresses include Flash page numbers. When applications move or disappear, TI-OS must keep those references current.
+4F78 GetCSC deals with keyboard scan codes. GetKey performs additional processing such as interpreting modifier keys.
+4F81 A link activity hook gives an application a chance to respond when a device on the link port needs attention.
+4F8A Receive the data portion of a short variable transfer.
+4F8D An application can participate in CATALOG processing while TI-OS continues to manage the list.
+4F93 A language application can supply translated text for system messages.
+4F99 A token hook lets an application participate in converting stored tokens into display text.
+4F9F Masking one bit lets two flag sets match even when they differ in that setting.
+4FA2 The plot type determines how the calculator interprets and draws the selected data.
+4FA5 Print a small counter or index without first constructing a nine-byte real.
+4FA8 In vertical split mode, the graph and table share the width of the LCD.
+4FAB A home screen hook lets an application respond while the user is working at the command line.
+4FB1 An application can respond to changes in the WINDOW editor, where the user sets the graph range and scale.
+4FB7 Graph hooks let an application participate in the graph screen’s event handling.
+4FBD A WINDOW field has both editable text and a numeric value used to scale the graph.
+4FC6 Check the archive status before choosing how to delete a variable. Archived data occupies Flash, while unarchived data occupies RAM.
+4FCC Change which statistical plots participate in the next graph.
+4FCF The Y= editor hook lets an application respond while the user edits equations.
+4FD5 Switch to the screen where the user enters and selects equations.
+4FD8 Archiving frees RAM by moving a variable to Flash. Unarchiving makes a working copy in RAM and removes the archive entry.
+4FE1 Despite the shared name, use $4C18 for the dialog override. The test here concerns pending key state.
+4FE4 A custom font hook can supply a character bitmap while TI-OS still handles text placement.
+4FEA A regraph hook can respond when TI-OS rebuilds the graph, for example after a change to the window.
+4FF3 TRACE moves a cursor along a graph. An application can respond as the selected point changes.
+4FFC Estimate the local slope from nearby function values.
+4FFF In polar mode both screen coordinates depend on θ, so the slope calculation needs the change in each coordinate.
+5002 Enter the graph screen either with a pending key action or with no initial key.
+5008 An application that waits for keys needs to account for the user pressing 2nd OFF.
+500E A group stores several variables together in the archive.
+5011 Given a page in the middle of an application, this table identifies the page containing its header.
+5014 Check free archive space before moving data out of RAM.
+5017 Copy data out of banked Flash when the caller needs it to stay accessible after switching pages.
+501A Read data through a page and address pair. A CPU address alone does not identify a byte in banked Flash.
+5026 A parser hook lets an application respond while TI-OS evaluates a tokenized expression.
+502C An application change hook can track transitions between calculator activities, such as leaving an editor.
+5032 A graphics hook lets an application participate in drawing operations.
+5038 A graphics callback can draw a point or line through these entries without calling itself again.
+503E The calculation depends on the current graph range. The observed stack accesses alone do not identify the result’s units.
+5041 Reclaim storage used by programs created only for temporary work.
+5044 The first CATALOG hook gives an application a place to respond during catalog processing. The second has separate controls at $4F8D and $4F90.
+504A A help hook can supply guidance for the command the user is looking at.
+5050 Update the display when the user reaches the end of CATALOG.
+5053 Check an index before reading the corresponding table entry.
+5056 A table lookup can locate a CATALOG entry without scanning the printed names.
+5059 Invoke the appropriate installed callback during CATALOG processing.
+505F A menu needs to show the title, visible choices and current selection together.
+5068 Restore the saved graph if the current display state requires it.
+506B The context redisplay hook lets an application participate when TI-OS asks the active screen to redraw itself.
+5071 A full 96 × 64 monochrome screen occupies 768 bytes. Drawing in RAM first lets an application show the finished image all at once.
+5077 PlySmlt2 uses opcode $B0 to negate the constant term when solving 2x + 4 = 0. Only the sign bit of the nine-byte real in OP1 changed.
+507D Preserve the display while the link activity shows information about a variable.
+5083 A menu hook lets an application respond while TI-OS presents menu choices.
+5089 Use BC to index a table relative to IX when the offset may be too large for an ordinary indexed instruction.
+508F Make the entire LCD available to an activity that needs all eight text rows.
+5092 During a link transfer the receiver needs both a destination for the bytes and a way to detect transmission errors.
+5095 Flash storage is organized in pages and erase sectors. Moving data may require a sector to hold a temporary copy.
+509B An application can occupy several consecutive Flash pages.
+509E Step back a fixed distance from a known address.
+50A1 Send the archive-related command during a link transfer.
+50A4 Let the graph screen process a key as if the user had pressed it there.
+50A7 On this OS the entry returns immediately. Its presence in the table does not establish an intended service.
+50AA The same number can require different numbers of digits in different bases. A fixed-width field also limits the available space.
+50B0 Gaps between installed applications can leave enough free pages in total but too few adjacent pages for a new application.
+50B3 A low battery matters before a long operation, especially one that changes Flash.
+50B9 Move a variable between RAM and the archive when its current storage location needs to change.
+50BC Locate the first page of an installed application before using offsets within it.
+50BF A speed request can have different effects on different calculator models.
+50C2 Restore the prompt after another display has temporarily replaced it.
+50C5 A group keeps several variables together for storage in the archive. Ungrouping makes the members available separately.
+50CB Prepare for a change to nonvolatile storage.
+50CE Silent link activity begins at the request of the other device without the user opening the LINK menu.
+50D4 Paired observations keep each x value associated with its corresponding y value.
+50D7 A token selects the handler for an operation. A prefix can select a second table for a two-byte token.
+50DD Device information helps a link partner identify the calculator it is communicating with.
+50E0 Select behavior that depends on the calculator model.
+50E3 Check the link state before deciding how to handle a request from the other device.
+50E9 A keyboard on the link port is a separate input source from the calculator keypad.
+8018 Finish computing a digest after the last block of data has been supplied.
+801B The boot code checks signed data before accepting it.
+801E Multi-byte integers used by the boot code can exceed the width of a Z80 register pair.
+8021 Flash is organized into erase sectors. Writing one byte and erasing a sector have very different effects on neighboring data.
+8027 A certificate contains tagged fields of varying sizes. The reader needs to find their boundaries before it can interpret them.
+802A This operation concerns persistent storage. The test stops before confirming whether the byte changes.
+802D Field lengths let a reader skip past records of different sizes.
+8033 On boot 1.00 these slots simply return. Their names give no reliable indication of a service on other versions.
+8042 The Z80 lacks a general multiply or divide instruction. Boot code exposes integer arithmetic for several operand widths.
+804E The result is used during link processing. Tests with the debugger image leave the populated-certificate case open.
+8051 A Flash address includes a page number. Choose between reading one byte and copying a block into RAM.
+8057 These entries locate records in a variable-length structure, including fields nested inside a larger one.
+8060 Erasing a sector affects its contents together, including records beyond an individual field.
+8063 Boot code identifies header fields by tags so it can find a particular record among neighboring fields.
+806C The boot display needs character bitmaps even when the normal OS text routines are unavailable.
+8072 The boot code can receive an OS update when the usual calculator interface is unavailable.
+8075 Look up a particular field within the header of an OS update.
+8078 Move from one certificate record to the next using the stored record length.
+807B Handle link input while the calculator is under boot code control.
+807E The About screen uses unit information to identify the calculator.
+8081 This is part of an exchange already in progress. Its caller supplies the link and boot state established by earlier packets.
+8084 Flash operations have persistent effects. The size of the region affected by an erase can exceed the number of bytes being written.
+808A The boot version identifies the code that starts the calculator, independently of the installed TI-OS version.
+808D A running digest lets boot code process data a block at a time.
+8093 The calculator needs to know whether an installed OS is ready to start.
+8096 The application header identifies which record TI-OS is looking for. The debugger image does not demonstrate a successful match.
+8099 The boot code keeps track of whether it can start the installed OS.
+809F These entries are stages in checking signed application data. Their inputs depend on work already done by the boot code.
+80A8 The application header carries information about the distribution type of an application.
+80AB Locate a tagged value inside the application header.
+80AE This stage depends on earlier lookups. The debugger image does not establish its result for a populated certificate.
+80B1 A 32-bit dividend occupies four bytes in OP1. Here OP1 contains a binary integer instead of a TI floating-point value.
+80B4 A tag identifies a field even when the lengths of earlier fields vary.
+80B7 Hardware revision and boot code version can vary independently of the TI-OS release.
+80BD Zeroing A also sets the Z flag and clears carry.
+80C0 The boot code uses arithmetic on integers larger than the Z80’s native word size.
+80C3 The byte order matters when reading the value as a word. The routine’s name alone does not establish what the word represents.
+80C6 Flash writes make persistent changes, unlike ordinary stores to RAM.
+80CC Date stamp verification uses its own key selection.
+80CF The lower bound specifies where a range of Flash addresses begins.
+80D2 A battery check during startup can run before the normal TI-OS interface is available.

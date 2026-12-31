@@ -15,7 +15,7 @@
 402A Switch to the command screen and forward the supplied key.
 402D Recover from a system error by reentering the monitor on its saved stack.
 4030 Change the active screen context and clear the pending key.
-4033 Change context while retaining the pending key in the tested path.
+4033 Switch to another screen and let it handle the pending key.
 4036 Run the prompt and context cleanup callbacks.
 4039 Check whether to put away the current prompt.
 403C Request cleanup of the current context.
@@ -149,9 +149,9 @@
 428E Put the variable name T into OP1.
 4291 Build a real-variable name in OP1.
 4294 Record the current Floating Point Stack pointer as the expression stack boundary.
-4297 Mark a temporary object in the symbol table for cleanup.
+4297 Mark a temporary object in the Symbol Table for cleanup.
 429A Subtract the exponent of OP2 from that of OP1.
-429D Subtract E from OP1’s exponent.
+429D Return the biased exponent byte of OP1 minus E in A. OP1 itself is unchanged.
 42A0 Check whether the user requested a break.
 42A3 Check whether A starts a two-byte calculator token.
 42A6 Select an expression from the home screen’s entry history.
@@ -175,28 +175,28 @@
 42DC Recall the selected statistics result into OP1.
 42DF Test the Real type tag in OP2.
 42E2 Use a list of indices to select an X value indirectly.
-42E5 Calculate free RAM between the floating-point and operator stacks.
+42E5 Calculate free RAM between the Floating Point Stack and the Operator Stack.
 42E8 Measure the length of a program name.
 42EB Count characters in a program name.
-42EE Look up a program in the symbol table.
+42EE Look up a program in the Symbol Table.
 42F1 Look up the name in OP1 and signal a missing entry with carry.
-42F4 Find the symbol table entry and data location of a named object.
+42F4 Find the Symbol Table entry and data location of a named object.
 42F7 Make room in RAM by moving the data at and above DE and updating pointers.
-42FA Open a gap in RAM without updating the symbol table.
+42FA Open a gap in RAM without updating the Symbol Table.
 42FD Check whether the requested RAM allocation fits.
 4300 Compare available RAM with the space required by the object.
 4303 Allocate a program with a variable-length name.
 4306 Complete program allocation using a name length on the caller’s stack.
-4309 Allocate data and a symbol table entry for a fixed-length name.
+4309 Allocate data and a Symbol Table entry for a fixed-length name.
 430C Create a complex variable.
 430F Create a real variable with nine bytes of data.
 4312 Allocate a temporary real list.
 4315 Create a named real list.
-4318 Allocate a temporary complex list.
+4318 Allocate a temporary complex list with HL elements. DE points to the two-byte count and OP1 holds the list descriptor.
 431B Create a named complex list.
-431E Allocate a temporary real matrix.
+431E Allocate a temporary real matrix with the dimensions packed in HL. DE points to the two dimension bytes and OP1 holds the matrix descriptor.
 4321 Create a real matrix with the requested dimensions.
-4324 Allocate a temporary string.
+4324 Allocate a temporary string of HL bytes. DE points to its length word and OP1 holds the string descriptor.
 4327 Create a named string.
 432A Create an empty equation.
 432D Allocate a temporary equation.
@@ -210,15 +210,15 @@
 4345 Adjust the math workspace pointers affected by a memory move.
 4348 Adjust the shorter group of workspace pointers.
 434B Close a gap by shifting the following data toward lower addresses.
-434E Read the name length from a symbol table entry.
+434E Read the name length from a Symbol Table entry.
 4351 Delete a variable and reclaim its storage.
-4354 Remove a variable on the link-transfer path.
+4354 Delete a variable during a link transfer.
 4357 Remove a range of RAM and move subsequent data down.
 435A Lower allocation boundaries and adjust affected pointers.
-435D Lower allocation boundaries without changing the tested data pointer.
-4360 Raise the allocation boundaries without moving the data in this path.
+435D Lower the allocation boundaries. The data pointer stayed in place in the test.
+4360 Raise the allocation boundaries. No data moved in the tested case.
 4363 Check whether a variable uses a fixed-size name.
-4366 Remove a symbol table entry and adjust affected pointers.
+4366 Remove a Symbol Table entry and adjust affected pointers.
 4369 Calculate an object’s data size using the size argument in BC.
 436C Calculate an object’s data size using the object at HL.
 436F Pop a complex number into OP1 and OP2.
@@ -295,17 +295,17 @@
 454F Clear the active text window.
 4552 Erase from the cursor to the end of the line.
 4555 Erase from the cursor to the end of the window.
-4558 Move the text cursor to the home position.
+4558 Set curCol to zero and curRow to winTop. If the window starts on row 1, the cursor goes to row 1.
 455B Locate the current cursor position in the text buffer.
 455E Draw one variable-width character at the pen position.
 4561 Print a zero-terminated small-font string.
 4564 Draw a bounded number of small-font characters.
-4567 Draw a counted small-font string on the graph path.
-456A Draw a counted small-font string on the text path.
+4567 Draw a counted string in the small font on the graph screen.
+456A Draw a counted string in the small font on the text screen.
 456D Enable the running indicator.
 4570 Disable the running indicator.
-4573 Save the command screen’s text shadow.
-4576 Save the current text shadow.
+4573 Save the cursor and editing state with $4576, then copy all 128 textShadow bytes to cmdShadow.
+4576 Save curRow, curCol, winTop, the ALPHA state and the insert-mode bit at $8588–$858C. Use $4573 to save the text cells too.
 4579 Restore the saved text shadow.
 457C Restore part of the saved display.
 457F Redraw the current text row.
@@ -335,9 +335,9 @@
 45C7 Show the cursor at its current position.
 45CA Find the display string for a key.
 45CD Check the current pull-down menu state.
-45D0 Process keys shared by menus and the catalog.
-45D3 Select catalog context $45 in RAM.
-45D6 Check whether the current context permits the matrix menu path.
+45D0 Process keys shared by menus and the CATALOG.
+45D3 Select CATALOG context $45 in RAM.
+45D6 Check whether the matrix menu is available in the current context.
 45D9 Activate the menu selected by A.
 45DC Activate a numbered menu using L for its initial selection.
 45DF Complete a menu selection and update the saved choice.
@@ -386,7 +386,7 @@
 4666 Calculate the mean of the list values.
 4669 Resolve two list or matrix names to their data pointers.
 466C Locate the first matrix and record its dimensions.
-466F Create a temporary result list.
+466F Allocate a temporary real list with HL elements. DE points to the count and OP1 holds the list descriptor.
 4672 Evaluate a one-argument operation selected by the calculator token.
 4675 Dispatch a three-argument operation, including numerical differentiation.
 4678 Restore the saved error number and transfer to the handler.
@@ -542,7 +542,7 @@
 490F Replace the token at the cursor.
 4912 Delete the next token by advancing the start of the text after the gap.
 4915 Read a token into DE without deleting it.
-4918 Decode a token into DE on the first alternate entry path.
+4918 Read a token into DE from the edit buffer. See also BUFPEEK at $4915.
 491B Read the token at the supplied position into DE.
 491E Complete a token read and indicate a two-byte token in carry.
 4921 Move the editing position to the end of the buffer.
@@ -557,11 +557,11 @@
 493C Move to the last editing position and update the display.
 493F Move the text cursor left one editing position.
 4942 Move the text cursor right one editing position.
-4945 Move the text cursor to the line above.
+4945 Move up one line in the edit buffer. In a 16-column field, Up moved the gap back 16 positions or stopped at editTop. HL returned the cursor.
 4948 Move the text cursor to the line below.
 494B Move the cursor to a specified offset in the text.
 494E Insert a token and display the changed text.
-4951 Redraw text from the beginning of the line on the alternate path.
+4951 Redraw from the start of the edit line using the entry paired with FDISPBOL at $4954.
 4954 Redraw the current edit line from its beginning.
 4957 Display the remainder of the editing window.
 495A Display the text before the edit gap.
@@ -571,7 +571,7 @@
 4966 Set up an empty equation for editing.
 4969 Initialize the buffer pointers for an empty field.
 496C Close an equation and commit its edited tokens.
-496F Read the preceding calculator token.
+496F Read the preceding calculator token. For a single digit, HL moved back one byte and DE returned that digit’s token.
 4972 Wait for and return a processed key code in A.
 4975 Cancel the active display indicator.
 4978 Turn on the LCD driver using the saved display setting.
@@ -621,7 +621,7 @@
 49FC Set the display layout for a full-height screen.
 49FF Set vertical offsets and limits for the reduced display.
 4A02 Translate a key code into a calculator token, consulting keyExtend for extended keys.
-4A0B Translate a calculator token to a key code.
+4A0B Translate the token in DE to a key code in A. For example, abs( ($00B2) returns A = $FE with $09 in keyExtend ($8446). Catalog Help saw $5F in C.
 4A0E Send a skip or exit packet with the supplied reason.
 4A11 Request a named variable from a connected device.
 4A14 Respond to a variable request from another device.
@@ -654,13 +654,13 @@
 4A65 Test whether the recall handler is active.
 4A68 Test the recall key’s application context.
 4A6B Open the recall prompt at the bottom of the screen.
-4A6E Enter the regression equation recall path.
+4A6E Start recalling the saved regression equation.
 4A71 Recall the saved regression equation.
 4A74 Initialize the prompt for a variable name.
 4A77 Continue accepting a name in the prompt.
-4A7A Check the current catalog selection.
-4A7D Check the catalog state on the alternate entry path.
-4A80 Finish a line of text, wrapping at the last column on the observed path.
+4A7A Check the current CATALOG selection.
+4A7D Check the state of CATALOG. This is a second entry alongside $4A7A.
+4A80 Finish the current line of text. At the last column, the test wrapped to the next line.
 4A83 Numerically integrate the supplied expression between the two bounds and put the result in OP1.
 4A8C Check a sequence of floating-point operands for a non-real value.
 4A8F Display equation tokens in the small font.
@@ -717,7 +717,7 @@
 4B3D Check whether parsing has reached the end of the source.
 4B40 Record the type of the current argument.
 4B43 Convert a dimension argument to an integer.
-4B46 Convert the dimension on the alternate entry path.
+4B46 Convert a dimension to an integer using the entry paired with ConvDim at $4B43.
 4B49 Look ahead for an equals sign.
 4B4C Scan ahead in the expression using the saved cursor.
 4B4F Look ahead in the expression.
@@ -732,12 +732,12 @@
 4B6A Create a temporary equation containing the argument’s tokens and source offset.
 4B6D Find the end of the current line.
 4B70 Check for a break while advancing the parser.
-4B73 Advance the parser and read the next byte.
+4B73 Advance the parser pointer at $965D by one. Return the new pointer in BC and the byte it addresses in A.
 4B76 Read the current byte within the source bounds.
 4B79 Generate the next calculator pseudorandom value.
 4B7C Store the random number generator state.
 4B7F Initialize the random number generator.
-4B82 Restore the floating-point, operator and error stack pointers to their bases.
+4B82 Reset the Floating Point Stack, Operator Stack and error stack to their starting positions.
 4B85 Calculate the factorial of the supplied number.
 4B88 Change whether an equation is enabled for graphing.
 4B8B Set or clear the graph-selection bit of the equation addressed by HL.
@@ -796,8 +796,8 @@
 4C39 Set a pixel at integer graph coordinates in the graph buffer and on the display.
 4C3C Create a protected TI-BASIC program from a name and length-prefixed token stream and start it.
 4C3F Count bytes up to the zero terminator and return the length in BC.
-4C42 Draw a small-font character from a glyph record and advance the pen.
-4C45 Read the caller’s mapped page.
+4C42 Draw the small-font glyph at HL. Its first byte gives the width in pixels to add to penCol. HL and penRow stayed unchanged in the app tests.
+4C45 Read the currently mapped app page into A. A multipage app can be executing below its header page.
 4C48 Search upward through Flash for an application.
 4C4B Search downward through Flash for an application.
 4C4E Find the application named in OP1 and return its entry page and address in A and HL.
@@ -822,9 +822,9 @@
 4C96 Wait for a numeric key and return its scan code.
 4C99 Prepare the OS monitor for an application and apply pending flag masks.
 4C9C Wait for an interrupt while handling link activity.
-4CA2 Restore the saved editor callback and leave the small-font editor.
+4CA2 Leave the small-font editor. Restore the callback address and page from $8195–$8197 to $9870 and $843E and clear bit 1 of $8A1A.
 4CA5 Prepare a line for editing in the small font.
-4CA8 Edit a small-font line and return the terminating key. In the expression editor, ENTER evaluates the line into OP1.
+4CA8 Edit a small-font line and return the terminating key in A. Apps received kDown, kEnter or kQuit. In the expression editor, ENTER evaluates the line into OP1.
 4CAE Expand a token into a counted string for small-font display.
 4CB1 Load the width and dot pattern of a small-font character.
 4CB4 Measure the pixel width of a counted string in the small font.
@@ -834,7 +834,7 @@
 4CED Clear one eight-pixel text row on the LCD.
 4D26 Scroll bands of text vertically on the LCD.
 4D29 Copy text bands vertically using the alternate scrolling entry.
-4D2F Prepare a variable for editing on a small-font line.
+4D2F Prepare a variable for editing on a small-font line. A:HL returned the editor callback at $1B:5A7B on OS 1.16.
 4D32 Prepare the OP1 input for editing on a small-font line.
 4D35 Prepare a variable for editing in a small-font box.
 4D38 Prepare the OP1 input for editing in a small-font box.
@@ -882,7 +882,7 @@
 4E13 Switch the loaded cell record to the hidden blink phase.
 4E16 Switch the current cell to the hidden blink phase.
 4E1F Enter the small-font editor after saving the BCALL return frame so editing can resume the caller.
-4E28 Process a key according to the flags in the active cell record.
+4E28 Process the current key in the active cell. In the character picker, copy the pending cell number from $816C to $8162.
 4E2B Refresh the selected cell and editor state during the alphabetic input check.
 4E3A Erase the cells in the box and reset the selection.
 4E3D Test the mode bit of the current cell.
@@ -893,7 +893,7 @@
 4E67 Draw a horizontal line at the selected graph row.
 4E6A Create an AppVar with a Symbol Table entry, a two-byte length and space for the application’s data.
 4E6D Allocate a protected program and its Symbol Table entry.
-4E70 Create the variable described in OP1, using HL for its size.
+4E70 Create the variable named in OP1 with HL bytes of data. In the app tests BC returned the size and DE pointed to the two-byte length preceding the data.
 4E73 Compile hexadecimal assembly program text into a protected program of machine-code bytes.
 4E76 Count the machine-code bytes represented by pairs of hexadecimal digits.
 4E79 Pack hexadecimal digit pairs into bytes, skipping line breaks.
@@ -938,7 +938,7 @@
 4EF4 Receive a full four-byte link header into $8674.
 4EF7 Complete a link header using the device ID in A followed by three bytes from the wire.
 4EFA Read the first byte of a link transmission into A and C.
-4EFD Read the first link byte through the alternate entry and return it in A and C.
+4EFD Read the first link byte into A and C using the Rec1stByteNC entry.
 4F00 Finish receiving one byte after the first sample of the link lines is already in A. Return the assembled byte in A and C.
 4F03 Sample the link lines and receive a complete byte into A and C.
 4F06 Accept an incoming variable, exchange transfer acknowledgments and store the value on the calculator.
@@ -948,7 +948,7 @@
 4F12 Search downward in the variable list from the name in OP1.
 4F15 Send the requested variable, or send a rejection if its name cannot be found.
 4F18 Read the four-byte packet header on the cursor-handling path and return the command in A.
-4F1B Read the four-byte packet header through the alternate entry and return the command in A.
+4F1B Read the four-byte packet header and return the command in A. Compare Get4BytesCursor at $4F18.
 4F21 Send free RAM and the directory of variables and applications. After the final acknowledgment, transfer control to the monitor.
 4F24 Send the ready command and read the peer’s acknowledgment.
 4F30 Send the Flash application starting on page A to another calculator in 128-byte blocks.
@@ -957,7 +957,7 @@
 4F39 Send the operating system over the link, including its header and final record, and wait for the receiver to acknowledge the end of transmission.
 4F3C Turn off Flash writes and preserve the caller’s main registers.
 4F3F Send a link command with a payload and checksum.
-4F45 Prepare the display for output, enabling scrolling on the tested path.
+4F45 Prepare the display for output. In the test this enabled scrolling.
 4F48 Send a keypress command with the key code in A.
 4F4B Check the link state when rejecting a command.
 4F4E Poll the link lines and compare their state with A.
@@ -972,7 +972,7 @@
 4FC9 Delete a RAM variable and its Symbol Table entry.
 4FCC Set the low four option bits of all three statistical plot records from B.
 4FD5 Switch to the Y= editor after resetting the history position and cursor column.
-4FE1 Clear the pending key controls at $8A18 on the tested path. The source label also appears at $4C18, which changes a different flag.
+4FE1 Clear the pending key controls at $8A18. The other entry named ResDialogKeyOverride at $4C18 changes a different flag.
 4FF0 Dispatch the graphing hook or disable it if its page is invalid.
 4FF9 Dispatch the trace hook or disable it if its page is invalid.
 5002 Switch to the graph context without supplying a key.
@@ -990,7 +990,7 @@
 503B Draw a line between integer graph coordinates without invoking the line hook.
 5041 Check the temporary program cleanup flag and handle pending cleanup.
 5050 Restore the CATALOG display and cursor at the end of the list.
-505C Dispatch the first catalog hook or disable it if its page is invalid.
+505C Dispatch the first CATALOG hook or disable it if its page is invalid.
 5065 Print the title of the selected menu.
 5071 Copy a 768-byte display buffer to the LCD.
 5074 Clear a 768-byte display buffer starting at HL.
@@ -1002,7 +1002,7 @@
 5098 Start copying one Flash page to another.
 509B Read the number of pages occupied by a Flash application into C. An erased page returns zero.
 509E Subtract five from HL.
-50A1 Send a packet on the archive transfer path with its length and checksum.
+50A1 Send an archive transfer packet with its length and checksum.
 50A4 Process a supplied key in the graph context.
 50AA Format a number for display in the chosen base and field width.
 50B0 Check the application area for gaps between occupied pages.
@@ -1040,7 +1040,7 @@
 8063 Check the identifying field of a header and report a missing tag.
 806C Load a large-font glyph from the boot font table using a byte offset.
 806F Build a large-font character record from the boot font table.
-8072 Check the battery and begin receiving calculator software. A receive error displays instructions to turn the calculator off and on again.
+8072 Check the battery and receive OS update blocks over the link. After a successful transfer the calculator powers off. A receive error displays restart instructions.
 8075 Find a field in the OS header and return its header address.
 8078 Skip the current certificate field and search for the next matching field.
 807B Receive a link byte into A and C on the boot path.
@@ -1050,8 +1050,8 @@
 808A Print the boot version on the display.
 808D Initialize the MD5 calculation and clear the message length.
 8090 Feed a block of message bytes into the MD5 calculation.
-8093 Begin updating the OS status to invalid. The test stops before writing Flash.
-8099 Begin updating the OS status to valid. The test stops before writing Flash.
+8093 Mark the OS invalid as an update begins. The observed call returned during reception of the first block.
+8099 Mark the newly received OS valid before acknowledging completion and powering off.
 809C Read the OS validation status from the certificate.
 809F Load the public key used for application verification.
 80A2 Perform the modular arithmetic step of signature verification.

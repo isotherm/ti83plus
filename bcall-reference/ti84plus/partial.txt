@@ -1,0 +1,149 @@
+50EF Select a service according to A, with separate cases for zero, one, two and larger values. The selected services need further tracing.
+50F2 Save DE and HL at $9C81 and $9C7E and check bit 2 of port $8F before continuing the device operation.
+50F5 Choose the list or non-list path by comparing the name byte in OP1 with $5D. Record that choice in two flags.
+50F8 Set the link machine ID through $5182 before joining the preceding transfer code.
+50FE Check the operand and choose whether to convert it before calling the page-local calculation at $6CF1.
+5101 Inspect the exponent of OP1 relative to the bias of $80. The path for nonnegative exponents clears the exponent byte.
+5104 Read the word at $8E65 after two setup calls and check its high byte before taking the display path.
+5107 Fetch a stacked operand, load the constant $289B and set textEraseBelow before continuing output.
+510D Dispatch on the byte in A. Values $01, $65, $86 and $87 each select different handlers.
+5113 Prepare a name and search the Symbol Table. Call $1321 only if the name was found.
+5119 Choose a lookup table for an extended key. Prefix $FE selects 17 entries, while $FC selects two.
+511C Run the three fixed-page services at $3796, $3790 and $3C46 in order. Their combined purpose is unresolved.
+511F Clear bit 1 at IY+$0E before handing control to the display service at $3C34.
+5125 Check for an existing object before starting with a zero length and preparing the home screen context.
+5134 Clear $9652 and a cursor flag, then copy eight bytes from the ROM table at $6D9B to OP3.
+513A Choose a display path according to vertical split mode after the initial call to $4146.
+513D Look up a two-byte table entry for a code from $20 through $2C. Values outside that range go to the error handler.
+5140 Prepare the request, treating $21 specially, and continue through the range check at $513D.
+514C Save OP1 and process two stacked operands through the same routine at $5219.
+516A Use the date processing path at $51CB and finish at $532E, the same destination as $5170.
+5170 Process the time settings at $52BB and finish at the same routine as $516A.
+5188 Perform the setup at $505F and then disarm scrolling through $49A2.
+518B Accept values 2 through 100 and subtract one from the accepted argument. Other inputs take the error path.
+518E Dispatch the code in A to separate handlers for zero, $9C, $9D, $9E and further cases.
+5194 Reject a zero argument, then adjust the index according to a system flag before using it with the saved register pair.
+5197 Run the same numerical checks as $519A, then take the common continuation regardless of the comparison flags.
+519A Use carry and zero from the numerical comparison to select an exit. The remaining case returns a floating-point zero in OP1.
+51A3 Route the byte in A to different handlers, including special cases for zero, $8F, $9A and $9B.
+51AC Test the current state before choosing between the short return through $5552 and handling code $10 separately.
+51AF Select mode zero for the common operation at $4880. Save A at $84B4 before RST $18.
+51B2 Select mode two for the same operation as $51AF, using B to distinguish the entries.
+51B5 Return immediately for $4A. Other values enter a longer check that treats $80 separately.
+51BB Codes 5 and 6 enter the editor path at $51BE. Other codes go to $4C06.
+51C1 Set two application state bits before calling $3E4A and the list-name check at $56A8.
+51C4 Load IX from $97A3 and offer event 3 to the optional callback before testing the original key for ENTER.
+51D0 Preserve the text cursor and two other screen settings before changing display state.
+51D3 Compare the index at $96FC with ten. A single-digit index uses a separate display path.
+51D6 Reset two state bits before testing the current mode through $6AE2.
+51D9 Check selection 3 through $7B5B and choose an offset according to a system flag.
+51DF Use separate label handling for the first six choices, consistent with the six built-in list names.
+51E2 Copy bytes from $84C7 into OP1’s trailing area and set the text cursor according to the active display flags.
+51E5 Print a space, build the matrix name through $51F1 and look it up. Missing matrices take a separate display path.
+51E8 Enable inverse text and check whether the word at $96FE is zero before continuing.
+51EB Return early on either of two matches before entering the inverse-text path.
+51EE Select inverse text and save BC and HL across a series of display checks.
+51F4 Temporarily change the selected plot at $92FC to test its type.
+51F7 Run the three services at $608A, $2236 and $3E80 in order. The displayed object is not yet identified.
+5206 Reuse the numeric error handler at $4780. The path with edit mode inactive establishes recovery at $49DB.
+5209 Clear bit 0 at IY+$0E before running the screen update sequence.
+520C Give the down key its own path. Other keys branch to $6EF8.
+5212 Set a text flag and save the returned Symbol Table pointer as editSym.
+5215 Preserve the key across $724A, then select mode 1 in C for the shared handler.
+5218 Classify the key in A after $6A00. Code $A2 and codes $22 through $28 take special paths.
+521B Test numOP1 in ParsFlag2 before examining the pending result and the operator stack.
+521E Call $6B59 and continue at $69C1. The user-visible operation is still unknown.
+522A Locate a record and check its first byte for $0F before examining further fields.
+522D Conditionally display the value at $96FE between two punctuation characters.
+5230 Build a list name in OP1 from a record located through $64E4. The list prefix is $5D.
+5239 Find the selected symbol. Store zero at $9704 if absent or a derived word there if found.
+523C Install a local error handler at $0766 before continuing the operation.
+523F Handle selection 1 separately, then decrement other selection numbers before calling $6874.
+5245 Look up the selected symbol, returning zero when it cannot be found. On success preserve BC around $12BA.
+524B Call $35E0 and rejoin the earlier code on this page. The higher-level operation is unresolved.
+524E Compare up to four bytes at $84C7 with a second record. A list name beginning with $5D takes a separate path.
+5257 Reset the three bytes at $9C13 through $9C15 before returning to the device state handler.
+5260 Clear the word at $9C1E with interrupts disabled, then reenable interrupts and continue at $46E5.
+5263 Choose a starting page of $2A or $6A and continue through $5266.
+5266 Save the page from B at $82A3 before checking it through $2D3A. Carry selects the exceptional path.
+5269 Preserve BC and HL while checking the request, then test C before calling $458E.
+526C Initialize the state byte at $9C0C to one if its low bit is clear.
+526F Check readiness at $7FC5. On success call $7E8F and complete the operation at $7EB9.
+5272 Check readiness before selecting state 3 in $9C0C. A nonzero C also sets bit 3.
+5275 Call the common readiness check and continue at $7ED6 only if carry is clear.
+5278 Check readiness and clear bit 1 of the shared state byte at $9C0C before returning through $7EB9.
+527B Request mode zero and wait for bit 2 at $9C0C. The initial call can return early with carry.
+527E Check readiness before selecting a path according to the state at $9C0C.
+5281 On the ready path, clear bit 2 at $9C0C and take the pending word from $9C11 with interrupts disabled.
+5290 Redirect processing to $4648 if bit 3 at IY+$41 is set.
+5293 Redirect processing to $4C14 if bit 6 at IY+$41 is set.
+5296 Select a signed offset in DE. Arguments 0 and 1 give −15 and −10 respectively.
+529F Clear a state flag and select textEraseBelow before preparing the next display field.
+52A2 Clear $8634 and compare the stored bounds at $8D19 and $8D1B before processing the two numeric fields.
+52A5 Install the recovery address $6F4C for the following operation and remove the handler on normal completion.
+52A8 Require a zero status at $8634. The accepted path clears $8D17 and uses the operand at $863E.
+52AB Select one of two nine-byte operands, $8635 or $863E, according to the current value at $85FD.
+52AE Position the small-font pen at column 50 on row zero and enable erasure below the characters.
+52B4 Check vertical split mode and distinguish the table editor context before updating the display.
+52B7 Use the index at $8E63 to read a pointer from a table of two-byte entries.
+52BA Back up 16 bytes from HL before shifting the accumulator. The record format remains uncertain.
+52C0 Return immediately outside the applicable split mode. The other path prepares to copy 210 bytes to $91DA.
+52C3 Save the temporary-object count pointer and install local error recovery before looking up a symbol.
+52C6 Preserve the first byte of the record at HL while looking up a symbol and processing a successful match.
+52CC Select one of two block sizes, 202 or 210 bytes, using $8E63. The larger block starts eight bytes earlier.
+52D8 Check graphFlags bit 6 before continuing with H = $58.
+52DB Reset several display state bits after the call to $0DE6.
+52DE Clear the first byte of the saved X-list settings for all three statistical plots.
+52F3 Examine characters at DE in the ranges used for upper- and lowercase letters, consistent with the neighboring name searches.
+52FC Save HL and BC and enter $7C1C with Z set. The effect of this choice remains uncertain.
+5305 Perform the initial screen setup and skip the second setup call used by the neighboring entry.
+5308 Run $5A47 with interrupts disabled and enable interrupts again before returning.
+530E Preserve the argument in B while checking bit 6 of hardware port $81.
+5311 Call $46FC and return its result unchanged. The service provided by that routine remains unresolved.
+5323 Save BC while invoking $3346 and then BCALL $52DB to reset display flags.
+532F Prepare the editor, obtain the current field or copy the edit tail through $5389, then check the field at $4364.
+5335 Call the default graph window routine $4867 after the initial update.
+5341 Save pTempCnt and AF before processing the argument. Both $5338 and $533B enter here with bit 0 set.
+5347 Preserve A across $7BC1 before converting it through $353E and continuing the calculation.
+534A Give code $CE its own handler. Use codes beginning at $CF as indices into the byte table at $7D99.
+534D Initialize the editor and open its gap with $5434 before checking the field state against $1F.
+5359 Set bit 7 at IY+$1E and run $5C52 with that setting active.
+535F Prepare eight display rows with command byte $B7 and continue on page $04.
+5362 Prepare the same eight-row parameters as $535F for the LCD path on page $39.
+5365 Preserve the returned dimensions while checking split mode. One layout sets B to five.
+5368 Run the page-local service at $7260 with A = 1.
+536B Check $8E29 after the initial lookup. A zero value skips further processing.
+536E Reset a state bit and clear $82B0 and $97A7 as part of initialization.
+5374 Preserve the input across $3F04 and then choose a screen operation according to the mode and key.
+537A Prepare an equation reference in OP1 after obtaining the editor’s current field.
+5383 Reset cursor state after running the editor’s setup sequence.
+5392 Save carry, BC and the first four bytes of OP1 before using the operand workspace.
+5395 Set bits 0 and 2 at IY+$2D before invoking the expression setup also used by $537D.
+5398 Give the home screen context $40 its own handling, including a comparison with the word at $9D10.
+539B Save HL at $9311 and establish local recovery at $7FF8 before allocating temporary space.
+53A1 Return unless bit 5 at IY+$44 is set. On the active path fetch the field word seven bytes into the record pointed to by $8DAF.
+53A4 Choose the display path according to bit 5 at IY+$44, then check the result mode flags.
+53A7 Call $4D0A with DE = 114 and restore the caller’s accumulator and flags.
+53AA Locate the record associated with $8E1B. Carry branches to a separate handler before accessing the field at offset three.
+53BF Use IX to address a temporary stack frame while processing the record referenced at $84DD.
+53CB Set the drawing width at $9B72 to eight and print the byte following the current pointer.
+53CE Save the text cursor and transfer its column and row to penCol and penRow in the opposite byte order.
+53E0 Check the numeric operand for zero before continuing a comparison. Zero takes the error path at $2705.
+53E3 Enter the structured expression code through $4E5C, then check carry from $506F before continuing.
+53E6 Clear carry and join the earlier display path 56 bytes before the branch instruction.
+53E9 Obtain a stream pointer through $506A and store it at OP1+3 before installing a local error handler.
+53EC Enter the same Y= editor code as $4FD5. Clear a cursor flag and skip the initial screen-clearing calls.
+53F2 Use curRow and bit 4 at IY+$49 to choose between two display handlers.
+53F8 Check the display mode and give context $49 separate handling on the active path.
+53FE Choose a continuation according to whether the active context is the home screen, preserving the previous status for both branches.
+5401 Compare the operand with the stored lower and upper bounds at $9176 and $917F.
+5404 Adjust B relative to the saved origin at $9D14 and examine the sign of the offset in C.
+540A Use the pointer at $8DB7 to locate the field and check carry before accessing editTop.
+5410 Skip the display change if either of two inhibit flags is set. Otherwise change display and cursor state.
+5413 Test bit 5 at IY+$44, then test bit 2 at IY+$49 only on the active path.
+5419 Run the screen setup calls before choosing the continuation according to the current display mode.
+541F Check a mode and flag before reading the saved display address at $86D9.
+5425 Check a display flag before preparing the next screen update. The set case returns immediately.
+542E Return immediately for a nonzero result from $771F. Otherwise check for an existing object and process the successful lookup.
+5431 Prepare the home screen and record context $40 in cxCurApp at $859A.
+5437 Start with a count of one in HL and handle inputs $23, $24, $22 and $28 through separate branches.

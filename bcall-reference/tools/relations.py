@@ -26,14 +26,12 @@ def address(bank,pc):
         return f'{bank:02X}:{pc:04X}'
 
 
+from labels import primary
 def title(id):
-    rec=sources.get(id,{})
-    return (rec.get('ti') or [rec.get('wiki')] if 'ti' in rec or 'wiki' in rec
-            else rec.get('wilson',['Unnamed']))[0]
-
+    return primary(id)[0]
 
 def link(id,base=''):
-    return f'[{id} {title(id).lstrip("_")}]({base}{id[:2]}.md#s{id})'
+    return f'[{id} {title(id)}]({base}{id[:2]}.md#s{id})'
 
 
 def short(values):

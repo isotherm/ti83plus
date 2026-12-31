@@ -57,7 +57,7 @@ The recorder reads registers before each step. For the community apps, the check
 
 ## TI-83 Plus family disc
 
-[Disc tests](tools/tiapps.py) · [Results and hashes](ti-applications.json)
+[Disc tests](tools/tiapps.py) · [Results and hashes](ti-applications.json) · [Freeware checks for all 71 disc files](live.md#disc)
 
 The English TI-83 Plus pages on TI’s Family 1.5 disc link 32 of the 71 application files. Each was installed separately. No Windows installer was run. For every launch the program recorded the lookup result, observed the transfer from 00:2BBC, and checked the bank and PC against the vector in RAM. The table records successful entry, without assuming that every feature works on OS 1.16.
 

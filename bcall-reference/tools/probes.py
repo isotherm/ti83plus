@@ -21,7 +21,7 @@ def word(n):
     return n.to_bytes(2, 'little')
 
 
-def verify(sources):
+def verify(sources, *, inputs_only=False):
     cases = []
     notes = defaultdict(list)
     exits = defaultdict(lambda: dict(returned=0,handler=0,transfer=0))
@@ -275,6 +275,8 @@ def verify(sources):
     archive_roundtrip(test,op,real,word)
     from frames import continuations
     continuations(test,op,real,word)
+    if inputs_only:
+        return cases
     run = subprocess.run([CACHE/'trace',CACHE/'ti83plus.rom',CACHE/'execution.log'], text=True, check=True,
                          input=''.join(c[0]+'\n' for c in cases), stdout=subprocess.PIPE)
     lines = run.stdout.splitlines()

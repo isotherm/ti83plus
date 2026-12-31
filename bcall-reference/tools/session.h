@@ -45,6 +45,7 @@ static void keys(const char *label, const char *seq) {
         advance(540000);
     }
     advance(1200000);
+    if(live_mode==19)return; // No display text in the private About check.
     printf("%s ",label);
     for (int i=0;i<128;i++) {
         byte b=RAM(0x8508+i);
@@ -52,18 +53,22 @@ static void keys(const char *label, const char *seq) {
     }
     puts("");
 }
+#include "update.h"
+#include "rts.h"
+#include "caller_tests.h"
 static int session(const char *path) {
     unsigned offset,id;
-    while(scanf("%x%x",&offset,&id)==2 && offset<sizeof watched) {
+    while(live_mode!=19 && scanf("%x%x",&offset,&id)==2 && offset<sizeof watched) {
         watched[offset]=1;
         selector_at[offset]=id;
     }
     replay_log=live_mode?tmpfile():fopen(".cache/replay.log","w");
     if(!replay_log) return 7;
-    logfile=fopen(path,"w");
+    logfile=live_mode==19?tmpfile():fopen(path,"w");
     native_log=live_mode?tmpfile():fopen(".cache/native.log","w");
     if (!native_log) return 7;
     if(!logfile)return 7;
+    if(live_mode==5){update_test(1,0);goto finish;}
     previous=0xffffffff;
     phase="reset";
     tilem_calc_reset(calc);
@@ -77,12 +82,62 @@ static int session(const char *path) {
     advance(6500000);
     keys("home","\x0f");
     if (R(iy)!=0x89f0 || calc->mempagemap[2]!=0x21 || calc->mempagemap[3]!=0x20) return 13;
+    if(live_mode==19){
+        // Discard boot coverage and observe only the stock About workflow.
+        memset(executed,0,sizeof executed);
+        keys("about","\x36\x0a\x22");
+        advance(30000000);
+        if(!executed[0x6512] || !executed[0x7c35b] || !executed[0x6515])return 152;
+        printf("About GetCalcSerial=1 gate=%u field_check=%u call_site=%u target=%u\n",
+               executed[0x6543],executed[0x75c28],executed[0x75c2d],executed[0x7d31b]);
+        goto finish;
+    }
     FILE *ram=live_mode?tmpfile():fopen(".cache/home.ram","wb");
     if(!ram)return 7;
     fwrite(calc->ram,1,32768,ram);
     fclose(ram);
     if(live_mode==2){workflows();goto finish;}
     if(live_mode==3){programs();goto finish;}
+    if(live_mode==8||live_mode==9){update_test(0,live_mode==9);goto finish;}
+    if(live_mode==10){
+        // MEM > Reset > ARCHIVE > Apps > Reset, on an isolated app image.
+        if(calc->mem[0x54000]==255)return 108;
+        keys("archive-reset","\x36\x0a\x24\x03\x1a\x1a");
+        advance(30000000);
+        for(unsigned i=0x54000;i<0x58000;i++)if(calc->mem[i]!=255)return 109;
+        keys("after-reset","\x0f\x1a\x0a\x12\x09");
+        goto finish;
+    }
+    if(live_mode==14||live_mode==15){app_peers(live_mode==15);goto finish;}
+    if(live_mode==16){var_prefix();goto finish;}
+    if(live_mode==18)install_areaform();
+    if(live_mode==17 || live_mode==18){keys("about","\x36\x0a\x22");advance(30000000);goto finish;}
+    if(live_mode==12){native_rts();goto finish;}
+    if(live_mode==13){request_prefix();goto finish;}
+    if(live_mode==11){
+        keys("answer","\x1a\x0a\x12\x09");
+        keys("ready","\x0f");
+        unsigned sp=R(sp), entered=0, saw_error=0;
+        static byte flash[524288];
+        memcpy(flash,calc->mem,sizeof flash);
+        // BCALL followed by JR to itself, as in mame-home.lua.
+        memcpy(&RAM(0x9d8a),"\xef\xcb\x50\x18\xfe",5);
+        R(bc)=3;
+        calc->z80.halted=0;
+        R(pc)=0x9d8a;
+        for(unsigned i=0;i<6000000 && R(pc)!=0x9d8d;i++){
+            entered |= offset_of(R(pc))==0x776c6;
+            saw_error |= entered && RAM(0x86dd)==0x9f;
+            if(tilem_z80_run(calc,1,NULL))return 111;
+        }
+        printf("home PC=%04X SP=%04X->%04X AF=%04X err=%02X entry=%u interim=%u\n",
+               R(pc),sp,R(sp),R(af),RAM(0x86dd),entered,saw_error);
+        if(!saw_error || R(pc)!=0x9d8d || R(sp)!=sp || R(af)>>8!=0x23 ||
+           RAM(0x86dd)!=0x23 || memcmp(flash,calc->mem,sizeof flash))return 112;
+        goto finish;
+    }
+    if(live_mode==7){compare_header();goto finish;}
+    if(live_mode==4||live_mode==6){keys("receive","\x36\x28\x03\x09");update_test(0,live_mode==6);goto finish;}
     keys("sum","\x1a\x0a\x12\x09");
     keys("product","\x0f\x13\x0c\x24\x09");
     keys("fraction","\x0f\x22\x0d\x1a\x09");

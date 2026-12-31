@@ -7,7 +7,9 @@ Each address is a physical Flash bank and a Z80 PC. The file offset points to th
 <a id="p000033"></a>
 ### `00:0033` · offset `$00033`
 
-[`$4009 LdHLind`](calls/40.md#s4009)
+| Selector and name | Provenance |
+|---|---|
+| [`$4009 LdHLind`](calls/40.md#s4009) | TI |
 
 **[Application callers](applications.md#sitelist)** 15 sites for $4009, including dan83f.8xk at `15:465C` (5×), dut83f.8xk at `15:4670` (5×), easydata.8xk at `14:5028` (12×).
 
@@ -58,7 +60,9 @@ Each address is a physical Flash bank and a Z80 PC. The file offset points to th
 <a id="p000087"></a>
 ### `00:0087` · offset `$00087`
 
-[`$4C00 SetTblGraphDraw`](calls/4C.md#s4C00)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C00 SetTblGraphDraw`](calls/4C.md#s4C00) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 7 sites for $4C00, including Omnicalc at `15:41F3` (1×), NoteFlio.8xk at `15:41C0` (1×), areaform.8xk at `15:4081` (1×).
 
@@ -100,7 +104,9 @@ Each address is a physical Flash bank and a Z80 PC. The file offset points to th
 <a id="p0001AD"></a>
 ### `00:01AD` · offset `$001AD`
 
-[`$400F DivHLBy10`](calls/40.md#s400F)
+| Selector and name | Provenance |
+|---|---|
+| [`$400F DivHLBy10`](calls/40.md#s400F) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `01:5758` CALL · [`$4507 DispHL`](calls/45.md#s4507)
 - ◆ `06:59A1` CALL · [`$4999 FormReal`](calls/49.md#s4999)
@@ -109,7 +115,9 @@ Each address is a physical Flash bank and a Z80 PC. The file offset points to th
 <a id="p0001AF"></a>
 ### `00:01AF` · offset `$001AF`
 
-[`$4012 DivHLByA`](calls/40.md#s4012)
+| Selector and name | Provenance |
+|---|---|
+| [`$4012 DivHLByA`](calls/40.md#s4012) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:01AD` fallthrough · [`$400F DivHLBy10`](calls/40.md#s400F)
 - ◆ `04:4005` JP
@@ -118,7 +126,9 @@ Each address is a physical Flash bank and a Z80 PC. The file offset points to th
 <a id="p0001C8"></a>
 ### `00:01C8` · offset `$001C8`
 
-[`$4C6F GetBaseVer`](calls/4C.md#s4C6F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C6F GetBaseVer`](calls/4C.md#s4C6F) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 11 sites for $4C6F, including Omnicalc at `15:4212` (1×), Cramer's at `15:4070` (1×), Graph3 at `15:43B9` (77×).
 
@@ -128,7 +138,9 @@ Each address is a physical Flash bank and a Z80 PC. The file offset points to th
 <a id="p0001CD"></a>
 ### `00:01CD` · offset `$001CD`
 
-[`$4C45 GetCurrentPageSub`](calls/4C.md#s4C45)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C45 GetCurrentPageSub`](calls/4C.md#s4C45) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -136,7 +148,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0001E3"></a>
 ### `00:01E3` · offset `$001E3`
 
-[`$501D LoadCIndPaged`](calls/50.md#s501D)
+| Selector and name | Provenance |
+|---|---|
+| [`$501D LoadCIndPaged`](calls/50.md#s501D) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $501D, including Cramer's at `15:4258` (20×).
 
@@ -147,7 +161,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000284"></a>
 ### `00:0284` · offset `$00284`
 
-[`$4C9C HandleLinkActivity`](calls/4C.md#s4C9C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C9C HandleLinkActivity`](calls/4C.md#s4C9C) | WikiTI |
 
 - `04:75E2` CALL
 - ◆ `06:4A18` CALL · [`$4972 GetKey`](calls/49.md#s4972)
@@ -160,7 +176,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0002AD"></a>
 ### `00:02AD` · offset `$002AD`
 
-[`$4C93 ApdSetup`](calls/4C.md#s4C93)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C93 ApdSetup`](calls/4C.md#s4C93) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4C93, including puzzpack.8xk at `15:4851` (1×).
 
@@ -175,14 +193,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0002B3"></a>
 ### `00:02B3` · offset `$002B3`
 
-[`$4015 KbdScan`](calls/40.md#s4015)
+| Selector and name | Provenance |
+|---|---|
+| [`$4015 KbdScan`](calls/40.md#s4015) | WikiTI |
 
 - ◆ `00:00DC` CALL
 
 <a id="p00038C"></a>
 ### `00:038C` · offset `$0038C`
 
-[`$4018 GetCSC`](calls/40.md#s4018)
+| Selector and name | Provenance |
+|---|---|
+| [`$4018 GetCSC`](calls/40.md#s4018) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 7 sites for $4018, including Symbolic at `15:40DB` (4166×), Symbolic at `15:432D` (1964×), Symbolic at `15:42FA` (3874×).
 
@@ -198,7 +220,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0003A0"></a>
 ### `00:03A0` · offset `$003A0`
 
-[`$4C69 CanAlphIns`](calls/4C.md#s4C69)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C69 CanAlphIns`](calls/4C.md#s4C69) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4C69, including PlySmlt2.8xk at `15:4E24` (1×), chihelp.8xk at `15:5A77` (1×), ctlghelp.8xk at `15:5AFD` (1×).
 
@@ -225,7 +249,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0003C5"></a>
 ### `00:03C5` · offset `$003C5`
 
-[`$401B coorMon`](calls/40.md#s401B)
+| Selector and name | Provenance |
+|---|---|
+| [`$401B coorMon`](calls/40.md#s401B) | WikiTI, Wilson |
 
 - ◆ `00:0446` JP · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:0486` JP · [`$4021 MonForceKey`](calls/40.md#s4021)
@@ -237,7 +263,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0003CF"></a>
 ### `00:03CF` · offset `$003CF`
 
-[`$401E Mon`](calls/40.md#s401E)
+| Selector and name | Provenance |
+|---|---|
+| [`$401E Mon`](calls/40.md#s401E) | WikiTI, Wilson |
 
 - `00:03CC` fallthrough · [`$401B coorMon`](calls/40.md#s401B)
 - ◆ `00:0597` JP · [`$4021 MonForceKey`](calls/40.md#s4021), [`$4024 SendKPress`](calls/40.md#s4024)
@@ -252,7 +280,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000412"></a>
 ### `00:0412` · offset `$00412`
 
-[`$4021 MonForceKey`](calls/40.md#s4021)
+| Selector and name | Provenance |
+|---|---|
+| [`$4021 MonForceKey`](calls/40.md#s4021) | WikiTI |
 
 - `00:040F` fallthrough · [`$401E Mon`](calls/40.md#s401E)
 - ◆ `00:0A32` JP
@@ -260,7 +290,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00051A"></a>
 ### `00:051A` · offset `$0051A`
 
-[`$4024 SendKPress`](calls/40.md#s4024)
+| Selector and name | Provenance |
+|---|---|
+| [`$4024 SendKPress`](calls/40.md#s4024) | WikiTI |
 
 - `00:044B` JP · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:04A6` JR · [`$4021 MonForceKey`](calls/40.md#s4021)
@@ -278,7 +310,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0005F7"></a>
 ### `00:05F7` · offset `$005F7`
 
-[`$4027 JForceCmdNoChar`](calls/40.md#s4027)
+| Selector and name | Provenance |
+|---|---|
+| [`$4027 JForceCmdNoChar`](calls/40.md#s4027) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:05D3` JR · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:05E1` JR · [`$4021 MonForceKey`](calls/40.md#s4021)
@@ -294,7 +328,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0005F8"></a>
 ### `00:05F8` · offset `$005F8`
 
-[`$402A JForceCmd`](calls/40.md#s402A)
+| Selector and name | Provenance |
+|---|---|
+| [`$402A JForceCmd`](calls/40.md#s402A) | WikiTI, Wilson |
 
 - ◆ `00:05F7` fallthrough · [`$4027 JForceCmdNoChar`](calls/40.md#s4027)
 - `04:4754` JP · [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -305,7 +341,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00061D"></a>
 ### `00:061D` · offset `$0061D`
 
-[`$402D sysErrHandler`](calls/40.md#s402D)
+| Selector and name | Provenance |
+|---|---|
+| [`$402D sysErrHandler`](calls/40.md#s402D) | WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -313,7 +351,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00062A"></a>
 ### `00:062A` · offset `$0062A`
 
-[`$4030 NewContext`](calls/40.md#s4030)
+| Selector and name | Provenance |
+|---|---|
+| [`$4030 NewContext`](calls/40.md#s4030) | WikiTI |
 
 - ◆ `00:0623` CALL · [`$402D sysErrHandler`](calls/40.md#s402D)
 - `18:793C` CALL
@@ -324,7 +364,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00063B"></a>
 ### `00:063B` · offset `$0063B`
 
-[`$4033 NewContext0`](calls/40.md#s4033)
+| Selector and name | Provenance |
+|---|---|
+| [`$4033 NewContext0`](calls/40.md#s4033) | WikiTI |
 
 - ◆ `00:05F0` CALL · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:0606` CALL · [`$402A JForceCmd`](calls/40.md#s402A)
@@ -336,7 +378,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000742"></a>
 ### `00:0742` · offset `$00742`
 
-[`$4036 PPutAwayPrompt`](calls/40.md#s4036)
+| Selector and name | Provenance |
+|---|---|
+| [`$4036 PPutAwayPrompt`](calls/40.md#s4036) | WikiTI |
 
 - `00:0708` CALL · [`$4033 NewContext0`](calls/40.md#s4033)
 - ◆ `1C:65E0` CALL
@@ -344,7 +388,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00074D"></a>
 ### `00:074D` · offset `$0074D`
 
-[`$4039 PPutAway`](calls/40.md#s4039)
+| Selector and name | Provenance |
+|---|---|
+| [`$4039 PPutAway`](calls/40.md#s4039) | WikiTI |
 
 - ◆ `00:0676` CALL · [`$4033 NewContext0`](calls/40.md#s4033)
 - ◆ `00:0742` CALL · [`$4036 PPutAwayPrompt`](calls/40.md#s4036)
@@ -354,7 +400,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00075B"></a>
 ### `00:075B` · offset `$0075B`
 
-[`$403C PutAway`](calls/40.md#s403C)
+| Selector and name | Provenance |
+|---|---|
+| [`$403C PutAway`](calls/40.md#s403C) | TI, TI SDK, WikiTI |
 
 - ◆ `00:069D` CALL · [`$4033 NewContext0`](calls/40.md#s4033)
 - ◆ `00:0745` CALL · [`$4036 PPutAwayPrompt`](calls/40.md#s4036)
@@ -364,14 +412,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00076E"></a>
 ### `00:076E` · offset `$0076E`
 
-[`$4C6C cxRedisp`](calls/4C.md#s4C6C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C6C cxRedisp`](calls/4C.md#s4C6C) | Wilson |
 
 - `19:5B26` CALL
 
 <a id="p000773"></a>
 ### `00:0773` · offset `$00773`
 
-[`$403F SizeWind`](calls/40.md#s403F)
+| Selector and name | Provenance |
+|---|---|
+| [`$403F SizeWind`](calls/40.md#s403F) | WikiTI |
 
 - ◆ `07:5A06` CALL
 - ◆ `07:5AAB` CALL · [`$50C2 RestorePromptDisplayState`](calls/50.md#s50C2)
@@ -379,7 +431,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000784"></a>
 ### `00:0784` · offset `$00784`
 
-[`$4042 ErrorEP`](calls/40.md#s4042)
+| Selector and name | Provenance |
+|---|---|
+| [`$4042 ErrorEP`](calls/40.md#s4042) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -387,7 +441,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000798"></a>
 ### `00:0798` · offset `$00798`
 
-[`$4045 callMain`](calls/40.md#s4045)
+| Selector and name | Provenance |
+|---|---|
+| [`$4045 callMain`](calls/40.md#s4045) | WikiTI |
 
 - `00:04CC` CALL · [`$4021 MonForceKey`](calls/40.md#s4021), [`$4024 SendKPress`](calls/40.md#s4024)
 - ◆ `00:0543` CALL · [`$4021 MonForceKey`](calls/40.md#s4021), [`$4024 SendKPress`](calls/40.md#s4024)
@@ -396,7 +452,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0007B5"></a>
 ### `00:07B5` · offset `$007B5`
 
-[`$4048 monErrHand`](calls/40.md#s4048)
+| Selector and name | Provenance |
+|---|---|
+| [`$4048 monErrHand`](calls/40.md#s4048) | WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -404,7 +462,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0007D4"></a>
 ### `00:07D4` · offset `$007D4`
 
-[`$404B AppInit`](calls/40.md#s404B)
+| Selector and name | Provenance |
+|---|---|
+| [`$404B AppInit`](calls/40.md#s404B) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 14 sites for $404B, including Cramer's at `15:40EC` (1×), NoteFlio.8xk at `15:40A6` (1×), PlySmlt2.8xk at `15:408D` (1×).
 
@@ -432,7 +492,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000876"></a>
 ### `00:0876` · offset `$00876`
 
-[`$5008 PowerOff`](calls/50.md#s5008)
+| Selector and name | Provenance |
+|---|---|
+| [`$5008 PowerOff`](calls/50.md#s5008) | WikiTI, Wilson |
 
 - `00:086F` JR
 - `06:4ACC` JP · [`$4972 GetKey`](calls/49.md#s4972)
@@ -440,7 +502,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0009C5"></a>
 ### `00:09C5` · offset `$009C5`
 
-[`$404E Initialize`](calls/40.md#s404E)
+| Selector and name | Provenance |
+|---|---|
+| [`$404E Initialize`](calls/40.md#s404E) | WikiTI |
 
 - `00:0912` JP
 - ◆ `00:09AA` JR
@@ -451,7 +515,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000A54"></a>
 ### `00:0A54` · offset `$00A54`
 
-[`$4C90 forcecmd`](calls/4C.md#s4C90)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C90 forcecmd`](calls/4C.md#s4C90) | Wilson |
 
 - ◆ `00:08A1` CALL · [`$5008 PowerOff`](calls/50.md#s5008)
 - `00:09BF` CALL
@@ -463,7 +529,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000AA9"></a>
 ### `00:0AA9` · offset `$00AA9`
 
-[`$4051 LCD_BUSY`](calls/40.md#s4051)
+| Selector and name | Provenance |
+|---|---|
+| [`$4051 LCD_BUSY`](calls/40.md#s4051) | TI, WikiTI |
 
 - ◆ `00:1882` CALL · [`$42B2 LCDSetYAutoInc`](calls/42.md#s42B2), [`$42B5 LCDSetXAutoInc`](calls/42.md#s42B5)
 - ◆ `01:55B5` CALL
@@ -566,7 +634,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000AF3"></a>
 ### `00:0AF3` · offset `$00AF3`
 
-[`$50B6 DelayedBatteryCheck`](calls/50.md#s50B6)
+| Selector and name | Provenance |
+|---|---|
+| [`$50B6 DelayedBatteryCheck`](calls/50.md#s50B6) | Research |
 
 - `00:0ADC` CALL
 - `00:0B60` CALL
@@ -574,7 +644,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000AF6"></a>
 ### `00:0AF6` · offset `$00AF6`
 
-[`$50B3 Chk_Batt_Low`](calls/50.md#s50B3)
+| Selector and name | Provenance |
+|---|---|
+| [`$50B3 Chk_Batt_Low`](calls/50.md#s50B3) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $50B3, including easydata.8xk at `15:440B` (1×).
 
@@ -597,7 +669,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000BA9"></a>
 ### `00:0BA9` · offset `$00BA9`
 
-[`$50BF SetExSpeed`](calls/50.md#s50BF)
+| Selector and name | Provenance |
+|---|---|
+| [`$50BF SetExSpeed`](calls/50.md#s50BF) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 4 sites for $50BF, including Cramer's at `15:4082` (1×), Graph3 at `15:43CB` (77×), cabrijr200.8xk at `13:6153` (1×).
 
@@ -607,7 +681,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000BD5"></a>
 ### `00:0BD5` · offset `$00BD5`
 
-[`$4054 Min`](calls/40.md#s4054)
+| Selector and name | Provenance |
+|---|---|
+| [`$4054 Min`](calls/40.md#s4054) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `19:4751` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
 - `19:4A38` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -615,7 +691,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000BDE"></a>
 ### `00:0BDE` · offset `$00BDE`
 
-[`$4057 Max`](calls/40.md#s4057)
+| Selector and name | Provenance |
+|---|---|
+| [`$4057 Max`](calls/40.md#s4057) | TI, TI SDK, WikiTI, Wilson |
 
 - `07:68FA` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
 - ◆ `07:6BB1` CALL
@@ -626,14 +704,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000BEC"></a>
 ### `00:0BEC` · offset `$00BEC`
 
-[`$405A AbsO1PAbsO2`](calls/40.md#s405A)
+| Selector and name | Provenance |
+|---|---|
+| [`$405A AbsO1PAbsO2`](calls/40.md#s405A) | TI, TI SDK, WikiTI |
 
 - ◆ `02:4618` CALL
 
 <a id="p000BF4"></a>
 ### `00:0BF4` · offset `$00BF4`
 
-[`$405D Intgr`](calls/40.md#s405D)
+| Selector and name | Provenance |
+|---|---|
+| [`$405D Intgr`](calls/40.md#s405D) | TI, TI SDK, WikiTI |
 
 - `02:44B3` JP
 - `02:4F7A` CALL
@@ -651,7 +733,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000C0A"></a>
 ### `00:0C0A` · offset `$00C0A`
 
-[`$4060 Trunc`](calls/40.md#s4060)
+| Selector and name | Provenance |
+|---|---|
+| [`$4060 Trunc`](calls/40.md#s4060) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0BFC` CALL · [`$405D Intgr`](calls/40.md#s405D)
 - `02:44AB` JP
@@ -665,7 +749,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000C0E"></a>
 ### `00:0C0E` · offset `$00C0E`
 
-[`$4063 InvSub`](calls/40.md#s4063)
+| Selector and name | Provenance |
+|---|---|
+| [`$4063 InvSub`](calls/40.md#s4063) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:0C0B` fallthrough · [`$4060 Trunc`](calls/40.md#s4060)
 - ◆ `02:694A` CALL
@@ -730,7 +816,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000C13"></a>
 ### `00:0C13` · offset `$00C13`
 
-[`$4066 Times2`](calls/40.md#s4066)
+| Selector and name | Provenance |
+|---|---|
+| [`$4066 Times2`](calls/40.md#s4066) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `02:6951` CALL
 - ◆ `02:6B4E` CALL · [`$4E9D CSqRoot`](calls/4E.md#s4E9D)
@@ -758,7 +846,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000C16"></a>
 ### `00:0C16` · offset `$00C16`
 
-[`$4069 Plus1`](calls/40.md#s4069)
+| Selector and name | Provenance |
+|---|---|
+| [`$4069 Plus1`](calls/40.md#s4069) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:18D8` CALL
 - `02:4D65` CALL · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -808,7 +898,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000C25"></a>
 ### `00:0C25` · offset `$00C25`
 
-[`$406C Minus1`](calls/40.md#s406C)
+| Selector and name | Provenance |
+|---|---|
+| [`$406C Minus1`](calls/40.md#s406C) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0C02` JR · [`$405D Intgr`](calls/40.md#s405D)
 - ◆ `02:6DD1` CALL · [`$40AB LnX`](calls/40.md#s40AB), [`$40AE LogX`](calls/40.md#s40AE)
@@ -834,7 +926,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000C28"></a>
 ### `00:0C28` · offset `$00C28`
 
-[`$406F FPSub`](calls/40.md#s406F)
+| Selector and name | Provenance |
+|---|---|
+| [`$406F FPSub`](calls/40.md#s406F) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0C23` JR
 - `00:0C25` fallthrough · [`$406C Minus1`](calls/40.md#s406C)
@@ -917,7 +1011,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000C2F"></a>
 ### `00:0C2F` · offset `$00C2F`
 
-[`$4072 FPAdd`](calls/40.md#s4072)
+| Selector and name | Provenance |
+|---|---|
+| [`$4072 FPAdd`](calls/40.md#s4072) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0030` JP
 - ◆ `00:0BEA` JR
@@ -1084,7 +1180,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000CFC"></a>
 ### `00:0CFC` · offset `$00CFC`
 
-[`$4075 DToR`](calls/40.md#s4075)
+| Selector and name | Provenance |
+|---|---|
+| [`$4075 DToR`](calls/40.md#s4075) | TI, TI SDK, WikiTI, Wilson |
 
 - `02:5EA8` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - `03:6E4C` CALL
@@ -1095,21 +1193,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000D05"></a>
 ### `00:0D05` · offset `$00D05`
 
-[`$4078 RToD`](calls/40.md#s4078)
+| Selector and name | Provenance |
+|---|---|
+| [`$4078 RToD`](calls/40.md#s4078) | TI, TI SDK, WikiTI, Wilson |
 
 - `02:5E98` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p000D0E"></a>
 ### `00:0D0E` · offset `$00D0E`
 
-[`$407B Cube`](calls/40.md#s407B)
+| Selector and name | Provenance |
+|---|---|
+| [`$407B Cube`](calls/40.md#s407B) | TI, TI SDK, WikiTI, Wilson |
 
 - `02:5DEF` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p000D13"></a>
 ### `00:0D13` · offset `$00D13`
 
-[`$407E TimesPt5`](calls/40.md#s407E)
+| Selector and name | Provenance |
+|---|---|
+| [`$407E TimesPt5`](calls/40.md#s407E) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `02:6B3D` CALL · [`$4E9D CSqRoot`](calls/4E.md#s4E9D)
 - `02:752F` CALL · [`$40C6 SinHCosH`](calls/40.md#s40C6), [`$40C9 TanH`](calls/40.md#s40C9), [`$40CC CosH`](calls/40.md#s40CC), [`$40CF SinH`](calls/40.md#s40CF)
@@ -1150,7 +1254,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000D1B"></a>
 ### `00:0D1B` · offset `$00D1B`
 
-[`$4081 FPSquare`](calls/40.md#s4081)
+| Selector and name | Provenance |
+|---|---|
+| [`$4081 FPSquare`](calls/40.md#s4081) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0D0E` CALL · [`$407B Cube`](calls/40.md#s407B)
 - ◆ `02:44B8` JP
@@ -1186,7 +1292,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000D1C"></a>
 ### `00:0D1C` · offset `$00D1C`
 
-[`$4084 FPMult`](calls/40.md#s4084)
+| Selector and name | Provenance |
+|---|---|
+| [`$4084 FPMult`](calls/40.md#s4084) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4084, including easydata.8xk at `15:4BF9` (1×).
 
@@ -1375,7 +1483,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000E04"></a>
 ### `00:0E04` · offset `$00E04`
 
-[`$4087 LJRND`](calls/40.md#s4087)
+| Selector and name | Provenance |
+|---|---|
+| [`$4087 LJRND`](calls/40.md#s4087) | WikiTI, Wilson |
 
 - ◆ `00:0CD5` JP · [`$4072 FPAdd`](calls/40.md#s4072)
 - ◆ `00:0E88` JP · [`$4093 Frac`](calls/40.md#s4093)
@@ -1389,7 +1499,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000E46"></a>
 ### `00:0E46` · offset `$00E46`
 
-[`$408A InvOP1SC`](calls/40.md#s408A)
+| Selector and name | Provenance |
+|---|---|
+| [`$408A InvOP1SC`](calls/40.md#s408A) | TI, TI SDK, WikiTI, Wilson |
 
 - `02:5B83` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - ◆ `02:6A40` CALL · [`$4E85 CSub`](calls/4E.md#s4E85)
@@ -1398,7 +1510,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000E49"></a>
 ### `00:0E49` · offset `$00E49`
 
-[`$408D InvOP1S`](calls/40.md#s408D)
+| Selector and name | Provenance |
+|---|---|
+| [`$408D InvOP1S`](calls/40.md#s408D) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0C05` CALL
 - ◆ `00:0C0E` CALL · [`$4063 InvSub`](calls/40.md#s4063)
@@ -1436,7 +1550,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000E59"></a>
 ### `00:0E59` · offset `$00E59`
 
-[`$4090 InvOP2S`](calls/40.md#s4090)
+| Selector and name | Provenance |
+|---|---|
+| [`$4090 InvOP2S`](calls/40.md#s4090) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0E46` CALL · [`$408A InvOP1SC`](calls/40.md#s408A)
 - ◆ `02:6C37` CALL · [`$4EB5 Conj`](calls/4E.md#s4EB5)
@@ -1453,7 +1569,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000E6F"></a>
 ### `00:0E6F` · offset `$00E6F`
 
-[`$4093 Frac`](calls/40.md#s4093)
+| Selector and name | Provenance |
+|---|---|
+| [`$4093 Frac`](calls/40.md#s4093) | TI, TI SDK, WikiTI |
 
 - ◆ `00:0C0B` CALL · [`$4060 Trunc`](calls/40.md#s4060)
 - ◆ `02:44B0` JP
@@ -1466,7 +1584,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000EC9"></a>
 ### `00:0EC9` · offset `$00EC9`
 
-[`$4096 FPRecip`](calls/40.md#s4096)
+| Selector and name | Provenance |
+|---|---|
+| [`$4096 FPRecip`](calls/40.md#s4096) | TI, TI SDK, WikiTI |
 
 - `02:42B0` CALL
 - ◆ `02:4BDB` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
@@ -1492,7 +1612,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000ECD"></a>
 ### `00:0ECD` · offset `$00ECD`
 
-[`$4099 FPDiv`](calls/40.md#s4099)
+| Selector and name | Provenance |
+|---|---|
+| [`$4099 FPDiv`](calls/40.md#s4099) | TI, TI SDK, WikiTI |
 
 - ◆ `00:0EC1` JR
 - `00:0ECA` fallthrough · [`$4096 FPRecip`](calls/40.md#s4096)
@@ -1579,7 +1701,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000F96"></a>
 ### `00:0F96` · offset `$00F96`
 
-[`$40B1 LJNORND`](calls/40.md#s40B1)
+| Selector and name | Provenance |
+|---|---|
+| [`$40B1 LJNORND`](calls/40.md#s40B1) | WikiTI, Wilson |
 
 - ◆ `00:0CBD` JP · [`$4072 FPAdd`](calls/40.md#s4072)
 - ◆ `00:0CD8` JP · [`$4072 FPAdd`](calls/40.md#s4072)
@@ -1596,7 +1720,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000FAD"></a>
 ### `00:0FAD` · offset `$00FAD`
 
-[`$40A5 Int`](calls/40.md#s40A5)
+| Selector and name | Provenance |
+|---|---|
+| [`$40A5 Int`](calls/40.md#s40A5) | TI, TI SDK, WikiTI |
 
 - `03:5E85` CALL
 - `04:4461` CALL
@@ -1609,7 +1735,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p000FAF"></a>
 ### `00:0FAF` · offset `$00FAF`
 
-[`$40A8 Round`](calls/40.md#s40A8)
+| Selector and name | Provenance |
+|---|---|
+| [`$40A8 Round`](calls/40.md#s40A8) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0FAD` fallthrough · [`$40A5 Int`](calls/40.md#s40A5)
 - `02:44C1` JP
@@ -1622,7 +1750,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001086"></a>
 ### `00:1086` · offset `$01086`
 
-[`$4C72 OPSet0DE`](calls/4C.md#s4C72)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C72 OPSet0DE`](calls/4C.md#s4C72) | Wilson |
 
 - `03:61D0` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
 - `05:5083` CALL
@@ -1633,7 +1763,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001091"></a>
 ### `00:1091` · offset `$01091`
 
-[`$40F9 HLTimes9`](calls/40.md#s40F9)
+| Selector and name | Provenance |
+|---|---|
+| [`$40F9 HLTimes9`](calls/40.md#s40F9) | TI, TI SDK, Wilson |
 
 - ◆ `00:1C09` CALL
 - ◆ `00:21A0` CALL · [`$4369 DataSizeA`](calls/43.md#s4369), [`$436C DataSize`](calls/43.md#s436C)
@@ -1658,7 +1790,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00109B"></a>
 ### `00:109B` · offset `$0109B`
 
-[`$40FC CkOP1Cplx`](calls/40.md#s40FC)
+| Selector and name | Provenance |
+|---|---|
+| [`$40FC CkOP1Cplx`](calls/40.md#s40FC) | TI, TI SDK, Wilson |
 
 - ◆ `02:4907` CALL · [`$4648 MAXMINLST`](calls/46.md#s4648)
 - ◆ `02:4926` CALL · [`$4648 MAXMINLST`](calls/46.md#s4648)
@@ -1670,7 +1804,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0010A3"></a>
 ### `00:10A3` · offset `$010A3`
 
-[`$40FF CkOP1Real`](calls/40.md#s40FF)
+| Selector and name | Provenance |
+|---|---|
+| [`$40FF CkOP1Real`](calls/40.md#s40FF) | TI, TI SDK, Wilson |
 
 - ◆ `00:153D` CALL
 - ◆ `00:16BF` CALL · [`$4279 EOP1NotReal`](calls/42.md#s4279)
@@ -1783,7 +1919,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0010B4"></a>
 ### `00:10B4` · offset `$010B4`
 
-[`$4105 COP1Set0`](calls/41.md#s4105)
+| Selector and name | Provenance |
+|---|---|
+| [`$4105 COP1Set0`](calls/41.md#s4105) | TI, TI SDK, Wilson |
 
 - ◆ `02:6C20` JP · [`$4EAC CXrootY`](calls/4E.md#s4EAC), [`$4EB2 CYtoX`](calls/4E.md#s4EB2)
 - `18:5BB6` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
@@ -1791,7 +1929,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0010D7"></a>
 ### `00:10D7` · offset `$010D7`
 
-[`$4108 CpOP4OP3`](calls/41.md#s4108)
+| Selector and name | Provenance |
+|---|---|
+| [`$4108 CpOP4OP3`](calls/41.md#s4108) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -1799,7 +1939,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0010DF"></a>
 ### `00:10DF` · offset `$010DF`
 
-[`$410B Mov9OP2Cp`](calls/41.md#s410B)
+| Selector and name | Provenance |
+|---|---|
+| [`$410B Mov9OP2Cp`](calls/41.md#s410B) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $410B, including easydata.8xk at `15:4C91` (1×).
 
@@ -1818,7 +1960,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0010E4"></a>
 ### `00:10E4` · offset `$010E4`
 
-[`$410E AbsO1O2Cp`](calls/41.md#s410E)
+| Selector and name | Provenance |
+|---|---|
+| [`$410E AbsO1O2Cp`](calls/41.md#s410E) | TI, TI SDK, Wilson |
 
 - `02:41BE` CALL
 - ◆ `02:41E6` CALL
@@ -1846,7 +1990,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0010EA"></a>
 ### `00:10EA` · offset `$010EA`
 
-[`$4111 CpOP1OP2`](calls/41.md#s4111)
+| Selector and name | Provenance |
+|---|---|
+| [`$4111 CpOP1OP2`](calls/41.md#s4111) | TI, TI SDK |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4111, including easydata.8xk at `15:4C79` (1×).
 
@@ -1993,7 +2139,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001140"></a>
 ### `00:1140` · offset `$01140`
 
-[`$4114 OP3ToOP4`](calls/41.md#s4114)
+| Selector and name | Provenance |
+|---|---|
+| [`$4114 OP3ToOP4`](calls/41.md#s4114) | TI, TI SDK, Wilson |
 
 - `00:21DA` CALL · [`$437B PopOP3`](calls/43.md#s437B)
 - `1A:6F1D` CALL
@@ -2001,7 +2149,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001149"></a>
 ### `00:1149` · offset `$01149`
 
-[`$4117 OP1ToOP4`](calls/41.md#s4117)
+| Selector and name | Provenance |
+|---|---|
+| [`$4117 OP1ToOP4`](calls/41.md#s4117) | TI, TI SDK, Wilson |
 
 - ◆ `00:1C39` CALL · [`$4306 CREATEPVAR3`](calls/43.md#s4306)
 - ◆ `00:1C74` CALL · [`$4309 CREATEVAR3`](calls/43.md#s4309)
@@ -2107,7 +2257,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001152"></a>
 ### `00:1152` · offset `$01152`
 
-[`$411A OP2ToOP4`](calls/41.md#s411A)
+| Selector and name | Provenance |
+|---|---|
+| [`$411A OP2ToOP4`](calls/41.md#s411A) | TI, TI SDK, Wilson |
 
 - ◆ `00:0BCF` CALL
 - ◆ `02:4F8B` CALL · [`$40F3 PToR`](calls/40.md#s40F3)
@@ -2126,7 +2278,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00115B"></a>
 ### `00:115B` · offset `$0115B`
 
-[`$411D OP4ToOP2`](calls/41.md#s411D)
+| Selector and name | Provenance |
+|---|---|
+| [`$411D OP4ToOP2`](calls/41.md#s411D) | TI, TI SDK, Wilson |
 
 - ◆ `02:4B90` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
 - ◆ `02:4BAF` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
@@ -2183,7 +2337,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001164"></a>
 ### `00:1164` · offset `$01164`
 
-[`$4120 OP3ToOP2`](calls/41.md#s4120)
+| Selector and name | Provenance |
+|---|---|
+| [`$4120 OP3ToOP2`](calls/41.md#s4120) | TI, TI SDK |
 
 - ◆ `00:10DA` CALL · [`$4108 CpOP4OP3`](calls/41.md#s4108)
 - ◆ `02:41E3` CALL
@@ -2213,7 +2369,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00116C"></a>
 ### `00:116C` · offset `$0116C`
 
-[`$4123 OP1ToOP3`](calls/41.md#s4123)
+| Selector and name | Provenance |
+|---|---|
+| [`$4123 OP1ToOP3`](calls/41.md#s4123) | TI, TI SDK, Wilson |
 
 - ◆ `00:0BCC` CALL
 - `02:41B8` CALL
@@ -2296,7 +2454,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001174"></a>
 ### `00:1174` · offset `$01174`
 
-[`$4126 OP5ToOP2`](calls/41.md#s4126)
+| Selector and name | Provenance |
+|---|---|
+| [`$4126 OP5ToOP2`](calls/41.md#s4126) | TI, TI SDK, Wilson |
 
 - `02:40D2` CALL
 - `02:4195` CALL
@@ -2348,21 +2508,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00117C"></a>
 ### `00:117C` · offset `$0117C`
 
-[`$4129 OP5ToOP6`](calls/41.md#s4129)
+| Selector and name | Provenance |
+|---|---|
+| [`$4129 OP5ToOP6`](calls/41.md#s4129) | TI, TI SDK, Wilson |
 
 - `00:21CA` CALL · [`$4378 PopOP5`](calls/43.md#s4378)
 
 <a id="p001184"></a>
 ### `00:1184` · offset `$01184`
 
-[`$412C OP5ToOP4`](calls/41.md#s412C)
+| Selector and name | Provenance |
+|---|---|
+| [`$412C OP5ToOP4`](calls/41.md#s412C) | TI, TI SDK, Wilson |
 
 - `1A:699F` CALL
 
 <a id="p00118C"></a>
 ### `00:118C` · offset `$0118C`
 
-[`$412F OP1ToOP2`](calls/41.md#s412F)
+| Selector and name | Provenance |
+|---|---|
+| [`$412F OP1ToOP2`](calls/41.md#s412F) | TI, TI SDK, Wilson |
 
 - ◆ `00:0008` JP
 - `00:0C0A` RST `00:0008` · [`$4060 Trunc`](calls/40.md#s4060)
@@ -2514,7 +2680,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001194"></a>
 ### `00:1194` · offset `$01194`
 
-[`$4132 OP6ToOP2`](calls/41.md#s4132)
+| Selector and name | Provenance |
+|---|---|
+| [`$4132 OP6ToOP2`](calls/41.md#s4132) | TI, TI SDK, Wilson |
 
 - ◆ `02:4BE6` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
 - ◆ `02:4C09` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
@@ -2545,7 +2713,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00119C"></a>
 ### `00:119C` · offset `$0119C`
 
-[`$4135 OP6ToOP1`](calls/41.md#s4135)
+| Selector and name | Provenance |
+|---|---|
+| [`$4135 OP6ToOP1`](calls/41.md#s4135) | TI, TI SDK, Wilson |
 
 - ◆ `02:4B8D` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
 - ◆ `02:4FC8` JP · [`$40F6 RToP`](calls/40.md#s40F6)
@@ -2580,7 +2750,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011A1"></a>
 ### `00:11A1` · offset `$011A1`
 
-[`$4138 OP4ToOP1`](calls/41.md#s4138)
+| Selector and name | Provenance |
+|---|---|
+| [`$4138 OP4ToOP1`](calls/41.md#s4138) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4138, including easydata.8xk at `14:60D6` (1×).
 
@@ -2659,7 +2831,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011A6"></a>
 ### `00:11A6` · offset `$011A6`
 
-[`$413B OP5ToOP1`](calls/41.md#s413B)
+| Selector and name | Provenance |
+|---|---|
+| [`$413B OP5ToOP1`](calls/41.md#s413B) | TI, TI SDK, Wilson |
 
 - ◆ `02:4BAC` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
 - ◆ `02:4BEE` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
@@ -2712,7 +2886,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011AB"></a>
 ### `00:11AB` · offset `$011AB`
 
-[`$413E OP3ToOP1`](calls/41.md#s413E)
+| Selector and name | Provenance |
+|---|---|
+| [`$413E OP3ToOP1`](calls/41.md#s413E) | TI, TI SDK, Wilson |
 
 - ◆ `00:0BD8` JP · [`$4054 Min`](calls/40.md#s4054)
 - ◆ `00:0BE4` JP · [`$4057 Max`](calls/40.md#s4057)
@@ -2792,21 +2968,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011B0"></a>
 ### `00:11B0` · offset `$011B0`
 
-[`$4141 OP6ToOP5`](calls/41.md#s4141)
+| Selector and name | Provenance |
+|---|---|
+| [`$4141 OP6ToOP5`](calls/41.md#s4141) | TI, TI SDK, Wilson |
 
 - `1A:69A2` CALL
 
 <a id="p0011B5"></a>
 ### `00:11B5` · offset `$011B5`
 
-[`$4144 OP4ToOP5`](calls/41.md#s4144)
+| Selector and name | Provenance |
+|---|---|
+| [`$4144 OP4ToOP5`](calls/41.md#s4144) | TI, TI SDK, Wilson |
 
 - ◆ `02:4946` CALL · [`$4648 MAXMINLST`](calls/46.md#s4648)
 
 <a id="p0011BD"></a>
 ### `00:11BD` · offset `$011BD`
 
-[`$4147 OP3ToOP5`](calls/41.md#s4147)
+| Selector and name | Provenance |
+|---|---|
+| [`$4147 OP3ToOP5`](calls/41.md#s4147) | TI, TI SDK, Wilson |
 
 - `07:6940` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
 - `07:694A` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
@@ -2815,7 +2997,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011C5"></a>
 ### `00:11C5` · offset `$011C5`
 
-[`$414A OP2ToOP5`](calls/41.md#s414A)
+| Selector and name | Provenance |
+|---|---|
+| [`$414A OP2ToOP5`](calls/41.md#s414A) | TI, TI SDK, Wilson |
 
 - ◆ `02:4FA0` CALL · [`$40F6 RToP`](calls/40.md#s40F6)
 - `02:7524` CALL · [`$40C6 SinHCosH`](calls/40.md#s40C6), [`$40C9 TanH`](calls/40.md#s40C9), [`$40CC CosH`](calls/40.md#s40CC), [`$40CF SinH`](calls/40.md#s40CF)
@@ -2825,7 +3009,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011CD"></a>
 ### `00:11CD` · offset `$011CD`
 
-[`$414D OP2ToOP6`](calls/41.md#s414D)
+| Selector and name | Provenance |
+|---|---|
+| [`$414D OP2ToOP6`](calls/41.md#s414D) | TI, TI SDK, Wilson |
 
 - ◆ `02:69E8` CALL · [`$4FFF PolarDerivativeComponents`](calls/4F.md#s4FFF)
 - ◆ `02:6B2F` CALL · [`$4E9D CSqRoot`](calls/4E.md#s4E9D)
@@ -2837,7 +3023,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011D5"></a>
 ### `00:11D5` · offset `$011D5`
 
-[`$4150 OP1ToOP6`](calls/41.md#s4150)
+| Selector and name | Provenance |
+|---|---|
+| [`$4150 OP1ToOP6`](calls/41.md#s4150) | TI, TI SDK, Wilson |
 
 - ◆ `02:4B65` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
 - ◆ `02:4F82` CALL · [`$40F3 PToR`](calls/40.md#s40F3)
@@ -2889,7 +3077,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011DD"></a>
 ### `00:11DD` · offset `$011DD`
 
-[`$4153 OP1ToOP5`](calls/41.md#s4153)
+| Selector and name | Provenance |
+|---|---|
+| [`$4153 OP1ToOP5`](calls/41.md#s4153) | TI, TI SDK, Wilson |
 
 - `02:40C6` CALL
 - `02:4175` CALL
@@ -2950,7 +3140,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011E5"></a>
 ### `00:11E5` · offset `$011E5`
 
-[`$4156 OP2ToOP1`](calls/41.md#s4156)
+| Selector and name | Provenance |
+|---|---|
+| [`$4156 OP2ToOP1`](calls/41.md#s4156) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4156, including easydata.8xk at `15:447B` (1×), easydata.8xk at `15:4C50` (3×).
 
@@ -3019,7 +3211,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011EB"></a>
 ### `00:11EB` · offset `$011EB`
 
-[`$4159 Mov11B`](calls/41.md#s4159)
+| Selector and name | Provenance |
+|---|---|
+| [`$4159 Mov11B`](calls/41.md#s4159) | WikiTI, Wilson |
 
 - ◆ `00:1146` JP · [`$4114 OP3ToOP4`](calls/41.md#s4114)
 - ◆ `00:114F` JP · [`$4117 OP1ToOP4`](calls/41.md#s4117)
@@ -3046,7 +3240,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011ED"></a>
 ### `00:11ED` · offset `$011ED`
 
-[`$415C Mov10B`](calls/41.md#s415C)
+| Selector and name | Provenance |
+|---|---|
+| [`$415C Mov10B`](calls/41.md#s415C) | TI, TI SDK, Wilson |
 
 - ◆ `00:11EB` fallthrough · [`$4159 Mov11B`](calls/41.md#s4159)
 - `07:77EB` CALL
@@ -3055,7 +3251,10 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011EF"></a>
 ### `00:11EF` · offset `$011EF`
 
-[`$415F Mov9B`](calls/41.md#s415F), [`$4162 mov9B2`](calls/41.md#s4162)
+| Selector and name | Provenance |
+|---|---|
+| [`$415F Mov9B`](calls/41.md#s415F) | TI, TI SDK, Wilson |
+| [`$4162 mov9B2`](calls/41.md#s4162) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 4 sites for $415F, including easydata.8xk at `15:44C7` (1×), easydata.8xk at `15:44D0` (1×), easydata.8xk at `14:6127` (1×).
 
@@ -3184,7 +3383,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011F1"></a>
 ### `00:11F1` · offset `$011F1`
 
-[`$4165 Mov8B`](calls/41.md#s4165)
+| Selector and name | Provenance |
+|---|---|
+| [`$4165 Mov8B`](calls/41.md#s4165) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4165, including por83f.8xk at `15:6634` (1×).
 
@@ -3216,7 +3417,10 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0011F3"></a>
 ### `00:11F3` · offset `$011F3`
 
-[`$4168 Mov7B`](calls/41.md#s4168), [`$416B Mov7B2`](calls/41.md#s416B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4168 Mov7B`](calls/41.md#s4168) | TI, TI SDK, Wilson |
+| [`$416B Mov7B2`](calls/41.md#s416B) | Wilson |
 
 - ◆ `00:11F1` fallthrough · [`$4165 Mov8B`](calls/41.md#s4165)
 - ◆ `00:1225` JR
@@ -3231,7 +3435,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001244"></a>
 ### `00:1244` · offset `$01244`
 
-[`$416E OP2ToOP3`](calls/41.md#s416E)
+| Selector and name | Provenance |
+|---|---|
+| [`$416E OP2ToOP3`](calls/41.md#s416E) | TI, TI SDK, Wilson |
 
 - ◆ `02:6C4B` CALL · [`$4EB8 CMltByReal`](calls/4E.md#s4EB8), [`$4EBB CDivByReal`](calls/4E.md#s4EBB)
 - ◆ `02:6C65` CALL · [`$4EBE CTrunc`](calls/4E.md#s4EBE)
@@ -3243,7 +3449,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00124C"></a>
 ### `00:124C` · offset `$0124C`
 
-[`$4171 OP4ToOP3`](calls/41.md#s4171)
+| Selector and name | Provenance |
+|---|---|
+| [`$4171 OP4ToOP3`](calls/41.md#s4171) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -3251,7 +3459,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001251"></a>
 ### `00:1251` · offset `$01251`
 
-[`$4174 OP5ToOP3`](calls/41.md#s4174)
+| Selector and name | Provenance |
+|---|---|
+| [`$4174 OP5ToOP3`](calls/41.md#s4174) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -3259,7 +3469,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001256"></a>
 ### `00:1256` · offset `$01256`
 
-[`$4177 OP4ToOP6`](calls/41.md#s4177)
+| Selector and name | Provenance |
+|---|---|
+| [`$4177 OP4ToOP6`](calls/41.md#s4177) | TI, TI SDK, Wilson |
 
 - `18:63CA` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
 - `18:65DB` CALL
@@ -3267,7 +3479,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00125E"></a>
 ### `00:125E` · offset `$0125E`
 
-[`$417A Mov9ToOP1`](calls/41.md#s417A)
+| Selector and name | Provenance |
+|---|---|
+| [`$417A Mov9ToOP1`](calls/41.md#s417A) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 8 sites for $417A, including conicgrz.8xk at `15:419F` (1×), datamin1.8xk at `15:513C` (1×), datamin1.8xk at `15:516A` (4×).
 
@@ -3460,7 +3674,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001263"></a>
 ### `00:1263` · offset `$01263`
 
-[`$417D Mov9OP1OP2`](calls/41.md#s417D)
+| Selector and name | Provenance |
+|---|---|
+| [`$417D Mov9OP1OP2`](calls/41.md#s417D) | TI, TI SDK, Wilson |
 
 - `04:606E` CALL · [`$485E ZmSquare`](calls/48.md#s485E)
 - `06:529D` CALL
@@ -3471,7 +3687,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001264"></a>
 ### `00:1264` · offset `$01264`
 
-[`$4180 Mov9ToOP2`](calls/41.md#s4180)
+| Selector and name | Provenance |
+|---|---|
+| [`$4180 Mov9ToOP2`](calls/41.md#s4180) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4180, including easydata.8xk at `15:4C73` (1×).
 
@@ -3541,7 +3759,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001269"></a>
 ### `00:1269` · offset `$01269`
 
-[`$4183 MovFrOP1`](calls/41.md#s4183)
+| Selector and name | Provenance |
+|---|---|
+| [`$4183 MovFrOP1`](calls/41.md#s4183) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 4 sites for $4183, including Omnicalc at `15:60A5` (1×), easydata.8xk at `15:4C24` (1×), easydata.8xk at `15:4487` (1×).
 
@@ -3678,14 +3898,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00126E"></a>
 ### `00:126E` · offset `$0126E`
 
-[`$4186 OP4Set1`](calls/41.md#s4186)
+| Selector and name | Provenance |
+|---|---|
+| [`$4186 OP4Set1`](calls/41.md#s4186) | TI, TI SDK, Wilson |
 
 - ◆ `1A:42F8` CALL · [`$4BA0 LogGamma`](calls/4B.md#s4BA0)
 
 <a id="p001273"></a>
 ### `00:1273` · offset `$01273`
 
-[`$4189 OP3Set1`](calls/41.md#s4189)
+| Selector and name | Provenance |
+|---|---|
+| [`$4189 OP3Set1`](calls/41.md#s4189) | TI, TI SDK, Wilson |
 
 - ◆ `02:6A8E` CALL · [`$4E91 CRecip`](calls/4E.md#s4E91)
 - ◆ `19:413C` CALL · [`$4B85 Factorial`](calls/4B.md#s4B85)
@@ -3693,7 +3917,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001278"></a>
 ### `00:1278` · offset `$01278`
 
-[`$418C OP2Set8`](calls/41.md#s418C)
+| Selector and name | Provenance |
+|---|---|
+| [`$418C OP2Set8`](calls/41.md#s418C) | TI, TI SDK, Wilson |
 
 - `19:4B3A` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
 - ◆ `1A:42EF` CALL · [`$4BA0 LogGamma`](calls/4B.md#s4BA0)
@@ -3701,7 +3927,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00127F"></a>
 ### `00:127F` · offset `$0127F`
 
-[`$418F OP2Set5`](calls/41.md#s418F)
+| Selector and name | Provenance |
+|---|---|
+| [`$418F OP2Set5`](calls/41.md#s418F) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -3709,7 +3937,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001281"></a>
 ### `00:1281` · offset `$01281`
 
-[`$4192 OP2SetA`](calls/41.md#s4192)
+| Selector and name | Provenance |
+|---|---|
+| [`$4192 OP2SetA`](calls/41.md#s4192) | TI, TI SDK, Wilson |
 
 - ◆ `00:127F` fallthrough · [`$418F OP2Set5`](calls/41.md#s418F)
 - ◆ `00:12F4` JR · [`$41BC OP2Set0`](calls/41.md#s41BC)
@@ -3717,7 +3947,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001286"></a>
 ### `00:1286` · offset `$01286`
 
-[`$4195 OP2Set4`](calls/41.md#s4195)
+| Selector and name | Provenance |
+|---|---|
+| [`$4195 OP2Set4`](calls/41.md#s4195) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -3725,7 +3957,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00128D"></a>
 ### `00:128D` · offset `$0128D`
 
-[`$4198 OP2Set3`](calls/41.md#s4198)
+| Selector and name | Provenance |
+|---|---|
+| [`$4198 OP2Set3`](calls/41.md#s4198) | TI, TI SDK, Wilson |
 
 - `02:42CD` CALL
 - ◆ `02:466B` CALL · [`$4627 ROWECH_POLY`](calls/46.md#s4627), [`$462A ROWECHELON`](calls/46.md#s462A)
@@ -3740,7 +3974,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001295"></a>
 ### `00:1295` · offset `$01295`
 
-[`$419B OP1Set1`](calls/41.md#s419B)
+| Selector and name | Provenance |
+|---|---|
+| [`$419B OP1Set1`](calls/41.md#s419B) | TI, TI SDK, Wilson |
 
 - ◆ `00:0ECA` CALL · [`$4096 FPRecip`](calls/40.md#s4096)
 - `02:410A` CALL
@@ -3810,7 +4046,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00129A"></a>
 ### `00:129A` · offset `$0129A`
 
-[`$419E OP1Set4`](calls/41.md#s419E)
+| Selector and name | Provenance |
+|---|---|
+| [`$419E OP1Set4`](calls/41.md#s419E) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -3818,7 +4056,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012A1"></a>
 ### `00:12A1` · offset `$012A1`
 
-[`$41A1 OP1Set3`](calls/41.md#s41A1)
+| Selector and name | Provenance |
+|---|---|
+| [`$41A1 OP1Set3`](calls/41.md#s41A1) | TI, TI SDK, Wilson |
 
 - `02:5DF9` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - `02:5E0E` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -3827,7 +4067,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012A8"></a>
 ### `00:12A8` · offset `$012A8`
 
-[`$41A4 OP3Set2`](calls/41.md#s41A4)
+| Selector and name | Provenance |
+|---|---|
+| [`$41A4 OP3Set2`](calls/41.md#s41A4) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -3835,7 +4077,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012AD"></a>
 ### `00:12AD` · offset `$012AD`
 
-[`$41A7 OP1Set2`](calls/41.md#s41A7)
+| Selector and name | Provenance |
+|---|---|
+| [`$41A7 OP1Set2`](calls/41.md#s41A7) | TI, TI SDK, Wilson |
 
 - `02:750C` CALL · [`$40C6 SinHCosH`](calls/40.md#s40C6), [`$40C9 TanH`](calls/40.md#s40C9), [`$40CC CosH`](calls/40.md#s40CC), [`$40CF SinH`](calls/40.md#s40CF)
 - `19:48EA` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -3844,7 +4088,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012B2"></a>
 ### `00:12B2` · offset `$012B2`
 
-[`$41AA OP2Set2`](calls/41.md#s41AA)
+| Selector and name | Provenance |
+|---|---|
+| [`$41AA OP2Set2`](calls/41.md#s41AA) | TI, TI SDK, Wilson |
 
 - ◆ `02:6DE3` CALL · [`$40AB LnX`](calls/40.md#s40AB), [`$40AE LogX`](calls/40.md#s40AE)
 - ◆ `19:73DB` CALL
@@ -3857,7 +4103,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012BD"></a>
 ### `00:12BD` · offset `$012BD`
 
-[`$41AD OP2Set1`](calls/41.md#s41AD)
+| Selector and name | Provenance |
+|---|---|
+| [`$41AD OP2Set1`](calls/41.md#s41AD) | TI, TI SDK, Wilson |
 
 - ◆ `00:0C16` CALL · [`$4069 Plus1`](calls/40.md#s4069)
 - ◆ `00:0C25` CALL · [`$406C Minus1`](calls/40.md#s406C)
@@ -3897,7 +4145,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012CC"></a>
 ### `00:12CC` · offset `$012CC`
 
-[`$41B0 Zero16D`](calls/41.md#s41B0)
+| Selector and name | Provenance |
+|---|---|
+| [`$41B0 Zero16D`](calls/41.md#s41B0) | TI, TI SDK, Wilson |
 
 - ◆ `00:12FF` JR
 - ◆ `02:6F7B` CALL · [`$40B4 EToX`](calls/40.md#s40B4), [`$40B7 TenX`](calls/40.md#s40B7)
@@ -3906,7 +4156,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012DD"></a>
 ### `00:12DD` · offset `$012DD`
 
-[`$41B3 OP5Set0`](calls/41.md#s41B3)
+| Selector and name | Provenance |
+|---|---|
+| [`$41B3 OP5Set0`](calls/41.md#s41B3) | TI, TI SDK, Wilson |
 
 - `1A:7658` CALL · [`$4BA9 ORDSTAT`](calls/4B.md#s4BA9)
 - ◆ `1A:77B4` CALL
@@ -3916,7 +4168,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012E2"></a>
 ### `00:12E2` · offset `$012E2`
 
-[`$41B6 OP4Set0`](calls/41.md#s41B6)
+| Selector and name | Provenance |
+|---|---|
+| [`$41B6 OP4Set0`](calls/41.md#s41B6) | TI, TI SDK, Wilson |
 
 - `02:5556` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:56C0` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -3932,7 +4186,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012E7"></a>
 ### `00:12E7` · offset `$012E7`
 
-[`$41B9 OP3Set0`](calls/41.md#s41B9)
+| Selector and name | Provenance |
+|---|---|
+| [`$41B9 OP3Set0`](calls/41.md#s41B9) | TI, TI SDK, Wilson |
 
 - `02:5E29` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - `1A:47D3` CALL
@@ -3941,7 +4197,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012F3"></a>
 ### `00:12F3` · offset `$012F3`
 
-[`$41BC OP2Set0`](calls/41.md#s41BC)
+| Selector and name | Provenance |
+|---|---|
+| [`$41BC OP2Set0`](calls/41.md#s41BC) | TI, TI SDK, Wilson |
 
 - ◆ `00:10B7` CALL · [`$4105 COP1Set0`](calls/41.md#s4105)
 - ◆ `00:113B` CALL · [`$4111 CpOP1OP2`](calls/41.md#s4111)
@@ -3970,7 +4228,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012F6"></a>
 ### `00:12F6` · offset `$012F6`
 
-[`$41BF OP1Set0`](calls/41.md#s41BF)
+| Selector and name | Provenance |
+|---|---|
+| [`$41BF OP1Set0`](calls/41.md#s41BF) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 6 sites for $41BF, including conicgrz.8xk at `15:4178` (25×), conicgrz.8xk at `15:417E` (25×), datamin1.8xk at `15:5643` (1×).
 
@@ -4083,7 +4343,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0012F9"></a>
 ### `00:12F9` · offset `$012F9`
 
-[`$41C2 SetNum0`](calls/41.md#s41C2)
+| Selector and name | Provenance |
+|---|---|
+| [`$41C2 SetNum0`](calls/41.md#s41C2) | WikiTI |
 
 - ◆ `00:12E0` JR · [`$41B3 OP5Set0`](calls/41.md#s41B3)
 - ◆ `00:12E5` JR · [`$41B6 OP4Set0`](calls/41.md#s41B6)
@@ -4095,7 +4357,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001301"></a>
 ### `00:1301` · offset `$01301`
 
-[`$41C5 ZeroOP1`](calls/41.md#s41C5)
+| Selector and name | Provenance |
+|---|---|
+| [`$41C5 ZeroOP1`](calls/41.md#s41C5) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 5 sites for $41C5, including conicgrz.8xk at `15:414B` (25×), conicgrz.8xk at `15:4EBB` (25×), conicgrz.8xk at `15:4192` (1×).
 
@@ -4137,7 +4401,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001306"></a>
 ### `00:1306` · offset `$01306`
 
-[`$41C8 ZeroOP2`](calls/41.md#s41C8)
+| Selector and name | Provenance |
+|---|---|
+| [`$41C8 ZeroOP2`](calls/41.md#s41C8) | TI, TI SDK, Wilson |
 
 - ◆ `00:10F5` CALL · [`$4111 CpOP1OP2`](calls/41.md#s4111)
 - ◆ `02:6CF2` CALL · [`$409C SqRoot`](calls/40.md#s409C)
@@ -4149,7 +4415,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00130B"></a>
 ### `00:130B` · offset `$0130B`
 
-[`$41CB ZeroOP3`](calls/41.md#s41CB)
+| Selector and name | Provenance |
+|---|---|
+| [`$41CB ZeroOP3`](calls/41.md#s41CB) | TI, TI SDK, Wilson |
 
 - ◆ `00:0D34` CALL · [`$4084 FPMult`](calls/40.md#s4084)
 - ◆ `02:6CE1` CALL · [`$409C SqRoot`](calls/40.md#s409C)
@@ -4159,7 +4427,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00130E"></a>
 ### `00:130E` · offset `$0130E`
 
-[`$41CE ZeroOP`](calls/41.md#s41CE)
+| Selector and name | Provenance |
+|---|---|
+| [`$41CE ZeroOP`](calls/41.md#s41CE) | TI, TI SDK, Wilson |
 
 - ◆ `00:1304` JR · [`$41C5 ZeroOP1`](calls/41.md#s41C5)
 - ◆ `00:1309` JR · [`$41C8 ZeroOP2`](calls/41.md#s41C8)
@@ -4170,7 +4440,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001316"></a>
 ### `00:1316` · offset `$01316`
 
-[`$41D1 ClrLp`](calls/41.md#s41D1)
+| Selector and name | Provenance |
+|---|---|
+| [`$41D1 ClrLp`](calls/41.md#s41D1) | TI, TI SDK, Wilson |
 
 - ◆ `00:1319` DJNZ
 - ◆ `00:13BE` CALL · [`$41EF SHRDRND`](calls/41.md#s41EF)
@@ -4180,7 +4452,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00131D"></a>
 ### `00:131D` · offset `$0131D`
 
-[`$41D4 ShRAcc`](calls/41.md#s41D4)
+| Selector and name | Provenance |
+|---|---|
+| [`$41D4 ShRAcc`](calls/41.md#s41D4) | TI, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 22 sites for $41D4, including NoteFlio.8xk at `15:79D5` (181×), PlySmlt2.8xk at `15:41A2` (180×), dan83f.8xk at `15:4087` (181×).
 
@@ -4208,7 +4482,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001325"></a>
 ### `00:1325` · offset `$01325`
 
-[`$41D7 ShLAcc`](calls/41.md#s41D7)
+| Selector and name | Provenance |
+|---|---|
+| [`$41D7 ShLAcc`](calls/41.md#s41D7) | WikiTI, Wilson |
 
 - ◆ `00:13F4` CALL
 - ◆ `02:5044` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -4223,7 +4499,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001333"></a>
 ### `00:1333` · offset `$01333`
 
-[`$41DA ShR18`](calls/41.md#s41DA)
+| Selector and name | Provenance |
+|---|---|
+| [`$41DA ShR18`](calls/41.md#s41DA) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -4231,14 +4509,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001334"></a>
 ### `00:1334` · offset `$01334`
 
-[`$41DD SHR18A`](calls/41.md#s41DD)
+| Selector and name | Provenance |
+|---|---|
+| [`$41DD SHR18A`](calls/41.md#s41DD) | Wilson |
 
 - ◆ `00:1333` fallthrough · [`$41DA ShR18`](calls/41.md#s41DA)
 
 <a id="p00133C"></a>
 ### `00:133C` · offset `$0133C`
 
-[`$41E0 SHR16`](calls/41.md#s41E0)
+| Selector and name | Provenance |
+|---|---|
+| [`$41E0 SHR16`](calls/41.md#s41E0) | Wilson |
 
 - ◆ `00:0C5C` CALL · [`$4072 FPAdd`](calls/40.md#s4072)
 - ◆ `00:0C92` CALL · [`$4072 FPAdd`](calls/40.md#s4072)
@@ -4249,7 +4531,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001340"></a>
 ### `00:1340` · offset `$01340`
 
-[`$41E3 SHR14`](calls/41.md#s41E3)
+| Selector and name | Provenance |
+|---|---|
+| [`$41E3 SHR14`](calls/41.md#s41E3) | Wilson |
 
 - ◆ `00:132E` JR
 - ◆ `00:133F` fallthrough · [`$41DD SHR18A`](calls/41.md#s41DD), [`$41E0 SHR16`](calls/41.md#s41E0)
@@ -4258,7 +4542,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001370"></a>
 ### `00:1370` · offset `$01370`
 
-[`$41E6 SHL16`](calls/41.md#s41E6)
+| Selector and name | Provenance |
+|---|---|
+| [`$41E6 SHL16`](calls/41.md#s41E6) | Wilson |
 
 - `19:5F92` CALL · [`$45DF MenCatRet`](calls/45.md#s45DF)
 - `19:5F98` CALL · [`$45DF MenCatRet`](calls/45.md#s45DF)
@@ -4266,7 +4552,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001374"></a>
 ### `00:1374` · offset `$01374`
 
-[`$41E9 SHL14`](calls/41.md#s41E9)
+| Selector and name | Provenance |
+|---|---|
+| [`$41E9 SHL14`](calls/41.md#s41E9) | Wilson |
 
 - ◆ `00:135F` JR
 - ◆ `00:1373` fallthrough · [`$41E6 SHL16`](calls/41.md#s41E6)
@@ -4274,7 +4562,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001394"></a>
 ### `00:1394` · offset `$01394`
 
-[`$41EC SRDO1`](calls/41.md#s41EC)
+| Selector and name | Provenance |
+|---|---|
+| [`$41EC SRDO1`](calls/41.md#s41EC) | Wilson |
 
 - ◆ `02:6E32` CALL · [`$40AB LnX`](calls/40.md#s40AB), [`$40AE LogX`](calls/40.md#s40AE)
 - ◆ `02:6F45` CALL · [`$40B4 EToX`](calls/40.md#s40B4), [`$40B7 TenX`](calls/40.md#s40B7)
@@ -4283,7 +4573,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0013A1"></a>
 ### `00:13A1` · offset `$013A1`
 
-[`$41EF SHRDRND`](calls/41.md#s41EF)
+| Selector and name | Provenance |
+|---|---|
+| [`$41EF SHRDRND`](calls/41.md#s41EF) | Wilson |
 
 - ◆ `00:1390` JR
 - ◆ `00:1397` JR · [`$41EC SRDO1`](calls/41.md#s41EC)
@@ -4291,14 +4583,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0013E1"></a>
 ### `00:13E1` · offset `$013E1`
 
-[`$41F2 MANTPA`](calls/41.md#s41F2)
+| Selector and name | Provenance |
+|---|---|
+| [`$41F2 MANTPA`](calls/41.md#s41F2) | Wilson |
 
 - ◆ `02:73BC` CALL · [`$40BA SinCosRad`](calls/40.md#s40BA), [`$40BD Sin`](calls/40.md#s40BD), [`$40C0 Cos`](calls/40.md#s40C0), [`$40C3 Tan`](calls/40.md#s40C3)
 
 <a id="p0013E3"></a>
 ### `00:13E3` · offset `$013E3`
 
-[`$41F5 ADDPROP`](calls/41.md#s41F5)
+| Selector and name | Provenance |
+|---|---|
+| [`$41F5 ADDPROP`](calls/41.md#s41F5) | Wilson |
 
 - ◆ `00:13E1` fallthrough · [`$41F2 MANTPA`](calls/41.md#s41F2)
 - ◆ `00:13F9` JR
@@ -4308,7 +4604,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0013E4"></a>
 ### `00:13E4` · offset `$013E4`
 
-[`$41F8 ADDPROPLP`](calls/41.md#s41F8)
+| Selector and name | Provenance |
+|---|---|
+| [`$41F8 ADDPROPLP`](calls/41.md#s41F8) | Wilson |
 
 - ◆ `00:13DD` JR · [`$41EF SHRDRND`](calls/41.md#s41EF)
 - ◆ `00:13E3` fallthrough · [`$41F5 ADDPROP`](calls/41.md#s41F5)
@@ -4317,7 +4615,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001427"></a>
 ### `00:1427` · offset `$01427`
 
-[`$41FB ADD16D`](calls/41.md#s41FB)
+| Selector and name | Provenance |
+|---|---|
+| [`$41FB ADD16D`](calls/41.md#s41FB) | Wilson |
 
 - ◆ `00:0F19` CALL · [`$4099 FPDiv`](calls/40.md#s4099)
 - ◆ `00:1401` JR
@@ -4330,7 +4630,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00142D"></a>
 ### `00:142D` · offset `$0142D`
 
-[`$41FE ADD14D`](calls/41.md#s41FE)
+| Selector and name | Provenance |
+|---|---|
+| [`$41FE ADD14D`](calls/41.md#s41FE) | Wilson |
 
 - ◆ `00:142C` fallthrough · [`$41FB ADD16D`](calls/41.md#s41FB)
 - ◆ `00:147F` JR
@@ -4339,7 +4641,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00149C"></a>
 ### `00:149C` · offset `$0149C`
 
-[`$4201 SUB16D`](calls/42.md#s4201)
+| Selector and name | Provenance |
+|---|---|
+| [`$4201 SUB16D`](calls/42.md#s4201) | Wilson |
 
 - ◆ `00:0EFF` CALL · [`$4099 FPDiv`](calls/40.md#s4099)
 - ◆ `00:1463` JR
@@ -4352,7 +4656,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0014A2"></a>
 ### `00:14A2` · offset `$014A2`
 
-[`$4204 SUB14D`](calls/42.md#s4204)
+| Selector and name | Provenance |
+|---|---|
+| [`$4204 SUB14D`](calls/42.md#s4204) | Wilson |
 
 - ◆ `00:14A1` fallthrough · [`$4201 SUB16D`](calls/42.md#s4201)
 - ◆ `00:14D1` JR
@@ -4362,14 +4668,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0014E5"></a>
 ### `00:14E5` · offset `$014E5`
 
-[`$4207 OP2ExOP6`](calls/42.md#s4207)
+| Selector and name | Provenance |
+|---|---|
+| [`$4207 OP2ExOP6`](calls/42.md#s4207) | TI, TI SDK, Wilson |
 
 - ◆ `02:6BD1` CALL · [`$4EA9 CEtoX`](calls/4E.md#s4EA9)
 
 <a id="p0014EA"></a>
 ### `00:14EA` · offset `$014EA`
 
-[`$420A OP5ExOP6`](calls/42.md#s420A)
+| Selector and name | Provenance |
+|---|---|
+| [`$420A OP5ExOP6`](calls/42.md#s420A) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -4377,7 +4687,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0014F2"></a>
 ### `00:14F2` · offset `$014F2`
 
-[`$420D OP1ExOP5`](calls/42.md#s420D)
+| Selector and name | Provenance |
+|---|---|
+| [`$420D OP1ExOP5`](calls/42.md#s420D) | TI, TI SDK, Wilson |
 
 - ◆ `02:4BBB` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
 - `04:4C1E` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -4387,7 +4699,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0014F7"></a>
 ### `00:14F7` · offset `$014F7`
 
-[`$4210 OP1ExOP6`](calls/42.md#s4210)
+| Selector and name | Provenance |
+|---|---|
+| [`$4210 OP1ExOP6`](calls/42.md#s4210) | TI, TI SDK, Wilson |
 
 - ◆ `02:4BA3` CALL · [`$4657 ToFrac`](calls/46.md#s4657)
 - ◆ `02:6B7E` CALL · [`$4EA0 CLN`](calls/4E.md#s4EA0)
@@ -4398,7 +4712,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0014FC"></a>
 ### `00:14FC` · offset `$014FC`
 
-[`$4213 OP2ExOP4`](calls/42.md#s4213)
+| Selector and name | Provenance |
+|---|---|
+| [`$4213 OP2ExOP4`](calls/42.md#s4213) | TI, TI SDK, Wilson |
 
 - `02:5435` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:5444` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -4409,7 +4725,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001501"></a>
 ### `00:1501` · offset `$01501`
 
-[`$4216 OP2ExOP5`](calls/42.md#s4216)
+| Selector and name | Provenance |
+|---|---|
+| [`$4216 OP2ExOP5`](calls/42.md#s4216) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -4417,7 +4735,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001509"></a>
 ### `00:1509` · offset `$01509`
 
-[`$4219 OP1ExOP3`](calls/42.md#s4219)
+| Selector and name | Provenance |
+|---|---|
+| [`$4219 OP1ExOP3`](calls/42.md#s4219) | TI, TI SDK, Wilson |
 
 - `02:5432` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:543E` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -4428,7 +4748,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00150E"></a>
 ### `00:150E` · offset `$0150E`
 
-[`$421C OP1ExOP4`](calls/42.md#s421C)
+| Selector and name | Provenance |
+|---|---|
+| [`$421C OP1ExOP4`](calls/42.md#s421C) | TI, TI SDK, Wilson |
 
 - ◆ `02:4F94` CALL · [`$40F3 PToR`](calls/40.md#s40F3)
 - ◆ `02:6A76` CALL · [`$4E8E CMult`](calls/4E.md#s4E8E)
@@ -4443,7 +4765,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00151C"></a>
 ### `00:151C` · offset `$0151C`
 
-[`$421F OP1ExOP2`](calls/42.md#s421F)
+| Selector and name | Provenance |
+|---|---|
+| [`$421F OP1ExOP2`](calls/42.md#s421F) | TI, TI SDK, Wilson |
 
 - `02:4F59` CALL
 - `02:4F64` CALL
@@ -4475,7 +4799,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001524"></a>
 ### `00:1524` · offset `$01524`
 
-[`$4222 ExLp`](calls/42.md#s4222)
+| Selector and name | Provenance |
+|---|---|
+| [`$4222 ExLp`](calls/42.md#s4222) | TI, TI SDK, Wilson |
 
 - ◆ `00:1522` fallthrough · [`$4207 OP2ExOP6`](calls/42.md#s4207), [`$420A OP5ExOP6`](calls/42.md#s420A), [`$420D OP1ExOP5`](calls/42.md#s420D), [`$4210 OP1ExOP6`](calls/42.md#s4210), [`$4213 OP2ExOP4`](calls/42.md#s4213), [`$4216 OP2ExOP5`](calls/42.md#s4216), [`$4219 OP1ExOP3`](calls/42.md#s4219), [`$421C OP1ExOP4`](calls/42.md#s421C), [`$421F OP1ExOP2`](calls/42.md#s421F)
 - ◆ `00:152B` DJNZ
@@ -4487,7 +4813,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00152E"></a>
 ### `00:152E` · offset `$0152E`
 
-[`$4225 CkOP1C0`](calls/42.md#s4225)
+| Selector and name | Provenance |
+|---|---|
+| [`$4225 CkOP1C0`](calls/42.md#s4225) | TI, TI SDK, Wilson |
 
 - `02:54B4` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - ◆ `02:6BE6` CALL · [`$4EAC CXrootY`](calls/4E.md#s4EAC)
@@ -4496,7 +4824,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001533"></a>
 ### `00:1533` · offset `$01533`
 
-[`$4228 CkOP1FP0`](calls/42.md#s4228)
+| Selector and name | Provenance |
+|---|---|
+| [`$4228 CkOP1FP0`](calls/42.md#s4228) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4228, including easydata.8xk at `15:4C39` (1×).
 
@@ -4570,7 +4900,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001538"></a>
 ### `00:1538` · offset `$01538`
 
-[`$422B CkOP2FP0`](calls/42.md#s422B)
+| Selector and name | Provenance |
+|---|---|
+| [`$422B CkOP2FP0`](calls/42.md#s422B) | TI, TI SDK, Wilson |
 
 - ◆ `00:0C3C` CALL · [`$4072 FPAdd`](calls/40.md#s4072)
 - ◆ `00:0D27` CALL · [`$4084 FPMult`](calls/40.md#s4084)
@@ -4603,7 +4935,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001541"></a>
 ### `00:1541` · offset `$01541`
 
-[`$422E PosNo0Int`](calls/42.md#s422E)
+| Selector and name | Provenance |
+|---|---|
+| [`$422E PosNo0Int`](calls/42.md#s422E) | TI, TI SDK, Wilson |
 
 - `02:60C6` CALL
 - `02:6128` CALL · [`$4675 ThreeExec`](calls/46.md#s4675), [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -4614,7 +4948,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001547"></a>
 ### `00:1547` · offset `$01547`
 
-[`$4231 CkPosInt`](calls/42.md#s4231)
+| Selector and name | Provenance |
+|---|---|
+| [`$4231 CkPosInt`](calls/42.md#s4231) | TI, TI SDK |
 
 - ◆ `00:1546` fallthrough · [`$422E PosNo0Int`](calls/42.md#s422E)
 - ◆ `00:18EB` CALL · [`$42CD ErrD_OP1NotPosInt`](calls/42.md#s42CD)
@@ -4625,7 +4961,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001550"></a>
 ### `00:1550` · offset `$01550`
 
-[`$4234 CkInt`](calls/42.md#s4234)
+| Selector and name | Provenance |
+|---|---|
+| [`$4234 CkInt`](calls/42.md#s4234) | TI, TI SDK |
 
 - ◆ `00:154D` fallthrough · [`$4231 CkPosInt`](calls/42.md#s4231)
 - ◆ `03:5DBB` CALL · [`$479E XRootY`](calls/47.md#s479E), [`$47A1 YToX`](calls/47.md#s47A1)
@@ -4634,7 +4972,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001554"></a>
 ### `00:1554` · offset `$01554`
 
-[`$4237 CkOdd`](calls/42.md#s4237)
+| Selector and name | Provenance |
+|---|---|
+| [`$4237 CkOdd`](calls/42.md#s4237) | TI, TI SDK |
 
 - `03:5DA5` CALL · [`$479E XRootY`](calls/47.md#s479E), [`$47A1 YToX`](calls/47.md#s47A1)
 - ◆ `03:5DC4` CALL · [`$479E XRootY`](calls/47.md#s479E), [`$47A1 YToX`](calls/47.md#s47A1)
@@ -4642,7 +4982,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001589"></a>
 ### `00:1589` · offset `$01589`
 
-[`$423A CKOP1M`](calls/42.md#s423A)
+| Selector and name | Provenance |
+|---|---|
+| [`$423A CKOP1M`](calls/42.md#s423A) | Wilson |
 
 - ◆ `00:1586` JR
 - `02:725C` CALL · [`$40BA SinCosRad`](calls/40.md#s40BA), [`$40BD Sin`](calls/40.md#s40BD), [`$40C0 Cos`](calls/40.md#s40C0), [`$40C3 Tan`](calls/40.md#s40C3)
@@ -4650,7 +4992,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001598"></a>
 ### `00:1598` · offset `$01598`
 
-[`$423D GETCONOP1`](calls/42.md#s423D)
+| Selector and name | Provenance |
+|---|---|
+| [`$423D GETCONOP1`](calls/42.md#s423D) | WikiTI, Wilson |
 
 - `02:5D02` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - ◆ `02:767A` CALL · [`$40D2 ACosRad`](calls/40.md#s40D2), [`$40D8 ATan2Rad`](calls/40.md#s40D8), [`$40DB ASinRad`](calls/40.md#s40DB), [`$40DE ACos`](calls/40.md#s40DE), [`$40E4 ASin`](calls/40.md#s40E4), [`$40E7 ATan2`](calls/40.md#s40E7)
@@ -4663,7 +5007,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00159D"></a>
 ### `00:159D` · offset `$0159D`
 
-[`$4240 GETCONOP2`](calls/42.md#s4240)
+| Selector and name | Provenance |
+|---|---|
+| [`$4240 GETCONOP2`](calls/42.md#s4240) | WikiTI, Wilson |
 
 - ◆ `00:0CF3` CALL
 - ◆ `02:6BA8` CALL · [`$4EA3 CLog`](calls/4E.md#s4EA3)
@@ -4674,7 +5020,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0015B9"></a>
 ### `00:15B9` · offset `$015B9`
 
-[`$4243 PIDIV2`](calls/42.md#s4243)
+| Selector and name | Provenance |
+|---|---|
+| [`$4243 PIDIV2`](calls/42.md#s4243) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -4682,7 +5030,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0015C2"></a>
 ### `00:15C2` · offset `$015C2`
 
-[`$4246 PIDIV4`](calls/42.md#s4246)
+| Selector and name | Provenance |
+|---|---|
+| [`$4246 PIDIV4`](calls/42.md#s4246) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -4690,7 +5040,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0015EF"></a>
 ### `00:15EF` · offset `$015EF`
 
-[`$4249 TwoPiDigits`](calls/42.md#s4249)
+| Selector and name | Provenance |
+|---|---|
+| [`$4249 TwoPiDigits`](calls/42.md#s4249) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -4698,7 +5050,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0015F6"></a>
 ### `00:15F6` · offset `$015F6`
 
-[`$424C PiDigits`](calls/42.md#s424C)
+| Selector and name | Provenance |
+|---|---|
+| [`$424C PiDigits`](calls/42.md#s424C) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -4706,21 +5060,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00160B"></a>
 ### `00:160B` · offset `$0160B`
 
-[`$424F ExpToHex`](calls/42.md#s424F)
+| Selector and name | Provenance |
+|---|---|
+| [`$424F ExpToHex`](calls/42.md#s424F) | TI, TI SDK, Wilson |
 
 - ◆ `00:1618` CALL · [`$4252 OP1ExpToDec`](calls/42.md#s4252)
 
 <a id="p001615"></a>
 ### `00:1615` · offset `$01615`
 
-[`$4252 OP1ExpToDec`](calls/42.md#s4252)
+| Selector and name | Provenance |
+|---|---|
+| [`$4252 OP1ExpToDec`](calls/42.md#s4252) | TI, TI SDK, Wilson |
 
 - ◆ `02:6EB3` CALL · [`$40AB LnX`](calls/40.md#s40AB), [`$40AE LogX`](calls/40.md#s40AE)
 
 <a id="p001632"></a>
 ### `00:1632` · offset `$01632`
 
-[`$4255 CkOP2Pos`](calls/42.md#s4255)
+| Selector and name | Provenance |
+|---|---|
+| [`$4255 CkOP2Pos`](calls/42.md#s4255) | TI, TI SDK |
 
 - ◆ `02:75F2` CALL · [`$40D2 ACosRad`](calls/40.md#s40D2), [`$40D8 ATan2Rad`](calls/40.md#s40D8), [`$40DB ASinRad`](calls/40.md#s40DB), [`$40DE ACos`](calls/40.md#s40DE), [`$40E4 ASin`](calls/40.md#s40E4), [`$40E7 ATan2`](calls/40.md#s40E7)
 - `02:7BDA` CALL
@@ -4736,7 +5096,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001637"></a>
 ### `00:1637` · offset `$01637`
 
-[`$4258 CkOP1Pos`](calls/42.md#s4258)
+| Selector and name | Provenance |
+|---|---|
+| [`$4258 CkOP1Pos`](calls/42.md#s4258) | TI, TI SDK, Wilson |
 
 - ◆ `00:18DF` CALL · [`$42C7 ErrD_OP1NotPos`](calls/42.md#s42C7)
 - ◆ `02:5796` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
@@ -4776,7 +5138,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00163D"></a>
 ### `00:163D` · offset `$0163D`
 
-[`$425B ClrOP2S`](calls/42.md#s425B)
+| Selector and name | Provenance |
+|---|---|
+| [`$425B ClrOP2S`](calls/42.md#s425B) | TI, TI SDK, Wilson |
 
 - ◆ `00:0BEF` CALL · [`$405A AbsO1PAbsO2`](calls/40.md#s405A)
 - ◆ `00:10E7` CALL · [`$410E AbsO1O2Cp`](calls/41.md#s410E)
@@ -4788,7 +5152,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001642"></a>
 ### `00:1642` · offset `$01642`
 
-[`$425E ClrOP1S`](calls/42.md#s425E)
+| Selector and name | Provenance |
+|---|---|
+| [`$425E ClrOP1S`](calls/42.md#s425E) | TI, TI SDK, Wilson |
 
 - ◆ `00:0BEC` CALL · [`$405A AbsO1PAbsO2`](calls/40.md#s405A)
 - ◆ `00:10E4` CALL · [`$410E AbsO1O2Cp`](calls/41.md#s410E)
@@ -4834,7 +5200,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001649"></a>
 ### `00:1649` · offset `$01649`
 
-[`$4261 FDiv100`](calls/42.md#s4261)
+| Selector and name | Provenance |
+|---|---|
+| [`$4261 FDiv100`](calls/42.md#s4261) | WikiTI |
 
 - `02:5F9D` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - `02:5FA9` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -4845,7 +5213,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00164C"></a>
 ### `00:164C` · offset `$0164C`
 
-[`$4264 FDiv10`](calls/42.md#s4264)
+| Selector and name | Provenance |
+|---|---|
+| [`$4264 FDiv10`](calls/42.md#s4264) | WikiTI |
 
 - ◆ `00:1649` fallthrough · [`$4261 FDiv100`](calls/42.md#s4261)
 - ◆ `04:5F3F` CALL · [`$484F ZmDecml`](calls/48.md#s484F)
@@ -4855,7 +5225,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001657"></a>
 ### `00:1657` · offset `$01657`
 
-[`$4267 DecO1Exp`](calls/42.md#s4267)
+| Selector and name | Provenance |
+|---|---|
+| [`$4267 DecO1Exp`](calls/42.md#s4267) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0E8E` CALL · [`$4093 Frac`](calls/40.md#s4093)
 - ◆ `00:0FA4` CALL · [`$40B1 LJNORND`](calls/40.md#s40B1)
@@ -4870,7 +5242,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00165F"></a>
 ### `00:165F` · offset `$0165F`
 
-[`$426A IncO1Exp`](calls/42.md#s426A)
+| Selector and name | Provenance |
+|---|---|
+| [`$426A IncO1Exp`](calls/42.md#s426A) | WikiTI |
 
 - ◆ `00:0CB0` CALL · [`$4072 FPAdd`](calls/40.md#s4072)
 - ◆ `00:0DF7` CALL · [`$4084 FPMult`](calls/40.md#s4084)
@@ -4892,7 +5266,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001662"></a>
 ### `00:1662` · offset `$01662`
 
-[`$426D INCEXP`](calls/42.md#s426D)
+| Selector and name | Provenance |
+|---|---|
+| [`$426D INCEXP`](calls/42.md#s426D) | Wilson |
 
 - ◆ `00:165F` fallthrough · [`$426A IncO1Exp`](calls/42.md#s426A)
 - `04:5943` CALL
@@ -4900,7 +5276,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001667"></a>
 ### `00:1667` · offset `$01667`
 
-[`$4270 CkValidNum`](calls/42.md#s4270)
+| Selector and name | Provenance |
+|---|---|
+| [`$4270 CkValidNum`](calls/42.md#s4270) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4270, including conicgrz.8xk at `15:4EB5` (25×).
 
@@ -4946,7 +5324,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0016A7"></a>
 ### `00:16A7` · offset `$016A7`
 
-[`$4273 GETEXP`](calls/42.md#s4273)
+| Selector and name | Provenance |
+|---|---|
+| [`$4273 GETEXP`](calls/42.md#s4273) | Wilson |
 
 - ◆ `00:0FAF` CALL · [`$40A8 Round`](calls/40.md#s40A8)
 - ◆ `02:6E8E` CALL · [`$40AB LnX`](calls/40.md#s40AB), [`$40AE LogX`](calls/40.md#s40AE)
@@ -4968,7 +5348,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0016B3"></a>
 ### `00:16B3` · offset `$016B3`
 
-[`$4276 HTimesL`](calls/42.md#s4276)
+| Selector and name | Provenance |
+|---|---|
+| [`$4276 HTimesL`](calls/42.md#s4276) | TI, TI SDK, Wilson |
 
 - ◆ `00:1CEA` CALL · [`$4321 CreateRMat`](calls/43.md#s4321)
 - ◆ `00:219D` CALL · [`$4369 DataSizeA`](calls/43.md#s4369), [`$436C DataSize`](calls/43.md#s436C)
@@ -4980,7 +5362,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0016BF"></a>
 ### `00:16BF` · offset `$016BF`
 
-[`$4279 EOP1NotReal`](calls/42.md#s4279)
+| Selector and name | Provenance |
+|---|---|
+| [`$4279 EOP1NotReal`](calls/42.md#s4279) | TI, TI SDK, Wilson |
 
 - ◆ `00:18BD` CALL
 - `02:605E` CALL · [`$4675 ThreeExec`](calls/46.md#s4675)
@@ -5019,7 +5403,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0016F5"></a>
 ### `00:16F5` · offset `$016F5`
 
-[`$427C ThetaName`](calls/42.md#s427C)
+| Selector and name | Provenance |
+|---|---|
+| [`$427C ThetaName`](calls/42.md#s427C) | TI, TI SDK, Wilson |
 
 - ◆ `02:69B6` CALL
 - ◆ `02:69DF` CALL · [`$4FFF PolarDerivativeComponents`](calls/4F.md#s4FFF)
@@ -5032,7 +5418,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0016F9"></a>
 ### `00:16F9` · offset `$016F9`
 
-[`$427F RName`](calls/42.md#s427F)
+| Selector and name | Provenance |
+|---|---|
+| [`$427F RName`](calls/42.md#s427F) | TI, TI SDK, Wilson |
 
 - ◆ `02:6A00` CALL · [`$4FFF PolarDerivativeComponents`](calls/4F.md#s4FFF)
 - `04:49A8` CALL · [`$4816 COORDISP`](calls/48.md#s4816)
@@ -5043,7 +5431,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0016FD"></a>
 ### `00:16FD` · offset `$016FD`
 
-[`$4282 RegEqName`](calls/42.md#s4282)
+| Selector and name | Provenance |
+|---|---|
+| [`$4282 RegEqName`](calls/42.md#s4282) | WikiTI |
 
 - ◆ `07:5C80` CALL · [`$4A71 RclRegEq`](calls/4A.md#s4A71), [`$4A74 initNamePrompt`](calls/4A.md#s4A74)
 - ◆ `07:7637` CALL · [`$4A20 DelRes`](calls/4A.md#s4A20)
@@ -5054,7 +5444,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001703"></a>
 ### `00:1703` · offset `$01703`
 
-[`$4285 nName`](calls/42.md#s4285)
+| Selector and name | Provenance |
+|---|---|
+| [`$4285 nName`](calls/42.md#s4285) | WikiTI |
 
 - `04:46F3` CALL
 - `04:51C3` CALL
@@ -5067,7 +5459,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00170E"></a>
 ### `00:170E` · offset `$0170E`
 
-[`$4288 XName`](calls/42.md#s4288)
+| Selector and name | Provenance |
+|---|---|
+| [`$4288 XName`](calls/42.md#s4288) | TI, TI SDK, Wilson |
 
 - ◆ `02:69AE` CALL
 - `04:46E1` CALL
@@ -5083,7 +5477,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001712"></a>
 ### `00:1712` · offset `$01712`
 
-[`$428B YName`](calls/42.md#s428B)
+| Selector and name | Provenance |
+|---|---|
+| [`$428B YName`](calls/42.md#s428B) | TI, TI SDK, Wilson |
 
 - ◆ `18:6122` CALL · [`$4AC8 StoY`](calls/4A.md#s4AC8)
 - ◆ `18:663A` CALL · [`$4ADA RclY`](calls/4A.md#s4ADA)
@@ -5091,7 +5487,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001716"></a>
 ### `00:1716` · offset `$01716`
 
-[`$428E TName`](calls/42.md#s428E)
+| Selector and name | Provenance |
+|---|---|
+| [`$428E TName`](calls/42.md#s428E) | TI, TI SDK, Wilson |
 
 - `04:46E7` CALL
 - ◆ `04:69F0` CALL · [`$4891 DOREFFLAGS02`](calls/48.md#s4891)
@@ -5100,7 +5498,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001718"></a>
 ### `00:1718` · offset `$01718`
 
-[`$4291 RealName`](calls/42.md#s4291)
+| Selector and name | Provenance |
+|---|---|
+| [`$4291 RealName`](calls/42.md#s4291) | WikiTI |
 
 - ◆ `00:16F7` JR · [`$427C ThetaName`](calls/42.md#s427C)
 - ◆ `00:16FB` JR · [`$427F RName`](calls/42.md#s427F)
@@ -5112,7 +5512,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001721"></a>
 ### `00:1721` · offset `$01721`
 
-[`$4294 SETesTOfps`](calls/42.md#s4294)
+| Selector and name | Provenance |
+|---|---|
+| [`$4294 SETesTOfps`](calls/42.md#s4294) | Wilson |
 
 - `02:50C0` CALL · [`$4675 ThreeExec`](calls/46.md#s4675), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:63AF` CALL · [`$4675 ThreeExec`](calls/46.md#s4675), [`$467B FourExec`](calls/46.md#s467B)
@@ -5132,7 +5534,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001728"></a>
 ### `00:1728` · offset `$01728`
 
-[`$4297 MarkTempDirty`](calls/42.md#s4297)
+| Selector and name | Provenance |
+|---|---|
+| [`$4297 MarkTempDirty`](calls/42.md#s4297) | WikiTI |
 
 - `02:6726` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:67A6` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -5148,7 +5552,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00176C"></a>
 ### `00:176C` · offset `$0176C`
 
-[`$429A OP1MOP2EXP`](calls/42.md#s429A)
+| Selector and name | Provenance |
+|---|---|
+| [`$429A OP1MOP2EXP`](calls/42.md#s429A) | Wilson |
 
 - ◆ `00:0C46` CALL · [`$4072 FPAdd`](calls/40.md#s4072)
 - ◆ `00:1106` CALL · [`$4111 CpOP1OP2`](calls/41.md#s4111)
@@ -5158,7 +5564,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001776"></a>
 ### `00:1776` · offset `$01776`
 
-[`$429D OP1EXPMinusE`](calls/42.md#s429D)
+| Selector and name | Provenance |
+|---|---|
+| [`$429D OP1EXPMinusE`](calls/42.md#s429D) | Wilson |
 
 - ◆ `00:177D` JR
 - ◆ `02:6B00` CALL · [`$4E97 CAbs`](calls/4E.md#s4E97)
@@ -5168,7 +5576,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00178A"></a>
 ### `00:178A` · offset `$0178A`
 
-[`$42A0 CHKERRBREAK`](calls/42.md#s42A0)
+| Selector and name | Provenance |
+|---|---|
+| [`$42A0 CHKERRBREAK`](calls/42.md#s42A0) | Wilson |
 
 - `02:45EB` CALL
 - `02:6026` CALL · [`$4675 ThreeExec`](calls/46.md#s4675)
@@ -5188,7 +5598,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00179C"></a>
 ### `00:179C` · offset `$0179C`
 
-[`$42A3 IsA2ByteTok`](calls/42.md#s42A3)
+| Selector and name | Provenance |
+|---|---|
+| [`$42A3 IsA2ByteTok`](calls/42.md#s42A3) | TI, TI SDK, WikiTI |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $42A3, including Symbolic at `15:4864` (3×), Symbolic at `15:48DD` (3×).
 
@@ -5202,7 +5614,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0017B4"></a>
 ### `00:17B4` · offset `$017B4`
 
-[`$42A6 GETLASTENTRY`](calls/42.md#s42A6)
+| Selector and name | Provenance |
+|---|---|
+| [`$42A6 GETLASTENTRY`](calls/42.md#s42A6) | Wilson |
 
 - `03:4847` CALL · [`$4759 CallCommon`](calls/47.md#s4759)
 - `06:6ECC` CALL
@@ -5211,7 +5625,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0017CF"></a>
 ### `00:17CF` · offset `$017CF`
 
-[`$42A9 GETLASTENTRYPTR`](calls/42.md#s42A9)
+| Selector and name | Provenance |
+|---|---|
+| [`$42A9 GETLASTENTRYPTR`](calls/42.md#s42A9) | Wilson |
 
 - ◆ `00:17C5` JR · [`$42A6 GETLASTENTRY`](calls/42.md#s42A6)
 - `18:78B1` CALL
@@ -5219,7 +5635,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0017E5"></a>
 ### `00:17E5` · offset `$017E5`
 
-[`$42AC REGCLRCHNG`](calls/42.md#s42AC)
+| Selector and name | Provenance |
+|---|---|
+| [`$42AC REGCLRCHNG`](calls/42.md#s42AC) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -5227,7 +5645,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00183A"></a>
 ### `00:183A` · offset `$0183A`
 
-[`$49F0 CheckSplitFlag`](calls/49.md#s49F0)
+| Selector and name | Provenance |
+|---|---|
+| [`$49F0 CheckSplitFlag`](calls/49.md#s49F0) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:06EA` CALL · [`$4033 NewContext0`](calls/40.md#s4033)
 - ◆ `00:17DB` CALL
@@ -5272,7 +5692,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001866"></a>
 ### `00:1866` · offset `$01866`
 
-[`$42AF RESETWINTOP`](calls/42.md#s42AF)
+| Selector and name | Provenance |
+|---|---|
+| [`$42AF RESETWINTOP`](calls/42.md#s42AF) | Wilson |
 
 - `03:56DC` CALL
 - ◆ `06:5D08` CALL · [`$49A2 disarmScroll`](calls/49.md#s49A2)
@@ -5289,7 +5711,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00187F"></a>
 ### `00:187F` · offset `$0187F`
 
-[`$42B2 LCDSetYAutoInc`](calls/42.md#s42B2)
+| Selector and name | Provenance |
+|---|---|
+| [`$42B2 LCDSetYAutoInc`](calls/42.md#s42B2) | WikiTI |
 
 - ◆ `01:55E5` CALL
 - ◆ `04:4233` CALL · [`$47E3 IPoint`](calls/47.md#s47E3), [`$5038 PointWithoutHook`](calls/50.md#s5038)
@@ -5308,7 +5732,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001889"></a>
 ### `00:1889` · offset `$01889`
 
-[`$42B5 LCDSetXAutoInc`](calls/42.md#s42B5)
+| Selector and name | Provenance |
+|---|---|
+| [`$42B5 LCDSetXAutoInc`](calls/42.md#s42B5) | WikiTI |
 
 - ◆ `01:55E0` CALL · [`$44FE sOK`](calls/44.md#s44FE)
 - ◆ `01:563B` CALL · [`$4501 PutMap`](calls/45.md#s4501)
@@ -5333,7 +5759,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00188E"></a>
 ### `00:188E` · offset `$0188E`
 
-[`$42B8 ISO1NONTLSTorPROG`](calls/42.md#s42B8)
+| Selector and name | Provenance |
+|---|---|
+| [`$42B8 ISO1NONTLSTorPROG`](calls/42.md#s42B8) | Wilson |
 
 - ◆ `07:5142` CALL · [`$4A44 FindAlphaUp`](calls/4A.md#s4A44), [`$4A47 FindAlphaDn`](calls/4A.md#s4A47)
 - `07:772D` CALL
@@ -5341,7 +5769,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001896"></a>
 ### `00:1896` · offset `$01896`
 
-[`$42BB ISO1NONTEMPLST`](calls/42.md#s42BB)
+| Selector and name | Provenance |
+|---|---|
+| [`$42BB ISO1NONTEMPLST`](calls/42.md#s42BB) | Wilson |
 
 - ◆ `00:1895` fallthrough · [`$42B8 ISO1NONTLSTorPROG`](calls/42.md#s42B8)
 - ◆ `00:1BE1` CALL
@@ -5357,7 +5787,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00189C"></a>
 ### `00:189C` · offset `$0189C`
 
-[`$42BE IS_A_LSTorCLST`](calls/42.md#s42BE)
+| Selector and name | Provenance |
+|---|---|
+| [`$42BE IS_A_LSTorCLST`](calls/42.md#s42BE) | Wilson |
 
 - ◆ `00:1A8B` CALL
 - ◆ `00:1ACA` CALL
@@ -5383,7 +5815,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0018A2"></a>
 ### `00:18A2` · offset `$018A2`
 
-[`$42C1 CHK_HL_999`](calls/42.md#s42C1)
+| Selector and name | Provenance |
+|---|---|
+| [`$42C1 CHK_HL_999`](calls/42.md#s42C1) | Wilson |
 
 - `02:55F5` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:6132` CALL · [`$4675 ThreeExec`](calls/46.md#s4675), [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -5392,7 +5826,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0018C3"></a>
 ### `00:18C3` · offset `$018C3`
 
-[`$42C4 Equ_or_NewEqu`](calls/42.md#s42C4)
+| Selector and name | Provenance |
+|---|---|
+| [`$42C4 Equ_or_NewEqu`](calls/42.md#s42C4) | TI, TI SDK |
 
 - ◆ `04:6289` CALL · [`$4873 FNDDB`](calls/48.md#s4873), [`$4876 AllEq`](calls/48.md#s4876), [`$4879 fndallseleq`](calls/48.md#s4879), [`$4BD6 FNDSELEQ`](calls/4B.md#s4BD6)
 - ◆ `06:5EB7` CALL · [`$49B4 rclToQueue`](calls/49.md#s49B4)
@@ -5405,7 +5841,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0018DF"></a>
 ### `00:18DF` · offset `$018DF`
 
-[`$42C7 ErrD_OP1NotPos`](calls/42.md#s42C7)
+| Selector and name | Provenance |
+|---|---|
+| [`$42C7 ErrD_OP1NotPos`](calls/42.md#s42C7) | TI, TI SDK |
 
 - ◆ `00:18F0` CALL · [`$42D0 ErrD_OP1_LE_0`](calls/42.md#s42D0)
 - ◆ `02:6515` CALL
@@ -5426,14 +5864,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0018E6"></a>
 ### `00:18E6` · offset `$018E6`
 
-[`$42CA ErrD_OP1Not_R`](calls/42.md#s42CA)
+| Selector and name | Provenance |
+|---|---|
+| [`$42CA ErrD_OP1Not_R`](calls/42.md#s42CA) | TI, TI SDK, Wilson |
 
 - ◆ `1A:65BA` CALL
 
 <a id="p0018EB"></a>
 ### `00:18EB` · offset `$018EB`
 
-[`$42CD ErrD_OP1NotPosInt`](calls/42.md#s42CD)
+| Selector and name | Provenance |
+|---|---|
+| [`$42CD ErrD_OP1NotPosInt`](calls/42.md#s42CD) | TI, TI SDK, Wilson |
 
 - `02:453E` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:5595` CALL
@@ -5452,7 +5894,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0018F0"></a>
 ### `00:18F0` · offset `$018F0`
 
-[`$42D0 ErrD_OP1_LE_0`](calls/42.md#s42D0)
+| Selector and name | Provenance |
+|---|---|
+| [`$42D0 ErrD_OP1_LE_0`](calls/42.md#s42D0) | TI, TI SDK, Wilson |
 
 - `07:714D` CALL · [`$48CA STATSHADE`](calls/48.md#s48CA)
 - `18:62BC` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
@@ -5476,7 +5920,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0018F3"></a>
 ### `00:18F3` · offset `$018F3`
 
-[`$42D3 ErrD_OP1_0`](calls/42.md#s42D3)
+| Selector and name | Provenance |
+|---|---|
+| [`$42D3 ErrD_OP1_0`](calls/42.md#s42D3) | TI, TI SDK, Wilson |
 
 - `00:18F0` fallthrough · [`$42D0 ErrD_OP1_LE_0`](calls/42.md#s42D0)
 - `02:6413` CALL · [`$467B FourExec`](calls/46.md#s467B)
@@ -5495,7 +5941,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0018F9"></a>
 ### `00:18F9` · offset `$018F9`
 
-[`$42D6 FINDSYM_GET_SIZE`](calls/42.md#s42D6)
+| Selector and name | Provenance |
+|---|---|
+| [`$42D6 FINDSYM_GET_SIZE`](calls/42.md#s42D6) | Wilson |
 
 - `06:7014` CALL · [`$49C9 AutoSelect`](calls/49.md#s49C9)
 - `1A:4667` CALL
@@ -5504,7 +5952,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001903"></a>
 ### `00:1903` · offset `$01903`
 
-[`$42D9 STO_STATVAR`](calls/42.md#s42D9)
+| Selector and name | Provenance |
+|---|---|
+| [`$42D9 STO_STATVAR`](calls/42.md#s42D9) | Wilson |
 
 - `03:4AD3` CALL · [`$4FBD CommitWindowEdit`](calls/4F.md#s4FBD)
 - ◆ `1A:539E` JP
@@ -5541,7 +5991,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00190F"></a>
 ### `00:190F` · offset `$0190F`
 
-[`$42DC Rcl_StatVar`](calls/42.md#s42DC)
+| Selector and name | Provenance |
+|---|---|
+| [`$42DC Rcl_StatVar`](calls/42.md#s42DC) | TI, TI SDK, Wilson |
 
 - `03:457C` CALL · [`$474A setTitlE`](calls/47.md#s474A), [`$4FC0 RenderWindowValue`](calls/4F.md#s4FC0)
 - `03:45F2` CALL
@@ -5551,7 +6003,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001914"></a>
 ### `00:1914` · offset `$01914`
 
-[`$42DF CkOP2Real`](calls/42.md#s42DF)
+| Selector and name | Provenance |
+|---|---|
+| [`$42DF CkOP2Real`](calls/42.md#s42DF) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -5559,7 +6013,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001923"></a>
 ### `00:1923` · offset `$01923`
 
-[`$4FA8 Bit_VertSplit`](calls/4F.md#s4FA8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FA8 Bit_VertSplit`](calls/4F.md#s4FA8) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `01:5D59` CALL · [`$455E VPutMap`](calls/45.md#s455E)
 - ◆ `01:5EDC` CALL · [`$4567 vputsnG`](calls/45.md#s4567)
@@ -5629,7 +6085,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001928"></a>
 ### `00:1928` · offset `$01928`
 
-[`$42E2 GET_X_INDIRECT`](calls/42.md#s42E2)
+| Selector and name | Provenance |
+|---|---|
+| [`$42E2 GET_X_INDIRECT`](calls/42.md#s42E2) | Wilson |
 
 - `03:654E` CALL
 - `03:675E` CALL
@@ -5646,14 +6104,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001944"></a>
 ### `00:1944` · offset `$01944`
 
-[`$4F54 GetBytePaged`](calls/4F.md#s4F54)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F54 GetBytePaged`](calls/4F.md#s4F54) | WikiTI |
 
 - ◆ `1B:769B` CALL · [`$4F51 GetHookByte`](calls/4F.md#s4F51)
 
 <a id="p001982"></a>
 ### `00:1982` · offset `$01982`
 
-[`$492D IsEditEmpty`](calls/49.md#s492D)
+| Selector and name | Provenance |
+|---|---|
+| [`$492D IsEditEmpty`](calls/49.md#s492D) | TI, TI SDK, Wilson |
 
 - `03:46C2` CALL
 - `03:47A0` CALL
@@ -5678,7 +6140,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001986"></a>
 ### `00:1986` · offset `$01986`
 
-[`$4930 IsAtTop`](calls/49.md#s4930)
+| Selector and name | Provenance |
+|---|---|
+| [`$4930 IsAtTop`](calls/49.md#s4930) | Wilson |
 
 - ◆ `00:1985` fallthrough · [`$492D IsEditEmpty`](calls/49.md#s492D)
 - ◆ `03:486A` CALL · [`$475C CommonKeys`](calls/47.md#s475C)
@@ -5695,7 +6159,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00198F"></a>
 ### `00:198F` · offset `$0198F`
 
-[`$4933 IsAtBtm`](calls/49.md#s4933)
+| Selector and name | Provenance |
+|---|---|
+| [`$4933 IsAtBtm`](calls/49.md#s4933) | Wilson |
 
 - ◆ `00:1982` CALL · [`$492D IsEditEmpty`](calls/49.md#s492D)
 - ◆ `05:7ADC` CALL · [`$45C7 showCursor`](calls/45.md#s45C7)
@@ -5704,7 +6170,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001996"></a>
 ### `00:1996` · offset `$01996`
 
-[`$400C CpHLDE`](calls/40.md#s400C)
+| Selector and name | Provenance |
+|---|---|
+| [`$400C CpHLDE`](calls/40.md#s400C) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:0565` CALL · [`$4021 MonForceKey`](calls/40.md#s4021), [`$4024 SendKPress`](calls/40.md#s4024)
 - ◆ `00:098E` CALL
@@ -5798,7 +6266,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00199C"></a>
 ### `00:199C` · offset `$0199C`
 
-[`$4C3C ExecuteNewPrgm`](calls/4C.md#s4C3C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C3C ExecuteNewPrgm`](calls/4C.md#s4C3C) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -5806,7 +6276,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0019CC"></a>
 ### `00:19CC` · offset `$019CC`
 
-[`$5011 FillBasePageTable`](calls/50.md#s5011)
+| Selector and name | Provenance |
+|---|---|
+| [`$5011 FillBasePageTable`](calls/50.md#s5011) | WikiTI |
 
 - `1C:729F` CALL
 - `1C:7C35` CALL
@@ -5815,7 +6287,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001A1C"></a>
 ### `00:1A1C` · offset `$01A1C`
 
-[`$42E5 MemChk`](calls/42.md#s42E5)
+| Selector and name | Provenance |
+|---|---|
+| [`$42E5 MemChk`](calls/42.md#s42E5) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $42E5, including easydata.8xk at `15:4B29` (1×).
 
@@ -5827,14 +6301,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001A2E"></a>
 ### `00:1A2E` · offset `$01A2E`
 
-[`$42E8 CMPPRGNAMLEN1`](calls/42.md#s42E8)
+| Selector and name | Provenance |
+|---|---|
+| [`$42E8 CMPPRGNAMLEN1`](calls/42.md#s42E8) | Wilson |
 
 - ◆ `18:6F79` CALL · [`$4B6A STTMPEQ`](calls/4B.md#s4B6A)
 
 <a id="p001A31"></a>
 ### `00:1A31` · offset `$01A31`
 
-[`$42EB CMPPRGNAMLEN`](calls/42.md#s42EB)
+| Selector and name | Provenance |
+|---|---|
+| [`$42EB CMPPRGNAMLEN`](calls/42.md#s42EB) | Wilson |
 
 - `00:1BDC` CALL
 - `00:1BE6` CALL
@@ -5855,7 +6333,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001A4F"></a>
 ### `00:1A4F` · offset `$01A4F`
 
-[`$500E FindGroupSym`](calls/50.md#s500E)
+| Selector and name | Provenance |
+|---|---|
+| [`$500E FindGroupSym`](calls/50.md#s500E) | WikiTI |
 
 - ◆ `19:69E8` CALL · [`$50C8 UngroupVar`](calls/50.md#s50C8)
 - ◆ `19:72C7` CALL · [`$50C5 GroupAllVars`](calls/50.md#s50C5)
@@ -5863,7 +6343,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001A53"></a>
 ### `00:1A53` · offset `$01A53`
 
-[`$42EE FINDPROGSYM`](calls/42.md#s42EE)
+| Selector and name | Provenance |
+|---|---|
+| [`$42EE FINDPROGSYM`](calls/42.md#s42EE) | Wilson |
 
 - ◆ `00:17CA` CALL · [`$42A6 GETLASTENTRY`](calls/42.md#s42A6)
 - ◆ `00:19A5` CALL · [`$4C3C ExecuteNewPrgm`](calls/4C.md#s4C3C)
@@ -5883,7 +6365,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001A59"></a>
 ### `00:1A59` · offset `$01A59`
 
-[`$42F1 ChkFindSym`](calls/42.md#s42F1)
+| Selector and name | Provenance |
+|---|---|
+| [`$42F1 ChkFindSym`](calls/42.md#s42F1) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 22 sites for $42F1, including Symbolic at `15:4839` (1×), Omnicalc at `15:4090` (1×), Omnicalc at `15:40AB` (1×).
 
@@ -5915,7 +6399,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001A5E"></a>
 ### `00:1A5E` · offset `$01A5E`
 
-[`$42F4 FindSym`](calls/42.md#s42F4)
+| Selector and name | Provenance |
+|---|---|
+| [`$42F4 FindSym`](calls/42.md#s42F4) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 4 sites for $42F4, including datamin1.8xk at `15:513F` (1×), datamin1.8xk at `15:5171` (3×), datamin2.8xk at `15:513F` (1×).
 
@@ -6017,7 +6503,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001B7A"></a>
 ### `00:1B7A` · offset `$01B7A`
 
-[`$42F7 InsertMem`](calls/42.md#s42F7)
+| Selector and name | Provenance |
+|---|---|
+| [`$42F7 InsertMem`](calls/42.md#s42F7) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:1D9A` CALL · [`$433F CHKDELA`](calls/43.md#s433F)
 - `07:4EC2` CALL · [`$4A26 RedimMat`](calls/4A.md#s4A26)
@@ -6030,7 +6518,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001B84"></a>
 ### `00:1B84` · offset `$01B84`
 
-[`$42FA InsertMemNoUpdateVAT`](calls/42.md#s42FA)
+| Selector and name | Provenance |
+|---|---|
+| [`$42FA InsertMemNoUpdateVAT`](calls/42.md#s42FA) | WikiTI |
 
 - ◆ `00:1B7A` CALL · [`$42F7 InsertMem`](calls/42.md#s42F7)
 - `07:4E73` CALL · [`$4A26 RedimMat`](calls/4A.md#s4A26)
@@ -6038,7 +6528,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001B9F"></a>
 ### `00:1B9F` · offset `$01B9F`
 
-[`$42FD EnoughMem`](calls/42.md#s42FD)
+| Selector and name | Provenance |
+|---|---|
+| [`$42FD EnoughMem`](calls/42.md#s42FD) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 5 sites for $42FD, including conicgrz.8xk at `15:4122` (1×), datamin1.8xk at `15:426B` (1×), datamin2.8xk at `15:426B` (1×).
 
@@ -6054,7 +6546,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001BFC"></a>
 ### `00:1BFC` · offset `$01BFC`
 
-[`$4300 CMPMEMNEED`](calls/43.md#s4300)
+| Selector and name | Provenance |
+|---|---|
+| [`$4300 CMPMEMNEED`](calls/43.md#s4300) | Wilson |
 
 - ◆ `00:1C2E` CALL · [`$430C CreateCplx`](calls/43.md#s430C), [`$430F CreateReal`](calls/43.md#s430F)
 - ◆ `00:1C66` CALL · [`$430C CreateCplx`](calls/43.md#s430C), [`$430F CreateReal`](calls/43.md#s430F)
@@ -6064,7 +6558,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001C06"></a>
 ### `00:1C06` · offset `$01C06`
 
-[`$4303 CREATEPVAR4`](calls/43.md#s4303)
+| Selector and name | Provenance |
+|---|---|
+| [`$4303 CREATEPVAR4`](calls/43.md#s4303) | Wilson |
 
 - `1C:4A04` CALL · [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09), [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
 - `1D:7CE8` CALL · [`$50E6 BranchOnVariableRequest`](calls/50.md#s50E6)
@@ -6072,7 +6568,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001C33"></a>
 ### `00:1C33` · offset `$01C33`
 
-[`$4306 CREATEPVAR3`](calls/43.md#s4306)
+| Selector and name | Provenance |
+|---|---|
+| [`$4306 CREATEPVAR3`](calls/43.md#s4306) | Wilson |
 
 - ◆ `00:1C07` JR · [`$4303 CREATEPVAR4`](calls/43.md#s4303)
 - ◆ `00:1C31` fallthrough · [`$430C CreateCplx`](calls/43.md#s430C), [`$430F CreateReal`](calls/43.md#s430F)
@@ -6080,7 +6578,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001C6B"></a>
 ### `00:1C6B` · offset `$01C6B`
 
-[`$4309 CREATEVAR3`](calls/43.md#s4309)
+| Selector and name | Provenance |
+|---|---|
+| [`$4309 CREATEVAR3`](calls/43.md#s4309) | Wilson |
 
 - ◆ `00:1C69` fallthrough · [`$430C CreateCplx`](calls/43.md#s430C), [`$430F CreateReal`](calls/43.md#s430F)
 - ◆ `1C:4A09` CALL · [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09), [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
@@ -6089,14 +6589,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001C99"></a>
 ### `00:1C99` · offset `$01C99`
 
-[`$430C CreateCplx`](calls/43.md#s430C)
+| Selector and name | Provenance |
+|---|---|
+| [`$430C CreateCplx`](calls/43.md#s430C) | TI, TI SDK, WikiTI, Wilson |
 
 - `18:641E` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
 
 <a id="p001CA1"></a>
 ### `00:1CA1` · offset `$01CA1`
 
-[`$430F CreateReal`](calls/43.md#s430F)
+| Selector and name | Provenance |
+|---|---|
+| [`$430F CreateReal`](calls/43.md#s430F) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `07:5098` CALL · [`$4A3E SAVEDATA`](calls/4A.md#s4A3E)
 - ◆ `18:5F3E` CALL
@@ -6106,7 +6610,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CA8"></a>
 ### `00:1CA8` · offset `$01CA8`
 
-[`$4312 CreateTempRList`](calls/43.md#s4312)
+| Selector and name | Provenance |
+|---|---|
+| [`$4312 CreateTempRList`](calls/43.md#s4312) | WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4312, including easydata.8xk at `14:60E1` (1×).
 
@@ -6122,7 +6628,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CAE"></a>
 ### `00:1CAE` · offset `$01CAE`
 
-[`$4315 CreateRList`](calls/43.md#s4315)
+| Selector and name | Provenance |
+|---|---|
+| [`$4315 CreateRList`](calls/43.md#s4315) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4315, including datamin1.8xk at `15:5153` (2×), datamin2.8xk at `15:5153` (2×), easydata.8xk at `14:4F3C` (6×).
 
@@ -6140,7 +6648,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CD7"></a>
 ### `00:1CD7` · offset `$01CD7`
 
-[`$4318 CreateTempCList`](calls/43.md#s4318)
+| Selector and name | Provenance |
+|---|---|
+| [`$4318 CreateTempCList`](calls/43.md#s4318) | WikiTI |
 
 - ◆ `02:59B7` CALL · [`$466F CREATETLIST`](calls/46.md#s466F)
 - `18:6AAE` CALL
@@ -6148,7 +6658,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CDD"></a>
 ### `00:1CDD` · offset `$01CDD`
 
-[`$431B CreateCList`](calls/43.md#s431B)
+| Selector and name | Provenance |
+|---|---|
+| [`$431B CreateCList`](calls/43.md#s431B) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:1CDC` fallthrough · [`$4318 CreateTempCList`](calls/43.md#s4318)
 - `18:6419` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
@@ -6157,7 +6669,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CE3"></a>
 ### `00:1CE3` · offset `$01CE3`
 
-[`$431E CreateTempRMat`](calls/43.md#s431E)
+| Selector and name | Provenance |
+|---|---|
+| [`$431E CreateTempRMat`](calls/43.md#s431E) | WikiTI |
 
 - `02:45AB` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:5871` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -6172,7 +6686,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CE9"></a>
 ### `00:1CE9` · offset `$01CE9`
 
-[`$4321 CreateRMat`](calls/43.md#s4321)
+| Selector and name | Provenance |
+|---|---|
+| [`$4321 CreateRMat`](calls/43.md#s4321) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:1CE8` fallthrough · [`$431E CreateTempRMat`](calls/43.md#s431E)
 - `18:64D5` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
@@ -6182,7 +6698,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CF1"></a>
 ### `00:1CF1` · offset `$01CF1`
 
-[`$4324 CreateTempString`](calls/43.md#s4324)
+| Selector and name | Provenance |
+|---|---|
+| [`$4324 CreateTempString`](calls/43.md#s4324) | WikiTI, Wilson |
 
 - `02:5690` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:5AE7` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -6193,7 +6711,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CF7"></a>
 ### `00:1CF7` · offset `$01CF7`
 
-[`$4327 CreateStrng`](calls/43.md#s4327)
+| Selector and name | Provenance |
+|---|---|
+| [`$4327 CreateStrng`](calls/43.md#s4327) | TI, TI SDK, Wilson |
 
 - ◆ `00:1CF6` fallthrough · [`$4324 CreateTempString`](calls/43.md#s4324)
 - `03:644B` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -6205,7 +6725,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001CF9"></a>
 ### `00:1CF9` · offset `$01CF9`
 
-[`$4E70 CreateVar`](calls/4E.md#s4E70)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E70 CreateVar`](calls/4E.md#s4E70) | WikiTI |
 
 - ◆ `00:19C0` CALL · [`$4C3C ExecuteNewPrgm`](calls/4C.md#s4C3C)
 - ◆ `00:1CF7` fallthrough · [`$4327 CreateStrng`](calls/43.md#s4327)
@@ -6219,7 +6741,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D05"></a>
 ### `00:1D05` · offset `$01D05`
 
-[`$432A Create0Equ`](calls/43.md#s432A)
+| Selector and name | Provenance |
+|---|---|
+| [`$432A Create0Equ`](calls/43.md#s432A) | TI, TI SDK, WikiTI, Wilson |
 
 - `03:6DF0` CALL
 - ◆ `19:4216` CALL
@@ -6231,7 +6755,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D0A"></a>
 ### `00:1D0A` · offset `$01D0A`
 
-[`$432D CreateTempEqu`](calls/43.md#s432D)
+| Selector and name | Provenance |
+|---|---|
+| [`$432D CreateTempEqu`](calls/43.md#s432D) | WikiTI, Wilson |
 
 - ◆ `04:4D37` CALL · [`$4819 TMPEQUNOSRC`](calls/48.md#s4819)
 - ◆ `18:6F89` CALL · [`$4B6A STTMPEQ`](calls/4B.md#s4B6A)
@@ -6239,7 +6765,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D10"></a>
 ### `00:1D10` · offset `$01D10`
 
-[`$4330 CreateEqu`](calls/43.md#s4330)
+| Selector and name | Provenance |
+|---|---|
+| [`$4330 CreateEqu`](calls/43.md#s4330) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:1D08` JR · [`$432A Create0Equ`](calls/43.md#s432A)
 - ◆ `00:1D0F` fallthrough · [`$432D CreateTempEqu`](calls/43.md#s432D)
@@ -6253,7 +6781,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D14"></a>
 ### `00:1D14` · offset `$01D14`
 
-[`$4333 CreatePict`](calls/43.md#s4333)
+| Selector and name | Provenance |
+|---|---|
+| [`$4333 CreatePict`](calls/43.md#s4333) | TI, TI SDK, WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -6261,14 +6791,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D1B"></a>
 ### `00:1D1B` · offset `$01D1B`
 
-[`$4336 CreateGDB`](calls/43.md#s4336)
+| Selector and name | Provenance |
+|---|---|
+| [`$4336 CreateGDB`](calls/43.md#s4336) | WikiTI, Wilson |
 
 - ◆ `03:6B56` CALL · [`$47CE StoGDB2`](calls/47.md#s47CE)
 
 <a id="p001D1F"></a>
 ### `00:1D1F` · offset `$01D1F`
 
-[`$4E6A CreateAppVar`](calls/4E.md#s4E6A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E6A CreateAppVar`](calls/4E.md#s4E6A) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 8 sites for $4E6A, including Omnicalc at `15:4098` (1×), Omnicalc at `15:40B3` (1×), easydata.8xk at `14:5699` (1×).
 
@@ -6278,7 +6812,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D23"></a>
 ### `00:1D23` · offset `$01D23`
 
-[`$4E6D CreateProtProg`](calls/4E.md#s4E6D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E6D CreateProtProg`](calls/4E.md#s4E6D) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4E6D, including Cramer's at `15:4300` (2×).
 
@@ -6287,7 +6823,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D27"></a>
 ### `00:1D27` · offset `$01D27`
 
-[`$4339 CreateProg`](calls/43.md#s4339)
+| Selector and name | Provenance |
+|---|---|
+| [`$4339 CreateProg`](calls/43.md#s4339) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `18:7AEB` CALL
 - ◆ `18:7AFD` CALL
@@ -6296,14 +6834,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D5B"></a>
 ### `00:1D5B` · offset `$01D5B`
 
-[`$433C CHKDEL`](calls/43.md#s433C)
+| Selector and name | Provenance |
+|---|---|
+| [`$433C CHKDEL`](calls/43.md#s433C) | Wilson |
 
 - ◆ `18:63E6` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
 
 <a id="p001D64"></a>
 ### `00:1D64` · offset `$01D64`
 
-[`$433F CHKDELA`](calls/43.md#s433F)
+| Selector and name | Provenance |
+|---|---|
+| [`$433F CHKDELA`](calls/43.md#s433F) | Wilson |
 
 - `00:1D61` fallthrough · [`$433C CHKDEL`](calls/43.md#s433C)
 - `03:6B70` CALL · [`$47CE StoGDB2`](calls/47.md#s47CE)
@@ -6311,7 +6853,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001D9F"></a>
 ### `00:1D9F` · offset `$01D9F`
 
-[`$4342 ADJPARSER`](calls/43.md#s4342)
+| Selector and name | Provenance |
+|---|---|
+| [`$4342 ADJPARSER`](calls/43.md#s4342) | Wilson |
 
 - ◆ `00:1B6B` CALL
 - ◆ `00:203A` CALL · [`$435D DELVAR3C`](calls/43.md#s435D)
@@ -6319,7 +6863,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001DC0"></a>
 ### `00:1DC0` · offset `$01DC0`
 
-[`$4345 AdjMath`](calls/43.md#s4345)
+| Selector and name | Provenance |
+|---|---|
+| [`$4345 AdjMath`](calls/43.md#s4345) | WikiTI |
 
 - ◆ `00:1B6E` CALL
 - ◆ `00:2023` CALL · [`$435A DELVAR3D`](calls/43.md#s435A)
@@ -6328,7 +6874,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001E15"></a>
 ### `00:1E15` · offset `$01E15`
 
-[`$4348 ADJM7`](calls/43.md#s4348)
+| Selector and name | Provenance |
+|---|---|
+| [`$4348 ADJM7`](calls/43.md#s4348) | Wilson |
 
 - ◆ `00:1E0A` JR · [`$4345 AdjMath`](calls/43.md#s4345)
 - ◆ `00:1E0C` JR · [`$4345 AdjMath`](calls/43.md#s4345)
@@ -6339,7 +6887,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001F46"></a>
 ### `00:1F46` · offset `$01F46`
 
-[`$434B DELMEMA`](calls/43.md#s434B)
+| Selector and name | Provenance |
+|---|---|
+| [`$434B DELMEMA`](calls/43.md#s434B) | Wilson |
 
 - ◆ `00:2020` CALL · [`$4357 DelMem`](calls/43.md#s4357)
 - ◆ `07:4E13` CALL · [`$4A26 RedimMat`](calls/4A.md#s4A26)
@@ -6347,7 +6897,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001F5C"></a>
 ### `00:1F5C` · offset `$01F5C`
 
-[`$434E GET_FORM_NUM`](calls/43.md#s434E)
+| Selector and name | Provenance |
+|---|---|
+| [`$434E GET_FORM_NUM`](calls/43.md#s434E) | Wilson |
 
 - ◆ `00:1FE0` CALL · [`$4354 DELVARIO`](calls/43.md#s4354)
 - `05:4DFA` CALL
@@ -6365,7 +6917,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001F94"></a>
 ### `00:1F94` · offset `$01F94`
 
-[`$4FC6 DelVarArc`](calls/4F.md#s4FC6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FC6 DelVarArc`](calls/4F.md#s4FC6) | TI, TI SDK, WikiTI, Wilson |
 
 - `07:55BA` CALL · [`$5041 DeleteTempPrograms`](calls/50.md#s5041)
 - `19:72CC` CALL · [`$50C5 GroupAllVars`](calls/50.md#s50C5)
@@ -6378,7 +6932,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001FC0"></a>
 ### `00:1FC0` · offset `$01FC0`
 
-[`$4351 DelVar`](calls/43.md#s4351)
+| Selector and name | Provenance |
+|---|---|
+| [`$4351 DelVar`](calls/43.md#s4351) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4351, including datamin1.8xk at `15:514F` (1×), datamin2.8xk at `15:514F` (1×).
 
@@ -6406,7 +6962,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001FC6"></a>
 ### `00:1FC6` · offset `$01FC6`
 
-[`$4FC9 DelVarNoArc`](calls/4F.md#s4FC9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FC9 DelVarNoArc`](calls/4F.md#s4FC9) | TI, TI SDK, Wilson |
 
 - ◆ `00:1F97` JR · [`$4FC6 DelVarArc`](calls/4F.md#s4FC6)
 - ◆ `00:1FC3` fallthrough · [`$4351 DelVar`](calls/43.md#s4351)
@@ -6415,7 +6973,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p001FC7"></a>
 ### `00:1FC7` · offset `$01FC7`
 
-[`$4354 DELVARIO`](calls/43.md#s4354)
+| Selector and name | Provenance |
+|---|---|
+| [`$4354 DELVARIO`](calls/43.md#s4354) | Wilson |
 
 - ◆ `00:1FC6` fallthrough · [`$4FC9 DelVarNoArc`](calls/4F.md#s4FC9)
 - `1D:7EEB` CALL · [`$50E6 BranchOnVariableRequest`](calls/50.md#s50E6)
@@ -6423,7 +6983,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002020"></a>
 ### `00:2020` · offset `$02020`
 
-[`$4357 DelMem`](calls/43.md#s4357)
+| Selector and name | Provenance |
+|---|---|
+| [`$4357 DelMem`](calls/43.md#s4357) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:1D7C` CALL · [`$433F CHKDELA`](calls/43.md#s433F)
 - `00:201D` fallthrough · [`$4354 DELVARIO`](calls/43.md#s4354)
@@ -6440,7 +7002,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002023"></a>
 ### `00:2023` · offset `$02023`
 
-[`$435A DELVAR3D`](calls/43.md#s435A)
+| Selector and name | Provenance |
+|---|---|
+| [`$435A DELVAR3D`](calls/43.md#s435A) | Wilson |
 
 - `00:2020` fallthrough · [`$4357 DelMem`](calls/43.md#s4357)
 - ◆ `00:2053` JR · [`$4360 DelVar3DC`](calls/43.md#s4360)
@@ -6449,7 +7013,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002028"></a>
 ### `00:2028` · offset `$02028`
 
-[`$435D DELVAR3C`](calls/43.md#s435D)
+| Selector and name | Provenance |
+|---|---|
+| [`$435D DELVAR3C`](calls/43.md#s435D) | Wilson |
 
 - ◆ `00:2027` fallthrough · [`$435A DELVAR3D`](calls/43.md#s435A)
 - ◆ `07:5024` JP · [`$4A32 EditProg`](calls/4A.md#s4A32)
@@ -6459,7 +7025,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002050"></a>
 ### `00:2050` · offset `$02050`
 
-[`$4360 DelVar3DC`](calls/43.md#s4360)
+| Selector and name | Provenance |
+|---|---|
+| [`$4360 DelVar3DC`](calls/43.md#s4360) | WikiTI |
 
 - ◆ `00:1B7F` CALL · [`$42F7 InsertMem`](calls/42.md#s42F7)
 - `07:4E96` CALL · [`$4A26 RedimMat`](calls/4A.md#s4A26)
@@ -6467,7 +7035,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0020A8"></a>
 ### `00:20A8` · offset `$020A8`
 
-[`$4363 IsFixedName`](calls/43.md#s4363)
+| Selector and name | Provenance |
+|---|---|
+| [`$4363 IsFixedName`](calls/43.md#s4363) | WikiTI |
 
 - `00:1FA6` CALL
 - ◆ `00:1FD1` CALL · [`$4354 DELVARIO`](calls/43.md#s4354)
@@ -6477,21 +7047,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0020CA"></a>
 ### `00:20CA` · offset `$020CA`
 
-[`$4366 DelVarEntry`](calls/43.md#s4366)
+| Selector and name | Provenance |
+|---|---|
+| [`$4366 DelVarEntry`](calls/43.md#s4366) | WikiTI |
 
 - ◆ `00:1F90` CALL
 
 <a id="p00215A"></a>
 ### `00:215A` · offset `$0215A`
 
-[`$4369 DataSizeA`](calls/43.md#s4369)
+| Selector and name | Provenance |
+|---|---|
+| [`$4369 DataSizeA`](calls/43.md#s4369) | TI, TI SDK, Wilson |
 
 - ◆ `07:5305` CALL · [`$4A4D CREATETEMP`](calls/4A.md#s4A4D)
 
 <a id="p002172"></a>
 ### `00:2172` · offset `$02172`
 
-[`$436C DataSize`](calls/43.md#s436C)
+| Selector and name | Provenance |
+|---|---|
+| [`$436C DataSize`](calls/43.md#s436C) | TI, TI SDK, Wilson |
 
 - ◆ `00:1D61` CALL · [`$433C CHKDEL`](calls/43.md#s433C)
 - ◆ `00:1D6B` CALL · [`$433F CHKDELA`](calls/43.md#s433F)
@@ -6510,7 +7086,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021B1"></a>
 ### `00:21B1` · offset `$021B1`
 
-[`$436F PopMCplxO1`](calls/43.md#s436F)
+| Selector and name | Provenance |
+|---|---|
+| [`$436F PopMCplxO1`](calls/43.md#s436F) | TI, TI SDK |
 
 - `02:53CE` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:53D3` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -6529,14 +7107,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021B4"></a>
 ### `00:21B4` · offset `$021B4`
 
-[`$4372 POPMCPLX`](calls/43.md#s4372)
+| Selector and name | Provenance |
+|---|---|
+| [`$4372 POPMCPLX`](calls/43.md#s4372) | Wilson |
 
 - ◆ `00:21B1` fallthrough · [`$436F PopMCplxO1`](calls/43.md#s436F)
 
 <a id="p0021B7"></a>
 ### `00:21B7` · offset `$021B7`
 
-[`$4375 MOVCPLX`](calls/43.md#s4375)
+| Selector and name | Provenance |
+|---|---|
+| [`$4375 MOVCPLX`](calls/43.md#s4375) | Wilson |
 
 - `00:21B4` fallthrough · [`$4372 POPMCPLX`](calls/43.md#s4372)
 - ◆ `02:47AB` JP · [`$4636 GetLToOP1`](calls/46.md#s4636), [`$463C GETL1TOP2A`](calls/46.md#s463C)
@@ -6544,7 +7126,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021BF"></a>
 ### `00:21BF` · offset `$021BF`
 
-[`$4378 PopOP5`](calls/43.md#s4378)
+| Selector and name | Provenance |
+|---|---|
+| [`$4378 PopOP5`](calls/43.md#s4378) | TI, TI SDK |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -6552,7 +7136,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021CF"></a>
 ### `00:21CF` · offset `$021CF`
 
-[`$437B PopOP3`](calls/43.md#s437B)
+| Selector and name | Provenance |
+|---|---|
+| [`$437B PopOP3`](calls/43.md#s437B) | TI, TI SDK |
 
 - `02:61BD` CALL · [`$4675 ThreeExec`](calls/46.md#s4675)
 - `02:63C0` CALL
@@ -6560,7 +7146,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021DF"></a>
 ### `00:21DF` · offset `$021DF`
 
-[`$437E PopOP1`](calls/43.md#s437E)
+| Selector and name | Provenance |
+|---|---|
+| [`$437E PopOP1`](calls/43.md#s437E) | TI, TI SDK |
 
 - `02:5416` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:5465` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -6592,7 +7180,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021EB"></a>
 ### `00:21EB` · offset `$021EB`
 
-[`$4381 PopRealO6`](calls/43.md#s4381)
+| Selector and name | Provenance |
+|---|---|
+| [`$4381 PopRealO6`](calls/43.md#s4381) | TI, TI SDK, Wilson |
 
 - `02:5353` CALL
 - ◆ `03:5A13` CALL
@@ -6603,7 +7193,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021F0"></a>
 ### `00:21F0` · offset `$021F0`
 
-[`$4384 PopRealO5`](calls/43.md#s4384)
+| Selector and name | Provenance |
+|---|---|
+| [`$4384 PopRealO5`](calls/43.md#s4384) | TI, TI SDK, Wilson |
 
 - ◆ `00:21BF` CALL · [`$4378 PopOP5`](calls/43.md#s4378)
 - `00:21CD` JR · [`$4378 PopOP5`](calls/43.md#s4378)
@@ -6613,7 +7205,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021F5"></a>
 ### `00:21F5` · offset `$021F5`
 
-[`$4387 PopRealO4`](calls/43.md#s4387)
+| Selector and name | Provenance |
+|---|---|
+| [`$4387 PopRealO4`](calls/43.md#s4387) | TI, TI SDK, Wilson |
 
 - `02:5468` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:547B` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -6626,7 +7220,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021FA"></a>
 ### `00:21FA` · offset `$021FA`
 
-[`$438A PopRealO3`](calls/43.md#s438A)
+| Selector and name | Provenance |
+|---|---|
+| [`$438A PopRealO3`](calls/43.md#s438A) | TI, TI SDK, Wilson |
 
 - ◆ `00:21CF` CALL · [`$437B PopOP3`](calls/43.md#s437B)
 - `00:21DD` JR · [`$437B PopOP3`](calls/43.md#s437B)
@@ -6645,7 +7241,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0021FF"></a>
 ### `00:21FF` · offset `$021FF`
 
-[`$438D PopRealO2`](calls/43.md#s438D)
+| Selector and name | Provenance |
+|---|---|
+| [`$438D PopRealO2`](calls/43.md#s438D) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $438D, including easydata.8xk at `15:4C36` (1×).
 
@@ -6727,7 +7325,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002204"></a>
 ### `00:2204` · offset `$02204`
 
-[`$4390 PopRealO1`](calls/43.md#s4390)
+| Selector and name | Provenance |
+|---|---|
+| [`$4390 PopRealO1`](calls/43.md#s4390) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4390, including easydata.8xk at `15:4C76` (1×).
 
@@ -6858,7 +7458,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002207"></a>
 ### `00:2207` · offset `$02207`
 
-[`$4393 PopReal`](calls/43.md#s4393)
+| Selector and name | Provenance |
+|---|---|
+| [`$4393 PopReal`](calls/43.md#s4393) | TI, TI SDK, Wilson |
 
 - ◆ `00:21EE` JR · [`$4381 PopRealO6`](calls/43.md#s4381)
 - ◆ `00:21F3` JR · [`$4384 PopRealO5`](calls/43.md#s4384)
@@ -6870,7 +7472,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00220D"></a>
 ### `00:220D` · offset `$0220D`
 
-[`$4396 FPOPCPLX`](calls/43.md#s4396)
+| Selector and name | Provenance |
+|---|---|
+| [`$4396 FPOPCPLX`](calls/43.md#s4396) | Wilson |
 
 - ◆ `00:21B4` CALL · [`$4372 POPMCPLX`](calls/43.md#s4372)
 - `02:53D7` JP · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -6915,7 +7519,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002210"></a>
 ### `00:2210` · offset `$02210`
 
-[`$4399 FPOPREAL`](calls/43.md#s4399)
+| Selector and name | Provenance |
+|---|---|
+| [`$4399 FPOPREAL`](calls/43.md#s4399) | Wilson |
 
 - ◆ `00:2207` CALL · [`$4393 PopReal`](calls/43.md#s4393)
 - ◆ `00:220D` fallthrough · [`$4396 FPOPCPLX`](calls/43.md#s4396)
@@ -6981,7 +7587,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002213"></a>
 ### `00:2213` · offset `$02213`
 
-[`$439C FPOPFPS`](calls/43.md#s439C)
+| Selector and name | Provenance |
+|---|---|
+| [`$439C FPOPFPS`](calls/43.md#s439C) | Wilson |
 
 - ◆ `00:2210` fallthrough · [`$4399 FPOPREAL`](calls/43.md#s4399)
 - `1A:4C82` JP
@@ -6993,14 +7601,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00221B"></a>
 ### `00:221B` · offset `$0221B`
 
-[`$439F DeallocFPS`](calls/43.md#s439F)
+| Selector and name | Provenance |
+|---|---|
+| [`$439F DeallocFPS`](calls/43.md#s439F) | TI, TI SDK, Wilson |
 
 - `1A:7176` CALL
 
 <a id="p00221F"></a>
 ### `00:221F` · offset `$0221F`
 
-[`$43A2 DeallocFPS1`](calls/43.md#s43A2)
+| Selector and name | Provenance |
+|---|---|
+| [`$43A2 DeallocFPS1`](calls/43.md#s43A2) | TI, TI SDK, Wilson |
 
 - ◆ `00:221E` fallthrough · [`$439F DeallocFPS`](calls/43.md#s439F)
 - `02:6042` CALL · [`$4675 ThreeExec`](calls/46.md#s4675)
@@ -7032,14 +7644,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002229"></a>
 ### `00:2229` · offset `$02229`
 
-[`$43A5 AllocFPS`](calls/43.md#s43A5)
+| Selector and name | Provenance |
+|---|---|
+| [`$43A5 AllocFPS`](calls/43.md#s43A5) | TI, TI SDK, Wilson |
 
 - `1A:6FDE` CALL
 
 <a id="p00222C"></a>
 ### `00:222C` · offset `$0222C`
 
-[`$43A8 AllocFPS1`](calls/43.md#s43A8)
+| Selector and name | Provenance |
+|---|---|
+| [`$43A8 AllocFPS1`](calls/43.md#s43A8) | TI, TI SDK, Wilson |
 
 - `00:2229` fallthrough · [`$43A5 AllocFPS`](calls/43.md#s43A5)
 - ◆ `03:601C` CALL · [`$47A4 ZmStats`](calls/47.md#s47A4)
@@ -7054,7 +7670,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002235"></a>
 ### `00:2235` · offset `$02235`
 
-[`$43AB PushRealO6`](calls/43.md#s43AB)
+| Selector and name | Provenance |
+|---|---|
+| [`$43AB PushRealO6`](calls/43.md#s43AB) | TI, TI SDK, Wilson |
 
 - `02:52FB` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:5447` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -7070,7 +7688,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00223A"></a>
 ### `00:223A` · offset `$0223A`
 
-[`$43AE PushRealO5`](calls/43.md#s43AE)
+| Selector and name | Provenance |
+|---|---|
+| [`$43AE PushRealO5`](calls/43.md#s43AE) | TI, TI SDK, Wilson |
 
 - ◆ `00:226C` JR · [`$43C0 PushOP5`](calls/43.md#s43C0)
 - ◆ `03:7007` CALL · [`$4837 ZOOMXYCMD`](calls/48.md#s4837)
@@ -7083,7 +7703,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00223F"></a>
 ### `00:223F` · offset `$0223F`
 
-[`$43B1 PushRealO4`](calls/43.md#s43B1)
+| Selector and name | Provenance |
+|---|---|
+| [`$43B1 PushRealO4`](calls/43.md#s43B1) | TI, TI SDK, Wilson |
 
 - `02:4566` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:45B5` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -7119,7 +7741,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002244"></a>
 ### `00:2244` · offset `$02244`
 
-[`$43B4 PushRealO3`](calls/43.md#s43B4)
+| Selector and name | Provenance |
+|---|---|
+| [`$43B4 PushRealO3`](calls/43.md#s43B4) | TI, TI SDK, Wilson |
 
 - ◆ `00:227A` JR · [`$43C3 PushOP3`](calls/43.md#s43C3)
 - `02:5081` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -7140,7 +7764,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002249"></a>
 ### `00:2249` · offset `$02249`
 
-[`$43B7 PushRealO2`](calls/43.md#s43B7)
+| Selector and name | Provenance |
+|---|---|
+| [`$43B7 PushRealO2`](calls/43.md#s43B7) | TI, TI SDK, Wilson |
 
 - `02:4F67` CALL
 - `02:7B90` CALL
@@ -7166,7 +7792,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00224E"></a>
 ### `00:224E` · offset `$0224E`
 
-[`$43BA PushRealO1`](calls/43.md#s43BA)
+| Selector and name | Provenance |
+|---|---|
+| [`$43BA PushRealO1`](calls/43.md#s43BA) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:0018` JP
 - ◆ `00:18C0` JP
@@ -7490,7 +8118,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002251"></a>
 ### `00:2251` · offset `$02251`
 
-[`$43BD PushReal`](calls/43.md#s43BD)
+| Selector and name | Provenance |
+|---|---|
+| [`$43BD PushReal`](calls/43.md#s43BD) | TI, TI SDK, Wilson |
 
 - ◆ `00:2238` JR · [`$43AB PushRealO6`](calls/43.md#s43AB)
 - ◆ `00:223D` JR · [`$43AE PushRealO5`](calls/43.md#s43AE)
@@ -7507,7 +8137,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002265"></a>
 ### `00:2265` · offset `$02265`
 
-[`$43C0 PushOP5`](calls/43.md#s43C0)
+| Selector and name | Provenance |
+|---|---|
+| [`$43C0 PushOP5`](calls/43.md#s43C0) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -7515,14 +8147,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002273"></a>
 ### `00:2273` · offset `$02273`
 
-[`$43C3 PushOP3`](calls/43.md#s43C3)
+| Selector and name | Provenance |
+|---|---|
+| [`$43C3 PushOP3`](calls/43.md#s43C3) | TI, TI SDK, Wilson |
 
 - `02:544A` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 
 <a id="p002286"></a>
 ### `00:2286` · offset `$02286`
 
-[`$43C6 PushMCplxO3`](calls/43.md#s43C6)
+| Selector and name | Provenance |
+|---|---|
+| [`$43C6 PushMCplxO3`](calls/43.md#s43C6) | TI, TI SDK |
 
 - `00:2283` fallthrough · [`$43C3 PushOP3`](calls/43.md#s43C3)
 - `02:5559` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -7535,7 +8171,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00228B"></a>
 ### `00:228B` · offset `$0228B`
 
-[`$43C9 PushOP1`](calls/43.md#s43C9)
+| Selector and name | Provenance |
+|---|---|
+| [`$43C9 PushOP1`](calls/43.md#s43C9) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $43C9, including conicgrz.8xk at `15:413A` (12×), conicgrz.8xk at `15:417B` (25×), conicgrz.8xk at `15:4EB8` (25×).
 
@@ -7583,7 +8221,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002295"></a>
 ### `00:2295` · offset `$02295`
 
-[`$43CC PushMCplxO1`](calls/43.md#s43CC)
+| Selector and name | Provenance |
+|---|---|
+| [`$43CC PushMCplxO1`](calls/43.md#s43CC) | TI, TI SDK |
 
 - `00:2292` fallthrough · [`$43C9 PushOP1`](calls/43.md#s43C9)
 - `02:5110` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -7622,7 +8262,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002298"></a>
 ### `00:2298` · offset `$02298`
 
-[`$43CF PushMCplx`](calls/43.md#s43CF)
+| Selector and name | Provenance |
+|---|---|
+| [`$43CF PushMCplx`](calls/43.md#s43CF) | WikiTI |
 
 - `00:2271` JR · [`$43C0 PushOP5`](calls/43.md#s43C0)
 - ◆ `00:2289` JR · [`$43C6 PushMCplxO3`](calls/43.md#s43C6)
@@ -7631,7 +8273,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0022AB"></a>
 ### `00:22AB` · offset `$022AB`
 
-[`$43D2 ExMCplxO1`](calls/43.md#s43D2)
+| Selector and name | Provenance |
+|---|---|
+| [`$43D2 ExMCplxO1`](calls/43.md#s43D2) | Wilson |
 
 - `02:54AB` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - ◆ `02:6BE3` CALL · [`$4EAC CXrootY`](calls/4E.md#s4EAC)
@@ -7640,7 +8284,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0022BC"></a>
 ### `00:22BC` · offset `$022BC`
 
-[`$43D5 Exch9`](calls/43.md#s43D5)
+| Selector and name | Provenance |
+|---|---|
+| [`$43D5 Exch9`](calls/43.md#s43D5) | TI, TI SDK, Wilson |
 
 - ◆ `00:22BB` fallthrough · [`$43D2 ExMCplxO1`](calls/43.md#s43D2)
 - ◆ `02:6A6B` CALL · [`$4E8E CMult`](calls/4E.md#s4E8E)
@@ -7648,7 +8294,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0022C1"></a>
 ### `00:22C1` · offset `$022C1`
 
-[`$43D8 CpyTo1FPS11`](calls/43.md#s43D8)
+| Selector and name | Provenance |
+|---|---|
+| [`$43D8 CpyTo1FPS11`](calls/43.md#s43D8) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -7656,7 +8304,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0022CC"></a>
 ### `00:22CC` · offset `$022CC`
 
-[`$43DB CpyTo2FPS5`](calls/43.md#s43DB)
+| Selector and name | Provenance |
+|---|---|
+| [`$43DB CpyTo2FPS5`](calls/43.md#s43DB) | TI, TI SDK, Wilson |
 
 - `03:690C` CALL
 - `03:691C` CALL
@@ -7670,7 +8320,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0022D1"></a>
 ### `00:22D1` · offset `$022D1`
 
-[`$43DE CpyTo1FPS5`](calls/43.md#s43DE)
+| Selector and name | Provenance |
+|---|---|
+| [`$43DE CpyTo1FPS5`](calls/43.md#s43DE) | TI, TI SDK, Wilson |
 
 - `02:6029` CALL · [`$4675 ThreeExec`](calls/46.md#s4675)
 - `02:602D` CALL · [`$4675 ThreeExec`](calls/46.md#s4675)
@@ -7684,14 +8336,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0022DC"></a>
 ### `00:22DC` · offset `$022DC`
 
-[`$43E1 CpyTo2FPS6`](calls/43.md#s43E1)
+| Selector and name | Provenance |
+|---|---|
+| [`$43E1 CpyTo2FPS6`](calls/43.md#s43E1) | TI, TI SDK, Wilson |
 
 - `1A:69BC` CALL
 
 <a id="p0022E1"></a>
 ### `00:22E1` · offset `$022E1`
 
-[`$43E4 CpyTo1FPS6`](calls/43.md#s43E4)
+| Selector and name | Provenance |
+|---|---|
+| [`$43E4 CpyTo1FPS6`](calls/43.md#s43E4) | TI, TI SDK, Wilson |
 
 - ◆ `04:7E08` CALL · [`$48C4 SHADECMD`](calls/48.md#s48C4)
 - `1A:4CDE` CALL
@@ -7708,28 +8364,36 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0022EB"></a>
 ### `00:22EB` · offset `$022EB`
 
-[`$43E7 CpyTo2FPS7`](calls/43.md#s43E7)
+| Selector and name | Provenance |
+|---|---|
+| [`$43E7 CpyTo2FPS7`](calls/43.md#s43E7) | TI, TI SDK, Wilson |
 
 - `1A:69B2` CALL
 
 <a id="p0022F0"></a>
 ### `00:22F0` · offset `$022F0`
 
-[`$43EA CpyTo1FPS7`](calls/43.md#s43EA)
+| Selector and name | Provenance |
+|---|---|
+| [`$43EA CpyTo1FPS7`](calls/43.md#s43EA) | TI, TI SDK, Wilson |
 
 - `1A:6D43` CALL
 
 <a id="p0022FA"></a>
 ### `00:22FA` · offset `$022FA`
 
-[`$43ED CpyTo1FPS8`](calls/43.md#s43ED)
+| Selector and name | Provenance |
+|---|---|
+| [`$43ED CpyTo1FPS8`](calls/43.md#s43ED) | TI, TI SDK, Wilson |
 
 - `1A:6B45` CALL
 
 <a id="p0022FF"></a>
 ### `00:22FF` · offset `$022FF`
 
-[`$43F0 CpyTo2FPS8`](calls/43.md#s43F0)
+| Selector and name | Provenance |
+|---|---|
+| [`$43F0 CpyTo2FPS8`](calls/43.md#s43F0) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -7737,21 +8401,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002309"></a>
 ### `00:2309` · offset `$02309`
 
-[`$43F3 CpyTo1FPS10`](calls/43.md#s43F3)
+| Selector and name | Provenance |
+|---|---|
+| [`$43F3 CpyTo1FPS10`](calls/43.md#s43F3) | TI, TI SDK, Wilson |
 
 - `1A:6D19` CALL
 
 <a id="p002313"></a>
 ### `00:2313` · offset `$02313`
 
-[`$43F6 CpyTo1FPS9`](calls/43.md#s43F6)
+| Selector and name | Provenance |
+|---|---|
+| [`$43F6 CpyTo1FPS9`](calls/43.md#s43F6) | TI, TI SDK, Wilson |
 
 - `1A:6D3B` CALL
 
 <a id="p00231D"></a>
 ### `00:231D` · offset `$0231D`
 
-[`$43F9 CpyTo2FPS4`](calls/43.md#s43F9)
+| Selector and name | Provenance |
+|---|---|
+| [`$43F9 CpyTo2FPS4`](calls/43.md#s43F9) | TI, TI SDK, Wilson |
 
 - `03:5EC6` CALL
 - `03:5ED7` CALL
@@ -7765,7 +8435,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002327"></a>
 ### `00:2327` · offset `$02327`
 
-[`$43FC CpyTo6FPS3`](calls/43.md#s43FC)
+| Selector and name | Provenance |
+|---|---|
+| [`$43FC CpyTo6FPS3`](calls/43.md#s43FC) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -7773,14 +8445,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00232C"></a>
 ### `00:232C` · offset `$0232C`
 
-[`$43FF CpyTo6FPS2`](calls/43.md#s43FF)
+| Selector and name | Provenance |
+|---|---|
+| [`$43FF CpyTo6FPS2`](calls/43.md#s43FF) | TI, TI SDK, Wilson |
 
 - `02:60FC` CALL
 
 <a id="p002331"></a>
 ### `00:2331` · offset `$02331`
 
-[`$4402 CpyTo2FPS3`](calls/44.md#s4402)
+| Selector and name | Provenance |
+|---|---|
+| [`$4402 CpyTo2FPS3`](calls/44.md#s4402) | TI, TI SDK, Wilson |
 
 - ◆ `02:57DF` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
 - ◆ `03:5AEF` CALL · [`$4795 UCLineS`](calls/47.md#s4795), [`$479B CLineS`](calls/47.md#s479B), [`$503E WindowCoordinateCalculation`](calls/50.md#s503E)
@@ -7806,14 +8482,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002336"></a>
 ### `00:2336` · offset `$02336`
 
-[`$4405 CPYCTO1FPS3`](calls/44.md#s4405)
+| Selector and name | Provenance |
+|---|---|
+| [`$4405 CPYCTO1FPS3`](calls/44.md#s4405) | Wilson |
 
 - `02:53BB` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 
 <a id="p002339"></a>
 ### `00:2339` · offset `$02339`
 
-[`$4408 CpyTo1FPS3`](calls/44.md#s4408)
+| Selector and name | Provenance |
+|---|---|
+| [`$4408 CpyTo1FPS3`](calls/44.md#s4408) | TI, TI SDK, Wilson |
 
 - `00:2336` fallthrough · [`$4405 CPYCTO1FPS3`](calls/44.md#s4405)
 - `02:6707` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -7860,7 +8540,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00233C"></a>
 ### `00:233C` · offset `$0233C`
 
-[`$440B CPYFPS3`](calls/44.md#s440B)
+| Selector and name | Provenance |
+|---|---|
+| [`$440B CPYFPS3`](calls/44.md#s440B) | Wilson |
 
 - ◆ `00:232A` JR · [`$43FC CpyTo6FPS3`](calls/43.md#s43FC)
 - ◆ `00:2334` JR · [`$4402 CpyTo2FPS3`](calls/44.md#s4402)
@@ -7869,7 +8551,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002343"></a>
 ### `00:2343` · offset `$02343`
 
-[`$440E CpyTo1FPS4`](calls/44.md#s440E)
+| Selector and name | Provenance |
+|---|---|
+| [`$440E CpyTo1FPS4`](calls/44.md#s440E) | TI, TI SDK, Wilson |
 
 - `03:6058` CALL · [`$47A4 ZmStats`](calls/47.md#s47A4)
 - `03:6770` JP
@@ -7892,7 +8576,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002348"></a>
 ### `00:2348` · offset `$02348`
 
-[`$4411 CpyTo3FPS2`](calls/44.md#s4411)
+| Selector and name | Provenance |
+|---|---|
+| [`$4411 CpyTo3FPS2`](calls/44.md#s4411) | TI, TI SDK, Wilson |
 
 - `03:622A` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
 - `07:71CB` CALL · [`$48CA STATSHADE`](calls/48.md#s48CA)
@@ -7900,7 +8586,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00234D"></a>
 ### `00:234D` · offset `$0234D`
 
-[`$4414 CpyTo5FPST`](calls/44.md#s4414)
+| Selector and name | Provenance |
+|---|---|
+| [`$4414 CpyTo5FPST`](calls/44.md#s4414) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -7908,7 +8596,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002352"></a>
 ### `00:2352` · offset `$02352`
 
-[`$4417 CpyTo6FPST`](calls/44.md#s4417)
+| Selector and name | Provenance |
+|---|---|
+| [`$4417 CpyTo6FPST`](calls/44.md#s4417) | TI, TI SDK, Wilson |
 
 - `02:589F` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `1A:79BE` CALL
@@ -7919,7 +8609,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002357"></a>
 ### `00:2357` · offset `$02357`
 
-[`$441A CpyTo4FPST`](calls/44.md#s441A)
+| Selector and name | Provenance |
+|---|---|
+| [`$441A CpyTo4FPST`](calls/44.md#s441A) | TI, TI SDK, Wilson |
 
 - `03:6227` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
 - `03:6236` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -7933,7 +8625,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00235C"></a>
 ### `00:235C` · offset `$0235C`
 
-[`$441D CpyTo3FPST`](calls/44.md#s441D)
+| Selector and name | Provenance |
+|---|---|
+| [`$441D CpyTo3FPST`](calls/44.md#s441D) | TI, TI SDK, Wilson |
 
 - ◆ `02:5031` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `04:57BE` CALL · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -7943,7 +8637,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002361"></a>
 ### `00:2361` · offset `$02361`
 
-[`$4420 CpyTo2FPST`](calls/44.md#s4420)
+| Selector and name | Provenance |
+|---|---|
+| [`$4420 CpyTo2FPST`](calls/44.md#s4420) | TI, TI SDK, Wilson |
 
 - `02:41BB` CALL
 - ◆ `02:4622` CALL
@@ -8008,7 +8704,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002366"></a>
 ### `00:2366` · offset `$02366`
 
-[`$4423 CpyTo1FPST`](calls/44.md#s4423)
+| Selector and name | Provenance |
+|---|---|
+| [`$4423 CpyTo1FPST`](calls/44.md#s4423) | TI, TI SDK, Wilson |
 
 - `02:45C2` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:5422` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -8077,7 +8775,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002369"></a>
 ### `00:2369` · offset `$02369`
 
-[`$4426 CPYFPST`](calls/44.md#s4426)
+| Selector and name | Provenance |
+|---|---|
+| [`$4426 CPYFPST`](calls/44.md#s4426) | Wilson |
 
 - ◆ `00:2350` JR · [`$4414 CpyTo5FPST`](calls/44.md#s4414)
 - ◆ `00:2355` JR · [`$4417 CpyTo6FPST`](calls/44.md#s4417)
@@ -8091,7 +8791,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00236E"></a>
 ### `00:236E` · offset `$0236E`
 
-[`$4429 CpyStack`](calls/44.md#s4429)
+| Selector and name | Provenance |
+|---|---|
+| [`$4429 CpyStack`](calls/44.md#s4429) | TI, TI SDK, Wilson |
 
 - ◆ `00:22C9` JP · [`$43D8 CpyTo1FPS11`](calls/43.md#s43D8)
 - ◆ `00:22D9` JP · [`$43DB CpyTo2FPS5`](calls/43.md#s43DB), [`$43DE CpyTo1FPS5`](calls/43.md#s43DE), [`$43E1 CpyTo2FPS6`](calls/43.md#s43E1), [`$43E4 CpyTo1FPS6`](calls/43.md#s43E4)
@@ -8109,7 +8811,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002375"></a>
 ### `00:2375` · offset `$02375`
 
-[`$442C CpyTo3FPS1`](calls/44.md#s442C)
+| Selector and name | Provenance |
+|---|---|
+| [`$442C CpyTo3FPS1`](calls/44.md#s442C) | TI, TI SDK, Wilson |
 
 - ◆ `02:6900` CALL
 - `03:6239` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -8121,7 +8825,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00237A"></a>
 ### `00:237A` · offset `$0237A`
 
-[`$442F CpyTo2FPS1`](calls/44.md#s442F)
+| Selector and name | Provenance |
+|---|---|
+| [`$442F CpyTo2FPS1`](calls/44.md#s442F) | TI, TI SDK, Wilson |
 
 - ◆ `02:57A6` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
 - `03:5EEF` CALL
@@ -8169,7 +8875,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00237F"></a>
 ### `00:237F` · offset `$0237F`
 
-[`$4432 CpyTo1FPS1`](calls/44.md#s4432)
+| Selector and name | Provenance |
+|---|---|
+| [`$4432 CpyTo1FPS1`](calls/44.md#s4432) | TI, TI SDK, Wilson |
 
 - `02:542B` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - ◆ `02:6670` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -8239,7 +8947,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002382"></a>
 ### `00:2382` · offset `$02382`
 
-[`$4435 CPYFPS1`](calls/44.md#s4435)
+| Selector and name | Provenance |
+|---|---|
+| [`$4435 CPYFPS1`](calls/44.md#s4435) | Wilson |
 
 - ◆ `00:2378` JR · [`$442C CpyTo3FPS1`](calls/44.md#s442C)
 - ◆ `00:237D` JR · [`$442F CpyTo2FPS1`](calls/44.md#s442F)
@@ -8251,7 +8961,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002389"></a>
 ### `00:2389` · offset `$02389`
 
-[`$4438 CpyTo2FPS2`](calls/44.md#s4438)
+| Selector and name | Provenance |
+|---|---|
+| [`$4438 CpyTo2FPS2`](calls/44.md#s4438) | TI, TI SDK, Wilson |
 
 - ◆ `00:2336` CALL · [`$4405 CPYCTO1FPS3`](calls/44.md#s4405)
 - ◆ `02:57BF` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
@@ -8297,7 +9009,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00238E"></a>
 ### `00:238E` · offset `$0238E`
 
-[`$443B CpyTo1FPS2`](calls/44.md#s443B)
+| Selector and name | Provenance |
+|---|---|
+| [`$443B CpyTo1FPS2`](calls/44.md#s443B) | TI, TI SDK, Wilson |
 
 - ◆ `02:66B8` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:66F1` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -8354,7 +9068,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002391"></a>
 ### `00:2391` · offset `$02391`
 
-[`$443E CPYFPS2`](calls/44.md#s443E)
+| Selector and name | Provenance |
+|---|---|
+| [`$443E CPYFPS2`](calls/44.md#s443E) | Wilson |
 
 - ◆ `00:232F` JR · [`$43FF CpyTo6FPS2`](calls/43.md#s43FF)
 - ◆ `00:234B` JR · [`$4411 CpyTo3FPS2`](calls/44.md#s4411)
@@ -8366,14 +9082,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002398"></a>
 ### `00:2398` · offset `$02398`
 
-[`$4441 CpyO3ToFPST`](calls/44.md#s4441)
+| Selector and name | Provenance |
+|---|---|
+| [`$4441 CpyO3ToFPST`](calls/44.md#s4441) | TI, TI SDK, Wilson |
 
 - ◆ `02:462B` CALL
 
 <a id="p00239D"></a>
 ### `00:239D` · offset `$0239D`
 
-[`$4444 CpyO2ToFPST`](calls/44.md#s4444)
+| Selector and name | Provenance |
+|---|---|
+| [`$4444 CpyO2ToFPST`](calls/44.md#s4444) | TI, TI SDK, Wilson |
 
 - `02:45C5` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - ◆ `02:6C01` CALL · [`$4EAF ComplexPowerContinuation`](calls/4E.md#s4EAF)
@@ -8388,7 +9108,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023A2"></a>
 ### `00:23A2` · offset `$023A2`
 
-[`$4447 CpyO6ToFPST`](calls/44.md#s4447)
+| Selector and name | Provenance |
+|---|---|
+| [`$4447 CpyO6ToFPST`](calls/44.md#s4447) | TI, TI SDK, Wilson |
 
 - `02:587E` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:6829` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -8396,7 +9118,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023A7"></a>
 ### `00:23A7` · offset `$023A7`
 
-[`$444A CpyO1ToFPST`](calls/44.md#s444A)
+| Selector and name | Provenance |
+|---|---|
+| [`$444A CpyO1ToFPST`](calls/44.md#s444A) | TI, TI SDK, Wilson |
 
 - ◆ `02:69FD` CALL · [`$4FFF PolarDerivativeComponents`](calls/4F.md#s4FFF)
 - ◆ `02:6AB1` CALL · [`$4E94 CDiv`](calls/4E.md#s4E94)
@@ -8447,7 +9171,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023AA"></a>
 ### `00:23AA` · offset `$023AA`
 
-[`$444D CpyToFPST`](calls/44.md#s444D)
+| Selector and name | Provenance |
+|---|---|
+| [`$444D CpyToFPST`](calls/44.md#s444D) | TI, TI SDK, Wilson |
 
 - ◆ `00:239B` JR · [`$4441 CpyO3ToFPST`](calls/44.md#s4441)
 - ◆ `00:23A0` JR · [`$4444 CpyO2ToFPST`](calls/44.md#s4444)
@@ -8459,7 +9185,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023AF"></a>
 ### `00:23AF` · offset `$023AF`
 
-[`$4450 CpyToStack`](calls/44.md#s4450)
+| Selector and name | Provenance |
+|---|---|
+| [`$4450 CpyToStack`](calls/44.md#s4450) | TI, TI SDK, Wilson |
 
 - ◆ `00:23AD` fallthrough · [`$444D CpyToFPST`](calls/44.md#s444D), [`$46F9 CPYO1TOEST`](calls/46.md#s46F9)
 - ◆ `00:23CE` JR · [`$445F CpyToFPS1`](calls/44.md#s445F)
@@ -8473,7 +9201,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023B7"></a>
 ### `00:23B7` · offset `$023B7`
 
-[`$4453 CpyO3ToFPS1`](calls/44.md#s4453)
+| Selector and name | Provenance |
+|---|---|
+| [`$4453 CpyO3ToFPS1`](calls/44.md#s4453) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -8481,7 +9211,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023BC"></a>
 ### `00:23BC` · offset `$023BC`
 
-[`$4456 CpyO5ToFPS1`](calls/44.md#s4456)
+| Selector and name | Provenance |
+|---|---|
+| [`$4456 CpyO5ToFPS1`](calls/44.md#s4456) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -8489,14 +9221,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023C1"></a>
 ### `00:23C1` · offset `$023C1`
 
-[`$4459 CpyO2ToFPS1`](calls/44.md#s4459)
+| Selector and name | Provenance |
+|---|---|
+| [`$4459 CpyO2ToFPS1`](calls/44.md#s4459) | TI, TI SDK, Wilson |
 
 - ◆ `1A:7840` CALL
 
 <a id="p0023C6"></a>
 ### `00:23C6` · offset `$023C6`
 
-[`$445C CpyO1ToFPS1`](calls/44.md#s445C)
+| Selector and name | Provenance |
+|---|---|
+| [`$445C CpyO1ToFPS1`](calls/44.md#s445C) | TI, TI SDK, Wilson |
 
 - ◆ `02:57AA` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
 - `03:5EF9` JP
@@ -8534,7 +9270,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023C9"></a>
 ### `00:23C9` · offset `$023C9`
 
-[`$445F CpyToFPS1`](calls/44.md#s445F)
+| Selector and name | Provenance |
+|---|---|
+| [`$445F CpyToFPS1`](calls/44.md#s445F) | TI, TI SDK, Wilson |
 
 - ◆ `00:23BA` JR · [`$4453 CpyO3ToFPS1`](calls/44.md#s4453)
 - ◆ `00:23BF` JR · [`$4456 CpyO5ToFPS1`](calls/44.md#s4456)
@@ -8545,7 +9283,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023D0"></a>
 ### `00:23D0` · offset `$023D0`
 
-[`$4462 CpyO2ToFPS2`](calls/44.md#s4462)
+| Selector and name | Provenance |
+|---|---|
+| [`$4462 CpyO2ToFPS2`](calls/44.md#s4462) | TI, TI SDK, Wilson |
 
 - `07:7182` CALL · [`$48CA STATSHADE`](calls/48.md#s48CA)
 - `07:725B` CALL · [`$48CA STATSHADE`](calls/48.md#s48CA)
@@ -8553,7 +9293,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023D5"></a>
 ### `00:23D5` · offset `$023D5`
 
-[`$4465 CpyO3ToFPS2`](calls/44.md#s4465)
+| Selector and name | Provenance |
+|---|---|
+| [`$4465 CpyO3ToFPS2`](calls/44.md#s4465) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -8561,14 +9303,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023DA"></a>
 ### `00:23DA` · offset `$023DA`
 
-[`$4468 CpyO6ToFPS2`](calls/44.md#s4468)
+| Selector and name | Provenance |
+|---|---|
+| [`$4468 CpyO6ToFPS2`](calls/44.md#s4468) | TI, TI SDK, Wilson |
 
 - `02:6117` CALL
 
 <a id="p0023DF"></a>
 ### `00:23DF` · offset `$023DF`
 
-[`$446B CpyO1ToFPS2`](calls/44.md#s446B)
+| Selector and name | Provenance |
+|---|---|
+| [`$446B CpyO1ToFPS2`](calls/44.md#s446B) | TI, TI SDK, Wilson |
 
 - ◆ `02:57C3` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
 - ◆ `02:6ABD` CALL · [`$4E94 CDiv`](calls/4E.md#s4E94)
@@ -8600,7 +9346,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023E2"></a>
 ### `00:23E2` · offset `$023E2`
 
-[`$446E CpyToFPS2`](calls/44.md#s446E)
+| Selector and name | Provenance |
+|---|---|
+| [`$446E CpyToFPS2`](calls/44.md#s446E) | TI, TI SDK, Wilson |
 
 - ◆ `00:23D3` JR · [`$4462 CpyO2ToFPS2`](calls/44.md#s4462)
 - ◆ `00:23D8` JR · [`$4465 CpyO3ToFPS2`](calls/44.md#s4465)
@@ -8611,14 +9359,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023E9"></a>
 ### `00:23E9` · offset `$023E9`
 
-[`$4471 CpyO5ToFPS3`](calls/44.md#s4471)
+| Selector and name | Provenance |
+|---|---|
+| [`$4471 CpyO5ToFPS3`](calls/44.md#s4471) | TI, TI SDK, Wilson |
 
 - `04:75B2` JP
 
 <a id="p0023EE"></a>
 ### `00:23EE` · offset `$023EE`
 
-[`$4474 CpyO2ToFPS3`](calls/44.md#s4474)
+| Selector and name | Provenance |
+|---|---|
+| [`$4474 CpyO2ToFPS3`](calls/44.md#s4474) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -8626,7 +9378,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023F3"></a>
 ### `00:23F3` · offset `$023F3`
 
-[`$4477 CpyO1ToFPS3`](calls/44.md#s4477)
+| Selector and name | Provenance |
+|---|---|
+| [`$4477 CpyO1ToFPS3`](calls/44.md#s4477) | TI, TI SDK, Wilson |
 
 - ◆ `02:57E3` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
 - `03:5FFE` CALL
@@ -8653,7 +9407,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023F6"></a>
 ### `00:23F6` · offset `$023F6`
 
-[`$447A CpyToFPS3`](calls/44.md#s447A)
+| Selector and name | Provenance |
+|---|---|
+| [`$447A CpyToFPS3`](calls/44.md#s447A) | TI, TI SDK, Wilson |
 
 - ◆ `00:23EC` JR · [`$4471 CpyO5ToFPS3`](calls/44.md#s4471)
 - ◆ `00:23F1` JR · [`$4474 CpyO2ToFPS3`](calls/44.md#s4474)
@@ -8663,7 +9419,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0023FD"></a>
 ### `00:23FD` · offset `$023FD`
 
-[`$447D CpyO1ToFPS6`](calls/44.md#s447D)
+| Selector and name | Provenance |
+|---|---|
+| [`$447D CpyO1ToFPS6`](calls/44.md#s447D) | TI, TI SDK, Wilson |
 
 - `1A:69C0` CALL
 - `1A:6ADC` CALL
@@ -8673,14 +9431,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002404"></a>
 ### `00:2404` · offset `$02404`
 
-[`$4480 CpyO1ToFPS7`](calls/44.md#s4480)
+| Selector and name | Provenance |
+|---|---|
+| [`$4480 CpyO1ToFPS7`](calls/44.md#s4480) | TI, TI SDK, Wilson |
 
 - `1A:69B6` CALL
 
 <a id="p00240E"></a>
 ### `00:240E` · offset `$0240E`
 
-[`$4483 CpyO1ToFPS5`](calls/44.md#s4483)
+| Selector and name | Provenance |
+|---|---|
+| [`$4483 CpyO1ToFPS5`](calls/44.md#s4483) | TI, TI SDK, Wilson |
 
 - `1A:69AC` CALL
 - `1A:7614` CALL · [`$4BA9 ORDSTAT`](calls/4B.md#s4BA9)
@@ -8691,14 +9453,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002418"></a>
 ### `00:2418` · offset `$02418`
 
-[`$4486 CpyO2ToFPS4`](calls/44.md#s4486)
+| Selector and name | Provenance |
+|---|---|
+| [`$4486 CpyO2ToFPS4`](calls/44.md#s4486) | TI, TI SDK, Wilson |
 
 - `1A:6C33` CALL
 
 <a id="p00241D"></a>
 ### `00:241D` · offset `$0241D`
 
-[`$4489 CpyO1ToFPS4`](calls/44.md#s4489)
+| Selector and name | Provenance |
+|---|---|
+| [`$4489 CpyO1ToFPS4`](calls/44.md#s4489) | TI, TI SDK, Wilson |
 
 - `03:5ED1` CALL
 - ◆ `03:602F` CALL · [`$47A4 ZmStats`](calls/47.md#s47A4)
@@ -8714,7 +9480,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002427"></a>
 ### `00:2427` · offset `$02427`
 
-[`$448C ErrNotEnoughMem`](calls/44.md#s448C)
+| Selector and name | Provenance |
+|---|---|
+| [`$448C ErrNotEnoughMem`](calls/44.md#s448C) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $448C, including Cramer's at `15:409F` (1×), PlySmlt2.8xk at `15:40D7` (1×).
 
@@ -8739,7 +9507,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002436"></a>
 ### `00:2436` · offset `$02436`
 
-[`$448F FPSMINUS9`](calls/44.md#s448F)
+| Selector and name | Provenance |
+|---|---|
+| [`$448F FPSMINUS9`](calls/44.md#s448F) | Wilson |
 
 - `03:61CC` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
 - ◆ `18:42A0` CALL · [`$4A8C ErrNonReal`](calls/4A.md#s4A8C)
@@ -8749,7 +9519,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002439"></a>
 ### `00:2439` · offset `$02439`
 
-[`$4492 HLMinus9`](calls/44.md#s4492)
+| Selector and name | Provenance |
+|---|---|
+| [`$4492 HLMinus9`](calls/44.md#s4492) | WikiTI |
 
 - ◆ `00:2436` fallthrough · [`$448F FPSMINUS9`](calls/44.md#s448F)
 - ◆ `18:42A9` CALL · [`$4A8C ErrNonReal`](calls/4A.md#s4A8C)
@@ -8758,7 +9530,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002472"></a>
 ### `00:2472` · offset `$02472`
 
-[`$509E HLMinus5`](calls/50.md#s509E)
+| Selector and name | Provenance |
+|---|---|
+| [`$509E HLMinus5`](calls/50.md#s509E) | WikiTI |
 
 - `19:690C` CALL
 - ◆ `1C:4025` CALL · [`$4EC7 SendHeaderPacket`](calls/4E.md#s4EC7)
@@ -8767,7 +9541,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002493"></a>
 ### `00:2493` · offset `$02493`
 
-[`$4B67 FIND_E_UNDEF`](calls/4B.md#s4B67)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B67 FIND_E_UNDEF`](calls/4B.md#s4B67) | Wilson |
 
 - ◆ `00:18F9` CALL · [`$42D6 FINDSYM_GET_SIZE`](calls/42.md#s42D6)
 - `02:4D2D` CALL · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -8790,7 +9566,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002499"></a>
 ### `00:2499` · offset `$02499`
 
-[`$5020 SetupPagedPtr`](calls/50.md#s5020)
+| Selector and name | Provenance |
+|---|---|
+| [`$5020 SetupPagedPtr`](calls/50.md#s5020) | TI, TI SDK, Wilson |
 
 - ◆ `06:42E8` CALL
 - ◆ `1C:40D4` CALL · [`$4F3F SendCmd`](calls/4F.md#s4F3F)
@@ -8798,7 +9576,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0024A8"></a>
 ### `00:24A8` · offset `$024A8`
 
-[`$5023 PagedGet`](calls/50.md#s5023)
+| Selector and name | Provenance |
+|---|---|
+| [`$5023 PagedGet`](calls/50.md#s5023) | TI, TI SDK, Wilson |
 
 - ◆ `06:42EB` CALL
 - ◆ `06:42EF` CALL
@@ -8812,7 +9592,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002513"></a>
 ### `00:2513` · offset `$02513`
 
-[`$50E0 NZIf83Plus`](calls/50.md#s50E0)
+| Selector and name | Provenance |
+|---|---|
+| [`$50E0 NZIf83Plus`](calls/50.md#s50E0) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:00F5` CALL
 - ◆ `00:0213` CALL
@@ -8901,7 +9683,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002527"></a>
 ### `00:2527` · offset `$02527`
 
-[`$4495 ErrOverflow`](calls/44.md#s4495)
+| Selector and name | Provenance |
+|---|---|
+| [`$4495 ErrOverflow`](calls/44.md#s4495) | TI, TI SDK, Wilson |
 
 - `00:0EA9` JP
 - `00:162F` JP · [`$4252 OP1ExpToDec`](calls/42.md#s4252)
@@ -8919,14 +9703,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00252B"></a>
 ### `00:252B` · offset `$0252B`
 
-[`$4498 ErrDivBy0`](calls/44.md#s4498)
+| Selector and name | Provenance |
+|---|---|
+| [`$4498 ErrDivBy0`](calls/44.md#s4498) | TI, TI SDK, Wilson |
 
 - ◆ `00:0ED7` JP · [`$4099 FPDiv`](calls/40.md#s4099)
 
 <a id="p00252F"></a>
 ### `00:252F` · offset `$0252F`
 
-[`$449B ErrSingularMat`](calls/44.md#s449B)
+| Selector and name | Provenance |
+|---|---|
+| [`$449B ErrSingularMat`](calls/44.md#s449B) | TI, TI SDK, Wilson |
 
 - `02:43AF` JP
 - `1A:6AB9` JP
@@ -8935,7 +9723,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002533"></a>
 ### `00:2533` · offset `$02533`
 
-[`$449E ErrDomain`](calls/44.md#s449E)
+| Selector and name | Provenance |
+|---|---|
+| [`$449E ErrDomain`](calls/44.md#s449E) | TI, TI SDK, Wilson |
 
 - ◆ `00:18E3` JP · [`$42C7 ErrD_OP1NotPos`](calls/42.md#s42C7), [`$42CA ErrD_OP1Not_R`](calls/42.md#s42CA), [`$42CD ErrD_OP1NotPosInt`](calls/42.md#s42CD), [`$42D3 ErrD_OP1_0`](calls/42.md#s42D3)
 - `02:454A` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -9004,7 +9794,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002537"></a>
 ### `00:2537` · offset `$02537`
 
-[`$44A1 ErrIncrement`](calls/44.md#s44A1)
+| Selector and name | Provenance |
+|---|---|
+| [`$44A1 ErrIncrement`](calls/44.md#s44A1) | TI, TI SDK, Wilson |
 
 - `02:67D7` JP · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:685D` JP · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -9015,7 +9807,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00253B"></a>
 ### `00:253B` · offset `$0253B`
 
-[`$44A4 ErrNon_Real`](calls/44.md#s44A4)
+| Selector and name | Provenance |
+|---|---|
+| [`$44A4 ErrNon_Real`](calls/44.md#s44A4) | TI, TI SDK, Wilson |
 
 - `00:12F0` JP
 - `05:6183` JP
@@ -9024,7 +9818,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00253F"></a>
 ### `00:253F` · offset `$0253F`
 
-[`$44A7 ErrSyntax`](calls/44.md#s44A7)
+| Selector and name | Provenance |
+|---|---|
+| [`$44A7 ErrSyntax`](calls/44.md#s44A7) | TI, TI SDK, Wilson |
 
 - `02:64FC` JP
 - `07:572B` JP · [`$4E73 AsmComp`](calls/4E.md#s4E73)
@@ -9065,7 +9861,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002547"></a>
 ### `00:2547` · offset `$02547`
 
-[`$44AA ErrDataType`](calls/44.md#s44AA)
+| Selector and name | Provenance |
+|---|---|
+| [`$44AA ErrDataType`](calls/44.md#s44AA) | TI, TI SDK, Wilson |
 
 - ◆ `00:16C8` JP · [`$4279 EOP1NotReal`](calls/42.md#s4279)
 - `02:4DBF` JP · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -9126,7 +9924,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00254F"></a>
 ### `00:254F` · offset `$0254F`
 
-[`$44AD ErrArgument`](calls/44.md#s44AD)
+| Selector and name | Provenance |
+|---|---|
+| [`$44AD ErrArgument`](calls/44.md#s44AD) | TI, TI SDK, Wilson |
 
 - ◆ `02:5255` JP · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - ◆ `02:5F99` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -9159,7 +9959,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002553"></a>
 ### `00:2553` · offset `$02553`
 
-[`$44B0 ErrDimMismatch`](calls/44.md#s44B0)
+| Selector and name | Provenance |
+|---|---|
+| [`$44B0 ErrDimMismatch`](calls/44.md#s44B0) | TI, TI SDK, Wilson |
 
 - `02:52E1` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:54C0` JP · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -9176,7 +9978,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002557"></a>
 ### `00:2557` · offset `$02557`
 
-[`$44B3 ErrDimension`](calls/44.md#s44B3)
+| Selector and name | Provenance |
+|---|---|
+| [`$44B3 ErrDimension`](calls/44.md#s44B3) | TI, TI SDK, Wilson |
 
 - ◆ `00:18AB` JP · [`$42C1 CHK_HL_999`](calls/42.md#s42C1)
 - `02:42A3` JP
@@ -9216,7 +10020,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00255B"></a>
 ### `00:255B` · offset `$0255B`
 
-[`$44B6 ErrUndefined`](calls/44.md#s44B6)
+| Selector and name | Provenance |
+|---|---|
+| [`$44B6 ErrUndefined`](calls/44.md#s44B6) | TI, TI SDK, Wilson |
 
 - `00:1763` JP
 - ◆ `00:2494` JP · [`$4B67 FIND_E_UNDEF`](calls/4B.md#s4B67)
@@ -9234,7 +10040,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00255F"></a>
 ### `00:255F` · offset `$0255F`
 
-[`$44B9 ErrMemory`](calls/44.md#s44B9)
+| Selector and name | Provenance |
+|---|---|
+| [`$44B9 ErrMemory`](calls/44.md#s44B9) | TI, TI SDK, Wilson |
 
 - ◆ `00:1C0C` JP · [`$430C CreateCplx`](calls/43.md#s430C), [`$430F CreateReal`](calls/43.md#s430F)
 - `00:21A3` JP · [`$4369 DataSizeA`](calls/43.md#s4369), [`$436C DataSize`](calls/43.md#s436C)
@@ -9257,7 +10065,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002567"></a>
 ### `00:2567` · offset `$02567`
 
-[`$44BC ErrInvalid`](calls/44.md#s44BC)
+| Selector and name | Provenance |
+|---|---|
+| [`$44BC ErrInvalid`](calls/44.md#s44BC) | TI, TI SDK, Wilson |
 
 - `00:16C5` JP · [`$4279 EOP1NotReal`](calls/42.md#s4279)
 - `00:1786` JP
@@ -9299,7 +10109,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00257B"></a>
 ### `00:257B` · offset `$0257B`
 
-[`$44BF ErrBreak`](calls/44.md#s44BF)
+| Selector and name | Provenance |
+|---|---|
+| [`$44BF ErrBreak`](calls/44.md#s44BF) | TI, TI SDK, Wilson |
 
 - ◆ `00:178D` JP · [`$42A0 CHKERRBREAK`](calls/42.md#s42A0)
 - `04:7076` JP
@@ -9315,7 +10127,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00257F"></a>
 ### `00:257F` · offset `$0257F`
 
-[`$44C2 ErrStat`](calls/44.md#s44C2)
+| Selector and name | Provenance |
+|---|---|
+| [`$44C2 ErrStat`](calls/44.md#s44C2) | TI, TI SDK, Wilson |
 
 - `02:5799` JP · [`$4666 EXMEAN1`](calls/46.md#s4666)
 - `03:6170` JP · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -9332,7 +10146,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002587"></a>
 ### `00:2587` · offset `$02587`
 
-[`$44C5 ErrSignChange`](calls/44.md#s44C5)
+| Selector and name | Provenance |
+|---|---|
+| [`$44C5 ErrSignChange`](calls/44.md#s44C5) | TI, TI SDK, Wilson |
 
 - `19:4946` JP · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
 - `19:4C46` JP · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -9340,14 +10156,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00258B"></a>
 ### `00:258B` · offset `$0258B`
 
-[`$44C8 ErrIterations`](calls/44.md#s44C8)
+| Selector and name | Provenance |
+|---|---|
+| [`$44C8 ErrIterations`](calls/44.md#s44C8) | TI, TI SDK, Wilson |
 
 - `1A:713F` JP
 
 <a id="p00258F"></a>
 ### `00:258F` · offset `$0258F`
 
-[`$44CB ErrBadGuess`](calls/44.md#s44CB)
+| Selector and name | Provenance |
+|---|---|
+| [`$44CB ErrBadGuess`](calls/44.md#s44CB) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -9355,14 +10175,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002593"></a>
 ### `00:2593` · offset `$02593`
 
-[`$44CE ErrTolTooSmall`](calls/44.md#s44CE)
+| Selector and name | Provenance |
+|---|---|
+| [`$44CE ErrTolTooSmall`](calls/44.md#s44CE) | TI, TI SDK, Wilson |
 
 - `07:6879` JP · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
 
 <a id="p002597"></a>
 ### `00:2597` · offset `$02597`
 
-[`$44D1 ErrStatPlot`](calls/44.md#s44D1)
+| Selector and name | Provenance |
+|---|---|
+| [`$44D1 ErrStatPlot`](calls/44.md#s44D1) | TI, TI SDK, Wilson |
 
 - `03:667B` JP
 - `03:6682` JP
@@ -9370,7 +10194,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0025AF"></a>
 ### `00:25AF` · offset `$025AF`
 
-[`$4D41 ErrCustom1`](calls/4D.md#s4D41)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D41 ErrCustom1`](calls/4D.md#s4D41) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -9378,7 +10204,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0025B3"></a>
 ### `00:25B3` · offset `$025B3`
 
-[`$4D44 ErrCustom2`](calls/4D.md#s4D44)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D44 ErrCustom2`](calls/4D.md#s4D44) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -9386,7 +10214,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0025C7"></a>
 ### `00:25C7` · offset `$025C7`
 
-[`$44D4 ErrLinkXmit`](calls/44.md#s44D4)
+| Selector and name | Provenance |
+|---|---|
+| [`$44D4 ErrLinkXmit`](calls/44.md#s44D4) | TI, TI SDK, Wilson |
 
 - `1C:41E2` JP · [`$4EE2 Send4Bytes`](calls/4E.md#s4EE2)
 - ◆ `1C:4288` JP · [`$4EEB GetSmallPacket`](calls/4E.md#s4EEB), [`$4F8A ReceiveShortVariableData`](calls/4F.md#s4F8A)
@@ -9400,7 +10230,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0025C9"></a>
 ### `00:25C9` · offset `$025C9`
 
-[`$44D7 JError`](calls/44.md#s44D7)
+| Selector and name | Provenance |
+|---|---|
+| [`$44D7 JError`](calls/44.md#s44D7) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:2549` JR · [`$4495 ErrOverflow`](calls/44.md#s4495), [`$4498 ErrDivBy0`](calls/44.md#s4498), [`$449B ErrSingularMat`](calls/44.md#s449B), [`$449E ErrDomain`](calls/44.md#s449E), [`$44A1 ErrIncrement`](calls/44.md#s44A1), [`$44A4 ErrNon_Real`](calls/44.md#s44A4), [`$44A7 ErrSyntax`](calls/44.md#s44A7), [`$44AA ErrDataType`](calls/44.md#s44AA), [`$48C7 InvCmd`](calls/48.md#s48C7), [`$4BFA MATHTANLN`](calls/4B.md#s4BFA), [`$50B9 Arc_Unarc2`](calls/50.md#s50B9)
 - `00:254D` JR · [`$4AD4 StoOther`](calls/4A.md#s4AD4), [`$4C3C ExecuteNewPrgm`](calls/4C.md#s4C3C)
@@ -9447,7 +10279,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0025CF"></a>
 ### `00:25CF` · offset `$025CF`
 
-[`$4000 JErrorNo`](calls/40.md#s4000)
+| Selector and name | Provenance |
+|---|---|
+| [`$4000 JErrorNo`](calls/40.md#s4000) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `00:25CC` fallthrough · [`$44D7 JError`](calls/44.md#s44D7)
 - ◆ `02:6336` JP · [`$4678 RESTOREERRNO`](calls/46.md#s4678)
@@ -9516,14 +10350,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00260B"></a>
 ### `00:260B` · offset `$0260B`
 
-[`$44DA noErrorEntry`](calls/44.md#s44DA)
+| Selector and name | Provenance |
+|---|---|
+| [`$44DA noErrorEntry`](calls/44.md#s44DA) | Wilson |
 
 - ◆ `00:2608` fallthrough · [`$4000 JErrorNo`](calls/40.md#s4000)
 
 <a id="p00260C"></a>
 ### `00:260C` · offset `$0260C`
 
-[`$44DD pushErrorHandleR`](calls/44.md#s44DD)
+| Selector and name | Provenance |
+|---|---|
+| [`$44DD pushErrorHandleR`](calls/44.md#s44DD) | Wilson |
 
 - ◆ `00:03E7` CALL · [`$401E Mon`](calls/40.md#s401E)
 - ◆ `00:07B8` CALL · [`$4048 monErrHand`](calls/40.md#s4048)
@@ -9652,7 +10490,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002632"></a>
 ### `00:2632` · offset `$02632`
 
-[`$44E0 popErrorHandleR`](calls/44.md#s44E0)
+| Selector and name | Provenance |
+|---|---|
+| [`$44E0 popErrorHandleR`](calls/44.md#s44E0) | Wilson |
 
 - `00:0400` CALL · [`$401E Mon`](calls/40.md#s401E)
 - `02:4DAB` CALL · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -9798,7 +10638,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002642"></a>
 ### `00:2642` · offset `$02642`
 
-[`$44E3 StrCopy`](calls/44.md#s44E3)
+| Selector and name | Provenance |
+|---|---|
+| [`$44E3 StrCopy`](calls/44.md#s44E3) | TI, TI SDK |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $44E3, including PlySmlt2.8xk at `15:4FD7` (4×), conicgrz.8xk at `14:4F7D` (7×), conicgrz.8xk at `14:5009` (4×).
 
@@ -9815,7 +10657,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00264A"></a>
 ### `00:264A` · offset `$0264A`
 
-[`$44E6 StrCat`](calls/44.md#s44E6)
+| Selector and name | Provenance |
+|---|---|
+| [`$44E6 StrCat`](calls/44.md#s44E6) | WikiTI |
 
 - ◆ `00:264F` JR
 - `06:5629` CALL · [`$50AD FormatBaseContinuation`](calls/50.md#s50AD)
@@ -9825,7 +10669,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002654"></a>
 ### `00:2654` · offset `$02654`
 
-[`$44E9 isInSet`](calls/44.md#s44E9)
+| Selector and name | Provenance |
+|---|---|
+| [`$44E9 isInSet`](calls/44.md#s44E9) | Wilson |
 
 - ◆ `04:6327` CALL · [`$4873 FNDDB`](calls/48.md#s4873), [`$4876 AllEq`](calls/48.md#s4876), [`$4879 fndallseleq`](calls/48.md#s4879), [`$4BD6 FNDSELEQ`](calls/4B.md#s4BD6)
 - ◆ `04:63F6` CALL · [`$487C NEXTEQ`](calls/48.md#s487C), [`$487F PREVEQ`](calls/48.md#s487F)
@@ -9835,7 +10681,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0028FD"></a>
 ### `00:28FD` · offset `$028FD`
 
-[`$4681 CPYTO2ES1`](calls/46.md#s4681)
+| Selector and name | Provenance |
+|---|---|
+| [`$4681 CPYTO2ES1`](calls/46.md#s4681) | Wilson |
 
 - `02:6850` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `19:48AC` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -9856,14 +10704,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002902"></a>
 ### `00:2902` · offset `$02902`
 
-[`$4684 CPYTO6ES1`](calls/46.md#s4684)
+| Selector and name | Provenance |
+|---|---|
+| [`$4684 CPYTO6ES1`](calls/46.md#s4684) | Wilson |
 
 - ◆ `07:6A8B` CALL
 
 <a id="p002907"></a>
 ### `00:2907` · offset `$02907`
 
-[`$4687 CPYTO1ES1`](calls/46.md#s4687)
+| Selector and name | Provenance |
+|---|---|
+| [`$4687 CPYTO1ES1`](calls/46.md#s4687) | Wilson |
 
 - `02:67BE` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:7C0D` CALL
@@ -9889,14 +10741,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002910"></a>
 ### `00:2910` · offset `$02910`
 
-[`$468A CPYTO3ES1`](calls/46.md#s468A)
+| Selector and name | Provenance |
+|---|---|
+| [`$468A CPYTO3ES1`](calls/46.md#s468A) | Wilson |
 
 - `03:657B` CALL
 
 <a id="p002915"></a>
 ### `00:2915` · offset `$02915`
 
-[`$468D CPYTO3ES2`](calls/46.md#s468D)
+| Selector and name | Provenance |
+|---|---|
+| [`$468D CPYTO3ES2`](calls/46.md#s468D) | Wilson |
 
 - `03:6495` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
 - `03:6571` CALL
@@ -9904,7 +10760,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00291A"></a>
 ### `00:291A` · offset `$0291A`
 
-[`$4690 CPYTO2ES2`](calls/46.md#s4690)
+| Selector and name | Provenance |
+|---|---|
+| [`$4690 CPYTO2ES2`](calls/46.md#s4690) | Wilson |
 
 - `02:7BD7` CALL
 - ◆ `06:4DD9` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -9925,7 +10783,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00291F"></a>
 ### `00:291F` · offset `$0291F`
 
-[`$4693 CPYTO1ES2`](calls/46.md#s4693)
+| Selector and name | Provenance |
+|---|---|
+| [`$4693 CPYTO1ES2`](calls/46.md#s4693) | Wilson |
 
 - `02:67CE` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:6860` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -9942,7 +10802,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00292D"></a>
 ### `00:292D` · offset `$0292D`
 
-[`$4696 CPYTO2ES3`](calls/46.md#s4696)
+| Selector and name | Provenance |
+|---|---|
+| [`$4696 CPYTO2ES3`](calls/46.md#s4696) | Wilson |
 
 - `02:6854` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:6863` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -9964,7 +10826,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002935"></a>
 ### `00:2935` · offset `$02935`
 
-[`$4699 CPYTO1ES3`](calls/46.md#s4699)
+| Selector and name | Provenance |
+|---|---|
+| [`$4699 CPYTO1ES3`](calls/46.md#s4699) | Wilson |
 
 - `02:67C7` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:67DA` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -9987,21 +10851,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002940"></a>
 ### `00:2940` · offset `$02940`
 
-[`$469C CPYTO3ES4`](calls/46.md#s469C)
+| Selector and name | Provenance |
+|---|---|
+| [`$469C CPYTO3ES4`](calls/46.md#s469C) | Wilson |
 
 - `03:64A7` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
 
 <a id="p002945"></a>
 ### `00:2945` · offset `$02945`
 
-[`$469F CPYTO6ES3`](calls/46.md#s469F)
+| Selector and name | Provenance |
+|---|---|
+| [`$469F CPYTO6ES3`](calls/46.md#s469F) | Wilson |
 
 - ◆ `1A:65BD` CALL
 
 <a id="p00294A"></a>
 ### `00:294A` · offset `$0294A`
 
-[`$46A2 CPYTO2ES4`](calls/46.md#s46A2)
+| Selector and name | Provenance |
+|---|---|
+| [`$46A2 CPYTO2ES4`](calls/46.md#s46A2) | Wilson |
 
 - `02:7BDF` CALL
 - ◆ `06:4E68` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10026,7 +10896,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00294F"></a>
 ### `00:294F` · offset `$0294F`
 
-[`$46A5 CPYTO1ES4`](calls/46.md#s46A5)
+| Selector and name | Provenance |
+|---|---|
+| [`$46A5 CPYTO1ES4`](calls/46.md#s46A5) | Wilson |
 
 - `02:6805` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:7B96` CALL
@@ -10050,7 +10922,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002956"></a>
 ### `00:2956` · offset `$02956`
 
-[`$46A8 CPYTO2ES5`](calls/46.md#s46A8)
+| Selector and name | Provenance |
+|---|---|
+| [`$46A8 CPYTO2ES5`](calls/46.md#s46A8) | Wilson |
 
 - ◆ `06:4EAA` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `07:6A28` CALL
@@ -10066,7 +10940,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00295B"></a>
 ### `00:295B` · offset `$0295B`
 
-[`$46AB CPYTO1ES5`](calls/46.md#s46AB)
+| Selector and name | Provenance |
+|---|---|
+| [`$46AB CPYTO1ES5`](calls/46.md#s46AB) | Wilson |
 
 - `02:7B7D` CALL
 - `02:7B9A` CALL
@@ -10096,14 +10972,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002962"></a>
 ### `00:2962` · offset `$02962`
 
-[`$46AE CPYTO4EST`](calls/46.md#s46AE)
+| Selector and name | Provenance |
+|---|---|
+| [`$46AE CPYTO4EST`](calls/46.md#s46AE) | Wilson |
 
 - `03:6574` CALL
 
 <a id="p002967"></a>
 ### `00:2967` · offset `$02967`
 
-[`$46B1 CPYTO2EST`](calls/46.md#s46B1)
+| Selector and name | Provenance |
+|---|---|
+| [`$46B1 CPYTO2EST`](calls/46.md#s46B1) | Wilson |
 
 - ◆ `02:692D` CALL
 - ◆ `02:693B` CALL
@@ -10122,7 +11002,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00296C"></a>
 ### `00:296C` · offset `$0296C`
 
-[`$46B4 CPYTO1EST`](calls/46.md#s46B4)
+| Selector and name | Provenance |
+|---|---|
+| [`$46B4 CPYTO1EST`](calls/46.md#s46B4) | Wilson |
 
 - `02:6821` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - `02:7BC1` CALL
@@ -10141,7 +11023,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002975"></a>
 ### `00:2975` · offset `$02975`
 
-[`$46B7 CPYTO2ES6`](calls/46.md#s46B7)
+| Selector and name | Provenance |
+|---|---|
+| [`$46B7 CPYTO2ES6`](calls/46.md#s46B7) | Wilson |
 
 - ◆ `06:4FE9` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `07:6A48` CALL
@@ -10161,7 +11045,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00297A"></a>
 ### `00:297A` · offset `$0297A`
 
-[`$46BA CPYTO1ES6`](calls/46.md#s46BA)
+| Selector and name | Provenance |
+|---|---|
+| [`$46BA CPYTO1ES6`](calls/46.md#s46BA) | Wilson |
 
 - `02:7BA4` CALL
 - `02:7C13` CALL
@@ -10190,7 +11076,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002981"></a>
 ### `00:2981` · offset `$02981`
 
-[`$46BD CPYTO2ES7`](calls/46.md#s46BD)
+| Selector and name | Provenance |
+|---|---|
+| [`$46BD CPYTO2ES7`](calls/46.md#s46BD) | Wilson |
 
 - ◆ `06:4E7A` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `07:69F3` CALL
@@ -10203,7 +11091,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002986"></a>
 ### `00:2986` · offset `$02986`
 
-[`$46C0 CPYTO1ES7`](calls/46.md#s46C0)
+| Selector and name | Provenance |
+|---|---|
+| [`$46C0 CPYTO1ES7`](calls/46.md#s46C0) | Wilson |
 
 - ◆ `06:4FE6` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `07:6A1F` CALL
@@ -10219,7 +11109,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00298D"></a>
 ### `00:298D` · offset `$0298D`
 
-[`$46C3 CPYTO2ES8`](calls/46.md#s46C3)
+| Selector and name | Provenance |
+|---|---|
+| [`$46C3 CPYTO2ES8`](calls/46.md#s46C3) | Wilson |
 
 - ◆ `06:4EF5` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `06:4F0B` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10233,7 +11125,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002992"></a>
 ### `00:2992` · offset `$02992`
 
-[`$46C6 CPYTO1ES8`](calls/46.md#s46C6)
+| Selector and name | Provenance |
+|---|---|
+| [`$46C6 CPYTO1ES8`](calls/46.md#s46C6) | Wilson |
 
 - ◆ `06:4F3C` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `06:4F4B` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10245,7 +11139,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002999"></a>
 ### `00:2999` · offset `$02999`
 
-[`$46C9 CPYTO1ES9`](calls/46.md#s46C9)
+| Selector and name | Provenance |
+|---|---|
+| [`$46C9 CPYTO1ES9`](calls/46.md#s46C9) | Wilson |
 
 - ◆ `06:4F80` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4FA4` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10260,7 +11156,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p00299E"></a>
 ### `00:299E` · offset `$0299E`
 
-[`$46CC CPYTO2ES9`](calls/46.md#s46CC)
+| Selector and name | Provenance |
+|---|---|
+| [`$46CC CPYTO2ES9`](calls/46.md#s46CC) | Wilson |
 
 - ◆ `06:4EDA` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `07:68F1` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
@@ -10271,7 +11169,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029AA"></a>
 ### `00:29AA` · offset `$029AA`
 
-[`$46CF CPYTO2ES10`](calls/46.md#s46CF)
+| Selector and name | Provenance |
+|---|---|
+| [`$46CF CPYTO2ES10`](calls/46.md#s46CF) | Wilson |
 
 - ◆ `06:4F83` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `19:477B` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -10284,7 +11184,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029AF"></a>
 ### `00:29AF` · offset `$029AF`
 
-[`$46D2 CPYTO1ES10`](calls/46.md#s46D2)
+| Selector and name | Provenance |
+|---|---|
+| [`$46D2 CPYTO1ES10`](calls/46.md#s46D2) | Wilson |
 
 - ◆ `06:4EF2` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4F30` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10297,7 +11199,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029B6"></a>
 ### `00:29B6` · offset `$029B6`
 
-[`$46D5 CPYTO2ES11`](calls/46.md#s46D5)
+| Selector and name | Provenance |
+|---|---|
+| [`$46D5 CPYTO2ES11`](calls/46.md#s46D5) | Wilson |
 
 - ◆ `06:4FA7` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `07:68C1` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
@@ -10306,7 +11210,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029BB"></a>
 ### `00:29BB` · offset `$029BB`
 
-[`$46D8 CPYTO1ES11`](calls/46.md#s46D8)
+| Selector and name | Provenance |
+|---|---|
+| [`$46D8 CPYTO1ES11`](calls/46.md#s46D8) | Wilson |
 
 - `06:4F08` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `19:4C57` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -10314,14 +11220,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029C2"></a>
 ### `00:29C2` · offset `$029C2`
 
-[`$46DB CPYTO2ES12`](calls/46.md#s46DB)
+| Selector and name | Provenance |
+|---|---|
+| [`$46DB CPYTO2ES12`](calls/46.md#s46DB) | Wilson |
 
 - `06:503A` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 
 <a id="p0029C7"></a>
 ### `00:29C7` · offset `$029C7`
 
-[`$46DE CPYTO1ES12`](calls/46.md#s46DE)
+| Selector and name | Provenance |
+|---|---|
+| [`$46DE CPYTO1ES12`](calls/46.md#s46DE) | Wilson |
 
 - ◆ `06:4ECD` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4EE6` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10333,7 +11243,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029CE"></a>
 ### `00:29CE` · offset `$029CE`
 
-[`$46E1 CPYTO2ES13`](calls/46.md#s46E1)
+| Selector and name | Provenance |
+|---|---|
+| [`$46E1 CPYTO2ES13`](calls/46.md#s46E1) | Wilson |
 
 - `06:4DB7` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4E50` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10351,7 +11263,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029D3"></a>
 ### `00:29D3` · offset `$029D3`
 
-[`$46E4 CPYTO1ES13`](calls/46.md#s46E4)
+| Selector and name | Provenance |
+|---|---|
+| [`$46E4 CPYTO1ES13`](calls/46.md#s46E4) | Wilson |
 
 - `06:4DBF` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4E03` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10366,7 +11280,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029DA"></a>
 ### `00:29DA` · offset `$029DA`
 
-[`$46E7 CPYTO1ES14`](calls/46.md#s46E7)
+| Selector and name | Provenance |
+|---|---|
+| [`$46E7 CPYTO1ES14`](calls/46.md#s46E7) | Wilson |
 
 - ◆ `06:4EFD` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `06:4F1E` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10380,7 +11296,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029E1"></a>
 ### `00:29E1` · offset `$029E1`
 
-[`$46EA CPYTO1ES16`](calls/46.md#s46EA)
+| Selector and name | Provenance |
+|---|---|
+| [`$46EA CPYTO1ES16`](calls/46.md#s46EA) | Wilson |
 
 - ◆ `06:4DE6` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:5067` CALL
@@ -10392,7 +11310,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029E8"></a>
 ### `00:29E8` · offset `$029E8`
 
-[`$46ED CPYTO1ES17`](calls/46.md#s46ED)
+| Selector and name | Provenance |
+|---|---|
+| [`$46ED CPYTO1ES17`](calls/46.md#s46ED) | Wilson |
 
 - ◆ `06:4E2D` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `07:69D7` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
@@ -10401,14 +11321,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0029EF"></a>
 ### `00:29EF` · offset `$029EF`
 
-[`$46F0 CPYTO1ES18`](calls/46.md#s46F0)
+| Selector and name | Provenance |
+|---|---|
+| [`$46F0 CPYTO1ES18`](calls/46.md#s46F0) | Wilson |
 
 - ◆ `06:50A6` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 
 <a id="p0029FA"></a>
 ### `00:29FA` · offset `$029FA`
 
-[`$46F3 CPYTO1ES15`](calls/46.md#s46F3)
+| Selector and name | Provenance |
+|---|---|
+| [`$46F3 CPYTO1ES15`](calls/46.md#s46F3) | Wilson |
 
 - `06:4F13` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4F74` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10418,14 +11342,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A01"></a>
 ### `00:2A01` · offset `$02A01`
 
-[`$46F6 CPYTO2ES15`](calls/46.md#s46F6)
+| Selector and name | Provenance |
+|---|---|
+| [`$46F6 CPYTO2ES15`](calls/46.md#s46F6) | Wilson |
 
 - `06:4F21` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 
 <a id="p002A0B"></a>
 ### `00:2A0B` · offset `$02A0B`
 
-[`$46F9 CPYO1TOEST`](calls/46.md#s46F9)
+| Selector and name | Provenance |
+|---|---|
+| [`$46F9 CPYO1TOEST`](calls/46.md#s46F9) | Wilson |
 
 - ◆ `07:685F` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
 - `07:68FD` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
@@ -10439,7 +11367,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A14"></a>
 ### `00:2A14` · offset `$02A14`
 
-[`$46FC CPYO1TOES1`](calls/46.md#s46FC)
+| Selector and name | Provenance |
+|---|---|
+| [`$46FC CPYO1TOES1`](calls/46.md#s46FC) | Wilson |
 
 - ◆ `06:4D9F` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4EEF` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10459,21 +11389,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A26"></a>
 ### `00:2A26` · offset `$02A26`
 
-[`$46FF CPYO6TOES1`](calls/46.md#s46FF)
+| Selector and name | Provenance |
+|---|---|
+| [`$46FF CPYO6TOES1`](calls/46.md#s46FF) | Wilson |
 
 - ◆ `07:69EA` CALL
 
 <a id="p002A2B"></a>
 ### `00:2A2B` · offset `$02A2B`
 
-[`$4702 CPYO6TOES3`](calls/47.md#s4702)
+| Selector and name | Provenance |
+|---|---|
+| [`$4702 CPYO6TOES3`](calls/47.md#s4702) | Wilson |
 
 - ◆ `1A:65B4` CALL
 
 <a id="p002A32"></a>
 ### `00:2A32` · offset `$02A32`
 
-[`$4705 CPYO1TOES2`](calls/47.md#s4705)
+| Selector and name | Provenance |
+|---|---|
+| [`$4705 CPYO1TOES2`](calls/47.md#s4705) | Wilson |
 
 - `06:4EEB` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `06:4F5D` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10487,14 +11423,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A36"></a>
 ### `00:2A36` · offset `$02A36`
 
-[`$4708 CPYO2TOES2`](calls/47.md#s4708)
+| Selector and name | Provenance |
+|---|---|
+| [`$4708 CPYO2TOES2`](calls/47.md#s4708) | Wilson |
 
 - ◆ `06:4DA2` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 
 <a id="p002A3D"></a>
 ### `00:2A3D` · offset `$02A3D`
 
-[`$470B CPYO1TOES3`](calls/47.md#s470B)
+| Selector and name | Provenance |
+|---|---|
+| [`$470B CPYO1TOES3`](calls/47.md#s470B) | Wilson |
 
 - `02:6857` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 - ◆ `06:4E4D` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10515,7 +11455,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A41"></a>
 ### `00:2A41` · offset `$02A41`
 
-[`$470E CopyOP1ToES4`](calls/47.md#s470E)
+| Selector and name | Provenance |
+|---|---|
+| [`$470E CopyOP1ToES4`](calls/47.md#s470E) | Research |
 
 - `02:7BE2` CALL
 - ◆ `06:4E40` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10534,7 +11476,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A45"></a>
 ### `00:2A45` · offset `$02A45`
 
-[`$4711 CPYO1TOES5`](calls/47.md#s4711)
+| Selector and name | Provenance |
+|---|---|
+| [`$4711 CPYO1TOES5`](calls/47.md#s4711) | Wilson |
 
 - ◆ `06:4E3A` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `07:69FE` CALL
@@ -10552,7 +11496,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A49"></a>
 ### `00:2A49` · offset `$02A49`
 
-[`$4714 CPYO1TOES6`](calls/47.md#s4714)
+| Selector and name | Provenance |
+|---|---|
+| [`$4714 CPYO1TOES6`](calls/47.md#s4714) | Wilson |
 
 - ◆ `06:4EA3` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `06:501F` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10574,7 +11520,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A4D"></a>
 ### `00:2A4D` · offset `$02A4D`
 
-[`$4717 CPYO1TOES7`](calls/47.md#s4717)
+| Selector and name | Provenance |
+|---|---|
+| [`$4717 CPYO1TOES7`](calls/47.md#s4717) | Wilson |
 
 - ◆ `06:4E1B` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4E9A` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10591,7 +11539,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A59"></a>
 ### `00:2A59` · offset `$02A59`
 
-[`$471A CPYO2TOES4`](calls/47.md#s471A)
+| Selector and name | Provenance |
+|---|---|
+| [`$471A CPYO2TOES4`](calls/47.md#s471A) | Wilson |
 
 - ◆ `07:6A82` CALL
 - `19:496D` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -10600,7 +11550,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A5D"></a>
 ### `00:2A5D` · offset `$02A5D`
 
-[`$471D CPYO2TOES5`](calls/47.md#s471D)
+| Selector and name | Provenance |
+|---|---|
+| [`$471D CPYO2TOES5`](calls/47.md#s471D) | Wilson |
 
 - `19:4723` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
 - `19:47AA` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -10611,7 +11563,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A61"></a>
 ### `00:2A61` · offset `$02A61`
 
-[`$4720 CPYO2TOES6`](calls/47.md#s4720)
+| Selector and name | Provenance |
+|---|---|
+| [`$4720 CPYO2TOES6`](calls/47.md#s4720) | Wilson |
 
 - `19:470D` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
 - `19:477E` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -10622,21 +11576,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A65"></a>
 ### `00:2A65` · offset `$02A65`
 
-[`$4723 CPYO2TOES7`](calls/47.md#s4723)
+| Selector and name | Provenance |
+|---|---|
+| [`$4723 CPYO2TOES7`](calls/47.md#s4723) | Wilson |
 
 - ◆ `06:4FEC` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 
 <a id="p002A69"></a>
 ### `00:2A69` · offset `$02A69`
 
-[`$4726 CPYO2TOES8`](calls/47.md#s4726)
+| Selector and name | Provenance |
+|---|---|
+| [`$4726 CPYO2TOES8`](calls/47.md#s4726) | Wilson |
 
 - ◆ `19:4DA2` CALL
 
 <a id="p002A6D"></a>
 ### `00:2A6D` · offset `$02A6D`
 
-[`$4729 CPYO2TOES9`](calls/47.md#s4729)
+| Selector and name | Provenance |
+|---|---|
+| [`$4729 CPYO2TOES9`](calls/47.md#s4729) | Wilson |
 
 - ◆ `19:46D0` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
 - ◆ `19:4AC3` CALL · [`$4B8E ITSOLVER`](calls/4B.md#s4B8E), [`$4B91 GRITSOLVER`](calls/4B.md#s4B91), [`$4B94 ITSOLVERB`](calls/4B.md#s4B94), [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
@@ -10644,7 +11604,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A79"></a>
 ### `00:2A79` · offset `$02A79`
 
-[`$472C CPYO1TOES8`](calls/47.md#s472C)
+| Selector and name | Provenance |
+|---|---|
+| [`$472C CPYO1TOES8`](calls/47.md#s472C) | Wilson |
 
 - ◆ `06:4ED7` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `07:6A25` CALL
@@ -10656,7 +11618,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A7D"></a>
 ### `00:2A7D` · offset `$02A7D`
 
-[`$472F CPYO1TOES9`](calls/47.md#s472F)
+| Selector and name | Provenance |
+|---|---|
+| [`$472F CPYO1TOES9`](calls/47.md#s472F) | Wilson |
 
 - ◆ `06:4E0F` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `07:681E` CALL · [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
@@ -10668,7 +11632,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A81"></a>
 ### `00:2A81` · offset `$02A81`
 
-[`$4732 CPYO1TOES10`](calls/47.md#s4732)
+| Selector and name | Provenance |
+|---|---|
+| [`$4732 CPYO1TOES10`](calls/47.md#s4732) | Wilson |
 
 - ◆ `06:4E12` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4F3F` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10682,7 +11648,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A85"></a>
 ### `00:2A85` · offset `$02A85`
 
-[`$4735 CPYO1TOES11`](calls/47.md#s4735)
+| Selector and name | Provenance |
+|---|---|
+| [`$4735 CPYO1TOES11`](calls/47.md#s4735) | Wilson |
 
 - ◆ `06:4E15` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4F33` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10693,7 +11661,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A89"></a>
 ### `00:2A89` · offset `$02A89`
 
-[`$4738 CPYO1TOES12`](calls/47.md#s4738)
+| Selector and name | Provenance |
+|---|---|
+| [`$4738 CPYO1TOES12`](calls/47.md#s4738) | Wilson |
 
 - ◆ `06:4EC3` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - `06:5026` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10702,7 +11672,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A91"></a>
 ### `00:2A91` · offset `$02A91`
 
-[`$473B CPYO1TOES13`](calls/47.md#s473B)
+| Selector and name | Provenance |
+|---|---|
+| [`$473B CPYO1TOES13`](calls/47.md#s473B) | Wilson |
 
 - `06:4DAC` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4DDD` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10710,7 +11682,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002A95"></a>
 ### `00:2A95` · offset `$02A95`
 
-[`$473E CPYO1TOES14`](calls/47.md#s473E)
+| Selector and name | Provenance |
+|---|---|
+| [`$473E CPYO1TOES14`](calls/47.md#s473E) | Wilson |
 
 - ◆ `06:4DE0` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
 - ◆ `06:4F39` CALL · [`$497B DFMIN2`](calls/49.md#s497B)
@@ -10718,14 +11692,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002B71"></a>
 ### `00:2B71` · offset `$02B71`
 
-[`$44F2 OffPageJump`](calls/44.md#s44F2)
+| Selector and name | Provenance |
+|---|---|
+| [`$44F2 OffPageJump`](calls/44.md#s44F2) | WikiTI |
 
 - `1B:772A` JP · [`$4003 FontHook`](calls/40.md#s4003), [`$4006 LocalizeHook`](calls/40.md#s4006), [`$4F57 cursorhook`](calls/4F.md#s4F57), [`$4F5A TryLibraryHook`](calls/4F.md#s4F5A), [`$4F5D TryRawKeyHook`](calls/4F.md#s4F5D), [`$4F78 getkeyhook`](calls/4F.md#s4F78), [`$4F81 TryLinkActivityHook`](calls/4F.md#s4F81), [`$4FF0 RunGraphingHook`](calls/4F.md#s4FF0), [`$4FF9 RunTracerHook`](calls/4F.md#s4FF9), [`$5059 TryCatalog2Hook`](calls/50.md#s5059), [`$505C RunCatalog1Hook`](calls/50.md#s505C)
 
 <a id="p002B9E"></a>
 ### `00:2B9E` · offset `$02B9E`
 
-[`$44F5 sUnderScr`](calls/44.md#s44F5)
+| Selector and name | Provenance |
+|---|---|
+| [`$44F5 sUnderScr`](calls/44.md#s44F5) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -10733,7 +11711,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002BA6"></a>
 ### `00:2BA6` · offset `$02BA6`
 
-[`$44F8 sFAIL`](calls/44.md#s44F8)
+| Selector and name | Provenance |
+|---|---|
+| [`$44F8 sFAIL`](calls/44.md#s44F8) | Wilson |
 
 - `1B:5441` JP · [`$4C1B ForceDialogKeypress`](calls/4C.md#s4C1B), [`$4C1E DialogStartGetKey`](calls/4C.md#s4C1E), [`$4C21 StartDialog_Override`](calls/4C.md#s4C21), [`$4D3E StartDialogWithIndex`](calls/4D.md#s4D3E)
 - ◆ `1B:56A9` JP · [`$4C24 CallDialogCallback`](calls/4C.md#s4C24)
@@ -10742,7 +11722,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p002BBD"></a>
 ### `00:2BBD` · offset `$02BBD`
 
-[`$44FB sName`](calls/44.md#s44FB)
+| Selector and name | Provenance |
+|---|---|
+| [`$44FB sName`](calls/44.md#s44FB) | Wilson |
 
 - ◆ `1C:72CA` CALL
 - ◆ `1C:7C38` CALL
@@ -10750,7 +11732,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0155BC"></a>
 ### `01:55BC` · offset `$055BC`
 
-[`$44FE sOK`](calls/44.md#s44FE)
+| Selector and name | Provenance |
+|---|---|
+| [`$44FE sOK`](calls/44.md#s44FE) | Wilson |
 
 - `00:3C8B` FARCALL
 - ◆ `01:5DD4` CALL · [`$455E VPutMap`](calls/45.md#s455E)
@@ -10761,7 +11745,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0155F4"></a>
 ### `01:55F4` · offset `$055F4`
 
-[`$4501 PutMap`](calls/45.md#s4501)
+| Selector and name | Provenance |
+|---|---|
+| [`$4501 PutMap`](calls/45.md#s4501) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:3C91` FARCALL
 - ◆ `01:56C0` CALL · [`$4504 PutC`](calls/45.md#s4504)
@@ -10796,7 +11782,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0156A8"></a>
 ### `01:56A8` · offset `$056A8`
 
-[`$4504 PutC`](calls/45.md#s4504)
+| Selector and name | Provenance |
+|---|---|
+| [`$4504 PutC`](calls/45.md#s4504) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 13 sites for $4504, including EEA at `15:49B1` (95×), dan83f.8xk at `15:5718` (5×), dut83f.8xk at `15:596B` (10×).
 
@@ -10868,7 +11856,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015752"></a>
 ### `01:5752` · offset `$05752`
 
-[`$4507 DispHL`](calls/45.md#s4507)
+| Selector and name | Provenance |
+|---|---|
+| [`$4507 DispHL`](calls/45.md#s4507) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -10876,7 +11866,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015795"></a>
 ### `01:5795` · offset `$05795`
 
-[`$450A PutS`](calls/45.md#s450A)
+| Selector and name | Provenance |
+|---|---|
+| [`$450A PutS`](calls/45.md#s450A) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $450A, including conicgrz.8xk at `14:5017` (9×).
 
@@ -10925,7 +11917,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0157AE"></a>
 ### `01:57AE` · offset `$057AE`
 
-[`$450D PutPSB`](calls/45.md#s450D)
+| Selector and name | Provenance |
+|---|---|
+| [`$450D PutPSB`](calls/45.md#s450D) | TI, TI SDK |
 
 - `00:3CAF` FARCALL
 - `07:5F93` CALL via gate `00:3CAF`
@@ -10939,7 +11933,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0157CF"></a>
 ### `01:57CF` · offset `$057CF`
 
-[`$4510 PutPS`](calls/45.md#s4510)
+| Selector and name | Provenance |
+|---|---|
+| [`$4510 PutPS`](calls/45.md#s4510) | TI, TI SDK, Wilson |
 
 - `00:3CB5` FARCALL
 - ◆ `01:5861` CALL · [`$4519 putbuf1`](calls/45.md#s4519)
@@ -10958,7 +11954,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0157E5"></a>
 ### `01:57E5` · offset `$057E5`
 
-[`$4513 wputps`](calls/45.md#s4513)
+| Selector and name | Provenance |
+|---|---|
+| [`$4513 wputps`](calls/45.md#s4513) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -10966,7 +11964,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0157F3"></a>
 ### `01:57F3` · offset `$057F3`
 
-[`$4516 putbuf`](calls/45.md#s4516)
+| Selector and name | Provenance |
+|---|---|
+| [`$4516 putbuf`](calls/45.md#s4516) | Wilson |
 
 - `00:3CC1` FARCALL
 - `03:48D5` CALL via gate `00:3CC1` · [`$4759 CallCommon`](calls/47.md#s4759)
@@ -10978,14 +11978,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0157F4"></a>
 ### `01:57F4` · offset `$057F4`
 
-[`$4519 putbuf1`](calls/45.md#s4519)
+| Selector and name | Provenance |
+|---|---|
+| [`$4519 putbuf1`](calls/45.md#s4519) | Wilson |
 
 - ◆ `01:57F3` fallthrough · [`$4516 putbuf`](calls/45.md#s4516)
 
 <a id="p015897"></a>
 ### `01:5897` · offset `$05897`
 
-[`$451C wputc`](calls/45.md#s451C)
+| Selector and name | Provenance |
+|---|---|
+| [`$451C wputc`](calls/45.md#s451C) | Wilson |
 
 - ◆ `01:57EC` CALL · [`$4513 wputps`](calls/45.md#s4513)
 - ◆ `01:594C` CALL · [`$451F wputs`](calls/45.md#s451F)
@@ -10995,7 +11999,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015943"></a>
 ### `01:5943` · offset `$05943`
 
-[`$451F wputs`](calls/45.md#s451F)
+| Selector and name | Provenance |
+|---|---|
+| [`$451F wputs`](calls/45.md#s451F) | Wilson |
 
 - `00:3CD3` FARCALL
 - `05:5624` CALL via gate `00:3CD3`
@@ -11009,7 +12015,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015957"></a>
 ### `01:5957` · offset `$05957`
 
-[`$4522 WPutSEOL`](calls/45.md#s4522)
+| Selector and name | Provenance |
+|---|---|
+| [`$4522 WPutSEOL`](calls/45.md#s4522) | WikiTI |
 
 - `00:3CD9` FARCALL
 - `03:458F` CALL via gate `00:3CD9` · [`$474A setTitlE`](calls/47.md#s474A), [`$4FC0 RenderWindowValue`](calls/4F.md#s4FC0)
@@ -11018,7 +12026,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015974"></a>
 ### `01:5974` · offset `$05974`
 
-[`$4525 wdispEOL`](calls/45.md#s4525)
+| Selector and name | Provenance |
+|---|---|
+| [`$4525 wdispEOL`](calls/45.md#s4525) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11026,7 +12036,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015999"></a>
 ### `01:5999` · offset `$05999`
 
-[`$4528 whomeup`](calls/45.md#s4528)
+| Selector and name | Provenance |
+|---|---|
+| [`$4528 whomeup`](calls/45.md#s4528) | Wilson |
 
 - `00:3CE5` FARCALL
 - ◆ `01:59AC` CALL · [`$452B setNumWindow`](calls/45.md#s452B)
@@ -11037,7 +12049,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0159AC"></a>
 ### `01:59AC` · offset `$059AC`
 
-[`$452B setNumWindow`](calls/45.md#s452B)
+| Selector and name | Provenance |
+|---|---|
+| [`$452B setNumWindow`](calls/45.md#s452B) | Wilson |
 
 - `00:3CEB` FARCALL
 - `03:4571` CALL via gate `00:3CEB` · [`$474A setTitlE`](calls/47.md#s474A)
@@ -11058,7 +12072,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0159E7"></a>
 ### `01:59E7` · offset `$059E7`
 
-[`$452E NewLine`](calls/45.md#s452E)
+| Selector and name | Provenance |
+|---|---|
+| [`$452E NewLine`](calls/45.md#s452E) | TI, TI SDK, WikiTI |
 
 - `00:3CF7` FARCALL
 - ◆ `01:56B1` CALL · [`$4504 PutC`](calls/45.md#s4504)
@@ -11104,7 +12120,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015A63"></a>
 ### `01:5A63` · offset `$05A63`
 
-[`$4531 moveDown`](calls/45.md#s4531)
+| Selector and name | Provenance |
+|---|---|
+| [`$4531 moveDown`](calls/45.md#s4531) | Wilson |
 
 - `00:3CFD` FARCALL
 - `07:5EE6` CALL via gate `00:3CFD` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -11118,7 +12136,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015A71"></a>
 ### `01:5A71` · offset `$05A71`
 
-[`$4534 scrollUp`](calls/45.md#s4534)
+| Selector and name | Provenance |
+|---|---|
+| [`$4534 scrollUp`](calls/45.md#s4534) | Wilson |
 
 - `01:5A6B` JR · [`$4531 moveDown`](calls/45.md#s4531)
 - ◆ `01:5ABC` CALL · [`$4537 shrinkWindow`](calls/45.md#s4537)
@@ -11127,7 +12147,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015AAF"></a>
 ### `01:5AAF` · offset `$05AAF`
 
-[`$4537 shrinkWindow`](calls/45.md#s4537)
+| Selector and name | Provenance |
+|---|---|
+| [`$4537 shrinkWindow`](calls/45.md#s4537) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11135,7 +12157,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015AC3"></a>
 ### `01:5AC3` · offset `$05AC3`
 
-[`$453A moveUp`](calls/45.md#s453A)
+| Selector and name | Provenance |
+|---|---|
+| [`$453A moveUp`](calls/45.md#s453A) | Wilson |
 
 - `00:3D15` FARCALL
 - `07:5ECD` CALL via gate `00:3D15` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -11147,7 +12171,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015AF6"></a>
 ### `01:5AF6` · offset `$05AF6`
 
-[`$453D scrollDown`](calls/45.md#s453D)
+| Selector and name | Provenance |
+|---|---|
+| [`$453D scrollDown`](calls/45.md#s453D) | Wilson |
 
 - `01:5A59` CALL
 - ◆ `01:5ACB` JP · [`$453A moveUp`](calls/45.md#s453A)
@@ -11156,7 +12182,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015B76"></a>
 ### `01:5B76` · offset `$05B76`
 
-[`$4540 ClrLCDFull`](calls/45.md#s4540)
+| Selector and name | Provenance |
+|---|---|
+| [`$4540 ClrLCDFull`](calls/45.md#s4540) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 23 sites for $4540, including Omnicalc at `15:40C8` (1×), NoteFlio.8xk at `15:79B6` (1×), PlySmlt2.8xk at `15:418B` (1×).
 
@@ -11176,7 +12204,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015B87"></a>
 ### `01:5B87` · offset `$05B87`
 
-[`$4543 ClrLCD`](calls/45.md#s4543)
+| Selector and name | Provenance |
+|---|---|
+| [`$4543 ClrLCD`](calls/45.md#s4543) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 5 sites for $4543, including chihelp.8xk at `15:40A7` (1×), chihelp.8xk at `15:5A81` (1×), ctlghelp.8xk at `15:40C0` (1×).
 
@@ -11189,7 +12219,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015BEE"></a>
 ### `01:5BEE` · offset `$05BEE`
 
-[`$4546 ClrScrnFull`](calls/45.md#s4546)
+| Selector and name | Provenance |
+|---|---|
+| [`$4546 ClrScrnFull`](calls/45.md#s4546) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4546, including Omnicalc at `15:417C` (2×), Omnicalc at `15:420F` (1×), ctlghelp.8xk at `15:5B07` (1×).
 
@@ -11203,7 +12235,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015BF3"></a>
 ### `01:5BF3` · offset `$05BF3`
 
-[`$4549 ClrScrn`](calls/45.md#s4549)
+| Selector and name | Provenance |
+|---|---|
+| [`$4549 ClrScrn`](calls/45.md#s4549) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 4 sites for $4549, including Cramer's at `15:4106` (1×), NoteFlio.8xk at `15:40B5` (1×), conicgrz.8xk at `15:448A` (1×).
 
@@ -11236,7 +12270,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015BFB"></a>
 ### `01:5BFB` · offset `$05BFB`
 
-[`$454C ClrTxtShd`](calls/45.md#s454C)
+| Selector and name | Provenance |
+|---|---|
+| [`$454C ClrTxtShd`](calls/45.md#s454C) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $454C, including guescoef019.8xk at `15:40A1` (1×).
 
@@ -11245,7 +12281,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015C09"></a>
 ### `01:5C09` · offset `$05C09`
 
-[`$454F ClrWindow`](calls/45.md#s454F)
+| Selector and name | Provenance |
+|---|---|
+| [`$454F ClrWindow`](calls/45.md#s454F) | WikiTI, Wilson |
 
 - `00:3D39` FARCALL
 - `05:488C` CALL via gate `00:3D39`
@@ -11262,7 +12300,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015C51"></a>
 ### `01:5C51` · offset `$05C51`
 
-[`$4552 EraseEOL`](calls/45.md#s4552)
+| Selector and name | Provenance |
+|---|---|
+| [`$4552 EraseEOL`](calls/45.md#s4552) | TI, TI SDK, Wilson |
 
 - `00:3D3F` FARCALL
 - ◆ `01:56AE` CALL · [`$4504 PutC`](calls/45.md#s4504)
@@ -11311,7 +12351,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015C80"></a>
 ### `01:5C80` · offset `$05C80`
 
-[`$4555 EraseEOW`](calls/45.md#s4555)
+| Selector and name | Provenance |
+|---|---|
+| [`$4555 EraseEOW`](calls/45.md#s4555) | WikiTI, Wilson |
 
 - `00:3D4B` FARCALL
 - `03:441B` CALL via gate `00:3D4B`
@@ -11332,7 +12374,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015C9F"></a>
 ### `01:5C9F` · offset `$05C9F`
 
-[`$4558 HomeUp`](calls/45.md#s4558)
+| Selector and name | Provenance |
+|---|---|
+| [`$4558 HomeUp`](calls/45.md#s4558) | WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4558, including Cramer's at `15:4103` (1×).
 
@@ -11368,7 +12412,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015CAA"></a>
 ### `01:5CAA` · offset `$05CAA`
 
-[`$455B getcurloc`](calls/45.md#s455B)
+| Selector and name | Provenance |
+|---|---|
+| [`$455B getcurloc`](calls/45.md#s455B) | Wilson |
 
 - `00:3D57` FARCALL
 - ◆ `01:5605` CALL · [`$4501 PutMap`](calls/45.md#s4501)
@@ -11381,7 +12427,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015CC0"></a>
 ### `01:5CC0` · offset `$05CC0`
 
-[`$4C42 VPutMapRec`](calls/4C.md#s4C42)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C42 VPutMapRec`](calls/4C.md#s4C42) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4C42, including learnchk.8xk at `14:5DAC` (1×).
 
@@ -11394,7 +12442,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015CE2"></a>
 ### `01:5CE2` · offset `$05CE2`
 
-[`$4CB1 LoadPattern`](calls/4C.md#s4CB1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CB1 LoadPattern`](calls/4C.md#s4CB1) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4CB1, including easydata.8xk at `12:41F5` (23×), studycrd.8xk at `15:478B` (16×), timespan.8xk at `15:467E` (35×).
 
@@ -11411,7 +12461,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015D0E"></a>
 ### `01:5D0E` · offset `$05D0E`
 
-[`$455E VPutMap`](calls/45.md#s455E)
+| Selector and name | Provenance |
+|---|---|
+| [`$455E VPutMap`](calls/45.md#s455E) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 17 sites for $455E, including Symbolic at `15:422F` (177×), Omnicalc at `15:470A` (238×), Omnicalc at `15:4555` (2×).
 
@@ -11471,7 +12523,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015E9C"></a>
 ### `01:5E9C` · offset `$05E9C`
 
-[`$4561 VPutS`](calls/45.md#s4561)
+| Selector and name | Provenance |
+|---|---|
+| [`$4561 VPutS`](calls/45.md#s4561) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 20 sites for $4561, including Graph3 at `15:452F` (5×), NoteFlio.8xk at `15:7CAE` (1×), PlySmlt2.8xk at `15:4FC9` (4×).
 
@@ -11494,7 +12548,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015EAF"></a>
 ### `01:5EAF` · offset `$05EAF`
 
-[`$4564 VPutSN`](calls/45.md#s4564)
+| Selector and name | Provenance |
+|---|---|
+| [`$4564 VPutSN`](calls/45.md#s4564) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4564, including cabrijr200.8xk at `14:41A9` (2×).
 
@@ -11506,7 +12562,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015EC1"></a>
 ### `01:5EC1` · offset `$05EC1`
 
-[`$4567 vputsnG`](calls/45.md#s4567)
+| Selector and name | Provenance |
+|---|---|
+| [`$4567 vputsnG`](calls/45.md#s4567) | Wilson |
 
 - `00:3D7B` FARCALL
 - `04:47B4` CALL via gate `00:3D7B`
@@ -11515,14 +12573,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015F2E"></a>
 ### `01:5F2E` · offset `$05F2E`
 
-[`$456A vputsnT`](calls/45.md#s456A)
+| Selector and name | Provenance |
+|---|---|
+| [`$456A vputsnT`](calls/45.md#s456A) | Wilson |
 
 - ◆ `01:5F55` DJNZ
 
 <a id="p015F59"></a>
 ### `01:5F59` · offset `$05F59`
 
-[`$456D RunIndicOn`](calls/45.md#s456D)
+| Selector and name | Provenance |
+|---|---|
+| [`$456D RunIndicOn`](calls/45.md#s456D) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:0436` CALL via gate `00:3F49` · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:17E8` CALL via gate `00:3F49` · [`$42AC REGCLRCHNG`](calls/42.md#s42AC)
@@ -11537,7 +12599,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015F72"></a>
 ### `01:5F72` · offset `$05F72`
 
-[`$4570 RunIndicOff`](calls/45.md#s4570)
+| Selector and name | Provenance |
+|---|---|
+| [`$4570 RunIndicOff`](calls/45.md#s4570) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 12 sites for $4570, including Graph3 at `15:44BE` (1×), NoteFlio.8xk at `15:40A9` (1×), PlySmlt2.8xk at `15:4090` (1×).
 
@@ -11553,7 +12617,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015FA8"></a>
 ### `01:5FA8` · offset `$05FA8`
 
-[`$4573 saveCmdShadow`](calls/45.md#s4573)
+| Selector and name | Provenance |
+|---|---|
+| [`$4573 saveCmdShadow`](calls/45.md#s4573) | Wilson |
 
 - `00:3D87` FARCALL
 - `06:7559` CALL via gate `00:3D87`
@@ -11563,7 +12629,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015FBD"></a>
 ### `01:5FBD` · offset `$05FBD`
 
-[`$4576 saveShadow`](calls/45.md#s4576)
+| Selector and name | Provenance |
+|---|---|
+| [`$4576 saveShadow`](calls/45.md#s4576) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4576, including Cramer's at `15:41E0` (1×).
 
@@ -11586,7 +12654,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p015FF2"></a>
 ### `01:5FF2` · offset `$05FF2`
 
-[`$4579 rstrShadow`](calls/45.md#s4579)
+| Selector and name | Provenance |
+|---|---|
+| [`$4579 rstrShadow`](calls/45.md#s4579) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4579, including Cramer's at `15:41E4` (1×).
 
@@ -11612,7 +12682,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016031"></a>
 ### `01:6031` · offset `$06031`
 
-[`$4D6B RestoreTextState`](calls/4D.md#s4D6B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D6B RestoreTextState`](calls/4D.md#s4D6B) | Research |
 
 - `01:602E` fallthrough · [`$4579 rstrShadow`](calls/45.md#s4579), [`$457F rstrCurRow`](calls/45.md#s457F)
 - ◆ `01:6053` JR · [`$457C rstrpartial`](calls/45.md#s457C)
@@ -11620,7 +12692,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016048"></a>
 ### `01:6048` · offset `$06048`
 
-[`$457C rstrpartial`](calls/45.md#s457C)
+| Selector and name | Provenance |
+|---|---|
+| [`$457C rstrpartial`](calls/45.md#s457C) | Wilson |
 
 - `00:0B7A` CALL via gate `00:3F0D`
 - `00:3F0D` FARCALL
@@ -11637,7 +12711,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016055"></a>
 ### `01:6055` · offset `$06055`
 
-[`$457F rstrCurRow`](calls/45.md#s457F)
+| Selector and name | Provenance |
+|---|---|
+| [`$457F rstrCurRow`](calls/45.md#s457F) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11645,7 +12721,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016064"></a>
 ### `01:6064` · offset `$06064`
 
-[`$4582 rstrUnderMenu`](calls/45.md#s4582)
+| Selector and name | Provenance |
+|---|---|
+| [`$4582 rstrUnderMenu`](calls/45.md#s4582) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11653,7 +12731,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016087"></a>
 ### `01:6087` · offset `$06087`
 
-[`$4585 rstrbotrow`](calls/45.md#s4585)
+| Selector and name | Provenance |
+|---|---|
+| [`$4585 rstrbotrow`](calls/45.md#s4585) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11661,7 +12741,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016096"></a>
 ### `01:6096` · offset `$06096`
 
-[`$4588 saveTR`](calls/45.md#s4588)
+| Selector and name | Provenance |
+|---|---|
+| [`$4588 saveTR`](calls/45.md#s4588) | Wilson |
 
 - `00:3DBD` FARCALL
 - `06:4BBC` CALL via gate `00:3DBD` · [`$4972 GetKey`](calls/49.md#s4972)
@@ -11670,7 +12752,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0160D3"></a>
 ### `01:60D3` · offset `$060D3`
 
-[`$458B restoreTR`](calls/45.md#s458B)
+| Selector and name | Provenance |
+|---|---|
+| [`$458B restoreTR`](calls/45.md#s458B) | Wilson |
 
 - `00:3DC3` FARCALL
 - `06:4B6C` CALL via gate `00:3DC3` · [`$4972 GetKey`](calls/49.md#s4972)
@@ -11687,7 +12771,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p01610D"></a>
 ### `01:610D` · offset `$0610D`
 
-[`$458E GetKeyPress`](calls/45.md#s458E)
+| Selector and name | Provenance |
+|---|---|
+| [`$458E GetKeyPress`](calls/45.md#s458E) | Wilson |
 
 - `00:3DC9` FARCALL
 - `07:44D0` CALL via gate `00:3DC9` · [`$4A0B TokToKey`](calls/4A.md#s4A0B)
@@ -11695,7 +12781,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016113"></a>
 ### `01:6113` · offset `$06113`
 
-[`$4591 GetTokLen`](calls/45.md#s4591)
+| Selector and name | Provenance |
+|---|---|
+| [`$4591 GetTokLen`](calls/45.md#s4591) | TI, TI SDK, Wilson |
 
 - `00:3DCF` FARCALL
 - `03:4876` CALL via gate `00:3DCF` · [`$475C CommonKeys`](calls/47.md#s475C)
@@ -11711,7 +12799,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016118"></a>
 ### `01:6118` · offset `$06118`
 
-[`$4594 Get_Tok_Strng`](calls/45.md#s4594)
+| Selector and name | Provenance |
+|---|---|
+| [`$4594 Get_Tok_Strng`](calls/45.md#s4594) | TI, TI SDK, WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11719,7 +12809,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016130"></a>
 ### `01:6130` · offset `$06130`
 
-[`$4597 GETTOKSTRING`](calls/45.md#s4597)
+| Selector and name | Provenance |
+|---|---|
+| [`$4597 GETTOKSTRING`](calls/45.md#s4597) | Wilson |
 
 - `00:3DDB` FARCALL
 - ◆ `01:5825` CALL · [`$4519 putbuf1`](calls/45.md#s4519)
@@ -11744,7 +12836,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0161DA"></a>
 ### `01:61DA` · offset `$061DA`
 
-[`$4CAE SGetTokString`](calls/4C.md#s4CAE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CAE SGetTokString`](calls/4C.md#s4CAE) | Wilson |
 
 - `00:3DE1` FARCALL
 - `06:455D` CALL via gate `00:3DE1` · [`$4942 cursorRight`](calls/49.md#s4942)
@@ -11761,7 +12855,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0161E9"></a>
 ### `01:61E9` · offset `$061E9`
 
-[`$459A PUTBPATBUF2`](calls/45.md#s459A)
+| Selector and name | Provenance |
+|---|---|
+| [`$459A PUTBPATBUF2`](calls/45.md#s459A) | Wilson |
 
 - `00:3DE7` FARCALL
 - `06:4720` CALL via gate `00:3DE7` · [`$4951 FDISPBOL1`](calls/49.md#s4951), [`$4954 FDISPBOL`](calls/49.md#s4954)
@@ -11769,7 +12865,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0161F1"></a>
 ### `01:61F1` · offset `$061F1`
 
-[`$459D PUTBPATBUF`](calls/45.md#s459D)
+| Selector and name | Provenance |
+|---|---|
+| [`$459D PUTBPATBUF`](calls/45.md#s459D) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11777,7 +12875,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0161F4"></a>
 ### `01:61F4` · offset `$061F4`
 
-[`$45A0 putbPAT`](calls/45.md#s45A0)
+| Selector and name | Provenance |
+|---|---|
+| [`$45A0 putbPAT`](calls/45.md#s45A0) | Wilson |
 
 - `00:3DF3` FARCALL
 - `01:61F1` fallthrough · [`$459D PUTBPATBUF`](calls/45.md#s459D)
@@ -11787,7 +12887,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016286"></a>
 ### `01:6286` · offset `$06286`
 
-[`$45A3 putcCheckScrolL`](calls/45.md#s45A3)
+| Selector and name | Provenance |
+|---|---|
+| [`$45A3 putcCheckScrolL`](calls/45.md#s45A3) | Wilson |
 
 - `00:3DF9` FARCALL
 - `06:46C4` CALL via gate `00:3DF9` · [`$494E InsDisp`](calls/49.md#s494E)
@@ -11795,7 +12897,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0162BF"></a>
 ### `01:62BF` · offset `$062BF`
 
-[`$45A6 DispEOL`](calls/45.md#s45A6)
+| Selector and name | Provenance |
+|---|---|
+| [`$45A6 DispEOL`](calls/45.md#s45A6) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11803,7 +12907,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0162F0"></a>
 ### `01:62F0` · offset `$062F0`
 
-[`$45A9 fdispEOL`](calls/45.md#s45A9)
+| Selector and name | Provenance |
+|---|---|
+| [`$45A9 fdispEOL`](calls/45.md#s45A9) | Wilson |
 
 - `00:3E05` FARCALL
 - `01:5850` CALL · [`$4519 putbuf1`](calls/45.md#s4519)
@@ -11821,7 +12927,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016354"></a>
 ### `01:6354` · offset `$06354`
 
-[`$4CED ClearRow`](calls/4C.md#s4CED)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CED ClearRow`](calls/4C.md#s4CED) | TI, TI SDK, WikiTI, Wilson |
 
 - `01:5A0D` CALL · [`$452E NewLine`](calls/45.md#s452E)
 - ◆ `01:5A7F` CALL · [`$4534 scrollUp`](calls/45.md#s4534)
@@ -11832,7 +12940,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016376"></a>
 ### `01:6376` · offset `$06376`
 
-[`$45AC MAKEROWCMD`](calls/45.md#s45AC)
+| Selector and name | Provenance |
+|---|---|
+| [`$45AC MAKEROWCMD`](calls/45.md#s45AC) | Wilson |
 
 - ◆ `01:5621` CALL · [`$4501 PutMap`](calls/45.md#s4501)
 - `01:5B14` CALL · [`$453D scrollDown`](calls/45.md#s453D)
@@ -11842,7 +12952,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p01637C"></a>
 ### `01:637C` · offset `$0637C`
 
-[`$45AF TOTOSTRP`](calls/45.md#s45AF)
+| Selector and name | Provenance |
+|---|---|
+| [`$45AF TOTOSTRP`](calls/45.md#s45AF) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11850,7 +12962,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p016390"></a>
 ### `01:6390` · offset `$06390`
 
-[`$45B2 SETVARNAME`](calls/45.md#s45B2)
+| Selector and name | Provenance |
+|---|---|
+| [`$45B2 SETVARNAME`](calls/45.md#s45B2) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11858,7 +12972,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0163D0"></a>
 ### `01:63D0` · offset `$063D0`
 
-[`$45B5 DispDone`](calls/45.md#s45B5)
+| Selector and name | Provenance |
+|---|---|
+| [`$45B5 DispDone`](calls/45.md#s45B5) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:3E1D` FARCALL
 - `06:517A` CALL via gate `00:3E1D` · [`$497E FormDisp`](calls/49.md#s497E)
@@ -11869,7 +12985,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0163E8"></a>
 ### `01:63E8` · offset `$063E8`
 
-[`$45B8 finishoutput`](calls/45.md#s45B8)
+| Selector and name | Provenance |
+|---|---|
+| [`$45B8 finishoutput`](calls/45.md#s45B8) | Wilson |
 
 - `00:3E23` FARCALL
 - ◆ `01:6404` JR
@@ -11878,7 +12996,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p01663C"></a>
 ### `01:663C` · offset `$0663C`
 
-[`$5002 JForceGraphNoKey`](calls/50.md#s5002)
+| Selector and name | Provenance |
+|---|---|
+| [`$5002 JForceGraphNoKey`](calls/50.md#s5002) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -11886,14 +13006,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p01663E"></a>
 ### `01:663E` · offset `$0663E`
 
-[`$5005 JForceGraphKey`](calls/50.md#s5005)
+| Selector and name | Provenance |
+|---|---|
+| [`$5005 JForceGraphKey`](calls/50.md#s5005) | TI, TI SDK, Wilson |
 
 - ◆ `01:663C` fallthrough · [`$5002 JForceGraphNoKey`](calls/50.md#s5002)
 
 <a id="p016666"></a>
 ### `01:6666` · offset `$06666`
 
-[`$45CA KeyToString`](calls/45.md#s45CA)
+| Selector and name | Provenance |
+|---|---|
+| [`$45CA KeyToString`](calls/45.md#s45CA) | TI, TI SDK, Wilson |
 
 - `00:3BE3` FARCALL
 - `07:5F90` CALL via gate `00:3BE3`
@@ -11902,7 +13026,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024000"></a>
 ### `02:4000` · offset `$08000`
 
-[`$4606 AdrMRow`](calls/46.md#s4606)
+| Selector and name | Provenance |
+|---|---|
+| [`$4606 AdrMRow`](calls/46.md#s4606) | TI, TI SDK, Wilson |
 
 - `02:4155` CALL
 - `02:415E` CALL
@@ -11910,7 +13036,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024002"></a>
 ### `02:4002` · offset `$08002`
 
-[`$4609 AdrMEle`](calls/46.md#s4609)
+| Selector and name | Provenance |
+|---|---|
+| [`$4609 AdrMEle`](calls/46.md#s4609) | TI, TI SDK, Wilson |
 
 - `00:3B89` FARCALL
 - ◆ `02:4000` fallthrough · [`$4606 AdrMRow`](calls/46.md#s4606)
@@ -11929,7 +13057,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02402C"></a>
 ### `02:402C` · offset `$0802C`
 
-[`$460C GETMATOP1A`](calls/46.md#s460C)
+| Selector and name | Provenance |
+|---|---|
+| [`$460C GETMATOP1A`](calls/46.md#s460C) | Wilson |
 
 - `02:418A` CALL
 - `02:41A5` CALL
@@ -11937,7 +13067,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02403C"></a>
 ### `02:403C` · offset `$0803C`
 
-[`$460F GETM1TOOP1`](calls/46.md#s460F)
+| Selector and name | Provenance |
+|---|---|
+| [`$460F GETM1TOOP1`](calls/46.md#s460F) | Wilson |
 
 - `00:3B95` FARCALL
 - ◆ `02:4091` CALL · [`$4621 MAT_EL_DIV`](calls/46.md#s4621)
@@ -11963,7 +13095,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024040"></a>
 ### `02:4040` · offset `$08040`
 
-[`$4612 GETM1TOP1A`](calls/46.md#s4612)
+| Selector and name | Provenance |
+|---|---|
+| [`$4612 GETM1TOP1A`](calls/46.md#s4612) | Wilson |
 
 - `00:3B9B` FARCALL
 - ◆ `02:403C` fallthrough · [`$460F GETM1TOOP1`](calls/46.md#s460F)
@@ -12005,7 +13139,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024044"></a>
 ### `02:4044` · offset `$08044`
 
-[`$4615 GetMToOP1`](calls/46.md#s4615)
+| Selector and name | Provenance |
+|---|---|
+| [`$4615 GetMToOP1`](calls/46.md#s4615) | TI, TI SDK, Wilson |
 
 - `00:3BA1` FARCALL
 - ◆ `02:4030` JR · [`$460C GETMATOP1A`](calls/46.md#s460C)
@@ -12023,7 +13159,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02405E"></a>
 ### `02:405E` · offset `$0805E`
 
-[`$4618 PUTTOM1A`](calls/46.md#s4618)
+| Selector and name | Provenance |
+|---|---|
+| [`$4618 PUTTOM1A`](calls/46.md#s4618) | Wilson |
 
 - `00:3BA7` FARCALL
 - `02:469F` CALL · [`$4627 ROWECH_POLY`](calls/46.md#s4627), [`$462A ROWECHELON`](calls/46.md#s462A)
@@ -12038,7 +13176,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024068"></a>
 ### `02:4068` · offset `$08068`
 
-[`$461B PUTTOMA1`](calls/46.md#s461B)
+| Selector and name | Provenance |
+|---|---|
+| [`$461B PUTTOMA1`](calls/46.md#s461B) | Wilson |
 
 - ◆ `02:407B` CALL
 - `02:4130` CALL
@@ -12048,7 +13188,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02406C"></a>
 ### `02:406C` · offset `$0806C`
 
-[`$461E PutToMat`](calls/46.md#s461E)
+| Selector and name | Provenance |
+|---|---|
+| [`$461E PutToMat`](calls/46.md#s461E) | TI, TI SDK, Wilson |
 
 - `00:3BB3` FARCALL
 - ◆ `02:4062` JR · [`$4618 PUTTOM1A`](calls/46.md#s4618)
@@ -12062,7 +13204,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024090"></a>
 ### `02:4090` · offset `$08090`
 
-[`$4621 MAT_EL_DIV`](calls/46.md#s4621)
+| Selector and name | Provenance |
+|---|---|
+| [`$4621 MAT_EL_DIV`](calls/46.md#s4621) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12070,7 +13214,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02448F"></a>
 ### `02:448F` · offset `$0848F`
 
-[`$4624 CMATFUN`](calls/46.md#s4624)
+| Selector and name | Provenance |
+|---|---|
+| [`$4624 CMATFUN`](calls/46.md#s4624) | Wilson |
 
 - `02:448D` JR
 - `02:5B91` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -12078,7 +13224,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024639"></a>
 ### `02:4639` · offset `$08639`
 
-[`$4627 ROWECH_POLY`](calls/46.md#s4627)
+| Selector and name | Provenance |
+|---|---|
+| [`$4627 ROWECH_POLY`](calls/46.md#s4627) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12086,14 +13234,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02464F"></a>
 ### `02:464F` · offset `$0864F`
 
-[`$462A ROWECHELON`](calls/46.md#s462A)
+| Selector and name | Provenance |
+|---|---|
+| [`$462A ROWECHELON`](calls/46.md#s462A) | Wilson |
 
 - `02:5EE0` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p024785"></a>
 ### `02:4785` · offset `$08785`
 
-[`$462D AdrLEle`](calls/46.md#s462D)
+| Selector and name | Provenance |
+|---|---|
+| [`$462D AdrLEle`](calls/46.md#s462D) | TI, TI SDK, Wilson |
 
 - `00:3B0B` FARCALL
 - ◆ `02:47A2` CALL · [`$4636 GetLToOP1`](calls/46.md#s4636)
@@ -12113,7 +13265,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02479B"></a>
 ### `02:479B` · offset `$0879B`
 
-[`$4630 GETL1TOOP1`](calls/46.md#s4630)
+| Selector and name | Provenance |
+|---|---|
+| [`$4630 GETL1TOOP1`](calls/46.md#s4630) | Wilson |
 
 - `00:3B11` FARCALL
 - ◆ `02:4972` CALL · [`$4651 LSUM`](calls/46.md#s4651)
@@ -12127,7 +13281,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02479E"></a>
 ### `02:479E` · offset `$0879E`
 
-[`$4633 GETL1TOP1A`](calls/46.md#s4633)
+| Selector and name | Provenance |
+|---|---|
+| [`$4633 GETL1TOP1A`](calls/46.md#s4633) | Wilson |
 
 - `00:192B` CALL via gate `00:3E8F` · [`$42E2 GET_X_INDIRECT`](calls/42.md#s42E2)
 - `00:3E8F` FARCALL
@@ -12154,7 +13310,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0247A2"></a>
 ### `02:47A2` · offset `$087A2`
 
-[`$4636 GetLToOP1`](calls/46.md#s4636)
+| Selector and name | Provenance |
+|---|---|
+| [`$4636 GetLToOP1`](calls/46.md#s4636) | TI, TI SDK, Wilson |
 
 - `00:3B17` FARCALL
 - ◆ `02:4799` JR
@@ -12182,7 +13340,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0247AE"></a>
 ### `02:47AE` · offset `$087AE`
 
-[`$4639 GETL1TOOP2`](calls/46.md#s4639)
+| Selector and name | Provenance |
+|---|---|
+| [`$4639 GETL1TOOP2`](calls/46.md#s4639) | Wilson |
 
 - `00:3B1D` FARCALL
 - `1A:7479` CALL via gate `00:3B1D` · [`$4BA6 ONEVARS_0`](calls/4B.md#s4BA6)
@@ -12190,7 +13350,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0247B1"></a>
 ### `02:47B1` · offset `$087B1`
 
-[`$463C GETL1TOP2A`](calls/46.md#s463C)
+| Selector and name | Provenance |
+|---|---|
+| [`$463C GETL1TOP2A`](calls/46.md#s463C) | Wilson |
 
 - `00:3B23` FARCALL
 - ◆ `02:47AE` fallthrough · [`$4639 GETL1TOOP2`](calls/46.md#s4639)
@@ -12201,7 +13363,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0247C0"></a>
 ### `02:47C0` · offset `$087C0`
 
-[`$463F GETL2TOP1A`](calls/46.md#s463F)
+| Selector and name | Provenance |
+|---|---|
+| [`$463F GETL2TOP1A`](calls/46.md#s463F) | Wilson |
 
 - `00:3B2F` FARCALL
 - `1A:65D3` CALL via gate `00:3B2F`
@@ -12212,7 +13376,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0247D8"></a>
 ### `02:47D8` · offset `$087D8`
 
-[`$4642 PUTTOLA1`](calls/46.md#s4642)
+| Selector and name | Provenance |
+|---|---|
+| [`$4642 PUTTOLA1`](calls/46.md#s4642) | Wilson |
 
 - ◆ `02:4995` CALL · [`$4654 CUMSUM`](calls/46.md#s4654)
 - `02:49B5` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -12225,7 +13391,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0247DC"></a>
 ### `02:47DC` · offset `$087DC`
 
-[`$4645 PutToL`](calls/46.md#s4645)
+| Selector and name | Provenance |
+|---|---|
+| [`$4645 PutToL`](calls/46.md#s4645) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4645, including datamin1.8xk at `15:530A` (1×), datamin2.8xk at `15:530A` (1×).
 
@@ -12240,14 +13408,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0248F8"></a>
 ### `02:48F8` · offset `$088F8`
 
-[`$4648 MAXMINLST`](calls/46.md#s4648)
+| Selector and name | Provenance |
+|---|---|
+| [`$4648 MAXMINLST`](calls/46.md#s4648) | Wilson |
 
 - ◆ `02:4958` CALL · [`$464B LLOW`](calls/46.md#s464B), [`$464E LHIGH`](calls/46.md#s464E)
 
 <a id="p024950"></a>
 ### `02:4950` · offset `$08950`
 
-[`$464B LLOW`](calls/46.md#s464B)
+| Selector and name | Provenance |
+|---|---|
+| [`$464B LLOW`](calls/46.md#s464B) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12255,7 +13427,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02495E"></a>
 ### `02:495E` · offset `$0895E`
 
-[`$464E LHIGH`](calls/46.md#s464E)
+| Selector and name | Provenance |
+|---|---|
+| [`$464E LHIGH`](calls/46.md#s464E) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12263,7 +13437,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024969"></a>
 ### `02:4969` · offset `$08969`
 
-[`$4651 LSUM`](calls/46.md#s4651)
+| Selector and name | Provenance |
+|---|---|
+| [`$4651 LSUM`](calls/46.md#s4651) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12271,14 +13447,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02498C"></a>
 ### `02:498C` · offset `$0898C`
 
-[`$4654 CUMSUM`](calls/46.md#s4654)
+| Selector and name | Provenance |
+|---|---|
+| [`$4654 CUMSUM`](calls/46.md#s4654) | Wilson |
 
 - `02:5EFE` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p024B39"></a>
 ### `02:4B39` · offset `$08B39`
 
-[`$4657 ToFrac`](calls/46.md#s4657)
+| Selector and name | Provenance |
+|---|---|
+| [`$4657 ToFrac`](calls/46.md#s4657) | TI, TI SDK, Wilson |
 
 - `00:3AC9` FARCALL
 - `02:5CC7` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -12288,21 +13468,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024CDB"></a>
 ### `02:4CDB` · offset `$08CDB`
 
-[`$465A SEQSET`](calls/46.md#s465A)
+| Selector and name | Provenance |
+|---|---|
+| [`$465A SEQSET`](calls/46.md#s465A) | Wilson |
 
 - `02:67F3` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 
 <a id="p024D13"></a>
 ### `02:4D13` · offset `$08D13`
 
-[`$465D SEQSOLVE`](calls/46.md#s465D)
+| Selector and name | Provenance |
+|---|---|
+| [`$465D SEQSOLVE`](calls/46.md#s465D) | Wilson |
 
 - `02:686E` CALL · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
 
 <a id="p024EB6"></a>
 ### `02:4EB6` · offset `$08EB6`
 
-[`$4660 CMP_NUM_INIT`](calls/46.md#s4660)
+| Selector and name | Provenance |
+|---|---|
+| [`$4660 CMP_NUM_INIT`](calls/46.md#s4660) | Wilson |
 
 - `00:3AE7` FARCALL
 - `02:4CD1` CALL
@@ -12320,7 +13506,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024F82"></a>
 ### `02:4F82` · offset `$08F82`
 
-[`$40F3 PToR`](calls/40.md#s40F3)
+| Selector and name | Provenance |
+|---|---|
+| [`$40F3 PToR`](calls/40.md#s40F3) | TI, TI SDK |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12328,7 +13516,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p024FA0"></a>
 ### `02:4FA0` · offset `$08FA0`
 
-[`$40F6 RToP`](calls/40.md#s40F6)
+| Selector and name | Provenance |
+|---|---|
+| [`$40F6 RToP`](calls/40.md#s40F6) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12336,7 +13526,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p025028"></a>
 ### `02:5028` · offset `$09028`
 
-[`$4663 BinOPExec`](calls/46.md#s4663)
+| Selector and name | Provenance |
+|---|---|
+| [`$4663 BinOPExec`](calls/46.md#s4663) | TI, TI SDK, Wilson |
 
 - `00:39B5` FARCALL
 - `18:69E5` CALL via gate `00:39B5`
@@ -12344,7 +13536,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p025030"></a>
 ### `02:5030` · offset `$09030`
 
-[`$507A BinaryOperandDispatch`](calls/50.md#s507A)
+| Selector and name | Provenance |
+|---|---|
+| [`$507A BinaryOperandDispatch`](calls/50.md#s507A) | Research |
 
 - ◆ `02:4977` CALL · [`$4651 LSUM`](calls/46.md#s4651)
 - ◆ `02:49AD` CALL · [`$4654 CUMSUM`](calls/46.md#s4654)
@@ -12356,7 +13550,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02577C"></a>
 ### `02:577C` · offset `$0977C`
 
-[`$4666 EXMEAN1`](calls/46.md#s4666)
+| Selector and name | Provenance |
+|---|---|
+| [`$4666 EXMEAN1`](calls/46.md#s4666) | Wilson |
 
 - `00:39BB` FARCALL
 - `02:5815` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -12368,7 +13564,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02593E"></a>
 ### `02:593E` · offset `$0993E`
 
-[`$4669 SET2MVLPTRS`](calls/46.md#s4669)
+| Selector and name | Provenance |
+|---|---|
+| [`$4669 SET2MVLPTRS`](calls/46.md#s4669) | Wilson |
 
 - `00:39C1` FARCALL
 - `02:54BD` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -12385,7 +13583,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p025985"></a>
 ### `02:5985` · offset `$09985`
 
-[`$466C SETMAT1`](calls/46.md#s466C)
+| Selector and name | Provenance |
+|---|---|
+| [`$466C SETMAT1`](calls/46.md#s466C) | Wilson |
 
 - `00:39C7` FARCALL
 - `02:50B4` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -12407,7 +13607,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0259AF"></a>
 ### `02:59AF` · offset `$099AF`
 
-[`$466F CREATETLIST`](calls/46.md#s466F)
+| Selector and name | Provenance |
+|---|---|
+| [`$466F CREATETLIST`](calls/46.md#s466F) | Wilson |
 
 - `02:52EF` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:5413` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -12419,7 +13621,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0259D8"></a>
 ### `02:59D8` · offset `$099D8`
 
-[`$4672 UnOPExec`](calls/46.md#s4672)
+| Selector and name | Provenance |
+|---|---|
+| [`$4672 UnOPExec`](calls/46.md#s4672) | TI, TI SDK, Wilson |
 
 - `00:39D3` FARCALL
 - `18:69E0` CALL via gate `00:39D3`
@@ -12427,7 +13631,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0259E0"></a>
 ### `02:59E0` · offset `$099E0`
 
-[`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
+| Selector and name | Provenance |
+|---|---|
+| [`$5077 UnaryOperandDispatch`](calls/50.md#s5077) | Research |
 
 - `02:5305` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:59DD` fallthrough · [`$4672 UnOPExec`](calls/46.md#s4672)
@@ -12435,14 +13641,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p025FD9"></a>
 ### `02:5FD9` · offset `$09FD9`
 
-[`$4675 ThreeExec`](calls/46.md#s4675)
+| Selector and name | Provenance |
+|---|---|
+| [`$4675 ThreeExec`](calls/46.md#s4675) | TI, TI SDK, Wilson |
 
 - ◆ `02:69C7` CALL · [`$4FFC EvaluateNumericalDerivative`](calls/4F.md#s4FFC)
 
 <a id="p026333"></a>
 ### `02:6333` · offset `$0A333`
 
-[`$4678 RESTOREERRNO`](calls/46.md#s4678)
+| Selector and name | Provenance |
+|---|---|
+| [`$4678 RESTOREERRNO`](calls/46.md#s4678) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12450,7 +13660,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02639C"></a>
 ### `02:639C` · offset `$0A39C`
 
-[`$467B FourExec`](calls/46.md#s467B)
+| Selector and name | Provenance |
+|---|---|
+| [`$467B FourExec`](calls/46.md#s467B) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12458,7 +13670,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0264C6"></a>
 ### `02:64C6` · offset `$0A4C6`
 
-[`$467E FiveExec`](calls/46.md#s467E)
+| Selector and name | Provenance |
+|---|---|
+| [`$467E FiveExec`](calls/46.md#s467E) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12466,14 +13680,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026542"></a>
 ### `02:6542` · offset `$0A542`
 
-[`$4102 Angle`](calls/41.md#s4102)
+| Selector and name | Provenance |
+|---|---|
+| [`$4102 Angle`](calls/41.md#s4102) | TI, TI SDK, Wilson |
 
 - `02:5D07` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026561"></a>
 ### `02:6561` · offset `$0A561`
 
-[`$409F RndGuard`](calls/40.md#s409F)
+| Selector and name | Provenance |
+|---|---|
+| [`$409F RndGuard`](calls/40.md#s409F) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:3E59` FARCALL
 - `02:44C4` CALL
@@ -12506,7 +13724,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02657B"></a>
 ### `02:657B` · offset `$0A57B`
 
-[`$40A2 RnFx`](calls/40.md#s40A2)
+| Selector and name | Provenance |
+|---|---|
+| [`$40A2 RnFx`](calls/40.md#s40A2) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:39F1` FARCALL
 - `04:79A5` CALL via gate `00:39F1` · [`$4BF7 DispOP1A`](calls/4B.md#s4BF7)
@@ -12519,7 +13739,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026590"></a>
 ### `02:6590` · offset `$0A590`
 
-[`$4741 CPYO1TOES15`](calls/47.md#s4741)
+| Selector and name | Provenance |
+|---|---|
+| [`$4741 CPYO1TOES15`](calls/47.md#s4741) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12527,7 +13749,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0269C1"></a>
 ### `02:69C1` · offset `$0A9C1`
 
-[`$4FFC EvaluateNumericalDerivative`](calls/4F.md#s4FFC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FFC EvaluateNumericalDerivative`](calls/4F.md#s4FFC) | Research |
 
 - ◆ `02:69B1` JR
 - ◆ `02:69B9` JR
@@ -12535,7 +13759,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0269D1"></a>
 ### `02:69D1` · offset `$0A9D1`
 
-[`$4FFF PolarDerivativeComponents`](calls/4F.md#s4FFF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FFF PolarDerivativeComponents`](calls/4F.md#s4FFF) | Research |
 
 - `00:38EF` FARCALL
 - `04:4B4C` CALL via gate `00:38EF` · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -12544,7 +13770,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026A40"></a>
 ### `02:6A40` · offset `$0AA40`
 
-[`$4E85 CSub`](calls/4E.md#s4E85)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E85 CSub`](calls/4E.md#s4E85) | TI, TI SDK |
 
 - `02:54B1` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:56CA` JP · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -12552,7 +13780,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026A43"></a>
 ### `02:6A43` · offset `$0AA43`
 
-[`$4E88 CAdd`](calls/4E.md#s4E88)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E88 CAdd`](calls/4E.md#s4E88) | TI, TI SDK |
 
 - `02:56C7` JP · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:6A40` fallthrough · [`$4E85 CSub`](calls/4E.md#s4E85)
@@ -12560,14 +13790,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026A52"></a>
 ### `02:6A52` · offset `$0AA52`
 
-[`$4E8B CSquare`](calls/4E.md#s4E8B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E8B CSquare`](calls/4E.md#s4E8B) | TI, TI SDK |
 
 - `02:5B55` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026A55"></a>
 ### `02:6A55` · offset `$0AA55`
 
-[`$4E8E CMult`](calls/4E.md#s4E8E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E8E CMult`](calls/4E.md#s4E8E) | TI, TI SDK |
 
 - `02:5743` JP · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:6A52` fallthrough · [`$4E8B CSquare`](calls/4E.md#s4E8B)
@@ -12576,7 +13810,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026A8E"></a>
 ### `02:6A8E` · offset `$0AA8E`
 
-[`$4E91 CRecip`](calls/4E.md#s4E91)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E91 CRecip`](calls/4E.md#s4E91) | TI, TI SDK |
 
 - `02:5AD7` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - ◆ `02:6BEB` CALL · [`$4EAC CXrootY`](calls/4E.md#s4EAC)
@@ -12584,7 +13820,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026A9B"></a>
 ### `02:6A9B` · offset `$0AA9B`
 
-[`$4E94 CDiv`](calls/4E.md#s4E94)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E94 CDiv`](calls/4E.md#s4E94) | TI, TI SDK |
 
 - `02:5746` JP · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:6A98` fallthrough · [`$4E91 CRecip`](calls/4E.md#s4E91)
@@ -12592,7 +13830,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026AEF"></a>
 ### `02:6AEF` · offset `$0AAEF`
 
-[`$4E97 CAbs`](calls/4E.md#s4E97)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E97 CAbs`](calls/4E.md#s4E97) | TI, TI SDK |
 
 - `02:53B5` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
 - `02:53BE` CALL · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -12604,7 +13844,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026B19"></a>
 ### `02:6B19` · offset `$0AB19`
 
-[`$4E9A SquaredMagnitude`](calls/4E.md#s4E9A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E9A SquaredMagnitude`](calls/4E.md#s4E9A) | Research |
 
 - `02:490A` CALL · [`$4648 MAXMINLST`](calls/46.md#s4648)
 - `02:4929` CALL · [`$4648 MAXMINLST`](calls/46.md#s4648)
@@ -12613,14 +13855,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026B2C"></a>
 ### `02:6B2C` · offset `$0AB2C`
 
-[`$4E9D CSqRoot`](calls/4E.md#s4E9D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E9D CSqRoot`](calls/4E.md#s4E9D) | TI, TI SDK |
 
 - `02:5B47` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026B72"></a>
 ### `02:6B72` · offset `$0AB72`
 
-[`$4EA0 CLN`](calls/4E.md#s4EA0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EA0 CLN`](calls/4E.md#s4EA0) | TI, TI SDK |
 
 - `02:5A22` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - ◆ `02:6C23` CALL · [`$4EB2 CYtoX`](calls/4E.md#s4EB2)
@@ -12629,7 +13875,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026B8F"></a>
 ### `02:6B8F` · offset `$0AB8F`
 
-[`$4EA3 CLog`](calls/4E.md#s4EA3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EA3 CLog`](calls/4E.md#s4EA3) | TI, TI SDK |
 
 - `02:59FC` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - `02:6DC4` CALL · [`$40AB LnX`](calls/40.md#s40AB), [`$40AE LogX`](calls/40.md#s40AE)
@@ -12637,14 +13885,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026BB0"></a>
 ### `02:6BB0` · offset `$0ABB0`
 
-[`$4EA6 CTenX`](calls/4E.md#s4EA6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EA6 CTenX`](calls/4E.md#s4EA6) | TI, TI SDK |
 
 - `02:5A0F` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026BC5"></a>
 ### `02:6BC5` · offset `$0ABC5`
 
-[`$4EA9 CEtoX`](calls/4E.md#s4EA9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EA9 CEtoX`](calls/4E.md#s4EA9) | TI, TI SDK |
 
 - `02:5A35` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - `02:6BC2` fallthrough · [`$4EA6 CTenX`](calls/4E.md#s4EA6)
@@ -12653,14 +13905,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026BE3"></a>
 ### `02:6BE3` · offset `$0ABE3`
 
-[`$4EAC CXrootY`](calls/4E.md#s4EAC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EAC CXrootY`](calls/4E.md#s4EAC) | TI, TI SDK |
 
 - `02:5E2F` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026BF0"></a>
 ### `02:6BF0` · offset `$0ABF0`
 
-[`$4EAF ComplexPowerContinuation`](calls/4E.md#s4EAF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EAF ComplexPowerContinuation`](calls/4E.md#s4EAF) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12668,7 +13924,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026C04"></a>
 ### `02:6C04` · offset `$0AC04`
 
-[`$4EB2 CYtoX`](calls/4E.md#s4EB2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EB2 CYtoX`](calls/4E.md#s4EB2) | TI, TI SDK |
 
 - `02:5E02` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 - ◆ `02:6BEE` JR · [`$4EAC CXrootY`](calls/4E.md#s4EAC)
@@ -12677,14 +13935,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026C37"></a>
 ### `02:6C37` · offset `$0AC37`
 
-[`$4EB5 Conj`](calls/4E.md#s4EB5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EB5 Conj`](calls/4E.md#s4EB5) | TI, TI SDK |
 
 - `02:5BE6` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026C3C"></a>
 ### `02:6C3C` · offset `$0AC3C`
 
-[`$4EB8 CMltByReal`](calls/4E.md#s4EB8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EB8 CMltByReal`](calls/4E.md#s4EB8) | TI, TI SDK |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12692,35 +13954,45 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026C54"></a>
 ### `02:6C54` · offset `$0AC54`
 
-[`$4EBB CDivByReal`](calls/4E.md#s4EBB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EBB CDivByReal`](calls/4E.md#s4EBB) | TI, TI SDK |
 
 - ◆ `02:6AEA` CALL · [`$4E94 CDiv`](calls/4E.md#s4E94)
 
 <a id="p026C65"></a>
 ### `02:6C65` · offset `$0AC65`
 
-[`$4EBE CTrunc`](calls/4E.md#s4EBE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EBE CTrunc`](calls/4E.md#s4EBE) | TI, TI SDK |
 
 - `02:5BA4` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026C77"></a>
 ### `02:6C77` · offset `$0AC77`
 
-[`$4EC1 CFrac`](calls/4E.md#s4EC1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EC1 CFrac`](calls/4E.md#s4EC1) | TI, TI SDK |
 
 - `02:5BB5` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026C85"></a>
 ### `02:6C85` · offset `$0AC85`
 
-[`$4EC4 CIntgr`](calls/4E.md#s4EC4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EC4 CIntgr`](calls/4E.md#s4EC4) | TI, TI SDK |
 
 - `02:5BC6` JP · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p026CD3"></a>
 ### `02:6CD3` · offset `$0ACD3`
 
-[`$409C SqRoot`](calls/40.md#s409C)
+| Selector and name | Provenance |
+|---|---|
+| [`$409C SqRoot`](calls/40.md#s409C) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:3A27` FARCALL
 - ◆ `02:4FB6` CALL · [`$40F6 RToP`](calls/40.md#s40F6)
@@ -12742,7 +14014,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026D98"></a>
 ### `02:6D98` · offset `$0AD98`
 
-[`$40AB LnX`](calls/40.md#s40AB)
+| Selector and name | Provenance |
+|---|---|
+| [`$40AB LnX`](calls/40.md#s40AB) | TI, TI SDK, WikiTI, Wilson |
 
 - `02:57B6` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
 - `02:57D6` CALL · [`$4666 EXMEAN1`](calls/46.md#s4666)
@@ -12753,7 +14027,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026DB1"></a>
 ### `02:6DB1` · offset `$0ADB1`
 
-[`$40AE LogX`](calls/40.md#s40AE)
+| Selector and name | Provenance |
+|---|---|
+| [`$40AE LogX`](calls/40.md#s40AE) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:38C5` FARCALL
 - ◆ `02:6B98` CALL · [`$4EA3 CLog`](calls/4E.md#s4EA3)
@@ -12778,7 +14054,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026EF7"></a>
 ### `02:6EF7` · offset `$0AEF7`
 
-[`$40B4 EToX`](calls/40.md#s40B4)
+| Selector and name | Provenance |
+|---|---|
+| [`$40B4 EToX`](calls/40.md#s40B4) | TI, TI SDK, Wilson |
 
 - `00:3955` FARCALL
 - `02:5A2D` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -12794,21 +14072,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p026F01"></a>
 ### `02:6F01` · offset `$0AF01`
 
-[`$40B7 TenX`](calls/40.md#s40B7)
+| Selector and name | Provenance |
+|---|---|
+| [`$40B7 TenX`](calls/40.md#s40B7) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `02:5A07` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p0271D9"></a>
 ### `02:71D9` · offset `$0B1D9`
 
-[`$40BA SinCosRad`](calls/40.md#s40BA)
+| Selector and name | Provenance |
+|---|---|
+| [`$40BA SinCosRad`](calls/40.md#s40BA) | TI, TI SDK, Wilson |
 
 - ◆ `02:6BCE` CALL · [`$4EA9 CEtoX`](calls/4E.md#s4EA9)
 
 <a id="p0271DD"></a>
 ### `02:71DD` · offset `$0B1DD`
 
-[`$40BD Sin`](calls/40.md#s40BD)
+| Selector and name | Provenance |
+|---|---|
+| [`$40BD Sin`](calls/40.md#s40BD) | TI, TI SDK, Wilson |
 
 - ◆ `02:4F88` CALL · [`$40F3 PToR`](calls/40.md#s40F3)
 - ◆ `02:5A4B` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -12817,21 +14101,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0271E1"></a>
 ### `02:71E1` · offset `$0B1E1`
 
-[`$40C0 Cos`](calls/40.md#s40C0)
+| Selector and name | Provenance |
+|---|---|
+| [`$40C0 Cos`](calls/40.md#s40C0) | TI, TI SDK, WikiTI |
 
 - ◆ `02:5A63` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p0271E5"></a>
 ### `02:71E5` · offset `$0B1E5`
 
-[`$40C3 Tan`](calls/40.md#s40C3)
+| Selector and name | Provenance |
+|---|---|
+| [`$40C3 Tan`](calls/40.md#s40C3) | TI, TI SDK, Wilson |
 
 - `02:5A79` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p0274C1"></a>
 ### `02:74C1` · offset `$0B4C1`
 
-[`$40C6 SinHCosH`](calls/40.md#s40C6)
+| Selector and name | Provenance |
+|---|---|
+| [`$40C6 SinHCosH`](calls/40.md#s40C6) | TI, TI SDK, Wilson |
 
 - `00:388F` FARCALL
 - `19:7428` CALL via gate `00:388F`
@@ -12839,28 +14129,36 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0274C5"></a>
 ### `02:74C5` · offset `$0B4C5`
 
-[`$40C9 TanH`](calls/40.md#s40C9)
+| Selector and name | Provenance |
+|---|---|
+| [`$40C9 TanH`](calls/40.md#s40C9) | TI, TI SDK, Wilson |
 
 - `02:5ABE` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p0274C9"></a>
 ### `02:74C9` · offset `$0B4C9`
 
-[`$40CC CosH`](calls/40.md#s40CC)
+| Selector and name | Provenance |
+|---|---|
+| [`$40CC CosH`](calls/40.md#s40CC) | TI, TI SDK |
 
 - `02:5AA8` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p0274CD"></a>
 ### `02:74CD` · offset `$0B4CD`
 
-[`$40CF SinH`](calls/40.md#s40CF)
+| Selector and name | Provenance |
+|---|---|
+| [`$40CF SinH`](calls/40.md#s40CF) | TI, TI SDK, Wilson |
 
 - `02:5A8F` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p027564"></a>
 ### `02:7564` · offset `$0B564`
 
-[`$40D2 ACosRad`](calls/40.md#s40D2)
+| Selector and name | Provenance |
+|---|---|
+| [`$40D2 ACosRad`](calls/40.md#s40D2) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12868,7 +14166,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02756A"></a>
 ### `02:756A` · offset `$0B56A`
 
-[`$40D5 ATanRad`](calls/40.md#s40D5)
+| Selector and name | Provenance |
+|---|---|
+| [`$40D5 ATanRad`](calls/40.md#s40D5) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12876,7 +14176,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02756F"></a>
 ### `02:756F` · offset `$0B56F`
 
-[`$40D8 ATan2Rad`](calls/40.md#s40D8)
+| Selector and name | Provenance |
+|---|---|
+| [`$40D8 ATan2Rad`](calls/40.md#s40D8) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `02:6B86` CALL · [`$4EA0 CLN`](calls/4E.md#s4EA0)
 - ◆ `02:6BA3` CALL · [`$4EA3 CLog`](calls/4E.md#s4EA3)
@@ -12885,7 +14187,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p027575"></a>
 ### `02:7575` · offset `$0B575`
 
-[`$40DB ASinRad`](calls/40.md#s40DB)
+| Selector and name | Provenance |
+|---|---|
+| [`$40DB ASinRad`](calls/40.md#s40DB) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12893,28 +14197,36 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p02757A"></a>
 ### `02:757A` · offset `$0B57A`
 
-[`$40DE ACos`](calls/40.md#s40DE)
+| Selector and name | Provenance |
+|---|---|
+| [`$40DE ACos`](calls/40.md#s40DE) | TI, TI SDK, Wilson |
 
 - `02:5A6E` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p027584"></a>
 ### `02:7584` · offset `$0B584`
 
-[`$40E1 ATan`](calls/40.md#s40E1)
+| Selector and name | Provenance |
+|---|---|
+| [`$40E1 ATan`](calls/40.md#s40E1) | TI, TI SDK, Wilson |
 
 - `02:5A84` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p02758C"></a>
 ### `02:758C` · offset `$0B58C`
 
-[`$40E4 ASin`](calls/40.md#s40E4)
+| Selector and name | Provenance |
+|---|---|
+| [`$40E4 ASin`](calls/40.md#s40E4) | TI, TI SDK, Wilson |
 
 - `02:5A56` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p0275E4"></a>
 ### `02:75E4` · offset `$0B5E4`
 
-[`$40E7 ATan2`](calls/40.md#s40E7)
+| Selector and name | Provenance |
+|---|---|
+| [`$40E7 ATan2`](calls/40.md#s40E7) | TI, TI SDK, Wilson |
 
 - ◆ `02:4FC4` CALL · [`$40F6 RToP`](calls/40.md#s40F6)
 - ◆ `02:6547` CALL · [`$4102 Angle`](calls/41.md#s4102)
@@ -12923,7 +14235,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0277A4"></a>
 ### `02:77A4` · offset `$0B7A4`
 
-[`$40EA ATanH`](calls/40.md#s40EA)
+| Selector and name | Provenance |
+|---|---|
+| [`$40EA ATanH`](calls/40.md#s40EA) | TI, TI SDK, Wilson |
 
 - `00:3967` FARCALL
 - `02:5AC9` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -12933,21 +14247,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0277F1"></a>
 ### `02:77F1` · offset `$0B7F1`
 
-[`$40ED ASinH`](calls/40.md#s40ED)
+| Selector and name | Provenance |
+|---|---|
+| [`$40ED ASinH`](calls/40.md#s40ED) | TI, TI SDK, Wilson |
 
 - `02:5A9D` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p0277FF"></a>
 ### `02:77FF` · offset `$0B7FF`
 
-[`$40F0 ACosH`](calls/40.md#s40F0)
+| Selector and name | Provenance |
+|---|---|
+| [`$40F0 ACosH`](calls/40.md#s40F0) | TI, TI SDK, Wilson |
 
 - `02:5AB3` CALL · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
 
 <a id="p027A58"></a>
 ### `02:7A58` · offset `$0BA58`
 
-[`$4B88 YONOFF`](calls/4B.md#s4B88)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B88 YONOFF`](calls/4B.md#s4B88) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12955,7 +14275,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p027B1C"></a>
 ### `02:7B1C` · offset `$0BB1C`
 
-[`$4B8B EQSELUNSEL`](calls/4B.md#s4B8B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B8B EQSELUNSEL`](calls/4B.md#s4B8B) | Wilson |
 
 - `00:38B9` FARCALL
 - `02:7B0C` CALL · [`$4B88 YONOFF`](calls/4B.md#s4B88)
@@ -12967,7 +14289,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034315"></a>
 ### `03:4315` · offset `$0C315`
 
-[`$4744 EVALF3A`](calls/47.md#s4744)
+| Selector and name | Provenance |
+|---|---|
+| [`$4744 EVALF3A`](calls/47.md#s4744) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12975,7 +14299,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0343C1"></a>
 ### `03:43C1` · offset `$0C3C1`
 
-[`$4747 GetK`](calls/47.md#s4747)
+| Selector and name | Provenance |
+|---|---|
+| [`$4747 GetK`](calls/47.md#s4747) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -12983,7 +14309,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0344F5"></a>
 ### `03:44F5` · offset `$0C4F5`
 
-[`$474A setTitlE`](calls/47.md#s474A)
+| Selector and name | Provenance |
+|---|---|
+| [`$474A setTitlE`](calls/47.md#s474A) | Wilson |
 
 - ◆ `03:440D` CALL
 - `03:4705` CALL
@@ -12992,7 +14320,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034616"></a>
 ### `03:4616` · offset `$0C616`
 
-[`$474D dispVarVal`](calls/47.md#s474D)
+| Selector and name | Provenance |
+|---|---|
+| [`$474D dispVarVal`](calls/47.md#s474D) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13000,7 +14330,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p03464A"></a>
 ### `03:464A` · offset `$0C64A`
 
-[`$4750 RecallEd`](calls/47.md#s4750)
+| Selector and name | Provenance |
+|---|---|
+| [`$4750 RecallEd`](calls/47.md#s4750) | Wilson |
 
 - ◆ `03:45E6` CALL
 - `03:4629` CALL
@@ -13008,7 +14340,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p03465E"></a>
 ### `03:465E` · offset `$0C65E`
 
-[`$4753 createNumEditBuf`](calls/47.md#s4753)
+| Selector and name | Provenance |
+|---|---|
+| [`$4753 createNumEditBuf`](calls/47.md#s4753) | Wilson |
 
 - `00:3781` FARCALL
 - ◆ `03:4654` CALL · [`$4750 RecallEd`](calls/47.md#s4750)
@@ -13018,7 +14352,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034671"></a>
 ### `03:4671` · offset `$0C671`
 
-[`$4756 CallCommonPreserveAF`](calls/47.md#s4756)
+| Selector and name | Provenance |
+|---|---|
+| [`$4756 CallCommonPreserveAF`](calls/47.md#s4756) | Research |
 
 - `00:3787` FARCALL
 - `1B:515E` CALL via gate `00:3787` · [`$4C1B ForceDialogKeypress`](calls/4C.md#s4C1B)
@@ -13027,7 +14363,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p03481D"></a>
 ### `03:481D` · offset `$0C81D`
 
-[`$4759 CallCommon`](calls/47.md#s4759)
+| Selector and name | Provenance |
+|---|---|
+| [`$4759 CallCommon`](calls/47.md#s4759) | Wilson |
 
 - ◆ `03:4672` CALL · [`$4756 CallCommonPreserveAF`](calls/47.md#s4756)
 - `03:4818` JR
@@ -13035,7 +14373,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034866"></a>
 ### `03:4866` · offset `$0C866`
 
-[`$475C CommonKeys`](calls/47.md#s475C)
+| Selector and name | Provenance |
+|---|---|
+| [`$475C CommonKeys`](calls/47.md#s475C) | Wilson |
 
 - `03:4863` fallthrough · [`$4759 CallCommon`](calls/47.md#s4759)
 - `03:4924` CALL · [`$4759 CallCommon`](calls/47.md#s4759)
@@ -13043,14 +14383,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034933"></a>
 ### `03:4933` · offset `$0C933`
 
-[`$475F Leftmore`](calls/47.md#s475F)
+| Selector and name | Provenance |
+|---|---|
+| [`$475F Leftmore`](calls/47.md#s475F) | Wilson |
 
 - `03:4930` fallthrough · [`$4759 CallCommon`](calls/47.md#s4759)
 
 <a id="p0349C9"></a>
 ### `03:49C9` · offset `$0C9C9`
 
-[`$4762 fDel`](calls/47.md#s4762)
+| Selector and name | Provenance |
+|---|---|
+| [`$4762 fDel`](calls/47.md#s4762) | Wilson |
 
 - `03:482B` JP · [`$4759 CallCommon`](calls/47.md#s4759)
 - `03:497A` CALL · [`$4759 CallCommon`](calls/47.md#s4759)
@@ -13058,21 +14402,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0349DE"></a>
 ### `03:49DE` · offset `$0C9DE`
 
-[`$4765 fClear`](calls/47.md#s4765)
+| Selector and name | Provenance |
+|---|---|
+| [`$4765 fClear`](calls/47.md#s4765) | Wilson |
 
 - `03:4980` JP · [`$4759 CallCommon`](calls/47.md#s4759)
 
 <a id="p0349E1"></a>
 ### `03:49E1` · offset `$0C9E1`
 
-[`$4768 finsDisp`](calls/47.md#s4768)
+| Selector and name | Provenance |
+|---|---|
+| [`$4768 finsDisp`](calls/47.md#s4768) | Wilson |
 
 - `03:49DE` fallthrough · [`$4765 fClear`](calls/47.md#s4765)
 
 <a id="p034A51"></a>
 ### `03:4A51` · offset `$0CA51`
 
-[`$476B FinsDisp02`](calls/47.md#s476B)
+| Selector and name | Provenance |
+|---|---|
+| [`$476B FinsDisp02`](calls/47.md#s476B) | Wilson |
 
 - `03:4A3E` JR
 - `03:4A4A` JR
@@ -13080,7 +14430,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034A8B"></a>
 ### `03:4A8B` · offset `$0CA8B`
 
-[`$476E CloseEditBufNoR`](calls/47.md#s476E)
+| Selector and name | Provenance |
+|---|---|
+| [`$476E CloseEditBufNoR`](calls/47.md#s476E) | TI, TI SDK |
 
 - `00:37ED` FARCALL
 - `03:4764` CALL
@@ -13094,7 +14446,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034A97"></a>
 ### `03:4A97` · offset `$0CA97`
 
-[`$4FBD CommitWindowEdit`](calls/4F.md#s4FBD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FBD CommitWindowEdit`](calls/4F.md#s4FBD) | Research |
 
 - `03:46C6` CALL
 - `03:4727` CALL
@@ -13104,7 +14458,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034AF2"></a>
 ### `03:4AF2` · offset `$0CAF2`
 
-[`$4771 ReleaseBuffer`](calls/47.md#s4771)
+| Selector and name | Provenance |
+|---|---|
+| [`$4771 ReleaseBuffer`](calls/47.md#s4771) | TI, TI SDK |
 
 - `00:37F3` FARCALL
 - ◆ `03:4618` CALL · [`$474D dispVarVal`](calls/47.md#s474D)
@@ -13120,7 +14476,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034AFA"></a>
 ### `03:4AFA` · offset `$0CAFA`
 
-[`$4FC0 RenderWindowValue`](calls/4F.md#s4FC0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FC0 RenderWindowValue`](calls/4F.md#s4FC0) | Research |
 
 - `03:46C9` CALL
 - `03:472E` CALL
@@ -13129,7 +14487,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034B1C"></a>
 ### `03:4B1C` · offset `$0CB1C`
 
-[`$4774 varnameToOP1hl`](calls/47.md#s4774)
+| Selector and name | Provenance |
+|---|---|
+| [`$4774 varnameToOP1hl`](calls/47.md#s4774) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13137,7 +14497,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034B4D"></a>
 ### `03:4B4D` · offset `$0CB4D`
 
-[`$4777 nameToOP1`](calls/47.md#s4777)
+| Selector and name | Provenance |
+|---|---|
+| [`$4777 nameToOP1`](calls/47.md#s4777) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13145,14 +14507,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034B7C"></a>
 ### `03:4B7C` · offset `$0CB7C`
 
-[`$477A numPPutAway`](calls/47.md#s477A)
+| Selector and name | Provenance |
+|---|---|
+| [`$477A numPPutAway`](calls/47.md#s477A) | Wilson |
 
 - `00:3811` FARCALL
 
 <a id="p034C83"></a>
 ### `03:4C83` · offset `$0CC83`
 
-[`$477D numRedisp`](calls/47.md#s477D)
+| Selector and name | Provenance |
+|---|---|
+| [`$477D numRedisp`](calls/47.md#s477D) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13160,7 +14526,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034C95"></a>
 ### `03:4C95` · offset `$0CC95`
 
-[`$4780 numError02`](calls/47.md#s4780)
+| Selector and name | Provenance |
+|---|---|
+| [`$4780 numError02`](calls/47.md#s4780) | Wilson |
 
 - `00:3829` FARCALL
 - `1B:5A83` CALL via gate `00:3829` · [`$4CC6 EnterSmallEditor`](calls/4C.md#s4CC6)
@@ -13168,7 +14536,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034D6B"></a>
 ### `03:4D6B` · offset `$0CD6B`
 
-[`$4783 Load_SFont`](calls/47.md#s4783)
+| Selector and name | Provenance |
+|---|---|
+| [`$4783 Load_SFont`](calls/47.md#s4783) | TI, TI SDK, Wilson |
 
 - `00:3C0D` FARCALL
 - `01:5D0A` CALL via gate `00:3C0D` · [`$4CB1 LoadPattern`](calls/4C.md#s4CB1)
@@ -13176,7 +14546,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034D99"></a>
 ### `03:4D99` · offset `$0CD99`
 
-[`$4786 SFont_Len`](calls/47.md#s4786)
+| Selector and name | Provenance |
+|---|---|
+| [`$4786 SFont_Len`](calls/47.md#s4786) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4786, including NoteFlio.8xk at `15:7C7C` (13×), cabrijr200.8xk at `15:6DE4` (396×), scitools.8xk at `15:5825` (25×).
 
@@ -13187,7 +14559,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p034DCE"></a>
 ### `03:4DCE` · offset `$0CDCE`
 
-[`$4BB2 OutputExpr`](calls/4B.md#s4BB2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BB2 OutputExpr`](calls/4B.md#s4BB2) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13195,21 +14569,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p03571C"></a>
 ### `03:571C` · offset `$0D71C`
 
-[`$4FC3 InitializeWindowContext`](calls/4F.md#s4FC3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FC3 InitializeWindowContext`](calls/4F.md#s4FC3) | Research |
 
 - ◆ `03:570F` JR
 
 <a id="p0357E3"></a>
 ### `03:57E3` · offset `$0D7E3`
 
-[`$4789 InitNumVec`](calls/47.md#s4789)
+| Selector and name | Provenance |
+|---|---|
+| [`$4789 InitNumVec`](calls/47.md#s4789) | Wilson |
 
 - `03:57B2` CALL
 
 <a id="p035991"></a>
 ### `03:5991` · offset `$0D991`
 
-[`$478C SetXXOP1`](calls/47.md#s478C)
+| Selector and name | Provenance |
+|---|---|
+| [`$478C SetXXOP1`](calls/47.md#s478C) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 9 sites for $478C, including datamin1.8xk at `15:5631` (1×), datamin1.8xk at `15:563B` (1×), datamin1.8xk at `15:5303` (1×).
 
@@ -13222,7 +14602,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p035996"></a>
 ### `03:5996` · offset `$0D996`
 
-[`$478F SetXXOP2`](calls/47.md#s478F)
+| Selector and name | Provenance |
+|---|---|
+| [`$478F SetXXOP2`](calls/47.md#s478F) | TI, TI SDK, Wilson |
 
 - `00:3589` FARCALL
 - `03:6185` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -13238,7 +14620,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0359B1"></a>
 ### `03:59B1` · offset `$0D9B1`
 
-[`$4792 SetXXXXOP2`](calls/47.md#s4792)
+| Selector and name | Provenance |
+|---|---|
+| [`$4792 SetXXXXOP2`](calls/47.md#s4792) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4792, including easydata.8xk at `15:4478` (1×), easydata.8xk at `15:4C4D` (3×), easydata.8xk at `14:6120` (1×).
 
@@ -13272,7 +14656,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p035A23"></a>
 ### `03:5A23` · offset `$0DA23`
 
-[`$4795 UCLineS`](calls/47.md#s4795)
+| Selector and name | Provenance |
+|---|---|
+| [`$4795 UCLineS`](calls/47.md#s4795) | TI, TI SDK, Wilson |
 
 - `00:358F` FARCALL
 - `04:7B55` CALL via gate `00:358F` · [`$48AF UnLineCmd`](calls/48.md#s48AF)
@@ -13280,7 +14666,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p035A3B"></a>
 ### `03:5A3B` · offset `$0DA3B`
 
-[`$4798 CLine`](calls/47.md#s4798)
+| Selector and name | Provenance |
+|---|---|
+| [`$4798 CLine`](calls/47.md#s4798) | TI, TI SDK, Wilson |
 
 - `00:3595` FARCALL
 - `03:61B7` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -13305,7 +14693,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p035A47"></a>
 ### `03:5A47` · offset `$0DA47`
 
-[`$479B CLineS`](calls/47.md#s479B)
+| Selector and name | Provenance |
+|---|---|
+| [`$479B CLineS`](calls/47.md#s479B) | TI, TI SDK, Wilson |
 
 - `00:359B` FARCALL
 - `03:5A44` fallthrough · [`$4798 CLine`](calls/47.md#s4798)
@@ -13314,7 +14704,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p035A56"></a>
 ### `03:5A56` · offset `$0DA56`
 
-[`$503E WindowCoordinateCalculation`](calls/50.md#s503E)
+| Selector and name | Provenance |
+|---|---|
+| [`$503E WindowCoordinateCalculation`](calls/50.md#s503E) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13322,7 +14714,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p035D41"></a>
 ### `03:5D41` · offset `$0DD41`
 
-[`$479E XRootY`](calls/47.md#s479E)
+| Selector and name | Provenance |
+|---|---|
+| [`$479E XRootY`](calls/47.md#s479E) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13330,7 +14724,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p035D53"></a>
 ### `03:5D53` · offset `$0DD53`
 
-[`$47A1 YToX`](calls/47.md#s47A1)
+| Selector and name | Provenance |
+|---|---|
+| [`$47A1 YToX`](calls/47.md#s47A1) | TI, TI SDK, Wilson |
 
 - `00:3937` FARCALL
 - `02:5537` CALL via gate `00:3937` · [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -13341,7 +14737,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036006"></a>
 ### `03:6006` · offset `$0E006`
 
-[`$47A4 ZmStats`](calls/47.md#s47A4)
+| Selector and name | Provenance |
+|---|---|
+| [`$47A4 ZmStats`](calls/47.md#s47A4) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13349,7 +14747,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0363AF"></a>
 ### `03:63AF` · offset `$0E3AF`
 
-[`$47A7 POINT_STAT_HLP`](calls/47.md#s47A7)
+| Selector and name | Provenance |
+|---|---|
+| [`$47A7 POINT_STAT_HLP`](calls/47.md#s47A7) | Wilson |
 
 - `03:634E` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
 - `03:6557` CALL
@@ -13357,7 +14757,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036400"></a>
 ### `03:6400` · offset `$0E400`
 
-[`$47AA DRAWSPLOT`](calls/47.md#s47AA)
+| Selector and name | Provenance |
+|---|---|
+| [`$47AA DRAWSPLOT`](calls/47.md#s47AA) | Wilson |
 
 - `00:35A7` FARCALL
 - `04:68AE` CALL via gate `00:35A7` · [`$488E Regraph`](calls/48.md#s488E)
@@ -13367,7 +14769,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0366A0"></a>
 ### `03:66A0` · offset `$0E6A0`
 
-[`$47AD INITNEWTRACEP`](calls/47.md#s47AD)
+| Selector and name | Provenance |
+|---|---|
+| [`$47AD INITNEWTRACEP`](calls/47.md#s47AD) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13375,7 +14779,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0367FF"></a>
 ### `03:67FF` · offset `$0E7FF`
 
-[`$47B0 SPLOTCOORD`](calls/47.md#s47B0)
+| Selector and name | Provenance |
+|---|---|
+| [`$47B0 SPLOTCOORD`](calls/47.md#s47B0) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13383,7 +14789,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p03687F"></a>
 ### `03:687F` · offset `$0E87F`
 
-[`$47B3 SPLOTRIGHT`](calls/47.md#s47B3)
+| Selector and name | Provenance |
+|---|---|
+| [`$47B3 SPLOTRIGHT`](calls/47.md#s47B3) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13391,7 +14799,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0368D6"></a>
 ### `03:68D6` · offset `$0E8D6`
 
-[`$47B6 SPLOTLEFT`](calls/47.md#s47B6)
+| Selector and name | Provenance |
+|---|---|
+| [`$47B6 SPLOTLEFT`](calls/47.md#s47B6) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13399,7 +14809,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036933"></a>
 ### `03:6933` · offset `$0E933`
 
-[`$47B9 CMPBOXINFO`](calls/47.md#s47B9)
+| Selector and name | Provenance |
+|---|---|
+| [`$47B9 CMPBOXINFO`](calls/47.md#s47B9) | Wilson |
 
 - `00:35D1` FARCALL
 - `04:5099` CALL via gate `00:35D1` · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -13408,7 +14820,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036980"></a>
 ### `03:6980` · offset `$0E980`
 
-[`$47BC NEXTPLOT`](calls/47.md#s47BC)
+| Selector and name | Provenance |
+|---|---|
+| [`$47BC NEXTPLOT`](calls/47.md#s47BC) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13416,7 +14830,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036991"></a>
 ### `03:6991` · offset `$0E991`
 
-[`$47BF PREVPLOT`](calls/47.md#s47BF)
+| Selector and name | Provenance |
+|---|---|
+| [`$47BF PREVPLOT`](calls/47.md#s47BF) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13424,7 +14840,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0369A0"></a>
 ### `03:69A0` · offset `$0E9A0`
 
-[`$47C2 CLRPREVPLOT`](calls/47.md#s47C2)
+| Selector and name | Provenance |
+|---|---|
+| [`$47C2 CLRPREVPLOT`](calls/47.md#s47C2) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13432,7 +14850,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0369C6"></a>
 ### `03:69C6` · offset `$0E9C6`
 
-[`$47C5 PUT_INDEX_LST`](calls/47.md#s47C5)
+| Selector and name | Provenance |
+|---|---|
+| [`$47C5 PUT_INDEX_LST`](calls/47.md#s47C5) | Wilson |
 
 - `00:35EF` FARCALL
 - `03:6463` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -13441,7 +14861,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0369DA"></a>
 ### `03:69DA` · offset `$0E9DA`
 
-[`$47C8 GET_INDEX_LST`](calls/47.md#s47C8)
+| Selector and name | Provenance |
+|---|---|
+| [`$47C8 GET_INDEX_LST`](calls/47.md#s47C8) | Wilson |
 
 - `00:1928` CALL via gate `00:3E89` · [`$42E2 GET_X_INDIRECT`](calls/42.md#s42E2)
 - `00:3E89` FARCALL
@@ -13451,7 +14873,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0369F7"></a>
 ### `03:69F7` · offset `$0E9F7`
 
-[`$47CB HEAP_SORT`](calls/47.md#s47CB)
+| Selector and name | Provenance |
+|---|---|
+| [`$47CB HEAP_SORT`](calls/47.md#s47CB) | Wilson |
 
 - `00:35F5` FARCALL
 - `03:646C` CALL · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -13464,7 +14888,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036B0C"></a>
 ### `03:6B0C` · offset `$0EB0C`
 
-[`$47CE StoGDB2`](calls/47.md#s47CE)
+| Selector and name | Provenance |
+|---|---|
+| [`$47CE StoGDB2`](calls/47.md#s47CE) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13472,7 +14898,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036C1F"></a>
 ### `03:6C1F` · offset `$0EC1F`
 
-[`$47D1 RclGDB2`](calls/47.md#s47D1)
+| Selector and name | Provenance |
+|---|---|
+| [`$47D1 RclGDB2`](calls/47.md#s47D1) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13480,7 +14908,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036E1E"></a>
 ### `03:6E1E` · offset `$0EE1E`
 
-[`$47D4 CircCmd`](calls/47.md#s47D4)
+| Selector and name | Provenance |
+|---|---|
+| [`$47D4 CircCmd`](calls/47.md#s47D4) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13488,7 +14918,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036EDD"></a>
 ### `03:6EDD` · offset `$0EEDD`
 
-[`$47D7 GrphCirc`](calls/47.md#s47D7)
+| Selector and name | Provenance |
+|---|---|
+| [`$47D7 GrphCirc`](calls/47.md#s47D7) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13496,7 +14928,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036F8B"></a>
 ### `03:6F8B` · offset `$0EF8B`
 
-[`$47DA Mov18B`](calls/47.md#s47DA)
+| Selector and name | Provenance |
+|---|---|
+| [`$47DA Mov18B`](calls/47.md#s47DA) | TI, TI SDK, Wilson |
 
 - ◆ `03:6EF0` CALL · [`$47D7 GrphCirc`](calls/47.md#s47D7)
 - ◆ `03:6EF6` CALL · [`$47D7 GrphCirc`](calls/47.md#s47D7)
@@ -13509,7 +14943,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p036FFF"></a>
 ### `03:6FFF` · offset `$0EFFF`
 
-[`$4837 ZOOMXYCMD`](calls/48.md#s4837)
+| Selector and name | Provenance |
+|---|---|
+| [`$4837 ZOOMXYCMD`](calls/48.md#s4837) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13517,7 +14953,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044008"></a>
 ### `04:4008` · offset `$10008`
 
-[`$4E67 HorizontalLine`](calls/4E.md#s4E67)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E67 HorizontalLine`](calls/4E.md#s4E67) | WikiTI |
 
 - `04:4E19` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:6437` CALL
@@ -13525,14 +14963,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04401B"></a>
 ### `04:401B` · offset `$1001B`
 
-[`$4D95 VerticalLine`](calls/4D.md#s4D95)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D95 VerticalLine`](calls/4D.md#s4D95) | WikiTI |
 
 - ◆ `04:61E6` CALL · [`$486D DRAWSPLITLINE`](calls/48.md#s486D)
 
 <a id="p044025"></a>
 ### `04:4025` · offset `$10025`
 
-[`$47DD DarkLine`](calls/47.md#s47DD)
+| Selector and name | Provenance |
+|---|---|
+| [`$47DD DarkLine`](calls/47.md#s47DD) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 66 sites for $47DD, including Omnicalc at `15:443A` (1×), Omnicalc at `15:4443` (1×), Omnicalc at `15:444C` (1×).
 
@@ -13548,7 +14990,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044029"></a>
 ### `04:4029` · offset `$10029`
 
-[`$47E0 ILine`](calls/47.md#s47E0)
+| Selector and name | Provenance |
+|---|---|
+| [`$47E0 ILine`](calls/47.md#s47E0) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $47E0, including Omnicalc at `15:4579` (2×), conicgrz.8xk at `15:4AE1` (4×).
 
@@ -13567,7 +15011,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044037"></a>
 ### `04:4037` · offset `$10037`
 
-[`$503B ILineNoHook`](calls/50.md#s503B)
+| Selector and name | Provenance |
+|---|---|
+| [`$503B ILineNoHook`](calls/50.md#s503B) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13575,14 +15021,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0440AD"></a>
 ### `04:40AD` · offset `$100AD`
 
-[`$4D92 StyledPointStep`](calls/4D.md#s4D92)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D92 StyledPointStep`](calls/4D.md#s4D92) | Research |
 
 - `04:4182` CALL · [`$47E3 IPoint`](calls/47.md#s47E3), [`$5038 PointWithoutHook`](calls/50.md#s5038)
 
 <a id="p044155"></a>
 ### `04:4155` · offset `$10155`
 
-[`$4C39 PointOn`](calls/4C.md#s4C39)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C39 PointOn`](calls/4C.md#s4C39) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 22 sites for $4C39, including NoteFlio.8xk at `15:79DB` (358×), PlySmlt2.8xk at `15:41A8` (359×), dan83f.8xk at `15:408D` (358×).
 
@@ -13593,7 +15043,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044157"></a>
 ### `04:4157` · offset `$10157`
 
-[`$47E3 IPoint`](calls/47.md#s47E3)
+| Selector and name | Provenance |
+|---|---|
+| [`$47E3 IPoint`](calls/47.md#s47E3) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $47E3, including chihelp.8xk at `15:7FF1` (1176×), ctlghelp.8xk at `15:6013` (1173×).
 
@@ -13607,7 +15059,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044165"></a>
 ### `04:4165` · offset `$10165`
 
-[`$5038 PointWithoutHook`](calls/50.md#s5038)
+| Selector and name | Provenance |
+|---|---|
+| [`$5038 PointWithoutHook`](calls/50.md#s5038) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13615,7 +15069,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0442B3"></a>
 ### `04:42B3` · offset `$102B3`
 
-[`$4C63 IOffset`](calls/4C.md#s4C63)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C63 IOffset`](calls/4C.md#s4C63) | TI, TI SDK, Wilson |
 
 - ◆ `04:4210` CALL · [`$47E3 IPoint`](calls/47.md#s47E3), [`$5038 PointWithoutHook`](calls/50.md#s5038)
 - `04:5869` CALL
@@ -13624,7 +15080,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0442EA"></a>
 ### `04:42EA` · offset `$102EA`
 
-[`$4C60 IBounds`](calls/4C.md#s4C60)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C60 IBounds`](calls/4C.md#s4C60) | TI, TI SDK, Wilson |
 
 - ◆ `04:420A` CALL · [`$47E3 IPoint`](calls/47.md#s47E3), [`$5038 PointWithoutHook`](calls/50.md#s5038)
 - ◆ `04:485A` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -13632,14 +15090,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044304"></a>
 ### `04:4304` · offset `$10304`
 
-[`$4D98 IBoundsFull`](calls/4D.md#s4D98)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D98 IBoundsFull`](calls/4D.md#s4D98) | TI, TI SDK, Wilson |
 
 - ◆ `04:4205` CALL · [`$47E3 IPoint`](calls/47.md#s47E3), [`$5038 PointWithoutHook`](calls/50.md#s5038)
 
 <a id="p04431B"></a>
 ### `04:431B` · offset `$1031B`
 
-[`$47E6 ProcessSlotPair`](calls/47.md#s47E6)
+| Selector and name | Provenance |
+|---|---|
+| [`$47E6 ProcessSlotPair`](calls/47.md#s47E6) | Research |
 
 - `00:34B1` FARCALL
 - `03:5A6A` CALL via gate `00:34B1` · [`$4795 UCLineS`](calls/47.md#s4795), [`$479B CLineS`](calls/47.md#s479B), [`$503E WindowCoordinateCalculation`](calls/50.md#s503E)
@@ -13651,7 +15113,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044329"></a>
 ### `04:4329` · offset `$10329`
 
-[`$47E9 ProcessSlot`](calls/47.md#s47E9)
+| Selector and name | Provenance |
+|---|---|
+| [`$47E9 ProcessSlot`](calls/47.md#s47E9) | Research |
 
 - `00:34CF` FARCALL
 - `03:5CEB` CALL via gate `00:34CF`
@@ -13665,7 +15129,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044343"></a>
 ### `04:4343` · offset `$10343`
 
-[`$47EC CheckTOP`](calls/47.md#s47EC)
+| Selector and name | Provenance |
+|---|---|
+| [`$47EC CheckTOP`](calls/47.md#s47EC) | Wilson |
 
 - ◆ `04:439A` CALL · [`$47F5 CPointS`](calls/47.md#s47F5)
 - `04:722A` CALL
@@ -13673,7 +15139,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04434D"></a>
 ### `04:434D` · offset `$1034D`
 
-[`$47EF CheckXY`](calls/47.md#s47EF)
+| Selector and name | Provenance |
+|---|---|
+| [`$47EF CheckXY`](calls/47.md#s47EF) | Wilson |
 
 - `00:357D` FARCALL
 - `03:7087` CALL via gate `00:357D`
@@ -13683,7 +15151,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04438A"></a>
 ### `04:438A` · offset `$1038A`
 
-[`$47F2 DarkPnt`](calls/47.md#s47F2)
+| Selector and name | Provenance |
+|---|---|
+| [`$47F2 DarkPnt`](calls/47.md#s47F2) | TI, TI SDK, Wilson |
 
 - `04:71D7` JP · [`$4BDF PLOTPT`](calls/4B.md#s4BDF)
 - `04:7218` JP · [`$4BDF PLOTPT`](calls/4B.md#s4BDF)
@@ -13691,7 +15161,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04438C"></a>
 ### `04:438C` · offset `$1038C`
 
-[`$4DC8 CPoint`](calls/4D.md#s4DC8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DC8 CPoint`](calls/4D.md#s4DC8) | TI, TI SDK, Wilson |
 
 - ◆ `04:438A` fallthrough · [`$47F2 DarkPnt`](calls/47.md#s47F2)
 - `04:7F08` CALL · [`$48C4 SHADECMD`](calls/48.md#s48C4)
@@ -13699,7 +15171,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044391"></a>
 ### `04:4391` · offset `$10391`
 
-[`$47F5 CPointS`](calls/47.md#s47F5)
+| Selector and name | Provenance |
+|---|---|
+| [`$47F5 CPointS`](calls/47.md#s47F5) | TI, TI SDK, Wilson |
 
 - ◆ `04:4390` fallthrough · [`$4DC8 CPoint`](calls/4D.md#s4DC8)
 - ◆ `04:7B91` JP · [`$48B2 PointCmd`](calls/48.md#s48B2)
@@ -13707,7 +15181,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0443B3"></a>
 ### `04:43B3` · offset `$103B3`
 
-[`$47F8 WTOV`](calls/47.md#s47F8)
+| Selector and name | Provenance |
+|---|---|
+| [`$47F8 WTOV`](calls/47.md#s47F8) | Wilson |
 
 - `00:34A5` FARCALL
 - `03:5A1F` CALL via gate `00:34A5`
@@ -13717,7 +15193,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0443BF"></a>
 ### `04:43BF` · offset `$103BF`
 
-[`$47FB VtoWHLDE`](calls/47.md#s47FB)
+| Selector and name | Provenance |
+|---|---|
+| [`$47FB VtoWHLDE`](calls/47.md#s47FB) | TI, TI SDK, Wilson |
 
 - `00:3559` FARCALL
 - `03:6F39` CALL via gate `00:3559` · [`$47D7 GrphCirc`](calls/47.md#s47D7)
@@ -13727,7 +15205,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0443CD"></a>
 ### `04:43CD` · offset `$103CD`
 
-[`$47FE Xitof`](calls/47.md#s47FE)
+| Selector and name | Provenance |
+|---|---|
+| [`$47FE Xitof`](calls/47.md#s47FE) | TI, TI SDK, Wilson |
 
 - `00:3433` FARCALL
 - ◆ `04:43CC` fallthrough · [`$47FB VtoWHLDE`](calls/47.md#s47FB)
@@ -13744,7 +15224,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04441F"></a>
 ### `04:441F` · offset `$1041F`
 
-[`$4801 YftoI`](calls/48.md#s4801)
+| Selector and name | Provenance |
+|---|---|
+| [`$4801 YftoI`](calls/48.md#s4801) | TI, TI SDK, Wilson |
 
 - `00:34F3` FARCALL
 - `03:63D5` CALL via gate `00:34F3` · [`$47A7 POINT_STAT_HLP`](calls/47.md#s47A7)
@@ -13757,7 +15239,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04442B"></a>
 ### `04:442B` · offset `$1042B`
 
-[`$4804 XftoI`](calls/48.md#s4804)
+| Selector and name | Provenance |
+|---|---|
+| [`$4804 XftoI`](calls/48.md#s4804) | TI, TI SDK, Wilson |
 
 - `00:34B7` FARCALL
 - `03:5A84` CALL via gate `00:34B7` · [`$4795 UCLineS`](calls/47.md#s4795), [`$479B CLineS`](calls/47.md#s479B), [`$503E WindowCoordinateCalculation`](calls/50.md#s503E)
@@ -13773,7 +15257,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0444E4"></a>
 ### `04:44E4` · offset `$104E4`
 
-[`$4807 TraceOff`](calls/48.md#s4807)
+| Selector and name | Provenance |
+|---|---|
+| [`$4807 TraceOff`](calls/48.md#s4807) | Wilson |
 
 - `00:34ED` FARCALL
 - `03:6E26` CALL via gate `00:34ED` · [`$47D4 CircCmd`](calls/47.md#s47D4)
@@ -13792,7 +15278,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0444EB"></a>
 ### `04:44EB` · offset `$104EB`
 
-[`$4BB5 CentCursor`](calls/4B.md#s4BB5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BB5 CentCursor`](calls/4B.md#s4BB5) | WikiTI, Wilson |
 
 - `04:4DA5` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - ◆ `04:67C9` CALL · [`$488E Regraph`](calls/48.md#s488E)
@@ -13801,14 +15289,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04452C"></a>
 ### `04:452C` · offset `$1052C`
 
-[`$50A7 ImmediateReturn`](calls/50.md#s50A7)
+| Selector and name | Provenance |
+|---|---|
+| [`$50A7 ImmediateReturn`](calls/50.md#s50A7) | Research |
 
 - `04:44E1` CALL
 
 <a id="p044543"></a>
 ### `04:4543` · offset `$10543`
 
-[`$480A GrRedisp`](calls/48.md#s480A)
+| Selector and name | Provenance |
+|---|---|
+| [`$480A GrRedisp`](calls/48.md#s480A) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -13816,7 +15308,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0445A5"></a>
 ### `04:45A5` · offset `$105A5`
 
-[`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
+| Selector and name | Provenance |
+|---|---|
+| [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4) | WikiTI |
 
 - `04:4658` CALL
 - `04:4DAD` JP · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -13825,14 +15319,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04475B"></a>
 ### `04:475B` · offset `$1075B`
 
-[`$4BB8 TEXT`](calls/4B.md#s4BB8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BB8 TEXT`](calls/4B.md#s4BB8) | Wilson |
 
 - `04:4757` fallthrough · [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
 
 <a id="p044764"></a>
 ### `04:4764` · offset `$10764`
 
-[`$480D GDISPTOKEN`](calls/48.md#s480D)
+| Selector and name | Provenance |
+|---|---|
+| [`$480D GDISPTOKEN`](calls/48.md#s480D) | Wilson |
 
 - ◆ `04:475E` CALL · [`$4BB8 TEXT`](calls/4B.md#s4BB8)
 - ◆ `04:677E` JP
@@ -13840,14 +15338,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0447BC"></a>
 ### `04:47BC` · offset `$107BC`
 
-[`$4810 GRDECODA`](calls/48.md#s4810)
+| Selector and name | Provenance |
+|---|---|
+| [`$4810 GRDECODA`](calls/48.md#s4810) | Wilson |
 
 - ◆ `04:4708` JP · [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
 
 <a id="p0448BB"></a>
 ### `04:48BB` · offset `$108BB`
 
-[`$4813 LABCOOR`](calls/48.md#s4813)
+| Selector and name | Provenance |
+|---|---|
+| [`$4813 LABCOOR`](calls/48.md#s4813) | Wilson |
 
 - `00:350B` FARCALL
 - `03:6716` CALL via gate `00:350B` · [`$47AD INITNEWTRACEP`](calls/47.md#s47AD), [`$47B3 SPLOTRIGHT`](calls/47.md#s47B3), [`$47B6 SPLOTLEFT`](calls/47.md#s47B6)
@@ -13867,7 +15369,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0448BE"></a>
 ### `04:48BE` · offset `$108BE`
 
-[`$4816 COORDISP`](calls/48.md#s4816)
+| Selector and name | Provenance |
+|---|---|
+| [`$4816 COORDISP`](calls/48.md#s4816) | Wilson |
 
 - `00:03CC` CALL via gate `00:3F1F` · [`$401B coorMon`](calls/40.md#s401B)
 - `00:3F1F` FARCALL
@@ -13877,7 +15381,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044A40"></a>
 ### `04:4A40` · offset `$10A40`
 
-[`$4BBB FINISHSPEC`](calls/4B.md#s4BBB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BBB FINISHSPEC`](calls/4B.md#s4BBB) | Wilson |
 
 - `04:4977` JP · [`$4816 COORDISP`](calls/48.md#s4816)
 - `04:497D` CALL · [`$4816 COORDISP`](calls/48.md#s4816)
@@ -13887,14 +15393,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p044D37"></a>
 ### `04:4D37` · offset `$10D37`
 
-[`$4819 TMPEQUNOSRC`](calls/48.md#s4819)
+| Selector and name | Provenance |
+|---|---|
+| [`$4819 TMPEQUNOSRC`](calls/48.md#s4819) | Wilson |
 
 - ◆ `04:7C51` CALL · [`$48BB TanLnF`](calls/48.md#s48BB), [`$4BFA MATHTANLN`](calls/4B.md#s4BFA)
 
 <a id="p045332"></a>
 ### `04:5332` · offset `$11332`
 
-[`$4BBE TRCYFUNC`](calls/4B.md#s4BBE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BBE TRCYFUNC`](calls/4B.md#s4BBE) | Wilson |
 
 - `04:532F` fallthrough · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
 - `04:561D` JP · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -13904,7 +15414,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04569C"></a>
 ### `04:569C` · offset `$1169C`
 
-[`$4BC1 RCL_SEQ_X`](calls/4B.md#s4BC1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BC1 RCL_SEQ_X`](calls/4B.md#s4BC1) | Wilson |
 
 - `04:5669` CALL · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
 - `04:6E8E` CALL · [`$488E Regraph`](calls/48.md#s488E)
@@ -13912,14 +15424,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045729"></a>
 ### `04:5729` · offset `$11729`
 
-[`$4BC4 RCLSEQ2`](calls/4B.md#s4BC4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BC4 RCLSEQ2`](calls/4B.md#s4BC4) | Wilson |
 
 - `04:6EB4` CALL · [`$488E Regraph`](calls/48.md#s488E)
 
 <a id="p045B9D"></a>
 ### `04:5B9D` · offset `$11B9D`
 
-[`$481C GRLABELS`](calls/48.md#s481C)
+| Selector and name | Provenance |
+|---|---|
+| [`$481C GRLABELS`](calls/48.md#s481C) | Wilson |
 
 - `00:33EB` FARCALL
 - ◆ `04:48BB` CALL · [`$4813 LABCOOR`](calls/48.md#s4813)
@@ -13935,7 +15451,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045BB7"></a>
 ### `04:5BB7` · offset `$11BB7`
 
-[`$481F YPIXSET`](calls/48.md#s481F)
+| Selector and name | Provenance |
+|---|---|
+| [`$481F YPIXSET`](calls/48.md#s481F) | Wilson |
 
 - `00:34FF` FARCALL
 - `03:66FA` CALL via gate `00:34FF` · [`$47AD INITNEWTRACEP`](calls/47.md#s47AD), [`$47B3 SPLOTRIGHT`](calls/47.md#s47B3), [`$47B6 SPLOTLEFT`](calls/47.md#s47B6)
@@ -13948,7 +15466,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045C0B"></a>
 ### `04:5C0B` · offset `$11C0B`
 
-[`$4822 XPIXSET`](calls/48.md#s4822)
+| Selector and name | Provenance |
+|---|---|
+| [`$4822 XPIXSET`](calls/48.md#s4822) | Wilson |
 
 - `00:3505` FARCALL
 - `03:670D` CALL via gate `00:3505` · [`$47AD INITNEWTRACEP`](calls/47.md#s47AD), [`$47B3 SPLOTRIGHT`](calls/47.md#s47B3), [`$47B6 SPLOTLEFT`](calls/47.md#s47B6)
@@ -13961,7 +15481,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045C59"></a>
 ### `04:5C59` · offset `$11C59`
 
-[`$4825 COPYRNG`](calls/48.md#s4825)
+| Selector and name | Provenance |
+|---|---|
+| [`$4825 COPYRNG`](calls/48.md#s4825) | Wilson |
 
 - `00:3571` FARCALL
 - `03:6006` CALL via gate `00:3571` · [`$47A4 ZmStats`](calls/47.md#s47A4)
@@ -13979,7 +15501,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045C69"></a>
 ### `04:5C69` · offset `$11C69`
 
-[`$4828 VALCUR`](calls/48.md#s4828)
+| Selector and name | Provenance |
+|---|---|
+| [`$4828 VALCUR`](calls/48.md#s4828) | Wilson |
 
 - `00:34F9` FARCALL
 - `03:66A4` CALL via gate `00:34F9` · [`$47AD INITNEWTRACEP`](calls/47.md#s47AD)
@@ -13997,7 +15521,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045CAD"></a>
 ### `04:5CAD` · offset `$11CAD`
 
-[`$482B GRPUTAWAY`](calls/48.md#s482B)
+| Selector and name | Provenance |
+|---|---|
+| [`$482B GRPUTAWAY`](calls/48.md#s482B) | Wilson |
 
 - `00:064A` CALL via gate `00:3F67` · [`$4033 NewContext0`](calls/40.md#s4033)
 - `00:3F67` FARCALL
@@ -14005,7 +15531,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045CC8"></a>
 ### `04:5CC8` · offset `$11CC8`
 
-[`$4BC7 GRPPutAway`](calls/4B.md#s4BC7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BC7 GRPPutAway`](calls/4B.md#s4BC7) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14013,7 +15541,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045CDA"></a>
 ### `04:5CDA` · offset `$11CDA`
 
-[`$482E RSTGFLAGS`](calls/48.md#s482E)
+| Selector and name | Provenance |
+|---|---|
+| [`$482E RSTGFLAGS`](calls/48.md#s482E) | Wilson |
 
 - `00:33F1` FARCALL
 - ◆ `04:5CC6` JR · [`$482B GRPUTAWAY`](calls/48.md#s482B)
@@ -14023,7 +15553,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045D0E"></a>
 ### `04:5D0E` · offset `$11D0E`
 
-[`$4831 GRReset`](calls/48.md#s4831)
+| Selector and name | Provenance |
+|---|---|
+| [`$4831 GRReset`](calls/48.md#s4831) | Wilson |
 
 - `00:33F7` FARCALL
 - `19:4276` CALL via gate `00:33F7`
@@ -14032,14 +15564,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045D71"></a>
 ### `04:5D71` · offset `$11D71`
 
-[`$4834 XYCENT`](calls/48.md#s4834)
+| Selector and name | Provenance |
+|---|---|
+| [`$4834 XYCENT`](calls/48.md#s4834) | Wilson |
 
 - ◆ `04:674C` JP
 
 <a id="p045DC2"></a>
 ### `04:5DC2` · offset `$11DC2`
 
-[`$483A CPTDELY`](calls/48.md#s483A)
+| Selector and name | Provenance |
+|---|---|
+| [`$483A CPTDELY`](calls/48.md#s483A) | Wilson |
 
 - `00:33FD` FARCALL
 - ◆ `04:6031` CALL · [`$485E ZmSquare`](calls/48.md#s485E)
@@ -14051,7 +15587,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045E1F"></a>
 ### `04:5E1F` · offset `$11E1F`
 
-[`$483D CPTDELX`](calls/48.md#s483D)
+| Selector and name | Provenance |
+|---|---|
+| [`$483D CPTDELX`](calls/48.md#s483D) | Wilson |
 
 - `00:3403` FARCALL
 - ◆ `04:602E` CALL · [`$485E ZmSquare`](calls/48.md#s485E)
@@ -14062,7 +15600,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045E2E"></a>
 ### `04:5E2E` · offset `$11E2E`
 
-[`$4BCA CKVALDELX`](calls/4B.md#s4BCA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BCA CKVALDELX`](calls/4B.md#s4BCA) | Wilson |
 
 - `04:5957` CALL
 - `04:5E2B` fallthrough · [`$483D CPTDELX`](calls/48.md#s483D)
@@ -14070,7 +15610,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045E34"></a>
 ### `04:5E34` · offset `$11E34`
 
-[`$4BCD CKVALDELTA`](calls/4B.md#s4BCD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BCD CKVALDELTA`](calls/4B.md#s4BCD) | Wilson |
 
 - ◆ `04:5E31` fallthrough · [`$4BCA CKVALDELX`](calls/4B.md#s4BCA)
 - `04:7143` CALL
@@ -14079,7 +15621,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045E6A"></a>
 ### `04:5E6A` · offset `$11E6A`
 
-[`$4840 SetFuncM`](calls/48.md#s4840)
+| Selector and name | Provenance |
+|---|---|
+| [`$4840 SetFuncM`](calls/48.md#s4840) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4840, including datamin1.8xk at `15:4286` (1×), datamin2.8xk at `15:4286` (1×), easydata.8xk at `15:4435` (1×).
 
@@ -14090,7 +15634,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045E78"></a>
 ### `04:5E78` · offset `$11E78`
 
-[`$4843 SetSeqM`](calls/48.md#s4843)
+| Selector and name | Provenance |
+|---|---|
+| [`$4843 SetSeqM`](calls/48.md#s4843) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14098,7 +15644,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045E85"></a>
 ### `04:5E85` · offset `$11E85`
 
-[`$4846 SetPolM`](calls/48.md#s4846)
+| Selector and name | Provenance |
+|---|---|
+| [`$4846 SetPolM`](calls/48.md#s4846) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4846, including conicgrz.8xk at `15:4ED2` (1×).
 
@@ -14108,7 +15656,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045E92"></a>
 ### `04:5E92` · offset `$11E92`
 
-[`$4849 SetParM`](calls/48.md#s4849)
+| Selector and name | Provenance |
+|---|---|
+| [`$4849 SetParM`](calls/48.md#s4849) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4849, including conicgrz.8xk at `15:4ECA` (1×).
 
@@ -14118,7 +15668,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045E9F"></a>
 ### `04:5E9F` · offset `$11E9F`
 
-[`$484C ZmInt`](calls/48.md#s484C)
+| Selector and name | Provenance |
+|---|---|
+| [`$484C ZmInt`](calls/48.md#s484C) | TI, TI SDK, Wilson |
 
 - `04:4E60` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:6765` JP
@@ -14126,7 +15678,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045F18"></a>
 ### `04:5F18` · offset `$11F18`
 
-[`$484F ZmDecml`](calls/48.md#s484F)
+| Selector and name | Provenance |
+|---|---|
+| [`$484F ZmDecml`](calls/48.md#s484F) | TI, TI SDK, Wilson |
 
 - `04:4F04` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:676F` JP
@@ -14134,7 +15688,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045F45"></a>
 ### `04:5F45` · offset `$11F45`
 
-[`$4852 ZmPrev`](calls/48.md#s4852)
+| Selector and name | Provenance |
+|---|---|
+| [`$4852 ZmPrev`](calls/48.md#s4852) | TI, TI SDK, Wilson |
 
 - `04:4EF2` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:676A` JP
@@ -14142,7 +15698,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045F61"></a>
 ### `04:5F61` · offset `$11F61`
 
-[`$4855 ZmUsr`](calls/48.md#s4855)
+| Selector and name | Provenance |
+|---|---|
+| [`$4855 ZmUsr`](calls/48.md#s4855) | TI, TI SDK, Wilson |
 
 - `04:4EE9` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:6774` JP
@@ -14150,7 +15708,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045FB5"></a>
 ### `04:5FB5` · offset `$11FB5`
 
-[`$4858 SETUZM`](calls/48.md#s4858)
+| Selector and name | Provenance |
+|---|---|
+| [`$4858 SETUZM`](calls/48.md#s4858) | Wilson |
 
 - `04:4F0D` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:6779` JP
@@ -14158,7 +15718,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p045FB8"></a>
 ### `04:5FB8` · offset `$11FB8`
 
-[`$485B ZmFit`](calls/48.md#s485B)
+| Selector and name | Provenance |
+|---|---|
+| [`$485B ZmFit`](calls/48.md#s485B) | TI, TI SDK, Wilson |
 
 - `04:4EE0` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:6751` JP
@@ -14166,7 +15728,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04602B"></a>
 ### `04:602B` · offset `$1202B`
 
-[`$485E ZmSquare`](calls/48.md#s485E)
+| Selector and name | Provenance |
+|---|---|
+| [`$485E ZmSquare`](calls/48.md#s485E) | TI, TI SDK, Wilson |
 
 - `04:4EFB` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:602A` fallthrough · [`$485B ZmFit`](calls/48.md#s485B)
@@ -14175,7 +15739,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0460A3"></a>
 ### `04:60A3` · offset `$120A3`
 
-[`$4861 ZmTrig`](calls/48.md#s4861)
+| Selector and name | Provenance |
+|---|---|
+| [`$4861 ZmTrig`](calls/48.md#s4861) | TI, TI SDK, Wilson |
 
 - `04:4F3A` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:675B` JP
@@ -14183,7 +15749,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0460DB"></a>
 ### `04:60DB` · offset `$120DB`
 
-[`$4864 SetXMinMax`](calls/48.md#s4864)
+| Selector and name | Provenance |
+|---|---|
+| [`$4864 SetXMinMax`](calls/48.md#s4864) | Wilson |
 
 - ◆ `04:60C3` CALL · [`$4861 ZmTrig`](calls/48.md#s4861)
 - ◆ `04:610F` CALL · [`$4867 ZooDefault`](calls/48.md#s4867)
@@ -14191,7 +15759,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0460F4"></a>
 ### `04:60F4` · offset `$120F4`
 
-[`$4867 ZooDefault`](calls/48.md#s4867)
+| Selector and name | Provenance |
+|---|---|
+| [`$4867 ZooDefault`](calls/48.md#s4867) | TI, TI SDK, Wilson |
 
 - ◆ `04:4ED7` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - ◆ `04:5D34` CALL · [`$4831 GRReset`](calls/48.md#s4831)
@@ -14200,7 +15770,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046173"></a>
 ### `04:6173` · offset `$12173`
 
-[`$4BD0 GrBufClr`](calls/4B.md#s4BD0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BD0 GrBufClr`](calls/4B.md#s4BD0) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 10 sites for $4BD0, including Omnicalc at `15:417F` (2×), Omnicalc at `15:420C` (1×), areaform.8xk at `15:7ED9` (1×).
 
@@ -14209,14 +15781,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046176"></a>
 ### `04:6176` · offset `$12176`
 
-[`$5074 BufClr`](calls/50.md#s5074)
+| Selector and name | Provenance |
+|---|---|
+| [`$5074 BufClr`](calls/50.md#s5074) | TI, TI SDK, Wilson |
 
 - ◆ `04:6173` fallthrough · [`$4BD0 GrBufClr`](calls/4B.md#s4BD0)
 
 <a id="p046181"></a>
 ### `04:6181` · offset `$12181`
 
-[`$4BD3 GRBUFCPY_V`](calls/4B.md#s4BD3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BD3 GRBUFCPY_V`](calls/4B.md#s4BD3) | Wilson |
 
 - ◆ `04:4555` CALL · [`$480A GrRedisp`](calls/48.md#s480A)
 - `04:45E2` CALL · [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -14231,7 +15807,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0461A2"></a>
 ### `04:61A2` · offset `$121A2`
 
-[`$486A GrBufCpy`](calls/48.md#s486A)
+| Selector and name | Provenance |
+|---|---|
+| [`$486A GrBufCpy`](calls/48.md#s486A) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 6 sites for $486A, including Symbolic at `15:40C9` (1×), areaform.8xk at `15:40E2` (1×), areaform.8xk at `15:40EE` (1×).
 
@@ -14260,14 +15838,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0461A5"></a>
 ### `04:61A5` · offset `$121A5`
 
-[`$5071 BufCpy`](calls/50.md#s5071)
+| Selector and name | Provenance |
+|---|---|
+| [`$5071 BufCpy`](calls/50.md#s5071) | TI, TI SDK, Wilson |
 
 - ◆ `04:61A2` fallthrough · [`$486A GrBufCpy`](calls/48.md#s486A)
 
 <a id="p0461D7"></a>
 ### `04:61D7` · offset `$121D7`
 
-[`$486D DRAWSPLITLINE`](calls/48.md#s486D)
+| Selector and name | Provenance |
+|---|---|
+| [`$486D DRAWSPLITLINE`](calls/48.md#s486D) | Wilson |
 
 - ◆ `04:61D6` fallthrough · [`$5071 BufCpy`](calls/50.md#s5071)
 - ◆ `04:6849` CALL · [`$488E Regraph`](calls/48.md#s488E)
@@ -14275,7 +15857,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046202"></a>
 ### `04:6202` · offset `$12202`
 
-[`$4870 RestoreDisp`](calls/48.md#s4870)
+| Selector and name | Provenance |
+|---|---|
+| [`$4870 RestoreDisp`](calls/48.md#s4870) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4870, including Graph3 at `15:4500` (1×).
 
@@ -14287,7 +15871,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046251"></a>
 ### `04:6251` · offset `$12251`
 
-[`$4873 FNDDB`](calls/48.md#s4873)
+| Selector and name | Provenance |
+|---|---|
+| [`$4873 FNDDB`](calls/48.md#s4873) | Wilson |
 
 - `00:3535` FARCALL
 - `03:6B1E` CALL via gate `00:3535` · [`$47CE StoGDB2`](calls/47.md#s47CE)
@@ -14296,7 +15882,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04625E"></a>
 ### `04:625E` · offset `$1225E`
 
-[`$4876 AllEq`](calls/48.md#s4876)
+| Selector and name | Provenance |
+|---|---|
+| [`$4876 AllEq`](calls/48.md#s4876) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 5 sites for $4876, including conicgrz.8xk at `15:4ECF` (1×), conicgrz.8xk at `15:4ED7` (1×), datamin1.8xk at `15:429C` (1×).
 
@@ -14308,7 +15896,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046263"></a>
 ### `04:6263` · offset `$12263`
 
-[`$4879 fndallseleq`](calls/48.md#s4879)
+| Selector and name | Provenance |
+|---|---|
+| [`$4879 fndallseleq`](calls/48.md#s4879) | Wilson |
 
 - `00:341B` FARCALL
 - `05:655D` CALL via gate `00:341B`
@@ -14319,7 +15909,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046267"></a>
 ### `04:6267` · offset `$12267`
 
-[`$4BD6 FNDSELEQ`](calls/4B.md#s4BD6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BD6 FNDSELEQ`](calls/4B.md#s4BD6) | Wilson |
 
 - `04:50A4` CALL · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
 - ◆ `04:5AD8` CALL
@@ -14328,7 +15920,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0463D4"></a>
 ### `04:63D4` · offset `$123D4`
 
-[`$487C NEXTEQ`](calls/48.md#s487C)
+| Selector and name | Provenance |
+|---|---|
+| [`$487C NEXTEQ`](calls/48.md#s487C) | Wilson |
 
 - `00:353B` FARCALL
 - `03:6BB7` CALL via gate `00:353B` · [`$47CE StoGDB2`](calls/47.md#s47CE)
@@ -14348,7 +15942,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0463D8"></a>
 ### `04:63D8` · offset `$123D8`
 
-[`$487F PREVEQ`](calls/48.md#s487F)
+| Selector and name | Provenance |
+|---|---|
+| [`$487F PREVEQ`](calls/48.md#s487F) | Wilson |
 
 - `04:5569` CALL · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
 - `04:55B4` CALL · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -14358,7 +15954,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046490"></a>
 ### `04:6490` · offset `$12490`
 
-[`$4882 BLINKGCUR`](calls/48.md#s4882)
+| Selector and name | Provenance |
+|---|---|
+| [`$4882 BLINKGCUR`](calls/48.md#s4882) | Wilson |
 
 - `00:042B` CALL via gate `00:3F43` · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:3F43` FARCALL
@@ -14368,7 +15966,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0464B9"></a>
 ### `04:64B9` · offset `$124B9`
 
-[`$4885 NBCURSOR`](calls/48.md#s4885)
+| Selector and name | Provenance |
+|---|---|
+| [`$4885 NBCURSOR`](calls/48.md#s4885) | Wilson |
 
 - `00:3427` FARCALL
 - `05:7A4D` CALL via gate `00:3427` · [`$45C4 CursorOn`](calls/45.md#s45C4)
@@ -14376,7 +15976,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0465E2"></a>
 ### `04:65E2` · offset `$125E2`
 
-[`$4888 STATMARK`](calls/48.md#s4888)
+| Selector and name | Provenance |
+|---|---|
+| [`$4888 STATMARK`](calls/48.md#s4888) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14384,7 +15986,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046683"></a>
 ### `04:6683` · offset `$12683`
 
-[`$488B CHKTEXTCURS`](calls/48.md#s488B)
+| Selector and name | Provenance |
+|---|---|
+| [`$488B CHKTEXTCURS`](calls/48.md#s488B) | Wilson |
 
 - `04:487B` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:6747` JP
@@ -14392,7 +15996,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0466A1"></a>
 ### `04:66A1` · offset `$126A1`
 
-[`$4BD9 CLRGRAPHXY`](calls/4B.md#s4BD9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BD9 CLRGRAPHXY`](calls/4B.md#s4BD9) | Wilson |
 
 - `04:496B` CALL · [`$4816 COORDISP`](calls/48.md#s4816)
 - `04:49E7` CALL · [`$4816 COORDISP`](calls/48.md#s4816)
@@ -14402,7 +16008,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04678B"></a>
 ### `04:678B` · offset `$1278B`
 
-[`$488E Regraph`](calls/48.md#s488E)
+| Selector and name | Provenance |
+|---|---|
+| [`$488E Regraph`](calls/48.md#s488E) | TI, TI SDK, Wilson |
 
 - `00:17F6` CALL via gate `00:3E71` · [`$42AC REGCLRCHNG`](calls/42.md#s42AC)
 - `00:3E71` FARCALL
@@ -14416,7 +16024,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0469D3"></a>
 ### `04:69D3` · offset `$129D3`
 
-[`$4891 DOREFFLAGS02`](calls/48.md#s4891)
+| Selector and name | Provenance |
+|---|---|
+| [`$4891 DOREFFLAGS02`](calls/48.md#s4891) | Wilson |
 
 - `00:3325` FARCALL
 - `05:5FD0` CALL via gate `00:3325`
@@ -14425,7 +16035,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p046F87"></a>
 ### `04:6F87` · offset `$12F87`
 
-[`$4BDC NEDXT_Y_STYLE`](calls/4B.md#s4BDC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BDC NEDXT_Y_STYLE`](calls/4B.md#s4BDC) | Wilson |
 
 - `04:5A54` CALL
 - ◆ `04:6916` CALL · [`$488E Regraph`](calls/48.md#s488E)
@@ -14434,7 +16046,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04717D"></a>
 ### `04:717D` · offset `$1317D`
 
-[`$4894 INITNSEQ`](calls/48.md#s4894)
+| Selector and name | Provenance |
+|---|---|
+| [`$4894 INITNSEQ`](calls/48.md#s4894) | Wilson |
 
 - `04:5A3B` CALL
 - ◆ `04:6925` CALL · [`$488E Regraph`](calls/48.md#s488E)
@@ -14450,7 +16064,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0471A7"></a>
 ### `04:71A7` · offset `$131A7`
 
-[`$4897 YRES`](calls/48.md#s4897)
+| Selector and name | Provenance |
+|---|---|
+| [`$4897 YRES`](calls/48.md#s4897) | Wilson |
 
 - ◆ `04:6943` CALL · [`$488E Regraph`](calls/48.md#s488E)
 - ◆ `04:7D79` CALL · [`$48C1 DrawCmd`](calls/48.md#s48C1)
@@ -14458,7 +16074,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0471BA"></a>
 ### `04:71BA` · offset `$131BA`
 
-[`$4BDF PLOTPT`](calls/4B.md#s4BDF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BDF PLOTPT`](calls/4B.md#s4BDF) | Wilson |
 
 - `04:5A5F` CALL
 - `04:6AAC` CALL · [`$488E Regraph`](calls/48.md#s488E)
@@ -14474,7 +16092,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04725F"></a>
 ### `04:725F` · offset `$1325F`
 
-[`$4BE2 NEWINDEP`](calls/4B.md#s4BE2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BE2 NEWINDEP`](calls/4B.md#s4BE2) | Wilson |
 
 - `04:512E` CALL
 - `04:54FE` CALL · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -14482,7 +16102,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047332"></a>
 ### `04:7332` · offset `$13332`
 
-[`$4BE5 DispAxes`](calls/4B.md#s4BE5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BE5 DispAxes`](calls/4B.md#s4BE5) | WikiTI |
 
 - `04:59C4` CALL
 - ◆ `04:6846` CALL · [`$488E Regraph`](calls/48.md#s488E)
@@ -14490,7 +16112,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04756B"></a>
 ### `04:756B` · offset `$1356B`
 
-[`$489A Ceiling`](calls/48.md#s489A)
+| Selector and name | Provenance |
+|---|---|
+| [`$489A Ceiling`](calls/48.md#s489A) | Wilson |
 
 - `00:34DB` FARCALL
 - `03:617A` CALL via gate `00:34DB` · [`$47AA DRAWSPLOT`](calls/47.md#s47AA)
@@ -14500,7 +16124,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0475E8"></a>
 ### `04:75E8` · offset `$135E8`
 
-[`$4BE8 setPenX`](calls/4B.md#s4BE8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BE8 setPenX`](calls/4B.md#s4BE8) | Wilson |
 
 - `04:4ACF` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 - `04:7636` CALL
@@ -14511,7 +16137,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047604"></a>
 ### `04:7604` · offset `$13604`
 
-[`$4BEB setPenY`](calls/4B.md#s4BEB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BEB setPenY`](calls/4B.md#s4BEB) | Wilson |
 
 - `04:7649` CALL · [`$4816 COORDISP`](calls/48.md#s4816)
 - ◆ `04:7674` CALL · [`$489D PutXY`](calls/48.md#s489D)
@@ -14520,7 +16148,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p04761B"></a>
 ### `04:761B` · offset `$1361B`
 
-[`$4BEE setPenT`](calls/4B.md#s4BEE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BEE setPenT`](calls/4B.md#s4BEE) | Wilson |
 
 - `04:7641` CALL · [`$4816 COORDISP`](calls/48.md#s4816)
 - `04:7651` CALL · [`$4816 COORDISP`](calls/48.md#s4816)
@@ -14532,7 +16162,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047671"></a>
 ### `04:7671` · offset `$13671`
 
-[`$489D PutXY`](calls/48.md#s489D)
+| Selector and name | Provenance |
+|---|---|
+| [`$489D PutXY`](calls/48.md#s489D) | WikiTI, Wilson |
 
 - `00:3523` FARJUMP
 - `03:686D` JP via gate `00:3523` · [`$47B0 SPLOTCOORD`](calls/47.md#s47B0)
@@ -14549,14 +16181,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0477FC"></a>
 ### `04:77FC` · offset `$137FC`
 
-[`$4BF1 TAN_EQU_DISP`](calls/4B.md#s4BF1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BF1 TAN_EQU_DISP`](calls/4B.md#s4BF1) | Wilson |
 
 - `04:4AB2` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 
 <a id="p047821"></a>
 ### `04:7821` · offset `$13821`
 
-[`$48A0 PUTEQUNO`](calls/48.md#s48A0)
+| Selector and name | Provenance |
+|---|---|
+| [`$48A0 PUTEQUNO`](calls/48.md#s48A0) | Wilson |
 
 - `00:3517` FARCALL
 - `03:6817` CALL via gate `00:3517` · [`$47B0 SPLOTCOORD`](calls/47.md#s47B0)
@@ -14569,14 +16205,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0478A0"></a>
 ### `04:78A0` · offset `$138A0`
 
-[`$4BF4 PutAns`](calls/4B.md#s4BF4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BF4 PutAns`](calls/4B.md#s4BF4) | Wilson |
 
 - `04:642A` JP
 
 <a id="p0479A0"></a>
 ### `04:79A0` · offset `$139A0`
 
-[`$4BF7 DispOP1A`](calls/4B.md#s4BF7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BF7 DispOP1A`](calls/4B.md#s4BF7) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14584,7 +16224,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047AD5"></a>
 ### `04:7AD5` · offset `$13AD5`
 
-[`$48A3 PDspGrph`](calls/48.md#s48A3)
+| Selector and name | Provenance |
+|---|---|
+| [`$48A3 PDspGrph`](calls/48.md#s48A3) | TI, TI SDK, Wilson |
 
 - `00:354D` FARCALL
 - `03:6E1E` CALL via gate `00:354D` · [`$47D4 CircCmd`](calls/47.md#s47D4)
@@ -14601,14 +16243,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047B0F"></a>
 ### `04:7B0F` · offset `$13B0F`
 
-[`$48A6 HorizCmd`](calls/48.md#s48A6)
+| Selector and name | Provenance |
+|---|---|
+| [`$48A6 HorizCmd`](calls/48.md#s48A6) | TI, TI SDK, Wilson |
 
 - `04:7FEB` JP
 
 <a id="p047B26"></a>
 ### `04:7B26` · offset `$13B26`
 
-[`$48A9 VertCmd`](calls/48.md#s48A9)
+| Selector and name | Provenance |
+|---|---|
+| [`$48A9 VertCmd`](calls/48.md#s48A9) | TI, TI SDK, Wilson |
 
 - `04:7CE6` CALL · [`$4BFA MATHTANLN`](calls/4B.md#s4BFA)
 - `04:7FD7` JP
@@ -14616,7 +16262,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047B3B"></a>
 ### `04:7B3B` · offset `$13B3B`
 
-[`$48AC LineCmd`](calls/48.md#s48AC)
+| Selector and name | Provenance |
+|---|---|
+| [`$48AC LineCmd`](calls/48.md#s48AC) | TI, TI SDK, Wilson |
 
 - ◆ `04:7B24` JR · [`$48A6 HorizCmd`](calls/48.md#s48A6)
 - `04:7B38` fallthrough · [`$48A9 VertCmd`](calls/48.md#s48A9)
@@ -14625,14 +16273,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047B4D"></a>
 ### `04:7B4D` · offset `$13B4D`
 
-[`$48AF UnLineCmd`](calls/48.md#s48AF)
+| Selector and name | Provenance |
+|---|---|
+| [`$48AF UnLineCmd`](calls/48.md#s48AF) | TI, TI SDK, Wilson |
 
 - `04:7FD2` JP
 
 <a id="p047B83"></a>
 ### `04:7B83` · offset `$13B83`
 
-[`$48B2 PointCmd`](calls/48.md#s48B2)
+| Selector and name | Provenance |
+|---|---|
+| [`$48B2 PointCmd`](calls/48.md#s48B2) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14640,7 +16292,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047BB8"></a>
 ### `04:7BB8` · offset `$13BB8`
 
-[`$48B5 PixelTest`](calls/48.md#s48B5)
+| Selector and name | Provenance |
+|---|---|
+| [`$48B5 PixelTest`](calls/48.md#s48B5) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14648,21 +16302,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047BBD"></a>
 ### `04:7BBD` · offset `$13BBD`
 
-[`$48B8 PixelCmd`](calls/48.md#s48B8)
+| Selector and name | Provenance |
+|---|---|
+| [`$48B8 PixelCmd`](calls/48.md#s48B8) | Wilson |
 
 - `04:7FE1` JP
 
 <a id="p047C07"></a>
 ### `04:7C07` · offset `$13C07`
 
-[`$4BFA MATHTANLN`](calls/4B.md#s4BFA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BFA MATHTANLN`](calls/4B.md#s4BFA) | Wilson |
 
 - `04:4A8E` CALL · [`$4810 GRDECODA`](calls/48.md#s4810)
 
 <a id="p047C14"></a>
 ### `04:7C14` · offset `$13C14`
 
-[`$48BB TanLnF`](calls/48.md#s48BB)
+| Selector and name | Provenance |
+|---|---|
+| [`$48BB TanLnF`](calls/48.md#s48BB) | TI, TI SDK, Wilson |
 
 - `04:7C11` fallthrough · [`$4BFA MATHTANLN`](calls/4B.md#s4BFA)
 - `04:7FF0` JP
@@ -14670,14 +16330,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047D37"></a>
 ### `04:7D37` · offset `$13D37`
 
-[`$48BE DRAWCMD_INIT`](calls/48.md#s48BE)
+| Selector and name | Provenance |
+|---|---|
+| [`$48BE DRAWCMD_INIT`](calls/48.md#s48BE) | Wilson |
 
 - ◆ `04:7D5C` CALL · [`$48C1 DrawCmd`](calls/48.md#s48C1)
 
 <a id="p047D5C"></a>
 ### `04:7D5C` · offset `$13D5C`
 
-[`$48C1 DrawCmd`](calls/48.md#s48C1)
+| Selector and name | Provenance |
+|---|---|
+| [`$48C1 DrawCmd`](calls/48.md#s48C1) | TI, TI SDK, Wilson |
 
 - ◆ `04:7C94` CALL · [`$48BB TanLnF`](calls/48.md#s48BB), [`$4BFA MATHTANLN`](calls/4B.md#s4BFA)
 - `04:7FFA` JP
@@ -14685,7 +16349,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047D94"></a>
 ### `04:7D94` · offset `$13D94`
 
-[`$4BFD ENDDRAW`](calls/4B.md#s4BFD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BFD ENDDRAW`](calls/4B.md#s4BFD) | Wilson |
 
 - ◆ `04:7D85` JR · [`$48C1 DrawCmd`](calls/48.md#s48C1)
 - ◆ `04:7F27` JP · [`$48C4 SHADECMD`](calls/48.md#s48C4)
@@ -14694,21 +16360,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p047DB9"></a>
 ### `04:7DB9` · offset `$13DB9`
 
-[`$48C4 SHADECMD`](calls/48.md#s48C4)
+| Selector and name | Provenance |
+|---|---|
+| [`$48C4 SHADECMD`](calls/48.md#s48C4) | Wilson |
 
 - ◆ `04:7FE6` JP
 
 <a id="p047F36"></a>
 ### `04:7F36` · offset `$13F36`
 
-[`$48C7 InvCmd`](calls/48.md#s48C7)
+| Selector and name | Provenance |
+|---|---|
+| [`$48C7 InvCmd`](calls/48.md#s48C7) | TI, TI SDK, Wilson |
 
 - `04:7FF5` JP
 
 <a id="p05456A"></a>
 ### `05:456A` · offset `$1456A`
 
-[`$48CD dspmattable`](calls/48.md#s48CD)
+| Selector and name | Provenance |
+|---|---|
+| [`$48CD dspmattable`](calls/48.md#s48CD) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14716,14 +16388,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0546C1"></a>
 ### `05:46C1` · offset `$146C1`
 
-[`$4FA5 EmitDecimalByte`](calls/4F.md#s4FA5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FA5 EmitDecimalByte`](calls/4F.md#s4FA5) | Research |
 
 - `05:4687` CALL
 
 <a id="p055285"></a>
 ### `05:5285` · offset `$15285`
 
-[`$48D0 dsplsts`](calls/48.md#s48D0)
+| Selector and name | Provenance |
+|---|---|
+| [`$48D0 dsplsts`](calls/48.md#s48D0) | Wilson |
 
 - ◆ `05:4898` CALL
 - `05:56E7` JP
@@ -14731,7 +16407,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p055687"></a>
 ### `05:5687` · offset `$15687`
 
-[`$48D3 CloseEditBuf`](calls/48.md#s48D3)
+| Selector and name | Provenance |
+|---|---|
+| [`$48D3 CloseEditBuf`](calls/48.md#s48D3) | TI, TI SDK |
 
 - `00:333D` FARCALL
 - `04:4593` CALL via gate `00:333D`
@@ -14744,14 +16422,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0558C6"></a>
 ### `05:58C6` · offset `$158C6`
 
-[`$48D6 parseEditBuf`](calls/48.md#s48D6)
+| Selector and name | Provenance |
+|---|---|
+| [`$48D6 parseEditBuf`](calls/48.md#s48D6) | Wilson |
 
 - `05:56AC` CALL
 
 <a id="p055AFB"></a>
 ### `05:5AFB` · offset `$15AFB`
 
-[`$48D9 PutSM`](calls/48.md#s48D9)
+| Selector and name | Provenance |
+|---|---|
+| [`$48D9 PutSM`](calls/48.md#s48D9) | WikiTI |
 
 - ◆ `05:70CE` CALL · [`$48F7 dispListNameY`](calls/48.md#s48F7)
 - `05:74FB` CALL
@@ -14760,7 +16442,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p055B77"></a>
 ### `05:5B77` · offset `$15B77`
 
-[`$48DC DspCurTbl`](calls/48.md#s48DC)
+| Selector and name | Provenance |
+|---|---|
+| [`$48DC DspCurTbl`](calls/48.md#s48DC) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14768,7 +16452,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p055BB1"></a>
 ### `05:5BB1` · offset `$15BB1`
 
-[`$48DF DSPGRTBL`](calls/48.md#s48DF)
+| Selector and name | Provenance |
+|---|---|
+| [`$48DF DSPGRTBL`](calls/48.md#s48DF) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14776,7 +16462,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p055C3C"></a>
 ### `05:5C3C` · offset `$15C3C`
 
-[`$48E2 zeroTemplate`](calls/48.md#s48E2)
+| Selector and name | Provenance |
+|---|---|
+| [`$48E2 zeroTemplate`](calls/48.md#s48E2) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14784,7 +16472,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p056214"></a>
 ### `05:6214` · offset `$16214`
 
-[`$48E5 settblrefs`](calls/48.md#s48E5)
+| Selector and name | Provenance |
+|---|---|
+| [`$48E5 settblrefs`](calls/48.md#s48E5) | Wilson |
 
 - `05:6E97` JP · [`$48F4 TBLTRACE`](calls/48.md#s48F4)
 - `05:6F3F` CALL · [`$48F4 TBLTRACE`](calls/48.md#s48F4)
@@ -14792,28 +16482,36 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p056368"></a>
 ### `05:6368` · offset `$16368`
 
-[`$48E8 dispTblBot`](calls/48.md#s48E8)
+| Selector and name | Provenance |
+|---|---|
+| [`$48E8 dispTblBot`](calls/48.md#s48E8) | Wilson |
 
 - ◆ `05:61DA` CALL
 
 <a id="p0564A5"></a>
 ### `05:64A5` · offset `$164A5`
 
-[`$48EB DispTblTop`](calls/48.md#s48EB)
+| Selector and name | Provenance |
+|---|---|
+| [`$48EB DispTblTop`](calls/48.md#s48EB) | Wilson |
 
 - ◆ `05:61D1` CALL
 
 <a id="p0566EA"></a>
 ### `05:66EA` · offset `$166EA`
 
-[`$48EE dispTblbody`](calls/48.md#s48EE)
+| Selector and name | Provenance |
+|---|---|
+| [`$48EE dispTblbody`](calls/48.md#s48EE) | Wilson |
 
 - ◆ `05:61D7` CALL
 
 <a id="p056BA7"></a>
 ### `05:6BA7` · offset `$16BA7`
 
-[`$48F1 VPUTBLANK`](calls/48.md#s48F1)
+| Selector and name | Provenance |
+|---|---|
+| [`$48F1 VPUTBLANK`](calls/48.md#s48F1) | Wilson |
 
 - `00:351D` FARCALL
 - `03:685C` CALL via gate `00:351D` · [`$47B0 SPLOTCOORD`](calls/47.md#s47B0)
@@ -14831,7 +16529,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p056E39"></a>
 ### `05:6E39` · offset `$16E39`
 
-[`$48F4 TBLTRACE`](calls/48.md#s48F4)
+| Selector and name | Provenance |
+|---|---|
+| [`$48F4 TBLTRACE`](calls/48.md#s48F4) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14839,7 +16539,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0570A9"></a>
 ### `05:70A9` · offset `$170A9`
 
-[`$48F7 dispListNameY`](calls/48.md#s48F7)
+| Selector and name | Provenance |
+|---|---|
+| [`$48F7 dispListNameY`](calls/48.md#s48F7) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14847,7 +16549,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0571EE"></a>
 ### `05:71EE` · offset `$171EE`
 
-[`$4FA2 ComparePlotType2`](calls/4F.md#s4FA2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FA2 ComparePlotType2`](calls/4F.md#s4FA2) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14855,7 +16559,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p057403"></a>
 ### `05:7403` · offset `$17403`
 
-[`$48FA CurNameLength`](calls/48.md#s48FA)
+| Selector and name | Provenance |
+|---|---|
+| [`$48FA CurNameLength`](calls/48.md#s48FA) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14863,7 +16569,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p057450"></a>
 ### `05:7450` · offset `$17450`
 
-[`$4F9F CompareMasked92C5`](calls/4F.md#s4F9F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F9F CompareMasked92C5`](calls/4F.md#s4F9F) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14871,7 +16579,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p057482"></a>
 ### `05:7482` · offset `$17482`
 
-[`$48FD NameToBuf`](calls/48.md#s48FD)
+| Selector and name | Provenance |
+|---|---|
+| [`$48FD NameToBuf`](calls/48.md#s48FD) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14879,7 +16589,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p057970"></a>
 ### `05:7970` · offset `$17970`
 
-[`$508C ReadIXPlusBC`](calls/50.md#s508C)
+| Selector and name | Provenance |
+|---|---|
+| [`$508C ReadIXPlusBC`](calls/50.md#s508C) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -14887,7 +16599,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p05797A"></a>
 ### `05:797A` · offset `$1797A`
 
-[`$45BB curBlink`](calls/45.md#s45BB)
+| Selector and name | Provenance |
+|---|---|
+| [`$45BB curBlink`](calls/45.md#s45BB) | Wilson |
 
 - `00:00E3` CALL via gate `00:3FAF`
 - `00:3FAF` FARCALL
@@ -14895,7 +16609,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p057994"></a>
 ### `05:7994` · offset `$17994`
 
-[`$45BE CursorOff`](calls/45.md#s45BE)
+| Selector and name | Provenance |
+|---|---|
+| [`$45BE CursorOff`](calls/45.md#s45BE) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 4 sites for $45BE, including NoteFlio.8xk at `15:40B2` (1×), easydata.8xk at `15:43DB` (1×), startup.8xk at `15:5374` (1×).
 
@@ -14929,7 +16645,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0579C3"></a>
 ### `05:79C3` · offset `$179C3`
 
-[`$45C1 hideCursor`](calls/45.md#s45C1)
+| Selector and name | Provenance |
+|---|---|
+| [`$45C1 hideCursor`](calls/45.md#s45C1) | Wilson |
 
 - `00:0895` CALL via gate `00:3E95` · [`$5008 PowerOff`](calls/50.md#s5008)
 - `00:3E95` FARCALL
@@ -14940,7 +16658,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p057A44"></a>
 ### `05:7A44` · offset `$17A44`
 
-[`$45C4 CursorOn`](calls/45.md#s45C4)
+| Selector and name | Provenance |
+|---|---|
+| [`$45C4 CursorOn`](calls/45.md#s45C4) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:03D2` CALL via gate `00:3F2B` · [`$401E Mon`](calls/40.md#s401E)
 - `00:3F2B` FARCALL
@@ -14952,7 +16672,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p057A54"></a>
 ### `05:7A54` · offset `$17A54`
 
-[`$45C7 showCursor`](calls/45.md#s45C7)
+| Selector and name | Provenance |
+|---|---|
+| [`$45C7 showCursor`](calls/45.md#s45C7) | Wilson |
 
 - `00:313F` FARCALL
 - `05:798F` JP · [`$45BB curBlink`](calls/45.md#s45BB)
@@ -14963,7 +16685,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064344"></a>
 ### `06:4344` · offset `$18344`
 
-[`$4903 BufLeft`](calls/49.md#s4903)
+| Selector and name | Provenance |
+|---|---|
+| [`$4903 BufLeft`](calls/49.md#s4903) | Wilson |
 
 - ◆ `06:4504` CALL · [`$493F CursorLeft`](calls/49.md#s493F)
 - ◆ `06:47D1` CALL · [`$495A DispHead`](calls/49.md#s495A)
@@ -14971,7 +16695,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064378"></a>
 ### `06:4378` · offset `$18378`
 
-[`$4906 BufRight`](calls/49.md#s4906)
+| Selector and name | Provenance |
+|---|---|
+| [`$4906 BufRight`](calls/49.md#s4906) | Wilson |
 
 - `00:36C1` FARCALL
 - `03:48B2` CALL via gate `00:36C1` · [`$4759 CallCommon`](calls/47.md#s4759)
@@ -14989,7 +16715,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0643A1"></a>
 ### `06:43A1` · offset `$183A1`
 
-[`$4909 bufInsert`](calls/49.md#s4909)
+| Selector and name | Provenance |
+|---|---|
+| [`$4909 bufInsert`](calls/49.md#s4909) | Wilson |
 
 - `00:36EB` FARCALL
 - `03:49F1` CALL via gate `00:36EB` · [`$4768 finsDisp`](calls/47.md#s4768)
@@ -15004,7 +16732,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0643BE"></a>
 ### `06:43BE` · offset `$183BE`
 
-[`$490C bufQueueChar`](calls/49.md#s490C)
+| Selector and name | Provenance |
+|---|---|
+| [`$490C bufQueueChar`](calls/49.md#s490C) | Wilson |
 
 - ◆ `06:5D76` CALL · [`$49A8 MinToEdit`](calls/49.md#s49A8)
 - ◆ `06:5D92` CALL · [`$49A8 MinToEdit`](calls/49.md#s49A8)
@@ -15025,7 +16755,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0643F4"></a>
 ### `06:43F4` · offset `$183F4`
 
-[`$490F BufReplace`](calls/49.md#s490F)
+| Selector and name | Provenance |
+|---|---|
+| [`$490F BufReplace`](calls/49.md#s490F) | Wilson |
 
 - `00:36E5` FARCALL
 - `03:49E8` CALL via gate `00:36E5` · [`$4768 finsDisp`](calls/47.md#s4768)
@@ -15034,7 +16766,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064443"></a>
 ### `06:4443` · offset `$18443`
 
-[`$4912 BufDelete`](calls/49.md#s4912)
+| Selector and name | Provenance |
+|---|---|
+| [`$4912 BufDelete`](calls/49.md#s4912) | Wilson |
 
 - `00:36CD` FARCALL
 - `03:4937` CALL via gate `00:36CD` · [`$475F Leftmore`](calls/47.md#s475F)
@@ -15046,7 +16780,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06445C"></a>
 ### `06:445C` · offset `$1845C`
 
-[`$4915 BUFPEEK`](calls/49.md#s4915)
+| Selector and name | Provenance |
+|---|---|
+| [`$4915 BUFPEEK`](calls/49.md#s4915) | Wilson |
 
 - `00:36BB` FARCALL
 - `03:48A6` CALL via gate `00:36BB` · [`$4759 CallCommon`](calls/47.md#s4759)
@@ -15063,7 +16799,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06445F"></a>
 ### `06:445F` · offset `$1845F`
 
-[`$4918 BUFPEEK1`](calls/49.md#s4918)
+| Selector and name | Provenance |
+|---|---|
+| [`$4918 BUFPEEK1`](calls/49.md#s4918) | Wilson |
 
 - `00:3C55` FARCALL
 - `01:62C6` CALL via gate `00:3C55` · [`$45A6 DispEOL`](calls/45.md#s45A6)
@@ -15076,7 +16814,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064463"></a>
 ### `06:4463` · offset `$18463`
 
-[`$491B BUFPEEK2`](calls/49.md#s491B)
+| Selector and name | Provenance |
+|---|---|
+| [`$491B BUFPEEK2`](calls/49.md#s491B) | Wilson |
 
 - `00:3187` FARCALL
 - `05:6BD1` CALL via gate `00:3187`
@@ -15089,7 +16829,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064467"></a>
 ### `06:4467` · offset `$18467`
 
-[`$491E BUFPEEK3`](calls/49.md#s491E)
+| Selector and name | Provenance |
+|---|---|
+| [`$491E BUFPEEK3`](calls/49.md#s491E) | Wilson |
 
 - `00:3C31` FARCALL
 - `01:6119` CALL via gate `00:3C31` · [`$4594 Get_Tok_Strng`](calls/45.md#s4594)
@@ -15105,14 +16847,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064477"></a>
 ### `06:4477` · offset `$18477`
 
-[`$4921 BufToBtm`](calls/49.md#s4921)
+| Selector and name | Provenance |
+|---|---|
+| [`$4921 BufToBtm`](calls/49.md#s4921) | Wilson |
 
 - ◆ `06:4849` CALL · [`$496C CloseEditEqu`](calls/49.md#s496C)
 
 <a id="p064492"></a>
 ### `06:4492` · offset `$18492`
 
-[`$4924 setupEditEqu`](calls/49.md#s4924)
+| Selector and name | Provenance |
+|---|---|
+| [`$4924 setupEditEqu`](calls/49.md#s4924) | Wilson |
 
 - `00:3727` FARCALL
 - `03:4C9E` CALL via gate `00:3727` · [`$4780 numError02`](calls/47.md#s4780)
@@ -15121,7 +16867,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06449C"></a>
 ### `06:449C` · offset `$1849C`
 
-[`$4927 BufToTop`](calls/49.md#s4927)
+| Selector and name | Provenance |
+|---|---|
+| [`$4927 BufToTop`](calls/49.md#s4927) | Wilson |
 
 - `00:366D` FARCALL
 - `03:461E` CALL via gate `00:366D` · [`$474D dispVarVal`](calls/47.md#s474D)
@@ -15143,7 +16891,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0644BE"></a>
 ### `06:44BE` · offset `$184BE`
 
-[`$492A isEditFull`](calls/49.md#s492A)
+| Selector and name | Provenance |
+|---|---|
+| [`$492A isEditFull`](calls/49.md#s492A) | Wilson |
 
 - `00:3139` FARCALL
 - `05:7AD1` CALL via gate `00:3139` · [`$45C7 showCursor`](calls/45.md#s45C7)
@@ -15153,7 +16903,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0644C8"></a>
 ### `06:44C8` · offset `$184C8`
 
-[`$4936 BufClear`](calls/49.md#s4936)
+| Selector and name | Provenance |
+|---|---|
+| [`$4936 BufClear`](calls/49.md#s4936) | Wilson |
 
 - `00:36DF` FARCALL
 - `03:49CC` CALL via gate `00:36DF` · [`$4762 fDel`](calls/47.md#s4762)
@@ -15169,21 +16921,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0644D5"></a>
 ### `06:44D5` · offset `$184D5`
 
-[`$4939 JcursorFirst`](calls/49.md#s4939)
+| Selector and name | Provenance |
+|---|---|
+| [`$4939 JcursorFirst`](calls/49.md#s4939) | Wilson |
 
 - `06:6E14` JP
 
 <a id="p0644EB"></a>
 ### `06:44EB` · offset `$184EB`
 
-[`$493C JcursorLast`](calls/49.md#s493C)
+| Selector and name | Provenance |
+|---|---|
+| [`$493C JcursorLast`](calls/49.md#s493C) | Wilson |
 
 - `06:6E19` JP
 
 <a id="p0644FD"></a>
 ### `06:44FD` · offset `$184FD`
 
-[`$493F CursorLeft`](calls/49.md#s493F)
+| Selector and name | Provenance |
+|---|---|
+| [`$493F CursorLeft`](calls/49.md#s493F) | Wilson |
 
 - `00:3283` FARCALL
 - ◆ `06:44D9` CALL · [`$4939 JcursorFirst`](calls/49.md#s4939)
@@ -15198,7 +16956,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06453B"></a>
 ### `06:453B` · offset `$1853B`
 
-[`$4942 cursorRight`](calls/49.md#s4942)
+| Selector and name | Provenance |
+|---|---|
+| [`$4942 cursorRight`](calls/49.md#s4942) | Wilson |
 
 - `00:3115` FARCALL
 - ◆ `06:44EF` CALL · [`$493C JcursorLast`](calls/49.md#s493C)
@@ -15210,7 +16970,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0645A8"></a>
 ### `06:45A8` · offset `$185A8`
 
-[`$4945 cursorUp`](calls/49.md#s4945)
+| Selector and name | Provenance |
+|---|---|
+| [`$4945 cursorUp`](calls/49.md#s4945) | Wilson |
 
 - `06:488F` JP · [`$4900 jpromptcursor`](calls/49.md#s4900)
 - `06:6D7B` JP
@@ -15220,7 +16982,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0645F4"></a>
 ### `06:45F4` · offset `$185F4`
 
-[`$4948 CursorDown`](calls/49.md#s4948)
+| Selector and name | Provenance |
+|---|---|
+| [`$4948 CursorDown`](calls/49.md#s4948) | Wilson |
 
 - `06:4898` JP · [`$4900 jpromptcursor`](calls/49.md#s4900)
 - `06:6D02` CALL
@@ -15228,7 +16992,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064635"></a>
 ### `06:4635` · offset `$18635`
 
-[`$4CD8 SeekErrorOffset`](calls/4C.md#s4CD8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CD8 SeekErrorOffset`](calls/4C.md#s4CD8) | Research |
 
 - ◆ `06:4656` CALL · [`$494B cursorToOffset`](calls/49.md#s494B)
 - `06:6B7A` CALL · [`$4FD5 JForceYEqu`](calls/4F.md#s4FD5)
@@ -15236,7 +17002,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064656"></a>
 ### `06:4656` · offset `$18656`
 
-[`$494B cursorToOffset`](calls/49.md#s494B)
+| Selector and name | Provenance |
+|---|---|
+| [`$494B cursorToOffset`](calls/49.md#s494B) | Wilson |
 
 - `00:30F7` FARCALL
 - `18:7780` CALL via gate `00:30F7`
@@ -15246,7 +17014,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064671"></a>
 ### `06:4671` · offset `$18671`
 
-[`$494E InsDisp`](calls/49.md#s494E)
+| Selector and name | Provenance |
+|---|---|
+| [`$494E InsDisp`](calls/49.md#s494E) | Wilson |
 
 - `00:30FD` FARJUMP
 - `06:492A` JP · [`$4900 jpromptcursor`](calls/49.md#s4900)
@@ -15257,7 +17027,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0646DE"></a>
 ### `06:46DE` · offset `$186DE`
 
-[`$4951 FDISPBOL1`](calls/49.md#s4951)
+| Selector and name | Provenance |
+|---|---|
+| [`$4951 FDISPBOL1`](calls/49.md#s4951) | Wilson |
 
 - `00:3C01` FARCALL
 - `01:588F` CALL via gate `00:3C01` · [`$4519 putbuf1`](calls/45.md#s4519)
@@ -15265,14 +17037,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0646FC"></a>
 ### `06:46FC` · offset `$186FC`
 
-[`$4954 FDISPBOL`](calls/49.md#s4954)
+| Selector and name | Provenance |
+|---|---|
+| [`$4954 FDISPBOL`](calls/49.md#s4954) | Wilson |
 
 - ◆ `06:46E1` JR · [`$4951 FDISPBOL1`](calls/49.md#s4951)
 
 <a id="p064795"></a>
 ### `06:4795` · offset `$18795`
 
-[`$4957 DispEOW`](calls/49.md#s4957)
+| Selector and name | Provenance |
+|---|---|
+| [`$4957 DispEOW`](calls/49.md#s4957) | WikiTI, Wilson |
 
 - `00:3C4F` FARCALL
 - `01:62BB` CALL via gate `00:3C4F` · [`$45A3 putcCheckScrolL`](calls/45.md#s45A3)
@@ -15284,14 +17060,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0647D1"></a>
 ### `06:47D1` · offset `$187D1`
 
-[`$495A DispHead`](calls/49.md#s495A)
+| Selector and name | Provenance |
+|---|---|
+| [`$495A DispHead`](calls/49.md#s495A) | WikiTI, Wilson |
 
 - ◆ `06:47D8` JR
 
 <a id="p0647DA"></a>
 ### `06:47DA` · offset `$187DA`
 
-[`$495D DispTail`](calls/49.md#s495D)
+| Selector and name | Provenance |
+|---|---|
+| [`$495D DispTail`](calls/49.md#s495D) | WikiTI, Wilson |
 
 - `00:30D3` FARCALL
 - ◆ `06:47E1` JR
@@ -15303,7 +17083,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0647E3"></a>
 ### `06:47E3` · offset `$187E3`
 
-[`$4960 PutTokString`](calls/49.md#s4960)
+| Selector and name | Provenance |
+|---|---|
+| [`$4960 PutTokString`](calls/49.md#s4960) | TI, TI SDK, Wilson |
 
 - ◆ `06:454F` CALL · [`$4942 cursorRight`](calls/49.md#s4942)
 - ◆ `06:4650` CALL · [`$4CD8 SeekErrorOffset`](calls/4C.md#s4CD8)
@@ -15313,7 +17095,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0647F4"></a>
 ### `06:47F4` · offset `$187F4`
 
-[`$4963 setupEditCmd`](calls/49.md#s4963)
+| Selector and name | Provenance |
+|---|---|
+| [`$4963 setupEditCmd`](calls/49.md#s4963) | Wilson |
 
 - `00:30D9` FARCALL
 - `18:776B` CALL via gate `00:30D9`
@@ -15321,7 +17105,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064825"></a>
 ### `06:4825` · offset `$18825`
 
-[`$4966 setEmptyEditEqu`](calls/49.md#s4966)
+| Selector and name | Provenance |
+|---|---|
+| [`$4966 setEmptyEditEqu`](calls/49.md#s4966) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15329,7 +17115,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064826"></a>
 ### `06:4826` · offset `$18826`
 
-[`$4969 SetEmptyEditPtr`](calls/49.md#s4969)
+| Selector and name | Provenance |
+|---|---|
+| [`$4969 SetEmptyEditPtr`](calls/49.md#s4969) | Wilson |
 
 - `00:3679` FARCALL
 - `03:465A` CALL via gate `00:3679` · [`$4750 RecallEd`](calls/47.md#s4750)
@@ -15343,7 +17131,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064844"></a>
 ### `06:4844` · offset `$18844`
 
-[`$496C CloseEditEqu`](calls/49.md#s496C)
+| Selector and name | Provenance |
+|---|---|
+| [`$496C CloseEditEqu`](calls/49.md#s496C) | TI, TI SDK, Wilson |
 
 - `00:36F7` FARCALL
 - `03:4A93` CALL via gate `00:36F7` · [`$476E CloseEditBufNoR`](calls/47.md#s476E)
@@ -15358,7 +17148,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064871"></a>
 ### `06:4871` · offset `$18871`
 
-[`$496F GetPrevTok`](calls/49.md#s496F)
+| Selector and name | Provenance |
+|---|---|
+| [`$496F GetPrevTok`](calls/49.md#s496F) | Wilson |
 
 - `00:3C3D` FARCALL
 - `01:61F1` CALL via gate `00:3C3D` · [`$459D PUTBPATBUF`](calls/45.md#s459D)
@@ -15376,7 +17168,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06487F"></a>
 ### `06:487F` · offset `$1887F`
 
-[`$4900 jpromptcursor`](calls/49.md#s4900)
+| Selector and name | Provenance |
+|---|---|
+| [`$4900 jpromptcursor`](calls/49.md#s4900) | Wilson |
 
 - `00:31E1` FARJUMP
 - `18:799E` JP via gate `00:31E1`
@@ -15388,7 +17182,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064987"></a>
 ### `06:4987` · offset `$18987`
 
-[`$500B GetKeyRetOff`](calls/50.md#s500B)
+| Selector and name | Provenance |
+|---|---|
+| [`$500B GetKeyRetOff`](calls/50.md#s500B) | WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15396,7 +17192,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06498B"></a>
 ### `06:498B` · offset `$1898B`
 
-[`$4972 GetKey`](calls/49.md#s4972)
+| Selector and name | Provenance |
+|---|---|
+| [`$4972 GetKey`](calls/49.md#s4972) | TI, TI SDK, WikiTI |
 
 **[Application callers](applications.md#sitelist)** 29 sites for $4972, including Omnicalc at `15:41C7` (2×), Omnicalc at `15:4271` (1×), Graph3 at `15:44C1` (1×).
 
@@ -15419,7 +17217,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064CA0"></a>
 ### `06:4CA0` · offset `$18CA0`
 
-[`$4975 canIndic`](calls/49.md#s4975)
+| Selector and name | Provenance |
+|---|---|
+| [`$4975 canIndic`](calls/49.md#s4975) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4975, including chihelp.8xk at `15:5A7A` (1×), ctlghelp.8xk at `15:5B00` (1×).
 
@@ -15429,7 +17229,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064D0E"></a>
 ### `06:4D0E` · offset `$18D0E`
 
-[`$4978 LCD_DRIVERON`](calls/49.md#s4978)
+| Selector and name | Provenance |
+|---|---|
+| [`$4978 LCD_DRIVERON`](calls/49.md#s4978) | TI, Wilson |
 
 - `00:0AD9` CALL via gate `00:3F07`
 - `00:0B59` CALL via gate `00:3F07`
@@ -15442,7 +17244,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p064D7B"></a>
 ### `06:4D7B` · offset `$18D7B`
 
-[`$497B DFMIN2`](calls/49.md#s497B)
+| Selector and name | Provenance |
+|---|---|
+| [`$497B DFMIN2`](calls/49.md#s497B) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15450,7 +17254,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0650E5"></a>
 ### `06:50E5` · offset `$190E5`
 
-[`$497E FormDisp`](calls/49.md#s497E)
+| Selector and name | Provenance |
+|---|---|
+| [`$497E FormDisp`](calls/49.md#s497E) | WikiTI |
 
 - `00:302B` FARCALL
 - `18:7949` CALL via gate `00:302B`
@@ -15459,7 +17265,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0652C2"></a>
 ### `06:52C2` · offset `$192C2`
 
-[`$4981 formMatrix`](calls/49.md#s4981)
+| Selector and name | Provenance |
+|---|---|
+| [`$4981 formMatrix`](calls/49.md#s4981) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15467,7 +17275,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0652E1"></a>
 ### `06:52E1` · offset `$192E1`
 
-[`$4984 wscrollLeft`](calls/49.md#s4984)
+| Selector and name | Provenance |
+|---|---|
+| [`$4984 wscrollLeft`](calls/49.md#s4984) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15475,7 +17285,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0652EF"></a>
 ### `06:52EF` · offset `$192EF`
 
-[`$4987 wscrollUp`](calls/49.md#s4987)
+| Selector and name | Provenance |
+|---|---|
+| [`$4987 wscrollUp`](calls/49.md#s4987) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15483,7 +17295,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0652FD"></a>
 ### `06:52FD` · offset `$192FD`
 
-[`$498A wscrollDown`](calls/49.md#s498A)
+| Selector and name | Provenance |
+|---|---|
+| [`$498A wscrollDown`](calls/49.md#s498A) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15491,7 +17305,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06530B"></a>
 ### `06:530B` · offset `$1930B`
 
-[`$498D wscrollRight`](calls/49.md#s498D)
+| Selector and name | Provenance |
+|---|---|
+| [`$498D wscrollRight`](calls/49.md#s498D) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15499,7 +17315,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065572"></a>
 ### `06:5572` · offset `$19572`
 
-[`$4990 FormEReal`](calls/49.md#s4990)
+| Selector and name | Provenance |
+|---|---|
+| [`$4990 FormEReal`](calls/49.md#s4990) | TI, TI SDK, Wilson |
 
 - `00:3661` FARCALL
 - `03:4589` CALL via gate `00:3661` · [`$474A setTitlE`](calls/47.md#s474A), [`$4FC0 RenderWindowValue`](calls/4F.md#s4FC0)
@@ -15510,7 +17328,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06558E"></a>
 ### `06:558E` · offset `$1958E`
 
-[`$4993 formERealTOK`](calls/49.md#s4993)
+| Selector and name | Provenance |
+|---|---|
+| [`$4993 formERealTOK`](calls/49.md#s4993) | Wilson |
 
 - `00:32CB` FARCALL
 - `04:7C3C` CALL via gate `00:32CB` · [`$48BB TanLnF`](calls/48.md#s48BB), [`$4BFA MATHTANLN`](calls/4B.md#s4BFA)
@@ -15522,7 +17342,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06559F"></a>
 ### `06:559F` · offset `$1959F`
 
-[`$50AA FormBase`](calls/50.md#s50AA)
+| Selector and name | Provenance |
+|---|---|
+| [`$50AA FormBase`](calls/50.md#s50AA) | TI, TI SDK, Wilson |
 
 - ◆ `06:50F0` CALL · [`$497E FormDisp`](calls/49.md#s497E)
 - ◆ `06:5C44` CALL
@@ -15533,7 +17355,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0655C5"></a>
 ### `06:55C5` · offset `$195C5`
 
-[`$50AD FormatBaseContinuation`](calls/50.md#s50AD)
+| Selector and name | Provenance |
+|---|---|
+| [`$50AD FormatBaseContinuation`](calls/50.md#s50AD) | Research |
 
 - `06:55C2` fallthrough · [`$50AA FormBase`](calls/50.md#s50AA)
 - `06:55D7` JR
@@ -15542,7 +17366,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065636"></a>
 ### `06:5636` · offset `$19636`
 
-[`$4C3F StrLength`](calls/4C.md#s4C3F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C3F StrLength`](calls/4C.md#s4C3F) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4C3F, including PlySmlt2.8xk at `15:4FDB` (4×), conicgrz.8xk at `14:4FA3` (2×).
 
@@ -15551,7 +17377,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0657EE"></a>
 ### `06:57EE` · offset `$197EE`
 
-[`$4996 FormDCplx`](calls/49.md#s4996)
+| Selector and name | Provenance |
+|---|---|
+| [`$4996 FormDCplx`](calls/49.md#s4996) | TI, TI SDK, Wilson |
 
 - `06:510C` CALL · [`$497E FormDisp`](calls/49.md#s497E)
 - `06:52A1` CALL
@@ -15562,7 +17390,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0658EA"></a>
 ### `06:58EA` · offset `$198EA`
 
-[`$4999 FormReal`](calls/49.md#s4999)
+| Selector and name | Provenance |
+|---|---|
+| [`$4999 FormReal`](calls/49.md#s4999) | TI, TI SDK, Wilson |
 
 - `00:3295` FARCALL
 - `05:476D` CALL via gate `00:3295`
@@ -15579,7 +17409,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065BC2"></a>
 ### `06:5BC2` · offset `$19BC2`
 
-[`$499C formScrollUp`](calls/49.md#s499C)
+| Selector and name | Provenance |
+|---|---|
+| [`$499C formScrollUp`](calls/49.md#s499C) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15587,7 +17419,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065C88"></a>
 ### `06:5C88` · offset `$19C88`
 
-[`$499F setwinabove`](calls/49.md#s499F)
+| Selector and name | Provenance |
+|---|---|
+| [`$499F setwinabove`](calls/49.md#s499F) | Wilson |
 
 - `00:3C07` FARCALL
 - `01:59B2` CALL via gate `00:3C07` · [`$452B setNumWindow`](calls/45.md#s452B)
@@ -15596,7 +17430,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065D04"></a>
 ### `06:5D04` · offset `$19D04`
 
-[`$49A2 disarmScroll`](calls/49.md#s49A2)
+| Selector and name | Provenance |
+|---|---|
+| [`$49A2 disarmScroll`](calls/49.md#s49A2) | Wilson |
 
 - `00:3055` FARCALL
 - `18:787C` CALL via gate `00:3055`
@@ -15607,7 +17443,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065D29"></a>
 ### `06:5D29` · offset `$19D29`
 
-[`$49A5 OP1toEdit`](calls/49.md#s49A5)
+| Selector and name | Provenance |
+|---|---|
+| [`$49A5 OP1toEdit`](calls/49.md#s49A5) | WikiTI, Wilson |
 
 - `00:3667` FARCALL
 - `03:4613` CALL via gate `00:3667`
@@ -15616,7 +17454,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065D61"></a>
 ### `06:5D61` · offset `$19D61`
 
-[`$49A8 MinToEdit`](calls/49.md#s49A8)
+| Selector and name | Provenance |
+|---|---|
+| [`$49A8 MinToEdit`](calls/49.md#s49A8) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15624,7 +17464,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065DB4"></a>
 ### `06:5DB4` · offset `$19DB4`
 
-[`$49AB rclVarToEdit`](calls/49.md#s49AB)
+| Selector and name | Provenance |
+|---|---|
+| [`$49AB rclVarToEdit`](calls/49.md#s49AB) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15632,14 +17474,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065DB7"></a>
 ### `06:5DB7` · offset `$19DB7`
 
-[`$49AE rclVarToEditPtR`](calls/49.md#s49AE)
+| Selector and name | Provenance |
+|---|---|
+| [`$49AE rclVarToEditPtR`](calls/49.md#s49AE) | Wilson |
 
 - `06:5DB4` fallthrough · [`$49AB rclVarToEdit`](calls/49.md#s49AB)
 
 <a id="p065DB8"></a>
 ### `06:5DB8` · offset `$19DB8`
 
-[`$4D3B ResetAndQueueEditorText`](calls/4D.md#s4D3B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D3B ResetAndQueueEditorText`](calls/4D.md#s4D3B) | Research |
 
 - `00:3061` FARCALL
 - ◆ `06:5DB7` fallthrough · [`$49AE rclVarToEditPtR`](calls/49.md#s49AE)
@@ -15649,14 +17495,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065DD0"></a>
 ### `06:5DD0` · offset `$19DD0`
 
-[`$49B1 RCLENTRYTOEDIT`](calls/49.md#s49B1)
+| Selector and name | Provenance |
+|---|---|
+| [`$49B1 RCLENTRYTOEDIT`](calls/49.md#s49B1) | Wilson |
 
 - `06:6ECF` CALL
 
 <a id="p065DEE"></a>
 ### `06:5DEE` · offset `$19DEE`
 
-[`$49B4 rclToQueue`](calls/49.md#s49B4)
+| Selector and name | Provenance |
+|---|---|
+| [`$49B4 rclToQueue`](calls/49.md#s49B4) | Wilson |
 
 - `00:3733` FARCALL
 - `03:4E40` CALL via gate `00:3733` · [`$4BB2 OutputExpr`](calls/4B.md#s4BB2)
@@ -15667,7 +17517,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065F49"></a>
 ### `06:5F49` · offset `$19F49`
 
-[`$49B7 FORMTOTOK`](calls/49.md#s49B7)
+| Selector and name | Provenance |
+|---|---|
+| [`$49B7 FORMTOTOK`](calls/49.md#s49B7) | Wilson |
 
 - ◆ `06:5595` CALL · [`$4993 formERealTOK`](calls/49.md#s4993)
 - ◆ `06:5F3F` CALL · [`$49B4 rclToQueue`](calls/49.md#s49B4)
@@ -15675,7 +17527,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065F9D"></a>
 ### `06:5F9D` · offset `$19F9D`
 
-[`$49BA DISP_INTERVAL`](calls/49.md#s49BA)
+| Selector and name | Provenance |
+|---|---|
+| [`$49BA DISP_INTERVAL`](calls/49.md#s49BA) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15683,7 +17537,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065FCA"></a>
 ### `06:5FCA` · offset `$19FCA`
 
-[`$49BD DisplstName`](calls/49.md#s49BD)
+| Selector and name | Provenance |
+|---|---|
+| [`$49BD DisplstName`](calls/49.md#s49BD) | Wilson |
 
 - `00:320B` FARCALL
 - `05:5191` CALL via gate `00:320B`
@@ -15692,14 +17548,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p065FFF"></a>
 ### `06:5FFF` · offset `$19FFF`
 
-[`$49C0 dispSLstNameHL`](calls/49.md#s49C0)
+| Selector and name | Provenance |
+|---|---|
+| [`$49C0 dispSLstNameHL`](calls/49.md#s49C0) | Wilson |
 
 - ◆ `06:5FD6` CALL · [`$49BD DisplstName`](calls/49.md#s49BD)
 
 <a id="p066ABA"></a>
 ### `06:6ABA` · offset `$1AABA`
 
-[`$4FD5 JForceYEqu`](calls/4F.md#s4FD5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FD5 JForceYEqu`](calls/4F.md#s4FD5) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15707,14 +17567,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p066F50"></a>
 ### `06:6F50` · offset `$1AF50`
 
-[`$49C3 EditEqu`](calls/49.md#s49C3)
+| Selector and name | Provenance |
+|---|---|
+| [`$49C3 EditEqu`](calls/49.md#s49C3) | Wilson |
 
 - ◆ `06:6F67` CALL
 
 <a id="p066F7A"></a>
 ### `06:6F7A` · offset `$1AF7A`
 
-[`$49C6 closeEquField`](calls/49.md#s49C6)
+| Selector and name | Provenance |
+|---|---|
+| [`$49C6 closeEquField`](calls/49.md#s49C6) | Wilson |
 
 - `06:6BFE` CALL
 - `06:6D1B` CALL
@@ -15724,7 +17588,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p066F81"></a>
 ### `06:6F81` · offset `$1AF81`
 
-[`$49C9 AutoSelect`](calls/49.md#s49C9)
+| Selector and name | Provenance |
+|---|---|
+| [`$49C9 AutoSelect`](calls/49.md#s49C9) | Wilson |
 
 - `06:6E41` JP
 - ◆ `06:6E8C` JP
@@ -15735,7 +17601,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p067122"></a>
 ### `06:7122` · offset `$1B122`
 
-[`$49CC DISPYEOS`](calls/49.md#s49CC)
+| Selector and name | Provenance |
+|---|---|
+| [`$49CC DISPYEOS`](calls/49.md#s49CC) | Wilson |
 
 - ◆ `06:6B40` CALL · [`$4FD5 JForceYEqu`](calls/4F.md#s4FD5)
 - `06:6DFD` CALL
@@ -15746,7 +17614,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p067191"></a>
 ### `06:7191` · offset `$1B191`
 
-[`$49CF dispNumEOS`](calls/49.md#s49CF)
+| Selector and name | Provenance |
+|---|---|
+| [`$49CF dispNumEOS`](calls/49.md#s49CF) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15754,7 +17624,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0671EC"></a>
 ### `06:71EC` · offset `$1B1EC`
 
-[`$49D2 GetEndVar`](calls/49.md#s49D2)
+| Selector and name | Provenance |
+|---|---|
+| [`$49D2 GetEndVar`](calls/49.md#s49D2) | WikiTI |
 
 - ◆ `06:716D` CALL · [`$49CC DISPYEOS`](calls/49.md#s49CC)
 - `06:71C9` CALL · [`$49CF dispNumEOS`](calls/49.md#s49CF)
@@ -15762,7 +17634,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0671FC"></a>
 ### `06:71FC` · offset `$1B1FC`
 
-[`$49D5 DispForward`](calls/49.md#s49D5)
+| Selector and name | Provenance |
+|---|---|
+| [`$49D5 DispForward`](calls/49.md#s49D5) | WikiTI, Wilson |
 
 - ◆ `06:7170` CALL · [`$49CC DISPYEOS`](calls/49.md#s49CC)
 - `06:71CC` CALL · [`$49CF dispNumEOS`](calls/49.md#s49CF)
@@ -15770,7 +17644,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0672A7"></a>
 ### `06:72A7` · offset `$1B2A7`
 
-[`$49D8 DispYPrompt2`](calls/49.md#s49D8)
+| Selector and name | Provenance |
+|---|---|
+| [`$49D8 DispYPrompt2`](calls/49.md#s49D8) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15778,7 +17654,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0672E3"></a>
 ### `06:72E3` · offset `$1B2E3`
 
-[`$49DB stringwidth`](calls/49.md#s49DB)
+| Selector and name | Provenance |
+|---|---|
+| [`$49DB stringwidth`](calls/49.md#s49DB) | Wilson |
 
 - `06:7041` CALL · [`$49C9 AutoSelect`](calls/49.md#s49C9)
 - ◆ `06:70FD` CALL
@@ -15786,7 +17664,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p067481"></a>
 ### `06:7481` · offset `$1B481`
 
-[`$49E7 SaveScreen`](calls/49.md#s49E7)
+| Selector and name | Provenance |
+|---|---|
+| [`$49E7 SaveScreen`](calls/49.md#s49E7) | Wilson |
 
 - `00:317B` FARCALL
 - `05:5B7E` CALL via gate `00:317B` · [`$48DC DspCurTbl`](calls/48.md#s48DC)
@@ -15796,7 +17676,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p067499"></a>
 ### `06:7499` · offset `$1B499`
 
-[`$49EA RETSCREEN`](calls/49.md#s49EA)
+| Selector and name | Provenance |
+|---|---|
+| [`$49EA RETSCREEN`](calls/49.md#s49EA) | Wilson |
 
 - `06:7708` CALL
 - `06:7795` CALL
@@ -15804,7 +17686,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0674C3"></a>
 ### `06:74C3` · offset `$1B4C3`
 
-[`$49ED RetScreenErr`](calls/49.md#s49ED)
+| Selector and name | Provenance |
+|---|---|
+| [`$49ED RetScreenErr`](calls/49.md#s49ED) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15812,7 +17696,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06762A"></a>
 ### `06:762A` · offset `$1B62A`
 
-[`$49F3 SolveRedisp`](calls/49.md#s49F3)
+| Selector and name | Provenance |
+|---|---|
+| [`$49F3 SolveRedisp`](calls/49.md#s49F3) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15820,14 +17706,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p06763C"></a>
 ### `06:763C` · offset `$1B63C`
 
-[`$49F6 SolveDisp`](calls/49.md#s49F6)
+| Selector and name | Provenance |
+|---|---|
+| [`$49F6 SolveDisp`](calls/49.md#s49F6) | Wilson |
 
 - ◆ `06:762E` CALL · [`$49F3 SolveRedisp`](calls/49.md#s49F3)
 
 <a id="p0677E7"></a>
 ### `06:77E7` · offset `$1B7E7`
 
-[`$49F9 itemName`](calls/49.md#s49F9)
+| Selector and name | Provenance |
+|---|---|
+| [`$49F9 itemName`](calls/49.md#s49F9) | Wilson |
 
 - `00:312D` FARCALL
 - `05:7A31` CALL via gate `00:312D`
@@ -15836,7 +17726,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p067E59"></a>
 ### `06:7E59` · offset `$1BE59`
 
-[`$49FC SetNorm_Vals`](calls/49.md#s49FC)
+| Selector and name | Provenance |
+|---|---|
+| [`$49FC SetNorm_Vals`](calls/49.md#s49FC) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 18 sites for $49FC, including PlySmlt2.8xk at `15:4F21` (1×), chihelp.8xk at `15:5EAF` (1×), dan83f.8xk at `15:4297` (1×).
 
@@ -15852,7 +17744,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p067E5E"></a>
 ### `06:7E5E` · offset `$1BE5E`
 
-[`$49FF SetYOffset`](calls/49.md#s49FF)
+| Selector and name | Provenance |
+|---|---|
+| [`$49FF SetYOffset`](calls/49.md#s49FF) | WikiTI |
 
 - `00:33CD` FARCALL
 - `04:61ED` CALL via gate `00:33CD` · [`$486D DRAWSPLITLINE`](calls/48.md#s486D)
@@ -15862,7 +17756,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p067E67"></a>
 ### `06:7E67` · offset `$1BE67`
 
-[`$5089 GetBCOffsetIX`](calls/50.md#s5089)
+| Selector and name | Provenance |
+|---|---|
+| [`$5089 GetBCOffsetIX`](calls/50.md#s5089) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15870,7 +17766,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p074474"></a>
 ### `07:4474` · offset `$1C474`
 
-[`$4A02 ConvKeyToTok`](calls/4A.md#s4A02)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A02 ConvKeyToTok`](calls/4A.md#s4A02) | WikiTI, Wilson |
 
 - `00:3BDD` FARCALL
 - `01:6687` CALL via gate `00:3BDD` · [`$45CA KeyToString`](calls/45.md#s45CA)
@@ -15885,7 +17783,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0744AF"></a>
 ### `07:44AF` · offset `$1C4AF`
 
-[`$4A05 KeyFCIndexToToken`](calls/4A.md#s4A05)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A05 KeyFCIndexToToken`](calls/4A.md#s4A05) | Research |
 
 - ◆ `07:449A` JR
 - ◆ `07:44AC` fallthrough · [`$4A02 ConvKeyToTok`](calls/4A.md#s4A02)
@@ -15893,7 +17793,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0744B7"></a>
 ### `07:44B7` · offset `$1C4B7`
 
-[`$4A08 KeyFEIndexToToken`](calls/4A.md#s4A08)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A08 KeyFEIndexToToken`](calls/4A.md#s4A08) | Research |
 
 - ◆ `07:4495` JR
 - ◆ `07:44B4` fallthrough · [`$4A02 ConvKeyToTok`](calls/4A.md#s4A02)
@@ -15901,7 +17803,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0744CF"></a>
 ### `07:44CF` · offset `$1C4CF`
 
-[`$4A0B TokToKey`](calls/4A.md#s4A0B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A0B TokToKey`](calls/4A.md#s4A0B) | WikiTI, Wilson |
 
 - `00:04C9` CALL via gate `00:3F61` · [`$4021 MonForceKey`](calls/40.md#s4021), [`$4024 SendKPress`](calls/40.md#s4024)
 - `00:0580` CALL via gate `00:3F61` · [`$4021 MonForceKey`](calls/40.md#s4021), [`$4024 SendKPress`](calls/40.md#s4024)
@@ -15910,7 +17814,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p074D7C"></a>
 ### `07:4D7C` · offset `$1CD7C`
 
-[`$4A23 ConvLcToLr`](calls/4A.md#s4A23)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A23 ConvLcToLr`](calls/4A.md#s4A23) | TI, TI SDK, WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15918,7 +17824,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p074DB8"></a>
 ### `07:4DB8` · offset `$1CDB8`
 
-[`$4A26 RedimMat`](calls/4A.md#s4A26)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A26 RedimMat`](calls/4A.md#s4A26) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15926,7 +17834,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p074F6B"></a>
 ### `07:4F6B` · offset `$1CF6B`
 
-[`$4A29 IncLstSize`](calls/4A.md#s4A29)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A29 IncLstSize`](calls/4A.md#s4A29) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15934,14 +17844,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p074F7E"></a>
 ### `07:4F7E` · offset `$1CF7E`
 
-[`$4A2C InsertList`](calls/4A.md#s4A2C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A2C InsertList`](calls/4A.md#s4A2C) | TI, TI SDK, Wilson |
 
 - ◆ `07:4F7D` fallthrough · [`$4A29 IncLstSize`](calls/4A.md#s4A29)
 
 <a id="p074FBA"></a>
 ### `07:4FBA` · offset `$1CFBA`
 
-[`$4A2F DelListEl`](calls/4A.md#s4A2F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A2F DelListEl`](calls/4A.md#s4A2F) | TI, TI SDK |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -15949,7 +17863,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p074FE2"></a>
 ### `07:4FE2` · offset `$1CFE2`
 
-[`$4A32 EditProg`](calls/4A.md#s4A32)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A32 EditProg`](calls/4A.md#s4A32) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4A32, including Symbolic at `15:483E` (1×).
 
@@ -15959,7 +17875,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075027"></a>
 ### `07:5027` · offset `$1D027`
 
-[`$4A35 CloseProg`](calls/4A.md#s4A35)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A35 CloseProg`](calls/4A.md#s4A35) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4A35, including Symbolic at `15:48EF` (1×).
 
@@ -15969,7 +17887,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07504B"></a>
 ### `07:504B` · offset `$1D04B`
 
-[`$4A38 ClrGraphRef`](calls/4A.md#s4A38)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A38 ClrGraphRef`](calls/4A.md#s4A38) | TI, TI SDK, Wilson |
 
 - `00:3319` FARCALL
 - `04:6852` CALL via gate `00:3319` · [`$488E Regraph`](calls/48.md#s488E)
@@ -15978,14 +17898,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07505F"></a>
 ### `07:505F` · offset `$1D05F`
 
-[`$4A3B FixTempCnt`](calls/4A.md#s4A3B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A3B FixTempCnt`](calls/4A.md#s4A3B) | TI, TI SDK, Wilson |
 
 - `07:6D12` CALL
 
 <a id="p075092"></a>
 ### `07:5092` · offset `$1D092`
 
-[`$4A3E SAVEDATA`](calls/4A.md#s4A3E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A3E SAVEDATA`](calls/4A.md#s4A3E) | Wilson |
 
 - `00:38FB` FARCALL
 - `02:6695` CALL via gate `00:38FB` · [`$4741 CPYO1TOES15`](calls/47.md#s4741)
@@ -15998,7 +17922,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0750F3"></a>
 ### `07:50F3` · offset `$1D0F3`
 
-[`$4A41 RESTOREDATA`](calls/4A.md#s4A41)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A41 RESTOREDATA`](calls/4A.md#s4A41) | Wilson |
 
 - `00:3997` FARCALL
 - `02:6324` CALL via gate `00:3997`
@@ -16011,7 +17937,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075128"></a>
 ### `07:5128` · offset `$1D128`
 
-[`$4A44 FindAlphaUp`](calls/4A.md#s4A44)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A44 FindAlphaUp`](calls/4A.md#s4A44) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 6 sites for $4A44, including cabrijr200.8xk at `12:51D9` (1×), easydata.8xk at `14:5DFF` (2×), startup.8xk at `15:40E2` (1×).
 
@@ -16024,14 +17952,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07512B"></a>
 ### `07:512B` · offset `$1D12B`
 
-[`$4A47 FindAlphaDn`](calls/4A.md#s4A47)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A47 FindAlphaDn`](calls/4A.md#s4A47) | TI, TI SDK, Wilson |
 
 - ◆ `07:7537` CALL · [`$4F12 SrchVLstDn`](calls/4F.md#s4F12)
 
 <a id="p075231"></a>
 ### `07:5231` · offset `$1D231`
 
-[`$4A4A CmpSyms`](calls/4A.md#s4A4A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A4A CmpSyms`](calls/4A.md#s4A4A) | TI, TI SDK, Wilson |
 
 - `00:174E` CALL via gate `00:3E5F`
 - `00:3E5F` FARCALL
@@ -16040,7 +17972,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0752DA"></a>
 ### `07:52DA` · offset `$1D2DA`
 
-[`$4A4D CREATETEMP`](calls/4A.md#s4A4D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A4D CREATETEMP`](calls/4A.md#s4A4D) | Wilson |
 
 - `00:1CAA` CALL via gate `00:3E41` · [`$4312 CreateTempRList`](calls/43.md#s4312)
 - `00:1CD9` CALL via gate `00:3E41` · [`$4318 CreateTempCList`](calls/43.md#s4318)
@@ -16052,7 +17986,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07534B"></a>
 ### `07:534B` · offset `$1D34B`
 
-[`$4A50 CleanAll`](calls/4A.md#s4A50)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A50 CleanAll`](calls/4A.md#s4A50) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4A50, including cabrijr200.8xk at `14:4040` (1×), easydata.8xk at `15:4B25` (1×).
 
@@ -16072,7 +18008,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0753C8"></a>
 ### `07:53C8` · offset `$1D3C8`
 
-[`$4A53 MoveToNextSym`](calls/4A.md#s4A53)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A53 MoveToNextSym`](calls/4A.md#s4A53) | WikiTI, Wilson |
 
 - `00:33D3` FARCALL
 - `04:634B` CALL via gate `00:33D3` · [`$4873 FNDDB`](calls/48.md#s4873), [`$4876 AllEq`](calls/48.md#s4876), [`$4879 fndallseleq`](calls/48.md#s4879), [`$4BD6 FNDSELEQ`](calls/4B.md#s4BD6)
@@ -16082,7 +18020,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0753E4"></a>
 ### `07:53E4` · offset `$1D3E4`
 
-[`$4A56 ConvLrToLc`](calls/4A.md#s4A56)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A56 ConvLrToLc`](calls/4A.md#s4A56) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16090,7 +18030,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07545B"></a>
 ### `07:545B` · offset `$1D45B`
 
-[`$4A59 TblScreenDn`](calls/4A.md#s4A59)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A59 TblScreenDn`](calls/4A.md#s4A59) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16098,7 +18040,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07546C"></a>
 ### `07:546C` · offset `$1D46C`
 
-[`$4A5C TblScreenUp`](calls/4A.md#s4A5C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A5C TblScreenUp`](calls/4A.md#s4A5C) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16106,7 +18050,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075491"></a>
 ### `07:5491` · offset `$1D491`
 
-[`$4A5F SCREENUP`](calls/4A.md#s4A5F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A5F SCREENUP`](calls/4A.md#s4A5F) | Wilson |
 
 - `00:3C13` FARCALL
 - `01:5A09` CALL via gate `00:3C13` · [`$452E NewLine`](calls/45.md#s452E)
@@ -16115,7 +18061,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0754AB"></a>
 ### `07:54AB` · offset `$1D4AB`
 
-[`$4D26 AppScreenUpDown`](calls/4D.md#s4D26)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D26 AppScreenUpDown`](calls/4D.md#s4D26) | Wilson |
 
 - `00:2FCB` FARCALL
 - `1B:6109` CALL via gate `00:2FCB` · [`$4D17 PrepareEditorScroll`](calls/4D.md#s4D17)
@@ -16124,14 +18072,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0754BA"></a>
 ### `07:54BA` · offset `$1D4BA`
 
-[`$4D29 AppScreenUpDown1`](calls/4D.md#s4D29)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D29 AppScreenUpDown1`](calls/4D.md#s4D29) | Wilson |
 
 - ◆ `07:54B9` fallthrough · [`$4D26 AppScreenUpDown`](calls/4D.md#s4D26)
 
 <a id="p0754BD"></a>
 ### `07:54BD` · offset `$1D4BD`
 
-[`$4A62 ScreenUpDown`](calls/4A.md#s4A62)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A62 ScreenUpDown`](calls/4A.md#s4A62) | Wilson |
 
 - `00:3C19` FARCALL
 - `01:5B20` CALL via gate `00:3C19` · [`$453D scrollDown`](calls/45.md#s453D)
@@ -16140,7 +18092,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075595"></a>
 ### `07:5595` · offset `$1D595`
 
-[`$5041 DeleteTempPrograms`](calls/50.md#s5041)
+| Selector and name | Provenance |
+|---|---|
+| [`$5041 DeleteTempPrograms`](calls/50.md#s5041) | WikiTI |
 
 - `00:2FD7` FARCALL
 - `18:770B` CALL via gate `00:2FD7`
@@ -16150,7 +18104,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07570C"></a>
 ### `07:570C` · offset `$1D70C`
 
-[`$4E73 AsmComp`](calls/4E.md#s4E73)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E73 AsmComp`](calls/4E.md#s4E73) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16158,7 +18114,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075769"></a>
 ### `07:5769` · offset `$1D769`
 
-[`$4E76 GetAsmSize`](calls/4E.md#s4E76)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E76 GetAsmSize`](calls/4E.md#s4E76) | WikiTI |
 
 - ◆ `07:5734` CALL · [`$4E73 AsmComp`](calls/4E.md#s4E73)
 - `07:581D` CALL · [`$4E7C ExecutePrgm`](calls/4E.md#s4E7C)
@@ -16166,7 +18124,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075786"></a>
 ### `07:5786` · offset `$1D786`
 
-[`$4E79 SquishPrgm`](calls/4E.md#s4E79)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E79 SquishPrgm`](calls/4E.md#s4E79) | WikiTI |
 
 - ◆ `07:575F` CALL · [`$4E73 AsmComp`](calls/4E.md#s4E73)
 - `07:5840` CALL · [`$4E7C ExecutePrgm`](calls/4E.md#s4E7C)
@@ -16174,7 +18134,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0757AA"></a>
 ### `07:57AA` · offset `$1D7AA`
 
-[`$4E7C ExecutePrgm`](calls/4E.md#s4E7C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E7C ExecutePrgm`](calls/4E.md#s4E7C) | WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16182,7 +18144,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075886"></a>
 ### `07:5886` · offset `$1D886`
 
-[`$4E7F ChkFindSymAsm`](calls/4E.md#s4E7F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E7F ChkFindSymAsm`](calls/4E.md#s4E7F) | WikiTI |
 
 - ◆ `07:5769` CALL · [`$4E76 GetAsmSize`](calls/4E.md#s4E76)
 - ◆ `07:5787` CALL · [`$4E79 SquishPrgm`](calls/4E.md#s4E79)
@@ -16190,7 +18154,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07597E"></a>
 ### `07:597E` · offset `$1D97E`
 
-[`$50BC GetAppBasePage`](calls/50.md#s50BC)
+| Selector and name | Provenance |
+|---|---|
+| [`$50BC GetAppBasePage`](calls/50.md#s50BC) | WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16198,7 +18164,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07598E"></a>
 ### `07:598E` · offset `$1D98E`
 
-[`$4A65 ZIfRclHandler`](calls/4A.md#s4A65)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A65 ZIfRclHandler`](calls/4A.md#s4A65) | WikiTI |
 
 - `00:3487` FARCALL
 - ◆ `07:5999` CALL · [`$4A68 ZIfRclkApp`](calls/4A.md#s4A68)
@@ -16212,7 +18180,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075998"></a>
 ### `07:5998` · offset `$1D998`
 
-[`$4A68 ZIfRclkApp`](calls/4A.md#s4A68)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A68 ZIfRclkApp`](calls/4A.md#s4A68) | WikiTI |
 
 - `00:2F7D` FARCALL
 - `19:583F` CALL via gate `00:2F7D` · [`$45DF MenCatRet`](calls/45.md#s45DF), [`$45E5 MenuEdKey`](calls/45.md#s45E5)
@@ -16220,7 +18190,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075A51"></a>
 ### `07:5A51` · offset `$1DA51`
 
-[`$50C2 RestorePromptDisplayState`](calls/50.md#s50C2)
+| Selector and name | Provenance |
+|---|---|
+| [`$50C2 RestorePromptDisplayState`](calls/50.md#s50C2) | Research |
 
 - `07:5C2E` JP · [`$4A6E RCLREGEQ_CALL`](calls/4A.md#s4A6E)
 - `07:5C31` CALL · [`$4A6E RCLREGEQ_CALL`](calls/4A.md#s4A6E)
@@ -16228,7 +18200,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075BD7"></a>
 ### `07:5BD7` · offset `$1DBD7`
 
-[`$4A6B RclKey`](calls/4A.md#s4A6B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A6B RclKey`](calls/4A.md#s4A6B) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16236,14 +18210,19 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075BDB"></a>
 ### `07:5BDB` · offset `$1DBDB`
 
-[`$4A6E RCLREGEQ_CALL`](calls/4A.md#s4A6E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A6E RCLREGEQ_CALL`](calls/4A.md#s4A6E) | Wilson |
 
 - ◆ `07:5BD7` CALL · [`$4A6B RclKey`](calls/4A.md#s4A6B)
 
 <a id="p075C80"></a>
 ### `07:5C80` · offset `$1DC80`
 
-[`$4A71 RclRegEq`](calls/4A.md#s4A71), [`$4A74 initNamePrompt`](calls/4A.md#s4A74)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A71 RclRegEq`](calls/4A.md#s4A71) | WikiTI |
+| [`$4A74 initNamePrompt`](calls/4A.md#s4A74) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16251,7 +18230,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075D13"></a>
 ### `07:5D13` · offset `$1DD13`
 
-[`$4A77 NamePrompt2`](calls/4A.md#s4A77)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A77 NamePrompt2`](calls/4A.md#s4A77) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16259,14 +18240,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075D16"></a>
 ### `07:5D16` · offset `$1DD16`
 
-[`$4A7A CATALOGCHK`](calls/4A.md#s4A7A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A7A CATALOGCHK`](calls/4A.md#s4A7A) | Wilson |
 
 - `07:5D13` fallthrough · [`$4A77 NamePrompt2`](calls/4A.md#s4A77)
 
 <a id="p075D4E"></a>
 ### `07:5D4E` · offset `$1DD4E`
 
-[`$4A7D CatalogChk`](calls/4A.md#s4A7D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A7D CatalogChk`](calls/4A.md#s4A7D) | WikiTI |
 
 - `00:049D` CALL via gate `00:3F5B` · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:3F5B` FARCALL
@@ -16275,14 +18260,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p075E2F"></a>
 ### `07:5E2F` · offset `$1DE2F`
 
-[`$5056 ReadCatalogWord`](calls/50.md#s5056)
+| Selector and name | Provenance |
+|---|---|
+| [`$5056 ReadCatalogWord`](calls/50.md#s5056) | Research |
 
 - `07:5E6C` CALL · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
 
 <a id="p075FD2"></a>
 ### `07:5FD2` · offset `$1DFD2`
 
-[`$5050 DisplayCatalogEnd`](calls/50.md#s5050)
+| Selector and name | Provenance |
+|---|---|
+| [`$5050 DisplayCatalogEnd`](calls/50.md#s5050) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16290,7 +18279,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0760CF"></a>
 ### `07:60CF` · offset `$1E0CF`
 
-[`$4A80 QUAD`](calls/4A.md#s4A80)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A80 QUAD`](calls/4A.md#s4A80) | Wilson |
 
 - `00:31E7` FARCALL
 - `05:4F76` CALL via gate `00:31E7`
@@ -16299,21 +18290,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0765B6"></a>
 ### `07:65B6` · offset `$1E5B6`
 
-[`$4FDB ArchiveVar`](calls/4F.md#s4FDB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FDB ArchiveVar`](calls/4F.md#s4FDB) | WikiTI |
 
 - ◆ `07:671A` CALL · [`$50B9 Arc_Unarc2`](calls/50.md#s50B9)
 
 <a id="p076695"></a>
 ### `07:6695` · offset `$1E695`
 
-[`$4FDE UnarchiveVar`](calls/4F.md#s4FDE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FDE UnarchiveVar`](calls/4F.md#s4FDE) | WikiTI |
 
 - ◆ `07:6712` CALL · [`$50B9 Arc_Unarc2`](calls/50.md#s50B9)
 
 <a id="p0766F0"></a>
 ### `07:66F0` · offset `$1E6F0`
 
-[`$4FD8 Arc_Unarc`](calls/4F.md#s4FD8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FD8 Arc_Unarc`](calls/4F.md#s4FD8) | TI, TI SDK, WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16321,14 +18318,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0766F4"></a>
 ### `07:66F4` · offset `$1E6F4`
 
-[`$50B9 Arc_Unarc2`](calls/50.md#s50B9)
+| Selector and name | Provenance |
+|---|---|
+| [`$50B9 Arc_Unarc2`](calls/50.md#s50B9) | WikiTI |
 
 - ◆ `07:66F0` fallthrough · [`$4FD8 Arc_Unarc`](calls/4F.md#s4FD8)
 
 <a id="p0767C7"></a>
 ### `07:67C7` · offset `$1E7C7`
 
-[`$4A83 GRAPHQUAD`](calls/4A.md#s4A83)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A83 GRAPHQUAD`](calls/4A.md#s4A83) | Wilson |
 
 - `00:39A9` FARCALL
 - `02:640B` CALL via gate `00:39A9` · [`$467B FourExec`](calls/46.md#s467B)
@@ -16338,7 +18339,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p076C23"></a>
 ### `07:6C23` · offset `$1EC23`
 
-[`$4A86 BC2NOREAL`](calls/4A.md#s4A86)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A86 BC2NOREAL`](calls/4A.md#s4A86) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16346,7 +18349,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p076EB8"></a>
 ### `07:6EB8` · offset `$1EEB8`
 
-[`$49DE DispErrorScreen`](calls/49.md#s49DE)
+| Selector and name | Provenance |
+|---|---|
+| [`$49DE DispErrorScreen`](calls/49.md#s49DE) | WikiTI |
 
 - `00:2E7B` FARCALL
 - `19:525A` CALL via gate `00:2E7B` · [`$505F RedrawMenuAtCursor`](calls/50.md#s505F), [`$5062 PrepareMenuRows`](calls/50.md#s5062)
@@ -16354,7 +18359,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07710D"></a>
 ### `07:710D` · offset `$1F10D`
 
-[`$49E1 POPCX`](calls/49.md#s49E1)
+| Selector and name | Provenance |
+|---|---|
+| [`$49E1 POPCX`](calls/49.md#s49E1) | Wilson |
 
 - `00:06B0` CALL via gate `00:3F79` · [`$4033 NewContext0`](calls/40.md#s4033)
 - `00:3F79` FARCALL
@@ -16370,7 +18377,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p077133"></a>
 ### `07:7133` · offset `$1F133`
 
-[`$49E4 loadnoeentry`](calls/49.md#s49E4)
+| Selector and name | Provenance |
+|---|---|
+| [`$49E4 loadnoeentry`](calls/49.md#s49E4) | Wilson |
 
 - `00:17EF` CALL via gate `00:3E6B` · [`$42AC REGCLRCHNG`](calls/42.md#s42AC)
 - `00:3E6B` FARCALL
@@ -16378,7 +18387,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07713A"></a>
 ### `07:713A` · offset `$1F13A`
 
-[`$48CA STATSHADE`](calls/48.md#s48CA)
+| Selector and name | Provenance |
+|---|---|
+| [`$48CA STATSHADE`](calls/48.md#s48CA) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -16386,7 +18397,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p0773AF"></a>
 ### `07:73AF` · offset `$1F3AF`
 
-[`$4F0F SrchVLstUp`](calls/4F.md#s4F0F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F0F SrchVLstUp`](calls/4F.md#s4F0F) | TI, TI SDK, Wilson |
 
 - `07:742A` JR
 - `07:7435` JP
@@ -16394,7 +18407,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p077507"></a>
 ### `07:7507` · offset `$1F507`
 
-[`$4F12 SrchVLstDn`](calls/4F.md#s4F12)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F12 SrchVLstDn`](calls/4F.md#s4F12) | TI, TI SDK, Wilson |
 
 - `07:755D` JR
 - `07:7568` JR
@@ -16403,7 +18418,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p077625"></a>
 ### `07:7625` · offset `$1F625`
 
-[`$4A20 DelRes`](calls/4A.md#s4A20)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A20 DelRes`](calls/4A.md#s4A20) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4A20, including easydata.8xk at `15:43E1` (1×), probsi83.8xk at `15:4121` (1×), startup.8xk at `15:5362` (1×).
 
@@ -16416,7 +18433,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p07766F"></a>
 ### `07:766F` · offset `$1F66F`
 
-[`$50DD GetSysInfo`](calls/50.md#s50DD)
+| Selector and name | Provenance |
+|---|---|
+| [`$50DD GetSysInfo`](calls/50.md#s50DD) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $50DD, including cabrijr200.8xk at `13:6148` (1×), conicgrz.8xk at `15:4107` (1×).
 
@@ -16426,7 +18445,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1840C0"></a>
 ### `18:40C0` · offset `$600C0`
 
-[`$4E82 ParsePrgmName`](calls/4E.md#s4E82)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E82 ParsePrgmName`](calls/4E.md#s4E82) | WikiTI |
 
 - `00:2F95` FARCALL
 - `07:570C` CALL via gate `00:2F95` · [`$4E73 AsmComp`](calls/4E.md#s4E73)
@@ -16435,7 +18456,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18429E"></a>
 ### `18:429E` · offset `$6029E`
 
-[`$4A89 RequireTwoRealStackValues`](calls/4A.md#s4A89)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A89 RequireTwoRealStackValues`](calls/4A.md#s4A89) | Research |
 
 - `00:398B` FARCALL
 - `02:5FE8` CALL via gate `00:398B` · [`$4675 ThreeExec`](calls/46.md#s4675)
@@ -16452,7 +18475,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1842A0"></a>
 ### `18:42A0` · offset `$602A0`
 
-[`$4A8C ErrNonReal`](calls/4A.md#s4A8C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A8C ErrNonReal`](calls/4A.md#s4A8C) | TI, TI SDK, Wilson |
 
 - `00:39A3` FARCALL
 - `02:63E4` CALL via gate `00:39A3` · [`$4675 ThreeExec`](calls/46.md#s4675), [`$467B FourExec`](calls/46.md#s467B), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -16466,7 +18491,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p184893"></a>
 ### `18:4893` · offset `$60893`
 
-[`$4FCC SetAllPlots`](calls/4F.md#s4FCC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FCC SetAllPlots`](calls/4F.md#s4FCC) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 4 sites for $4FCC, including conicgrz.8xk at `15:40CF` (1×), datamin1.8xk at `15:4297` (1×), datamin2.8xk at `15:4297` (1×).
 
@@ -16476,7 +18503,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1850B3"></a>
 ### `18:50B3` · offset `$610B3`
 
-[`$4A8F DisplayEquSmall`](calls/4A.md#s4A8F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A8F DisplayEquSmall`](calls/4A.md#s4A8F) | WikiTI |
 
 - `00:3511` FARCALL
 - `03:67F1` CALL via gate `00:3511`
@@ -16486,7 +18515,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185883"></a>
 ### `18:5883` · offset `$61883`
 
-[`$4A92 FORSEQINIT`](calls/4A.md#s4A92)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A92 FORSEQINIT`](calls/4A.md#s4A92) | Wilson |
 
 - `00:3853` FARCALL
 - `02:7B55` CALL via gate `00:3853`
@@ -16495,7 +18526,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1858A2"></a>
 ### `18:58A2` · offset `$618A2`
 
-[`$4A95 GRPHPARS`](calls/4A.md#s4A95)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A95 GRPHPARS`](calls/4A.md#s4A95) | Wilson |
 
 - `00:3397` FARCALL
 - `04:532F` CALL via gate `00:3397` · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -16508,7 +18541,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1858A8"></a>
 ### `18:58A8` · offset `$618A8`
 
-[`$4A98 PLOTPARS`](calls/4A.md#s4A98)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A98 PLOTPARS`](calls/4A.md#s4A98) | Wilson |
 
 - `00:33A3` FARCALL
 - `04:561A` CALL via gate `00:33A3` · [`$4810 GRDECODA`](calls/48.md#s4810), [`$50A4 ForceGraphKeypress`](calls/50.md#s50A4)
@@ -16524,7 +18559,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185920"></a>
 ### `18:5920` · offset `$61920`
 
-[`$4B01 InitializeThenParse`](calls/4B.md#s4B01)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B01 InitializeThenParse`](calls/4B.md#s4B01) | Research |
 
 - `18:5370` CALL
 - ◆ `18:58C5` CALL · [`$4A98 PLOTPARS`](calls/4A.md#s4A98)
@@ -16534,7 +18571,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185923"></a>
 ### `18:5923` · offset `$61923`
 
-[`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04) | Research |
 
 - `18:5920` fallthrough · [`$4B01 InitializeThenParse`](calls/4B.md#s4B01)
 - `18:5F33` CALL · [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE)
@@ -16543,14 +18582,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18592F"></a>
 ### `18:592F` · offset `$6192F`
 
-[`$4B07 EvaluateScratchProgram`](calls/4B.md#s4B07)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B07 EvaluateScratchProgram`](calls/4B.md#s4B07) | Research |
 
 - ◆ `18:7919` CALL
 
 <a id="p185932"></a>
 ### `18:5932` · offset `$61932`
 
-[`$4A9B ParseInp`](calls/4A.md#s4A9B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A9B ParseInp`](calls/4A.md#s4A9B) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4A9B, including Cramer's at `15:411B` (1×), Cramer's at `15:42D2` (1×).
 
@@ -16566,7 +18609,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18593D"></a>
 ### `18:593D` · offset `$6193D`
 
-[`$4A9E PARSEOFF`](calls/4A.md#s4A9E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A9E PARSEOFF`](calls/4A.md#s4A9E) | Wilson |
 
 - `00:3A09` FARCALL
 - `02:4DA8` CALL via gate `00:3A09` · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -16584,14 +18629,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185A7A"></a>
 ### `18:5A7A` · offset `$61A7A`
 
-[`$4AA1 PARSESCAN`](calls/4A.md#s4AA1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AA1 PARSESCAN`](calls/4A.md#s4AA1) | Wilson |
 
 - `00:301F` FARCALL
 
 <a id="p185A83"></a>
 ### `18:5A83` · offset `$61A83`
 
-[`$4AA4 GETPARSE`](calls/4A.md#s4AA4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AA4 GETPARSE`](calls/4A.md#s4AA4) | Wilson |
 
 - `00:3A0F` FARCALL
 - `02:4DB2` CALL via gate `00:3A0F` · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -16607,7 +18656,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185AB3"></a>
 ### `18:5AB3` · offset `$61AB3`
 
-[`$4AA7 SAVEPARSE`](calls/4A.md#s4AA7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AA7 SAVEPARSE`](calls/4A.md#s4AA7) | Wilson |
 
 - `00:3A03` FARCALL
 - `02:4D9C` CALL via gate `00:3A03` · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -16624,7 +18675,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185B08"></a>
 ### `18:5B08` · offset `$61B08`
 
-[`$4AAA InitPFlgs`](calls/4A.md#s4AAA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AAA InitPFlgs`](calls/4A.md#s4AAA) | Wilson |
 
 - `00:3211` FARCALL
 - `05:5241` CALL via gate `00:3211`
@@ -16637,7 +18690,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185BE1"></a>
 ### `18:5BE1` · offset `$61BE1`
 
-[`$4AAD CKENDLINERR`](calls/4A.md#s4AAD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AAD CKENDLINERR`](calls/4A.md#s4AAD) | Wilson |
 
 - `00:3AF9` FARCALL
 - `18:40FD` CALL
@@ -16651,7 +18706,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185CAB"></a>
 ### `18:5CAB` · offset `$61CAB`
 
-[`$4AB0 OP2Set60`](calls/4A.md#s4AB0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AB0 OP2Set60`](calls/4A.md#s4AB0) | TI, TI SDK, Wilson |
 
 - `00:3025` FARCALL
 - `06:5671` CALL via gate `00:3025` · [`$50AD FormatBaseContinuation`](calls/50.md#s50AD)
@@ -16662,14 +18719,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185CE7"></a>
 ### `18:5CE7` · offset `$61CE7`
 
-[`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8) | Research |
 
 - `18:5CE5` fallthrough · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
 
 <a id="p185DFC"></a>
 ### `18:5DFC` · offset `$61DFC`
 
-[`$4AFB CheckParserLineEnd`](calls/4A.md#s4AFB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AFB CheckParserLineEnd`](calls/4A.md#s4AFB) | Research |
 
 - ◆ `18:40CF` JP · [`$4E82 ParsePrgmName`](calls/4E.md#s4E82)
 - ◆ `18:5DEC` CALL · [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE)
@@ -16678,7 +18739,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p185E22"></a>
 ### `18:5E22` · offset `$61E22`
 
-[`$4AFE DispatchParserToken`](calls/4A.md#s4AFE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE) | Research |
 
 - ◆ `18:59DE` JP · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
 - `18:59E3` JP · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
@@ -16688,7 +18751,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186039"></a>
 ### `18:6039` · offset `$62039`
 
-[`$4AB3 GETSTATPTR`](calls/4A.md#s4AB3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AB3 GETSTATPTR`](calls/4A.md#s4AB3) | Wilson |
 
 - `00:2F71` FARCALL
 - `07:5CEB` CALL via gate `00:2F71`
@@ -16697,7 +18762,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18603F"></a>
 ### `18:603F` · offset `$6203F`
 
-[`$4AB6 CMP_STATPTR`](calls/4A.md#s4AB6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AB6 CMP_STATPTR`](calls/4A.md#s4AB6) | Wilson |
 
 - `00:1908` CALL via gate `00:3E83` · [`$42D9 STO_STATVAR`](calls/42.md#s42D9)
 - `00:190F` CALL via gate `00:3E83` · [`$42DC Rcl_StatVar`](calls/42.md#s42DC)
@@ -16708,7 +18775,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18604D"></a>
 ### `18:604D` · offset `$6204D`
 
-[`$4AB9 VARSYSADR`](calls/4A.md#s4AB9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AB9 VARSYSADR`](calls/4A.md#s4AB9) | Wilson |
 
 - `00:2F77` FARCALL
 - `07:5CF3` CALL via gate `00:2F77`
@@ -16719,7 +18788,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1860E8"></a>
 ### `18:60E8` · offset `$620E8`
 
-[`$4ABC StoSysTok`](calls/4A.md#s4ABC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ABC StoSysTok`](calls/4A.md#s4ABC) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 14 sites for $4ABC, including datamin1.8xk at `15:5636` (1×), datamin1.8xk at `15:5640` (1×), datamin1.8xk at `15:5648` (1×).
 
@@ -16745,7 +18816,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1860FF"></a>
 ### `18:60FF` · offset `$620FF`
 
-[`$4ABF StoAns`](calls/4A.md#s4ABF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ABF StoAns`](calls/4A.md#s4ABF) | TI, TI SDK, Wilson |
 
 - `00:3361` FARCALL
 - `04:4A9D` CALL via gate `00:3361` · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -16757,7 +18830,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18610F"></a>
 ### `18:610F` · offset `$6210F`
 
-[`$4AC2 StoTheta`](calls/4A.md#s4AC2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AC2 StoTheta`](calls/4A.md#s4AC2) | TI, TI SDK, Wilson |
 
 - `00:335B` FARCALL
 - `04:49D7` CALL via gate `00:335B` · [`$4816 COORDISP`](calls/48.md#s4816)
@@ -16767,7 +18842,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186117"></a>
 ### `18:6117` · offset `$62117`
 
-[`$4AC5 StoR`](calls/4A.md#s4AC5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AC5 StoR`](calls/4A.md#s4AC5) | TI, TI SDK, Wilson |
 
 - `00:3355` FARCALL
 - `04:49D1` CALL via gate `00:3355` · [`$4816 COORDISP`](calls/48.md#s4816)
@@ -16777,7 +18854,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18611F"></a>
 ### `18:611F` · offset `$6211F`
 
-[`$4AC8 StoY`](calls/4A.md#s4AC8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AC8 StoY`](calls/4A.md#s4AC8) | TI, TI SDK, Wilson |
 
 - `00:334F` FARCALL
 - `04:48AB` CALL via gate `00:334F` · [`$4810 GRDECODA`](calls/48.md#s4810), [`$4BB8 TEXT`](calls/4B.md#s4BB8)
@@ -16787,7 +18866,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186127"></a>
 ### `18:6127` · offset `$62127`
 
-[`$4ACB StoN`](calls/4A.md#s4ACB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ACB StoN`](calls/4A.md#s4ACB) | TI, TI SDK, Wilson |
 
 - `00:39F7` FARCALL
 - `02:4D0E` CALL via gate `00:39F7` · [`$465A SEQSET`](calls/46.md#s465A)
@@ -16807,7 +18888,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18614F"></a>
 ### `18:614F` · offset `$6214F`
 
-[`$4ACE StoT`](calls/4A.md#s4ACE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ACE StoT`](calls/4A.md#s4ACE) | TI, TI SDK, Wilson |
 
 - `00:33C1` FARCALL
 - `04:5B56` CALL via gate `00:33C1`
@@ -16816,7 +18899,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186157"></a>
 ### `18:6157` · offset `$62157`
 
-[`$4AD1 StoX`](calls/4A.md#s4AD1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AD1 StoX`](calls/4A.md#s4AD1) | TI, TI SDK, Wilson |
 
 - `00:3349` FARCALL
 - `04:48A5` CALL via gate `00:3349` · [`$4810 GRDECODA`](calls/48.md#s4810), [`$4BB8 TEXT`](calls/4B.md#s4BB8)
@@ -16840,7 +18925,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18615D"></a>
 ### `18:615D` · offset `$6215D`
 
-[`$4AD4 StoOther`](calls/4A.md#s4AD4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AD4 StoOther`](calls/4A.md#s4AD4) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4AD4, including conicgrz.8xk at `15:4EC2` (25×).
 
@@ -16869,7 +18956,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186606"></a>
 ### `18:6606` · offset `$62606`
 
-[`$4B0A ErrOnCertainDataTypes`](calls/4B.md#s4B0A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B0A ErrOnCertainDataTypes`](calls/4B.md#s4B0A) | WikiTI |
 
 - `18:5FC1` CALL · [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE)
 - ◆ `18:6175` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
@@ -16878,14 +18967,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186618"></a>
 ### `18:6618` · offset `$62618`
 
-[`$4B0D CreatePair`](calls/4B.md#s4B0D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B0D CreatePair`](calls/4B.md#s4B0D) | TI, TI SDK, WikiTI, Wilson |
 
 - `18:6522` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
 
 <a id="p186635"></a>
 ### `18:6635` · offset `$62635`
 
-[`$4AD7 RclAns`](calls/4A.md#s4AD7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AD7 RclAns`](calls/4A.md#s4AD7) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:32E9` FARCALL
 - `04:78AD` CALL via gate `00:32E9` · [`$4BF4 PutAns`](calls/4B.md#s4BF4)
@@ -16895,7 +18988,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18663A"></a>
 ### `18:663A` · offset `$6263A`
 
-[`$4ADA RclY`](calls/4A.md#s4ADA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ADA RclY`](calls/4A.md#s4ADA) | TI, TI SDK, Wilson |
 
 - `00:3565` FARCALL
 - `04:49BE` CALL via gate `00:3565` · [`$4816 COORDISP`](calls/48.md#s4816)
@@ -16907,7 +19002,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18663F"></a>
 ### `18:663F` · offset `$6263F`
 
-[`$4ADD RclN`](calls/4A.md#s4ADD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ADD RclN`](calls/4A.md#s4ADD) | TI, TI SDK, Wilson |
 
 - `00:3A15` FARCALL
 - `02:4E71` CALL via gate `00:3A15` · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -16928,7 +19025,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186644"></a>
 ### `18:6644` · offset `$62644`
 
-[`$4AE0 RclX`](calls/4A.md#s4AE0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AE0 RclX`](calls/4A.md#s4AE0) | TI, TI SDK, Wilson |
 
 - `00:3913` FARCALL
 - `02:68EF` CALL via gate `00:3913`
@@ -16954,7 +19053,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186647"></a>
 ### `18:6647` · offset `$62647`
 
-[`$4AE3 RclVarSym`](calls/4A.md#s4AE3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AE3 RclVarSym`](calls/4A.md#s4AE3) | TI, TI SDK, WikiTI, Wilson |
 
 - `00:38D7` FARCALL
 - `02:6929` CALL via gate `00:38D7`
@@ -16974,7 +19075,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1866BF"></a>
 ### `18:66BF` · offset `$626BF`
 
-[`$4AE6 RclSysTok`](calls/4A.md#s4AE6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AE6 RclSysTok`](calls/4A.md#s4AE6) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4AE6, including conicgrz.8xk at `15:4137` (12×).
 
@@ -16989,7 +19092,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1868C2"></a>
 ### `18:68C2` · offset `$628C2`
 
-[`$4B10 PUSHNUM`](calls/4B.md#s4B10)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B10 PUSHNUM`](calls/4B.md#s4B10) | Wilson |
 
 - `18:5DB9` CALL · [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE)
 - `18:5F8D` CALL · [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE)
@@ -17004,14 +19109,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186B15"></a>
 ### `18:6B15` · offset `$62B15`
 
-[`$4AE9 StMatEl`](calls/4A.md#s4AE9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AE9 StMatEl`](calls/4A.md#s4AE9) | TI, TI SDK, Wilson |
 
 - `00:32AD` FARCALL
 
 <a id="p186B1E"></a>
 ### `18:6B1E` · offset `$62B1E`
 
-[`$4AEC STLSTVECEL`](calls/4A.md#s4AEC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AEC STLSTVECEL`](calls/4A.md#s4AEC) | Wilson |
 
 - `00:322F` FARCALL
 - `05:578F` CALL via gate `00:322F`
@@ -17019,7 +19128,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186E69"></a>
 ### `18:6E69` · offset `$62E69`
 
-[`$50D7 DispatchParserTable`](calls/50.md#s50D7)
+| Selector and name | Provenance |
+|---|---|
+| [`$50D7 DispatchParserTable`](calls/50.md#s50D7) | Research |
 
 - `18:6E4C` JR · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04)
 - `18:6E67` fallthrough · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04)
@@ -17028,7 +19139,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186F39"></a>
 ### `18:6F39` · offset `$62F39`
 
-[`$4B13 INCCURPCERREND`](calls/4B.md#s4B13)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B13 INCCURPCERREND`](calls/4B.md#s4B13) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17036,7 +19149,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186F3C"></a>
 ### `18:6F3C` · offset `$62F3C`
 
-[`$4B16 ERREND`](calls/4B.md#s4B16)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B16 ERREND`](calls/4B.md#s4B16) | Wilson |
 
 - `18:6F39` fallthrough · [`$4B13 INCCURPCERREND`](calls/4B.md#s4B13)
 - ◆ `18:7044` CALL · [`$4B31 FETCHVARA`](calls/4B.md#s4B31)
@@ -17044,14 +19159,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186F43"></a>
 ### `18:6F43` · offset `$62F43`
 
-[`$4B19 COMMAERRF`](calls/4B.md#s4B19)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B19 COMMAERRF`](calls/4B.md#s4B19) | Wilson |
 
 - `18:51F5` CALL
 
 <a id="p186F46"></a>
 ### `18:6F46` · offset `$62F46`
 
-[`$4B1C COMMAERR`](calls/4B.md#s4B1C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B1C COMMAERR`](calls/4B.md#s4B1C) | Wilson |
 
 - `00:2F9B` FARCALL
 - `07:570F` CALL via gate `00:2F9B` · [`$4E73 AsmComp`](calls/4E.md#s4E73)
@@ -17060,7 +19179,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186F51"></a>
 ### `18:6F51` · offset `$62F51`
 
-[`$4B1F STEQARG2`](calls/4B.md#s4B1F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B1F STEQARG2`](calls/4B.md#s4B1F) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17068,7 +19189,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186F57"></a>
 ### `18:6F57` · offset `$62F57`
 
-[`$4B22 STEQARG`](calls/4B.md#s4B22)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B22 STEQARG`](calls/4B.md#s4B22) | Wilson |
 
 - `18:51E8` CALL
 - `18:67F4` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
@@ -17076,7 +19199,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186F5A"></a>
 ### `18:6F5A` · offset `$62F5A`
 
-[`$4B25 INPARG`](calls/4B.md#s4B25)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B25 INPARG`](calls/4B.md#s4B25) | Wilson |
 
 - ◆ `18:6F55` JR · [`$4B1F STEQARG2`](calls/4B.md#s4B1F)
 - `18:6F57` fallthrough · [`$4B22 STEQARG`](calls/4B.md#s4B22)
@@ -17084,28 +19209,36 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186F5F"></a>
 ### `18:6F5F` · offset `$62F5F`
 
-[`$4B28 STEQARG3`](calls/4B.md#s4B28)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B28 STEQARG3`](calls/4B.md#s4B28) | Wilson |
 
 - ◆ `18:6F5B` fallthrough · [`$4B25 INPARG`](calls/4B.md#s4B25)
 
 <a id="p186F6C"></a>
 ### `18:6F6C` · offset `$62F6C`
 
-[`$4B6A STTMPEQ`](calls/4B.md#s4B6A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B6A STTMPEQ`](calls/4B.md#s4B6A) | Wilson |
 
 - ◆ `18:6F6A` fallthrough · [`$4B28 STEQARG3`](calls/4B.md#s4B28)
 
 <a id="p186FBB"></a>
 ### `18:6FBB` · offset `$62FBB`
 
-[`$4B6D FINDEOL`](calls/4B.md#s4B6D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B6D FINDEOL`](calls/4B.md#s4B6D) | Wilson |
 
 - `18:75CF` CALL
 
 <a id="p186FE2"></a>
 ### `18:6FE2` · offset `$62FE2`
 
-[`$50DA DispatchParserSubtable`](calls/50.md#s50DA)
+| Selector and name | Provenance |
+|---|---|
+| [`$50DA DispatchParserSubtable`](calls/50.md#s50DA) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17113,7 +19246,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p186FFD"></a>
 ### `18:6FFD` · offset `$62FFD`
 
-[`$4B70 BRKINC`](calls/4B.md#s4B70)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B70 BRKINC`](calls/4B.md#s4B70) | Wilson |
 
 - ◆ `18:5C21` CALL
 - ◆ `18:67AD` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
@@ -17125,7 +19260,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187000"></a>
 ### `18:7000` · offset `$63000`
 
-[`$4B73 IncFetch`](calls/4B.md#s4B73)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B73 IncFetch`](calls/4B.md#s4B73) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4B73, including Cramer's at `15:427A` (1×).
 
@@ -17159,7 +19296,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187007"></a>
 ### `18:7007` · offset `$63007`
 
-[`$4B76 CURFETCH`](calls/4B.md#s4B76)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B76 CURFETCH`](calls/4B.md#s4B76) | Wilson |
 
 - ◆ `18:5971` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
 - ◆ `18:5B25` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
@@ -17173,7 +19312,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187014"></a>
 ### `18:7014` · offset `$63014`
 
-[`$4B2B NXTFETCH`](calls/4B.md#s4B2B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B2B NXTFETCH`](calls/4B.md#s4B2B) | Wilson |
 
 - `18:40EA` CALL
 - `18:412C` CALL
@@ -17189,14 +19330,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187041"></a>
 ### `18:7041` · offset `$63041`
 
-[`$4B2E CKFETCHVAR`](calls/4B.md#s4B2E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B2E CKFETCHVAR`](calls/4B.md#s4B2E) | Wilson |
 
 - `18:67FE` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
 
 <a id="p187044"></a>
 ### `18:7044` · offset `$63044`
 
-[`$4B31 FETCHVARA`](calls/4B.md#s4B31)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B31 FETCHVARA`](calls/4B.md#s4B31) | Wilson |
 
 - `18:7041` fallthrough · [`$4B2E CKFETCHVAR`](calls/4B.md#s4B2E)
 - `18:70E3` CALL
@@ -17205,7 +19350,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18706C"></a>
 ### `18:706C` · offset `$6306C`
 
-[`$4B34 FETCHVAR`](calls/4B.md#s4B34)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B34 FETCHVAR`](calls/4B.md#s4B34) | Wilson |
 
 - ◆ `18:5E59` CALL · [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE)
 - `18:7056` JR · [`$4B31 FETCHVARA`](calls/4B.md#s4B31)
@@ -17218,7 +19365,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18708E"></a>
 ### `18:708E` · offset `$6308E`
 
-[`$4B37 CKENDLIN`](calls/4B.md#s4B37)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B37 CKENDLIN`](calls/4B.md#s4B37) | Wilson |
 
 - `00:2FA7` FARCALL
 - `07:571B` CALL via gate `00:2FA7` · [`$4E73 AsmComp`](calls/4E.md#s4E73)
@@ -17244,7 +19393,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187091"></a>
 ### `18:7091` · offset `$63091`
 
-[`$4B3A CKENDEXP`](calls/4B.md#s4B3A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B3A CKENDEXP`](calls/4B.md#s4B3A) | Wilson |
 
 - `18:4146` CALL
 - ◆ `18:6F3C` CALL · [`$4B16 ERREND`](calls/4B.md#s4B16)
@@ -17255,21 +19406,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187099"></a>
 ### `18:7099` · offset `$63099`
 
-[`$4B3D CKPARSEND`](calls/4B.md#s4B3D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B3D CKPARSEND`](calls/4B.md#s4B3D) | Wilson |
 
 - ◆ `18:67B7` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
 
 <a id="p1870A7"></a>
 ### `18:70A7` · offset `$630A7`
 
-[`$4B40 STOTYPEARG`](calls/4B.md#s4B40)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B40 STOTYPEARG`](calls/4B.md#s4B40) | Wilson |
 
 - `18:6802` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
 
 <a id="p1871DF"></a>
 ### `18:71DF` · offset `$631DF`
 
-[`$4B43 ConvDim`](calls/4B.md#s4B43)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B43 ConvDim`](calls/4B.md#s4B43) | TI, TI SDK, Wilson |
 
 - `18:712B` CALL
 - `18:7131` CALL
@@ -17277,7 +19434,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1871E2"></a>
 ### `18:71E2` · offset `$631E2`
 
-[`$4B46 ConvDim00`](calls/4B.md#s4B46)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B46 ConvDim00`](calls/4B.md#s4B46) | TI, TI SDK, Wilson |
 
 - `18:6AE6` CALL
 - ◆ `18:71DF` fallthrough · [`$4B43 ConvDim`](calls/4B.md#s4B43)
@@ -17285,7 +19444,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1871F3"></a>
 ### `18:71F3` · offset `$631F3`
 
-[`$4AEF ConvOP1`](calls/4A.md#s4AEF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AEF ConvOP1`](calls/4A.md#s4AEF) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4AEF, including easydata.8xk at `15:4C43` (1×).
 
@@ -17311,7 +19472,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187258"></a>
 ### `18:7258` · offset `$63258`
 
-[`$4B49 AHEADEQUAL`](calls/4B.md#s4B49)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B49 AHEADEQUAL`](calls/4B.md#s4B49) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17319,14 +19482,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18725C"></a>
 ### `18:725C` · offset `$6325C`
 
-[`$4B4C PARSAHEADS`](calls/4B.md#s4B4C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B4C PARSAHEADS`](calls/4B.md#s4B4C) | Wilson |
 
 - ◆ `18:5CED` CALL · [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8)
 
 <a id="p187260"></a>
 ### `18:7260` · offset `$63260`
 
-[`$4B4F PARSAHEAD`](calls/4B.md#s4B4F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B4F PARSAHEAD`](calls/4B.md#s4B4F) | Wilson |
 
 - ◆ `18:6F51` CALL · [`$4B1F STEQARG2`](calls/4B.md#s4B1F)
 - ◆ `18:6F57` CALL · [`$4B22 STEQARG`](calls/4B.md#s4B22)
@@ -17334,7 +19501,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187395"></a>
 ### `18:7395` · offset `$63395`
 
-[`$4B52 AnsName`](calls/4B.md#s4B52)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B52 AnsName`](calls/4B.md#s4B52) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `18:610A` CALL · [`$4ABF StoAns`](calls/4A.md#s4ABF)
 - ◆ `18:6635` CALL · [`$4AD7 RclAns`](calls/4A.md#s4AD7)
@@ -17342,7 +19511,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p18739E"></a>
 ### `18:739E` · offset `$6339E`
 
-[`$4B55 STOCMPREALS`](calls/4B.md#s4B55)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B55 STOCMPREALS`](calls/4B.md#s4B55) | Wilson |
 
 - `18:61FA` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
 - ◆ `18:629E` CALL · [`$4AD4 StoOther`](calls/4A.md#s4AD4)
@@ -17351,7 +19522,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187486"></a>
 ### `18:7486` · offset `$63486`
 
-[`$4B58 GETDEPTR`](calls/4B.md#s4B58)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B58 GETDEPTR`](calls/4B.md#s4B58) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17359,7 +19532,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187493"></a>
 ### `18:7493` · offset `$63493`
 
-[`$4B5B PUSH2BOPER`](calls/4B.md#s4B5B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B5B PUSH2BOPER`](calls/4B.md#s4B5B) | Wilson |
 
 - `18:585F` CALL
 - `18:591A` CALL
@@ -17380,7 +19555,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1874A3"></a>
 ### `18:74A3` · offset `$634A3`
 
-[`$4B5E POP2BOPER`](calls/4B.md#s4B5E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B5E POP2BOPER`](calls/4B.md#s4B5E) | Wilson |
 
 - `18:586F` CALL
 - ◆ `18:58CE` CALL · [`$4A98 PLOTPARS`](calls/4A.md#s4A98)
@@ -17399,7 +19576,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1874AC"></a>
 ### `18:74AC` · offset `$634AC`
 
-[`$4B61 PUSHOPER`](calls/4B.md#s4B61)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B61 PUSHOPER`](calls/4B.md#s4B61) | Wilson |
 
 - ◆ `18:5968` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
 - `18:6852` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
@@ -17408,7 +19587,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1874BD"></a>
 ### `18:74BD` · offset `$634BD`
 
-[`$4B64 POPOPER`](calls/4B.md#s4B64)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B64 POPOPER`](calls/4B.md#s4B64) | Wilson |
 
 - `18:5BD6` CALL · [`$4A9E PARSEOFF`](calls/4A.md#s4A9E), [`$4AF8 ScanExpressionSpan`](calls/4A.md#s4AF8), [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE), [`$4B04 ResumeFormulaParser`](calls/4B.md#s4B04), [`$50D7 DispatchParserTable`](calls/50.md#s50D7)
 - ◆ `18:5FDE` CALL · [`$4AFE DispatchParserToken`](calls/4A.md#s4AFE)
@@ -17424,7 +19605,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187522"></a>
 ### `18:7522` · offset `$63522`
 
-[`$4AF2 Find_Parse_Formula`](calls/4A.md#s4AF2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AF2 Find_Parse_Formula`](calls/4A.md#s4AF2) | TI, TI SDK, Wilson |
 
 - `00:3577` FARCALL
 - `03:7074` CALL via gate `00:3577`
@@ -17432,7 +19615,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187525"></a>
 ### `18:7525` · offset `$63525`
 
-[`$4AF5 PARSE_FORMULA`](calls/4A.md#s4AF5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4AF5 PARSE_FORMULA`](calls/4A.md#s4AF5) | Wilson |
 
 - `00:3217` FARCALL
 - `05:5244` CALL via gate `00:3217`
@@ -17443,7 +19628,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187EF5"></a>
 ### `18:7EF5` · offset `$63EF5`
 
-[`$4E5E ReadProgramString`](calls/4E.md#s4E5E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E5E ReadProgramString`](calls/4E.md#s4E5E) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17451,7 +19638,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187EFB"></a>
 ### `18:7EFB` · offset `$63EFB`
 
-[`$4E61 ReadProgramExpression`](calls/4E.md#s4E61)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E61 ReadProgramExpression`](calls/4E.md#s4E61) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17459,7 +19648,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187F35"></a>
 ### `18:7F35` · offset `$63F35`
 
-[`$4F45 Disp`](calls/4F.md#s4F45)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F45 Disp`](calls/4F.md#s4F45) | TI, TI SDK, Wilson |
 
 - `00:0A5B` CALL via gate `00:3EEF` · [`$4C90 forcecmd`](calls/4C.md#s4C90)
 - `00:3EEF` FARCALL
@@ -17469,7 +19660,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p187F8F"></a>
 ### `18:7F8F` · offset `$63F8F`
 
-[`$4E64 WaitAfterResult`](calls/4E.md#s4E64)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E64 WaitAfterResult`](calls/4E.md#s4E64) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17477,7 +19670,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p194000"></a>
 ### `19:4000` · offset `$64000`
 
-[`$4B79 Random`](calls/4B.md#s4B79)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B79 Random`](calls/4B.md#s4B79) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4B79, including easydata.8xk at `15:445A` (1×), probsi83.8xk at `15:4124` (1×).
 
@@ -17492,7 +19687,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19403D"></a>
 ### `19:403D` · offset `$6403D`
 
-[`$4B7C StoRand`](calls/4B.md#s4B7C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B7C StoRand`](calls/4B.md#s4B7C) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4B7C, including easydata.8xk at `15:4462` (1×).
 
@@ -17502,7 +19699,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1940C1"></a>
 ### `19:40C1` · offset `$640C1`
 
-[`$4B7F RandInit`](calls/4B.md#s4B7F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B7F RandInit`](calls/4B.md#s4B7F) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `19:406E` CALL · [`$4B7C StoRand`](calls/4B.md#s4B7C)
 - ◆ `19:427F` CALL
@@ -17511,7 +19710,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p194126"></a>
 ### `19:4126` · offset `$64126`
 
-[`$4B82 ResetStacks`](calls/4B.md#s4B82)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B82 ResetStacks`](calls/4B.md#s4B82) | WikiTI |
 
 - `00:0919` CALL via gate `00:3EAD`
 - `00:3EAD` FARCALL
@@ -17521,7 +19722,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p194139"></a>
 ### `19:4139` · offset `$64139`
 
-[`$4B85 Factorial`](calls/4B.md#s4B85)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B85 Factorial`](calls/4B.md#s4B85) | TI, TI SDK, Wilson |
 
 - `00:396D` FARCALL
 - `02:5C0A` CALL via gate `00:396D` · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077)
@@ -17529,7 +19732,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19466C"></a>
 ### `19:466C` · offset `$6466C`
 
-[`$4B8E ITSOLVER`](calls/4B.md#s4B8E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B8E ITSOLVER`](calls/4B.md#s4B8E) | Wilson |
 
 - `00:3385` FARCALL
 - `04:4D1B` CALL via gate `00:3385` · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -17537,7 +19742,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19467E"></a>
 ### `19:467E` · offset `$6467E`
 
-[`$4B91 GRITSOLVER`](calls/4B.md#s4B91)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B91 GRITSOLVER`](calls/4B.md#s4B91) | Wilson |
 
 - `00:3379` FARCALL
 - `04:4BAE` CALL via gate `00:3379` · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -17545,7 +19752,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1946A5"></a>
 ### `19:46A5` · offset `$646A5`
 
-[`$4B94 ITSOLVERB`](calls/4B.md#s4B94)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B94 ITSOLVERB`](calls/4B.md#s4B94) | Wilson |
 
 - `00:39AF` FARCALL
 - `02:6432` CALL via gate `00:39AF` · [`$467B FourExec`](calls/46.md#s467B)
@@ -17553,7 +19762,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1946BC"></a>
 ### `19:46BC` · offset `$646BC`
 
-[`$4B97 ITSOLVERNB`](calls/4B.md#s4B97)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B97 ITSOLVERNB`](calls/4B.md#s4B97) | Wilson |
 
 - `00:3985` FARCALL
 - `02:5FCC` CALL via gate `00:3985` · [`$4675 ThreeExec`](calls/46.md#s4675)
@@ -17561,7 +19772,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p194E8E"></a>
 ### `19:4E8E` · offset `$64E8E`
 
-[`$45CD PullDownChk`](calls/45.md#s45CD)
+| Selector and name | Provenance |
+|---|---|
+| [`$45CD PullDownChk`](calls/45.md#s45CD) | WikiTI |
 
 - `00:0497` CALL via gate `00:3F55` · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:3F55` FARCALL
@@ -17573,7 +19786,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p194EA9"></a>
 ### `19:4EA9` · offset `$64EA9`
 
-[`$45D0 MenuCatCommon`](calls/45.md#s45D0)
+| Selector and name | Provenance |
+|---|---|
+| [`$45D0 MenuCatCommon`](calls/45.md#s45D0) | Wilson |
 
 - `00:2F23` FARCALL
 - `07:5D58` CALL via gate `00:2F23` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17582,7 +19797,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p194ED6"></a>
 ### `19:4ED6` · offset `$64ED6`
 
-[`$45D3 ZIfCatalog`](calls/45.md#s45D3)
+| Selector and name | Provenance |
+|---|---|
+| [`$45D3 ZIfCatalog`](calls/45.md#s45D3) | Wilson |
 
 - `00:2F53` FARCALL
 - `07:5DD0` CALL via gate `00:2F53` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17590,7 +19807,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195046"></a>
 ### `19:5046` · offset `$65046`
 
-[`$45D6 ZIfMatrixMenu`](calls/45.md#s45D6)
+| Selector and name | Provenance |
+|---|---|
+| [`$45D6 ZIfMatrixMenu`](calls/45.md#s45D6) | Wilson |
 
 - `00:2F2F` FARCALL
 - `07:5D7B` CALL via gate `00:2F2F` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17601,7 +19820,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19505A"></a>
 ### `19:505A` · offset `$6505A`
 
-[`$45D9 LoadMenuNum`](calls/45.md#s45D9)
+| Selector and name | Provenance |
+|---|---|
+| [`$45D9 LoadMenuNum`](calls/45.md#s45D9) | Wilson |
 
 - `00:2E87` FARCALL
 - `07:6CFB` CALL via gate `00:2E87`
@@ -17612,7 +19833,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19505C"></a>
 ### `19:505C` · offset `$6505C`
 
-[`$45DC LoadMenuNumL`](calls/45.md#s45DC)
+| Selector and name | Provenance |
+|---|---|
+| [`$45DC LoadMenuNumL`](calls/45.md#s45DC) | Wilson |
 
 - `00:2D97` FARCALL
 - ◆ `19:505A` fallthrough · [`$45D9 LoadMenuNum`](calls/45.md#s45D9)
@@ -17622,7 +19845,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195209"></a>
 ### `19:5209` · offset `$65209`
 
-[`$5062 PrepareMenuRows`](calls/50.md#s5062)
+| Selector and name | Provenance |
+|---|---|
+| [`$5062 PrepareMenuRows`](calls/50.md#s5062) | Research |
 
 - ◆ `19:5008` CALL · [`$45CD PullDownChk`](calls/45.md#s45CD), [`$45DC LoadMenuNumL`](calls/45.md#s45DC), [`$45DF MenCatRet`](calls/45.md#s45DF)
 - ◆ `19:5597` CALL · [`$45DF MenCatRet`](calls/45.md#s45DF)
@@ -17630,21 +19855,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19521C"></a>
 ### `19:521C` · offset `$6521C`
 
-[`$505F RedrawMenuAtCursor`](calls/50.md#s505F)
+| Selector and name | Provenance |
+|---|---|
+| [`$505F RedrawMenuAtCursor`](calls/50.md#s505F) | Research |
 
 - `19:570D` CALL · [`$45DF MenCatRet`](calls/45.md#s45DF)
 
 <a id="p1952E3"></a>
 ### `19:52E3` · offset `$652E3`
 
-[`$5065 DispMenuTitle`](calls/50.md#s5065)
+| Selector and name | Provenance |
+|---|---|
+| [`$5065 DispMenuTitle`](calls/50.md#s5065) | TI |
 
 - ◆ `19:525F` CALL · [`$505F RedrawMenuAtCursor`](calls/50.md#s505F), [`$5062 PrepareMenuRows`](calls/50.md#s5062)
 
 <a id="p1954FC"></a>
 ### `19:54FC` · offset `$654FC`
 
-[`$45DF MenCatRet`](calls/45.md#s45DF)
+| Selector and name | Provenance |
+|---|---|
+| [`$45DF MenCatRet`](calls/45.md#s45DF) | Wilson |
 
 - `00:2F5F` FARCALL
 - `07:5F0D` CALL via gate `00:2F5F` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17654,7 +19885,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195845"></a>
 ### `19:5845` · offset `$65845`
 
-[`$45E2 ClassifyMenuKey`](calls/45.md#s45E2)
+| Selector and name | Provenance |
+|---|---|
+| [`$45E2 ClassifyMenuKey`](calls/45.md#s45E2) | Research |
 
 - `00:2F59` FARCALL
 - `07:5E8E` CALL via gate `00:2F59` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17663,7 +19896,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195883"></a>
 ### `19:5883` · offset `$65883`
 
-[`$45E5 MenuEdKey`](calls/45.md#s45E5)
+| Selector and name | Provenance |
+|---|---|
+| [`$45E5 MenuEdKey`](calls/45.md#s45E5) | Wilson |
 
 - `00:2F65` FARCALL
 - `07:5F4D` CALL via gate `00:2F65` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17675,7 +19910,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195BD6"></a>
 ### `19:5BD6` · offset `$65BD6`
 
-[`$45E8 SaveContextFlags`](calls/45.md#s45E8)
+| Selector and name | Provenance |
+|---|---|
+| [`$45E8 SaveContextFlags`](calls/45.md#s45E8) | Research |
 
 - `00:2F3B` FARCALL
 - `07:5D8E` CALL via gate `00:2F3B` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17685,7 +19922,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195BEF"></a>
 ### `19:5BEF` · offset `$65BEF`
 
-[`$45EB notalphnum`](calls/45.md#s45EB)
+| Selector and name | Provenance |
+|---|---|
+| [`$45EB notalphnum`](calls/45.md#s45EB) | Wilson |
 
 - `00:2F41` FARCALL
 - `07:5D91` CALL via gate `00:2F41` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17695,7 +19934,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195C14"></a>
 ### `19:5C14` · offset `$65C14`
 
-[`$45EE SaveSavedFlags`](calls/45.md#s45EE)
+| Selector and name | Provenance |
+|---|---|
+| [`$45EE SaveSavedFlags`](calls/45.md#s45EE) | Wilson |
 
 - `00:2F35` FARCALL
 - `07:5D84` CALL via gate `00:2F35` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -17706,14 +19947,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195C21"></a>
 ### `19:5C21` · offset `$65C21`
 
-[`$5068 ConditionalGraphRestore`](calls/50.md#s5068)
+| Selector and name | Provenance |
+|---|---|
+| [`$5068 ConditionalGraphRestore`](calls/50.md#s5068) | Research |
 
 - ◆ `19:5BBE` CALL
 
 <a id="p195C35"></a>
 ### `19:5C35` · offset `$65C35`
 
-[`$45F1 SetMenuFlags`](calls/45.md#s45F1)
+| Selector and name | Provenance |
+|---|---|
+| [`$45F1 SetMenuFlags`](calls/45.md#s45F1) | Wilson |
 
 - `00:3721` FARCALL
 - `19:5B5B` CALL
@@ -17722,7 +19967,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195D0C"></a>
 ### `19:5D0C` · offset `$65D0C`
 
-[`$5053 CheckIndexedEntry`](calls/50.md#s5053)
+| Selector and name | Provenance |
+|---|---|
+| [`$5053 CheckIndexedEntry`](calls/50.md#s5053) | Research |
 
 - ◆ `19:580C` CALL · [`$45DF MenCatRet`](calls/45.md#s45DF)
 - ◆ `19:587C` CALL · [`$45DF MenCatRet`](calls/45.md#s45DF)
@@ -17730,14 +19977,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p195F16"></a>
 ### `19:5F16` · offset `$65F16`
 
-[`$45F4 RstrSomeFlags`](calls/45.md#s45F4)
+| Selector and name | Provenance |
+|---|---|
+| [`$45F4 RstrSomeFlags`](calls/45.md#s45F4) | Wilson |
 
 - `00:344B` FARCALL
 
 <a id="p1960EC"></a>
 ### `19:60EC` · offset `$660EC`
 
-[`$45F7 RstrOScreen`](calls/45.md#s45F7)
+| Selector and name | Provenance |
+|---|---|
+| [`$45F7 RstrOScreen`](calls/45.md#s45F7) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $45F7, including Graph3 at `15:40B2` (1×).
 
@@ -17747,7 +19998,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19610D"></a>
 ### `19:610D` · offset `$6610D`
 
-[`$45FA SaveOScreen`](calls/45.md#s45FA)
+| Selector and name | Provenance |
+|---|---|
+| [`$45FA SaveOScreen`](calls/45.md#s45FA) | Wilson |
 
 - `00:0276` CALL via gate `00:3F97`
 - `00:3F97` FARCALL
@@ -17755,7 +20008,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19612E"></a>
 ### `19:612E` · offset `$6612E`
 
-[`$4C7B SaveDisp`](calls/4C.md#s4C7B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C7B SaveDisp`](calls/4C.md#s4C7B) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4C7B, including Graph3 at `15:44C9` (1×).
 
@@ -17766,7 +20021,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19684B"></a>
 ### `19:684B` · offset `$6684B`
 
-[`$45FD dispListName`](calls/45.md#s45FD)
+| Selector and name | Provenance |
+|---|---|
+| [`$45FD dispListName`](calls/45.md#s45FD) | Wilson |
 
 - `00:3145` FARCALL
 - `05:70B2` CALL via gate `00:3145` · [`$48F7 dispListNameY`](calls/48.md#s48F7)
@@ -17777,7 +20034,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19686D"></a>
 ### `19:686D` · offset `$6686D`
 
-[`$4600 PrevContext`](calls/46.md#s4600)
+| Selector and name | Provenance |
+|---|---|
+| [`$4600 PrevContext`](calls/46.md#s4600) | WikiTI |
 
 - `00:0B7D` CALL via gate `00:3F13`
 - `00:3F13` FARCALL
@@ -17785,7 +20044,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p196880"></a>
 ### `19:6880` · offset `$66880`
 
-[`$4603 CompareContext`](calls/46.md#s4603)
+| Selector and name | Provenance |
+|---|---|
+| [`$4603 CompareContext`](calls/46.md#s4603) | WikiTI |
 
 - `00:06F2` CALL via gate `00:3F85` · [`$4033 NewContext0`](calls/40.md#s4033)
 - `00:3F85` FARCALL
@@ -17794,7 +20055,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p19692D"></a>
 ### `19:692D` · offset `$6692D`
 
-[`$508F ForceFullScreen`](calls/50.md#s508F)
+| Selector and name | Provenance |
+|---|---|
+| [`$508F ForceFullScreen`](calls/50.md#s508F) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 17 sites for $508F, including Symbolic at `15:40B0` (1×), NoteFlio.8xk at `15:79B3` (1×), areaform.8xk at `15:407E` (1×).
 
@@ -17804,7 +20067,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1969A1"></a>
 ### `19:69A1` · offset `$669A1`
 
-[`$44EC sDone`](calls/44.md#s44EC)
+| Selector and name | Provenance |
+|---|---|
+| [`$44EC sDone`](calls/44.md#s44EC) | Wilson |
 
 - `00:3373` FARCALL
 - `04:4B12` CALL via gate `00:3373` · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -17819,7 +20084,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1969B3"></a>
 ### `19:69B3` · offset `$669B3`
 
-[`$44EF serrort`](calls/44.md#s44EF)
+| Selector and name | Provenance |
+|---|---|
+| [`$44EF serrort`](calls/44.md#s44EF) | Wilson |
 
 - `00:39FD` FARCALL
 - `02:4D24` CALL via gate `00:39FD` · [`$465A SEQSET`](calls/46.md#s465A), [`$465D SEQSOLVE`](calls/46.md#s465D)
@@ -17831,7 +20098,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p197299"></a>
 ### `19:7299` · offset `$67299`
 
-[`$50C8 UngroupVar`](calls/50.md#s50C8)
+| Selector and name | Provenance |
+|---|---|
+| [`$50C8 UngroupVar`](calls/50.md#s50C8) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17839,7 +20108,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1972C7"></a>
 ### `19:72C7` · offset `$672C7`
 
-[`$50C5 GroupAllVars`](calls/50.md#s50C5)
+| Selector and name | Provenance |
+|---|---|
+| [`$50C5 GroupAllVars`](calls/50.md#s50C5) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17847,7 +20118,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1A42DB"></a>
 ### `1A:42DB` · offset `$682DB`
 
-[`$4BA0 LogGamma`](calls/4B.md#s4BA0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BA0 LogGamma`](calls/4B.md#s4BA0) | Wilson |
 
 - `1A:43E2` CALL
 - `1A:44EF` CALL
@@ -17867,14 +20140,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1A5D01"></a>
 ### `1A:5D01` · offset `$69D01`
 
-[`$4B9A ExTest_INT`](calls/4B.md#s4B9A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B9A ExTest_INT`](calls/4B.md#s4B9A) | Wilson |
 
 - `00:346F` FARCALL
 
 <a id="p1A5EE2"></a>
 ### `1A:5EE2` · offset `$69EE2`
 
-[`$4B9D DispatchByByteOffset`](calls/4B.md#s4B9D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4B9D DispatchByByteOffset`](calls/4B.md#s4B9D) | Research |
 
 - `00:3991` FARCALL
 - `02:616E` CALL via gate `00:3991` · [`$4675 ThreeExec`](calls/46.md#s4675), [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -17886,21 +20163,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1A636D"></a>
 ### `1A:636D` · offset `$6A36D`
 
-[`$50D4 TwoVarSet`](calls/50.md#s50D4)
+| Selector and name | Provenance |
+|---|---|
+| [`$50D4 TwoVarSet`](calls/50.md#s50D4) | TI, TI SDK, Wilson |
 
 - `00:3469` FARCALL
 
 <a id="p1A6378"></a>
 ### `1A:6378` · offset `$6A378`
 
-[`$4BA3 OneVar`](calls/4B.md#s4BA3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BA3 OneVar`](calls/4B.md#s4BA3) | TI, TI SDK, Wilson |
 
 - `00:2E0F` FARCALL
 
 <a id="p1A7440"></a>
 ### `1A:7440` · offset `$6B440`
 
-[`$4BA6 ONEVARS_0`](calls/4B.md#s4BA6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BA6 ONEVARS_0`](calls/4B.md#s4BA6) | Wilson |
 
 - `00:3925` FARCALL
 - `02:50F4` CALL via gate `00:3925` · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -17909,7 +20192,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1A7542"></a>
 ### `1A:7542` · offset `$6B542`
 
-[`$4BA9 ORDSTAT`](calls/4B.md#s4BA9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BA9 ORDSTAT`](calls/4B.md#s4BA9) | Wilson |
 
 - `00:3949` FARCALL
 - `02:582C` CALL via gate `00:3949` · [`$5077 UnaryOperandDispatch`](calls/50.md#s5077), [`$507A BinaryOperandDispatch`](calls/50.md#s507A)
@@ -17920,7 +20205,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1A7AD4"></a>
 ### `1A:7AD4` · offset `$6BAD4`
 
-[`$4BAC INITSTATANS2`](calls/4B.md#s4BAC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BAC INITSTATANS2`](calls/4B.md#s4BAC) | Wilson |
 
 - `00:2DCD` FARCALL
 - `18:7BA8` CALL via gate `00:2DCD`
@@ -17928,7 +20215,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1A7E10"></a>
 ### `1A:7E10` · offset `$6BE10`
 
-[`$4BAF ANOVA_SPEC`](calls/4B.md#s4BAF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4BAF ANOVA_SPEC`](calls/4B.md#s4BAF) | Wilson |
 
 - `00:2DD3` FARCALL
 - `18:7CEA` CALL via gate `00:2DD3`
@@ -17936,7 +20225,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5100"></a>
 ### `1B:5100` · offset `$6D100`
 
-[`$4C75 AppGetCbl`](calls/4C.md#s4C75)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C75 AppGetCbl`](calls/4C.md#s4C75) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17944,7 +20235,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5125"></a>
 ### `1B:5125` · offset `$6D125`
 
-[`$4C78 AppGetCalc`](calls/4C.md#s4C78)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C78 AppGetCalc`](calls/4C.md#s4C78) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17952,7 +20245,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B538B"></a>
 ### `1B:538B` · offset `$6D38B`
 
-[`$4C1E DialogStartGetKey`](calls/4C.md#s4C1E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C1E DialogStartGetKey`](calls/4C.md#s4C1E) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17960,7 +20255,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5391"></a>
 ### `1B:5391` · offset `$6D391`
 
-[`$4C21 StartDialog_Override`](calls/4C.md#s4C21)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C21 StartDialog_Override`](calls/4C.md#s4C21) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17968,28 +20265,36 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5396"></a>
 ### `1B:5396` · offset `$6D396`
 
-[`$4C03 StartDialog`](calls/4C.md#s4C03)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C03 StartDialog`](calls/4C.md#s4C03) | WikiTI |
 
 - `1B:5506` JP · [`$4C1B ForceDialogKeypress`](calls/4C.md#s4C1B), [`$4C1E DialogStartGetKey`](calls/4C.md#s4C1E), [`$4C21 StartDialog_Override`](calls/4C.md#s4C21), [`$4D3E StartDialogWithIndex`](calls/4D.md#s4D3E)
 
 <a id="p1B5397"></a>
 ### `1B:5397` · offset `$6D397`
 
-[`$4D3E StartDialogWithIndex`](calls/4D.md#s4D3E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D3E StartDialogWithIndex`](calls/4D.md#s4D3E) | Research |
 
 - ◆ `1B:5396` fallthrough · [`$4C03 StartDialog`](calls/4C.md#s4C03)
 
 <a id="p1B5444"></a>
 ### `1B:5444` · offset `$6D444`
 
-[`$4C1B ForceDialogKeypress`](calls/4C.md#s4C1B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C1B ForceDialogKeypress`](calls/4C.md#s4C1B) | WikiTI |
 
 - `1B:543B` JR · [`$4C1E DialogStartGetKey`](calls/4C.md#s4C1E), [`$4C21 StartDialog_Override`](calls/4C.md#s4C21), [`$4D3E StartDialogWithIndex`](calls/4D.md#s4D3E)
 
 <a id="p1B5657"></a>
 ### `1B:5657` · offset `$6D657`
 
-[`$4C06 DialogInit`](calls/4C.md#s4C06)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C06 DialogInit`](calls/4C.md#s4C06) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -17997,14 +20302,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5674"></a>
 ### `1B:5674` · offset `$6D674`
 
-[`$4C2A ResDialogCallback`](calls/4C.md#s4C2A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C2A ResDialogCallback`](calls/4C.md#s4C2A) | WikiTI |
 
 - `1B:5671` fallthrough · [`$4C06 DialogInit`](calls/4C.md#s4C06)
 
 <a id="p1B5679"></a>
 ### `1B:5679` · offset `$6D679`
 
-[`$4FE1 ResDialogKeyOverride`](calls/4F.md#s4FE1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FE1 ResDialogKeyOverride`](calls/4F.md#s4FE1) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18012,21 +20321,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5690"></a>
 ### `1B:5690` · offset `$6D690`
 
-[`$4C15 SetDialogKeyOverride`](calls/4C.md#s4C15)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C15 SetDialogKeyOverride`](calls/4C.md#s4C15) | WikiTI |
 
 - ◆ `1B:5391` CALL · [`$4C21 StartDialog_Override`](calls/4C.md#s4C21)
 
 <a id="p1B569B"></a>
 ### `1B:569B` · offset `$6D69B`
 
-[`$4C18 ResDialogKeyOverride`](calls/4C.md#s4C18)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C18 ResDialogKeyOverride`](calls/4C.md#s4C18) | WikiTI |
 
 - ◆ `1B:539A` CALL · [`$4D3E StartDialogWithIndex`](calls/4D.md#s4D3E)
 
 <a id="p1B56A0"></a>
 ### `1B:56A0` · offset `$6D6A0`
 
-[`$4C24 CallDialogCallback`](calls/4C.md#s4C24)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C24 CallDialogCallback`](calls/4C.md#s4C24) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18034,7 +20349,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B56AC"></a>
 ### `1B:56AC` · offset `$6D6AC`
 
-[`$4C27 SetDialogCallback`](calls/4C.md#s4C27)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C27 SetDialogCallback`](calls/4C.md#s4C27) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18042,21 +20359,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B56BC"></a>
 ### `1B:56BC` · offset `$6D6BC`
 
-[`$4C09 GetDialogNumOP1`](calls/4C.md#s4C09)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C09 GetDialogNumOP1`](calls/4C.md#s4C09) | WikiTI |
 
 - ◆ `1B:56EC` CALL · [`$4C2D CopyDialogNum`](calls/4C.md#s4C2D)
 
 <a id="p1B56CA"></a>
 ### `1B:56CA` · offset `$6D6CA`
 
-[`$4C0C SetDialogNumOP1`](calls/4C.md#s4C0C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C0C SetDialogNumOP1`](calls/4C.md#s4C0C) | WikiTI |
 
 - ◆ `1B:56F1` JR · [`$4C2D CopyDialogNum`](calls/4C.md#s4C2D)
 
 <a id="p1B56DF"></a>
 ### `1B:56DF` · offset `$6D6DF`
 
-[`$4C0F GetDialogNumHL`](calls/4C.md#s4C0F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C0F GetDialogNumHL`](calls/4C.md#s4C0F) | WikiTI |
 
 - ◆ `1B:56BC` CALL · [`$4C09 GetDialogNumOP1`](calls/4C.md#s4C09)
 - ◆ `1B:56CA` CALL · [`$4C0C SetDialogNumOP1`](calls/4C.md#s4C0C)
@@ -18064,7 +20387,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B56EA"></a>
 ### `1B:56EA` · offset `$6D6EA`
 
-[`$4C2D CopyDialogNum`](calls/4C.md#s4C2D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C2D CopyDialogNum`](calls/4C.md#s4C2D) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18072,7 +20397,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B56F3"></a>
 ### `1B:56F3` · offset `$6D6F3`
 
-[`$4C12 CheckInclusiveBounds`](calls/4C.md#s4C12)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C12 CheckInclusiveBounds`](calls/4C.md#s4C12) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18080,7 +20407,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5743"></a>
 ### `1B:5743` · offset `$6D743`
 
-[`$4C5D MatchDialogByte`](calls/4C.md#s4C5D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C5D MatchDialogByte`](calls/4C.md#s4C5D) | Research |
 
 - ◆ `1B:514A` CALL · [`$4C1B ForceDialogKeypress`](calls/4C.md#s4C1B)
 - ◆ `1B:544F` CALL · [`$4C1B ForceDialogKeypress`](calls/4C.md#s4C1B), [`$4C1E DialogStartGetKey`](calls/4C.md#s4C1E), [`$4C21 StartDialog_Override`](calls/4C.md#s4C21), [`$4D3E StartDialogWithIndex`](calls/4D.md#s4D3E)
@@ -18089,7 +20418,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5762"></a>
 ### `1B:5762` · offset `$6D762`
 
-[`$4C96 Get_NumKey`](calls/4C.md#s4C96)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C96 Get_NumKey`](calls/4C.md#s4C96) | WikiTI, Wilson |
 
 - `1B:5769` JR
 - `1B:577E` JR
@@ -18100,7 +20431,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B57BA"></a>
 ### `1B:57BA` · offset `$6D7BA`
 
-[`$4D2F initsmalleditlinevar`](calls/4D.md#s4D2F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D2F initsmalleditlinevar`](calls/4D.md#s4D2F) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18108,7 +20441,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B57C4"></a>
 ### `1B:57C4` · offset `$6D7C4`
 
-[`$4D32 initsmalleditlineop1`](calls/4D.md#s4D32)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D32 initsmalleditlineop1`](calls/4D.md#s4D32) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18116,7 +20451,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B57CE"></a>
 ### `1B:57CE` · offset `$6D7CE`
 
-[`$4CA5 initsmalleditline`](calls/4C.md#s4CA5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CA5 initsmalleditline`](calls/4C.md#s4CA5) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18124,7 +20461,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B57E1"></a>
 ### `1B:57E1` · offset `$6D7E1`
 
-[`$4E1F startsmalleditreturn`](calls/4E.md#s4E1F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E1F startsmalleditreturn`](calls/4E.md#s4E1F) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18132,7 +20471,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B57F0"></a>
 ### `1B:57F0` · offset `$6D7F0`
 
-[`$4CA8 startsmalledit`](calls/4C.md#s4CA8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CA8 startsmalledit`](calls/4C.md#s4CA8) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18140,7 +20481,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B58CB"></a>
 ### `1B:58CB` · offset `$6D8CB`
 
-[`$4CAB RouteEditorKey`](calls/4C.md#s4CAB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CAB RouteEditorKey`](calls/4C.md#s4CAB) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18148,14 +20491,20 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5A2C"></a>
 ### `1B:5A2C` · offset `$6DA2C`
 
-[`$4CC3 SaveEditorDisplay`](calls/4C.md#s4CC3), [`$4CE7 SaveEditorDisplay`](calls/4C.md#s4CE7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CC3 SaveEditorDisplay`](calls/4C.md#s4CC3) | Research |
+| [`$4CE7 SaveEditorDisplay`](calls/4C.md#s4CE7) | Research |
 
 - ◆ `1B:6409` CALL · [`$4D2C CheckEditorRestore`](calls/4D.md#s4D2C)
 
 <a id="p1B5A44"></a>
 ### `1B:5A44` · offset `$6DA44`
 
-[`$4CC0 RestoreEditorFrame`](calls/4C.md#s4CC0), [`$4CE4 RestoreEditorFrame`](calls/4C.md#s4CE4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CC0 RestoreEditorFrame`](calls/4C.md#s4CC0) | Research |
+| [`$4CE4 RestoreEditorFrame`](calls/4C.md#s4CE4) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18163,7 +20512,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5A56"></a>
 ### `1B:5A56` · offset `$6DA56`
 
-[`$4CA2 ReleaseSedit`](calls/4C.md#s4CA2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CA2 ReleaseSedit`](calls/4C.md#s4CA2) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18171,7 +20522,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5A7B"></a>
 ### `1B:5A7B` · offset `$6DA7B`
 
-[`$4CBD DoNothing`](calls/4C.md#s4CBD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CBD DoNothing`](calls/4C.md#s4CBD) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18179,7 +20532,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5A7C"></a>
 ### `1B:5A7C` · offset `$6DA7C`
 
-[`$4CC6 EnterSmallEditor`](calls/4C.md#s4CC6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CC6 EnterSmallEditor`](calls/4C.md#s4CC6) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18187,21 +20542,28 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5A89"></a>
 ### `1B:5A89` · offset `$6DA89`
 
-[`$4CBA RestoreEditorDisplay`](calls/4C.md#s4CBA), [`$4CDE RestoreEditorDisplay`](calls/4C.md#s4CDE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CBA RestoreEditorDisplay`](calls/4C.md#s4CBA) | Research |
+| [`$4CDE RestoreEditorDisplay`](calls/4C.md#s4CDE) | Research |
 
 - ◆ `1B:6406` JP · [`$4D2C CheckEditorRestore`](calls/4D.md#s4D2C)
 
 <a id="p1B5AC3"></a>
 ### `1B:5AC3` · offset `$6DAC3`
 
-[`$4CF0 LocatePreviousEditorToken`](calls/4C.md#s4CF0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CF0 LocatePreviousEditorToken`](calls/4C.md#s4CF0) | Research |
 
 - ◆ `1B:5DC1` CALL · [`$4CF6 InitializeEditorWithMode`](calls/4C.md#s4CF6)
 
 <a id="p1B5AE1"></a>
 ### `1B:5AE1` · offset `$6DAE1`
 
-[`$4CD2 RenderBeforeCursor`](calls/4C.md#s4CD2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CD2 RenderBeforeCursor`](calls/4C.md#s4CD2) | Research |
 
 - `1B:5978` CALL · [`$4CAB RouteEditorKey`](calls/4C.md#s4CAB)
 - ◆ `1B:5AC6` JR · [`$4CF0 LocatePreviousEditorToken`](calls/4C.md#s4CF0)
@@ -18210,7 +20572,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5B53"></a>
 ### `1B:5B53` · offset `$6DB53`
 
-[`$4CCF BlankToEditorEdge`](calls/4C.md#s4CCF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CCF BlankToEditorEdge`](calls/4C.md#s4CCF) | Research |
 
 - `00:3C1F` FARCALL
 - `01:5C59` CALL via gate `00:3C1F` · [`$4552 EraseEOL`](calls/45.md#s4552)
@@ -18222,7 +20586,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5BD7"></a>
 ### `1B:5BD7` · offset `$6DBD7`
 
-[`$4CF3 PrepareEditorCursor`](calls/4C.md#s4CF3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CF3 PrepareEditorCursor`](calls/4C.md#s4CF3) | Research |
 
 - `00:30AF` FARCALL
 - `06:46AB` CALL via gate `00:30AF` · [`$494E InsDisp`](calls/49.md#s494E)
@@ -18237,7 +20603,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5C50"></a>
 ### `1B:5C50` · offset `$6DC50`
 
-[`$4CB7 RestorePenColumn`](calls/4C.md#s4CB7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CB7 RestorePenColumn`](calls/4C.md#s4CB7) | Research |
 
 - `00:36F1` FARCALL
 - `03:4A03` CALL via gate `00:36F1`
@@ -18245,7 +20613,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5C59"></a>
 ### `1B:5C59` · offset `$6DC59`
 
-[`$4CCC RenderEditorTail`](calls/4C.md#s4CCC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CCC RenderEditorTail`](calls/4C.md#s4CCC) | Research |
 
 - `00:3C5B` FARCALL
 - `01:62F6` CALL via gate `00:3C5B` · [`$45A9 fdispEOL`](calls/45.md#s45A9)
@@ -18256,7 +20626,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5CF4"></a>
 ### `1B:5CF4` · offset `$6DCF4`
 
-[`$4CC9 InitializeEditorZero`](calls/4C.md#s4CC9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CC9 InitializeEditorZero`](calls/4C.md#s4CC9) | Research |
 
 - `00:3BEF` FARCALL
 - `01:57FA` CALL via gate `00:3BEF` · [`$4519 putbuf1`](calls/45.md#s4519)
@@ -18265,7 +20637,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5CF5"></a>
 ### `1B:5CF5` · offset `$6DCF5`
 
-[`$4CF6 InitializeEditorWithMode`](calls/4C.md#s4CF6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CF6 InitializeEditorWithMode`](calls/4C.md#s4CF6) | Research |
 
 - `1B:59F1` CALL · [`$4CAB RouteEditorKey`](calls/4C.md#s4CAB)
 - ◆ `1B:5CF4` fallthrough · [`$4CC9 InitializeEditorZero`](calls/4C.md#s4CC9)
@@ -18273,7 +20647,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5DCC"></a>
 ### `1B:5DCC` · offset `$6DDCC`
 
-[`$4CB4 SStringLength`](calls/4C.md#s4CB4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CB4 SStringLength`](calls/4C.md#s4CB4) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4CB4, including Graph3 at `15:4523` (5×), PlySmlt2.8xk at `15:4FE0` (4×), conicgrz.8xk at `15:4AFF` (2×).
 
@@ -18284,7 +20660,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5DE4"></a>
 ### `1B:5DE4` · offset `$6DDE4`
 
-[`$4CF9 DrawEditorTokenBackward`](calls/4C.md#s4CF9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CF9 DrawEditorTokenBackward`](calls/4C.md#s4CF9) | Research |
 
 - `00:308B` FARCALL
 - `06:4518` CALL via gate `00:308B` · [`$493F CursorLeft`](calls/49.md#s493F)
@@ -18292,14 +20670,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5DEA"></a>
 ### `1B:5DEA` · offset `$6DDEA`
 
-[`$4CD5 MeasureEditorToken`](calls/4C.md#s4CD5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CD5 MeasureEditorToken`](calls/4C.md#s4CD5) | Research |
 
 - `1B:5B02` CALL · [`$4CD2 RenderBeforeCursor`](calls/4C.md#s4CD2), [`$4CF0 LocatePreviousEditorToken`](calls/4C.md#s4CF0)
 
 <a id="p1B5EC9"></a>
 ### `1B:5EC9` · offset `$6DEC9`
 
-[`$4CFC SeekEditorStart`](calls/4C.md#s4CFC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CFC SeekEditorStart`](calls/4C.md#s4CFC) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18307,7 +20689,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5F15"></a>
 ### `1B:5F15` · offset `$6DF15`
 
-[`$4CFF SeekEditorEnd`](calls/4C.md#s4CFF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CFF SeekEditorEnd`](calls/4C.md#s4CFF) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18315,7 +20699,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5F56"></a>
 ### `1B:5F56` · offset `$6DF56`
 
-[`$4D02 CursorLeftRedraw`](calls/4D.md#s4D02)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D02 CursorLeftRedraw`](calls/4D.md#s4D02) | Research |
 
 - `00:3097` FARCALL
 - `06:4529` CALL via gate `00:3097` · [`$493F CursorLeft`](calls/49.md#s493F)
@@ -18323,7 +20709,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B5FC6"></a>
 ### `1B:5FC6` · offset `$6DFC6`
 
-[`$4D05 RedrawFollowingText`](calls/4D.md#s4D05)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D05 RedrawFollowingText`](calls/4D.md#s4D05) | Research |
 
 - `00:3091` FARCALL
 - `06:4525` CALL via gate `00:3091` · [`$493F CursorLeft`](calls/49.md#s493F)
@@ -18336,7 +20724,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6005"></a>
 ### `1B:6005` · offset `$6E005`
 
-[`$4D08 RenderSmallTokenString`](calls/4D.md#s4D08)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D08 RenderSmallTokenString`](calls/4D.md#s4D08) | Research |
 
 - `00:30B5` FARCALL
 - `06:47E9` CALL via gate `00:30B5` · [`$4960 PutTokString`](calls/49.md#s4960)
@@ -18346,7 +20736,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B600C"></a>
 ### `1B:600C` · offset `$6E00C`
 
-[`$4D0B RedrawAfterInsert`](calls/4D.md#s4D0B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D0B RedrawAfterInsert`](calls/4D.md#s4D0B) | Research |
 
 - `00:30A9` FARCALL
 - `06:46A3` CALL via gate `00:30A9` · [`$494E InsDisp`](calls/49.md#s494E)
@@ -18354,7 +20746,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6048"></a>
 ### `1B:6048` · offset `$6E048`
 
-[`$4D0E WalkCountedField`](calls/4D.md#s4D0E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D0E WalkCountedField`](calls/4D.md#s4D0E) | Research |
 
 - ◆ `1B:6008` CALL · [`$4D08 RenderSmallTokenString`](calls/4D.md#s4D08)
 - ◆ `1B:603C` CALL · [`$4D0B RedrawAfterInsert`](calls/4D.md#s4D0B)
@@ -18362,14 +20756,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6067"></a>
 ### `1B:6067` · offset `$6E067`
 
-[`$4D11 HandleEditorCharacter`](calls/4D.md#s4D11)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D11 HandleEditorCharacter`](calls/4D.md#s4D11) | Research |
 
 - ◆ `1B:604F` CALL · [`$4D0E WalkCountedField`](calls/4D.md#s4D0E)
 
 <a id="p1B60A1"></a>
 ### `1B:60A1` · offset `$6E0A1`
 
-[`$4D14 AdvanceEditorLine`](calls/4D.md#s4D14)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D14 AdvanceEditorLine`](calls/4D.md#s4D14) | Research |
 
 - `00:309D` FARCALL
 - `06:456F` CALL via gate `00:309D` · [`$4942 cursorRight`](calls/49.md#s4942)
@@ -18381,14 +20779,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B60E9"></a>
 ### `1B:60E9` · offset `$6E0E9`
 
-[`$4D17 PrepareEditorScroll`](calls/4D.md#s4D17)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D17 PrepareEditorScroll`](calls/4D.md#s4D17) | Research |
 
 - `1B:60C4` CALL · [`$4D14 AdvanceEditorLine`](calls/4D.md#s4D14)
 
 <a id="p1B610D"></a>
 ### `1B:610D` · offset `$6E10D`
 
-[`$4D1A RetreatEditorLine`](calls/4D.md#s4D1A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D1A RetreatEditorLine`](calls/4D.md#s4D1A) | Research |
 
 - `1B:5E07` CALL · [`$4CD5 MeasureEditorToken`](calls/4C.md#s4CD5), [`$4CF9 DrawEditorTokenBackward`](calls/4C.md#s4CF9)
 - ◆ `1B:5E89` CALL · [`$4CD5 MeasureEditorToken`](calls/4C.md#s4CD5), [`$4CF9 DrawEditorTokenBackward`](calls/4C.md#s4CF9)
@@ -18396,14 +20798,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6144"></a>
 ### `1B:6144` · offset `$6E144`
 
-[`$4D1D ScrollEditorUpOrDown`](calls/4D.md#s4D1D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D1D ScrollEditorUpOrDown`](calls/4D.md#s4D1D) | Research |
 
 - `1B:611E` CALL · [`$4D1A RetreatEditorLine`](calls/4D.md#s4D1A)
 
 <a id="p1B6211"></a>
 ### `1B:6211` · offset `$6E211`
 
-[`$4D20 RenderTailToBottom`](calls/4D.md#s4D20)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D20 RenderTailToBottom`](calls/4D.md#s4D20) | Research |
 
 - `00:30A3` FARCALL
 - `06:4597` CALL via gate `00:30A3`
@@ -18411,14 +20817,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6247"></a>
 ### `1B:6247` · offset `$6E247`
 
-[`$4D23 FinishEditorLines`](calls/4D.md#s4D23)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D23 FinishEditorLines`](calls/4D.md#s4D23) | Research |
 
 - ◆ `1B:5FF3` CALL · [`$4D05 RedrawFollowingText`](calls/4D.md#s4D05)
 
 <a id="p1B626E"></a>
 ### `1B:626E` · offset `$6E26E`
 
-[`$4D35 initsmalleditboxvar`](calls/4D.md#s4D35)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D35 initsmalleditboxvar`](calls/4D.md#s4D35) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18426,7 +20836,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6278"></a>
 ### `1B:6278` · offset `$6E278`
 
-[`$4D38 initsmalleditboxop1`](calls/4D.md#s4D38)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D38 initsmalleditboxop1`](calls/4D.md#s4D38) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18434,7 +20846,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6282"></a>
 ### `1B:6282` · offset `$6E282`
 
-[`$4CDB initsmalleditBox`](calls/4C.md#s4CDB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CDB initsmalleditBox`](calls/4C.md#s4CDB) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18442,7 +20856,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6295"></a>
 ### `1B:6295` · offset `$6E295`
 
-[`$4CE1 EmptyHook`](calls/4C.md#s4CE1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CE1 EmptyHook`](calls/4C.md#s4CE1) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18450,7 +20866,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B63D3"></a>
 ### `1B:63D3` · offset `$6E3D3`
 
-[`$4CEA InitializeEquationEditor`](calls/4C.md#s4CEA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4CEA InitializeEquationEditor`](calls/4C.md#s4CEA) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18458,7 +20876,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B63EE"></a>
 ### `1B:63EE` · offset `$6E3EE`
 
-[`$4E2B errchkalphabox`](calls/4E.md#s4E2B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E2B errchkalphabox`](calls/4E.md#s4E2B) | Wilson |
 
 - ◆ `1B:5A86` JP · [`$4CC6 EnterSmallEditor`](calls/4C.md#s4CC6)
 - `1B:63EB` fallthrough · [`$4CEA InitializeEquationEditor`](calls/4C.md#s4CEA)
@@ -18466,21 +20886,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B63F3"></a>
 ### `1B:63F3` · offset `$6E3F3`
 
-[`$4E2E RebuildCellBox`](calls/4E.md#s4E2E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E2E RebuildCellBox`](calls/4E.md#s4E2E) | Research |
 
 - ◆ `1B:63EE` CALL · [`$4E2B errchkalphabox`](calls/4E.md#s4E2B)
 
 <a id="p1B6406"></a>
 ### `1B:6406` · offset `$6E406`
 
-[`$4D2C CheckEditorRestore`](calls/4D.md#s4D2C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D2C CheckEditorRestore`](calls/4D.md#s4D2C) | Research |
 
 - `1B:5AA5` CALL · [`$4CBA RestoreEditorDisplay`](calls/4C.md#s4CBA), [`$4CDE RestoreEditorDisplay`](calls/4C.md#s4CDE)
 
 <a id="p1B642E"></a>
 ### `1B:642E` · offset `$6E42E`
 
-[`$4D59 IndexTimesTwelve`](calls/4D.md#s4D59)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D59 IndexTimesTwelve`](calls/4D.md#s4D59) | Research |
 
 - ◆ `1B:65A8` CALL · [`$4D5C ClearRect`](calls/4D.md#s4D5C), [`$4D5F InvertRect`](calls/4D.md#s4D5F), [`$4D62 FillRect`](calls/4D.md#s4D62)
 - ◆ `1B:672F` CALL · [`$4D9B DisplayImage`](calls/4D.md#s4D9B)
@@ -18488,7 +20914,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B643A"></a>
 ### `1B:643A` · offset `$6E43A`
 
-[`$4D89 FillRectPattern`](calls/4D.md#s4D89)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D89 FillRectPattern`](calls/4D.md#s4D89) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18496,14 +20924,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6512"></a>
 ### `1B:6512` · offset `$6E512`
 
-[`$4D86 EraseRectBorder`](calls/4D.md#s4D86)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D86 EraseRectBorder`](calls/4D.md#s4D86) | TI, TI SDK, WikiTI, Wilson |
 
 - `1B:6B7D` CALL · [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
 
 <a id="p1B6516"></a>
 ### `1B:6516` · offset `$6E516`
 
-[`$4D7D DrawRectBorder`](calls/4D.md#s4D7D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D7D DrawRectBorder`](calls/4D.md#s4D7D) | TI, TI SDK, WikiTI, Wilson |
 
 - ◆ `1B:654D` CALL · [`$4D8C DrawRectBorderClear`](calls/4D.md#s4D8C)
 - `1B:6B79` CALL · [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
@@ -18512,7 +20944,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B654B"></a>
 ### `1B:654B` · offset `$6E54B`
 
-[`$4D8C DrawRectBorderClear`](calls/4D.md#s4D8C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D8C DrawRectBorderClear`](calls/4D.md#s4D8C) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18520,7 +20954,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6556"></a>
 ### `1B:6556` · offset `$6E556`
 
-[`$4D5C ClearRect`](calls/4D.md#s4D5C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D5C ClearRect`](calls/4D.md#s4D5C) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 5 sites for $4D5C, including Symbolic at `15:4212` (3×), easydata.8xk at `12:4087` (1×), learnchk.8xk at `15:6E5A` (1×).
 
@@ -18531,7 +20967,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B655A"></a>
 ### `1B:655A` · offset `$6E55A`
 
-[`$4D62 FillRect`](calls/4D.md#s4D62)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D62 FillRect`](calls/4D.md#s4D62) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 6 sites for $4D62, including Symbolic at `15:41EE` (3×), Symbolic at `15:41F7` (3×), Symbolic at `15:4200` (3×).
 
@@ -18540,7 +20978,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B655E"></a>
 ### `1B:655E` · offset `$6E55E`
 
-[`$4D5F InvertRect`](calls/4D.md#s4D5F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D5F InvertRect`](calls/4D.md#s4D5F) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 5 sites for $4D5F, including areaform.8xk at `15:40EB` (1×), guescoef019.8xk at `15:6647` (1×), solveit.8xk at `15:5817` (1×).
 
@@ -18549,7 +20989,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B668E"></a>
 ### `1B:668E` · offset `$6E68E`
 
-[`$4D9B DisplayImage`](calls/4D.md#s4D9B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D9B DisplayImage`](calls/4D.md#s4D9B) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 13 sites for $4D9B, including Omnicalc at `15:40E3` (1×), Omnicalc at `15:40F7` (1×), NoteFlio.8xk at `15:7A07` (1×).
 
@@ -18559,7 +21001,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B68A6"></a>
 ### `1B:68A6` · offset `$6E8A6`
 
-[`$4D9E MergeMaskedPixels`](calls/4D.md#s4D9E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D9E MergeMaskedPixels`](calls/4D.md#s4D9E) | Research |
 
 - ◆ `1B:67D9` CALL · [`$4D9B DisplayImage`](calls/4D.md#s4D9B)
 - `1B:685F` CALL · [`$4D9B DisplayImage`](calls/4D.md#s4D9B)
@@ -18567,7 +21011,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B68E5"></a>
 ### `1B:68E5` · offset `$6E8E5`
 
-[`$4E43 initalphabox`](calls/4E.md#s4E43)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E43 initalphabox`](calls/4E.md#s4E43) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18575,35 +21021,45 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6904"></a>
 ### `1B:6904` · offset `$6E904`
 
-[`$4E1C RunCellSelectionLoop`](calls/4E.md#s4E1C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E1C RunCellSelectionLoop`](calls/4E.md#s4E1C) | Research |
 
 - `1B:6916` JR
 
 <a id="p1B6937"></a>
 ### `1B:6937` · offset `$6E937`
 
-[`$4E22 TranslateCellAction`](calls/4E.md#s4E22)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E22 TranslateCellAction`](calls/4E.md#s4E22) | Research |
 
 - `1B:58DB` CALL · [`$4CAB RouteEditorKey`](calls/4C.md#s4CAB)
 
 <a id="p1B6943"></a>
 ### `1B:6943` · offset `$6E943`
 
-[`$4DD1 setmodecellflag`](calls/4D.md#s4DD1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DD1 setmodecellflag`](calls/4D.md#s4DD1) | Wilson |
 
 - ◆ `1B:6949` CALL · [`$4DD4 resetmodecellflag`](calls/4D.md#s4DD4)
 
 <a id="p1B6949"></a>
 ### `1B:6949` · offset `$6E949`
 
-[`$4DD4 resetmodecellflag`](calls/4D.md#s4DD4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DD4 resetmodecellflag`](calls/4D.md#s4DD4) | Wilson |
 
 - `1B:6AC2` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 
 <a id="p1B694F"></a>
 ### `1B:694F` · offset `$6E94F`
 
-[`$4E3D iscurmodecellset`](calls/4E.md#s4E3D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E3D iscurmodecellset`](calls/4E.md#s4E3D) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18611,7 +21067,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6952"></a>
 ### `1B:6952` · offset `$6E952`
 
-[`$4DD7 ismodecellset`](calls/4D.md#s4DD7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DD7 ismodecellset`](calls/4D.md#s4DD7) | Wilson |
 
 - ◆ `1B:694F` fallthrough · [`$4E3D iscurmodecellset`](calls/4E.md#s4E3D)
 - `1B:6CA5` CALL
@@ -18619,14 +21077,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6957"></a>
 ### `1B:6957` · offset `$6E957`
 
-[`$4E19 CurrentCellBitmapByte`](calls/4E.md#s4E19)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E19 CurrentCellBitmapByte`](calls/4E.md#s4E19) | Research |
 
 - `1B:6A93` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 
 <a id="p1B695A"></a>
 ### `1B:695A` · offset `$6E95A`
 
-[`$4DDA getmodecellflag`](calls/4D.md#s4DDA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DDA getmodecellflag`](calls/4D.md#s4DDA) | Wilson |
 
 - ◆ `1B:6943` CALL · [`$4DD1 setmodecellflag`](calls/4D.md#s4DD1)
 - ◆ `1B:6952` CALL · [`$4DD7 ismodecellset`](calls/4D.md#s4DD7)
@@ -18635,7 +21097,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6985"></a>
 ### `1B:6985` · offset `$6E985`
 
-[`$4E31 ReadTableHeaderOrRecord`](calls/4E.md#s4E31)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E31 ReadTableHeaderOrRecord`](calls/4E.md#s4E31) | Research |
 
 - ◆ `1B:695E` CALL · [`$4DDA getmodecellflag`](calls/4D.md#s4DDA)
 - ◆ `1B:69C4` CALL · [`$4E49 LoadCellRecord`](calls/4E.md#s4E49)
@@ -18645,7 +21109,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B69AB"></a>
 ### `1B:69AB` · offset `$6E9AB`
 
-[`$4DDD LoadCurrentCell`](calls/4D.md#s4DDD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DDD LoadCurrentCell`](calls/4D.md#s4DDD) | Research |
 
 - ◆ `1B:69CF` CALL · [`$4DE6 PrepareCellCursor`](calls/4D.md#s4DE6)
 - ◆ `1B:6A00` CALL · [`$4E25 ResolveCellNeighbor`](calls/4E.md#s4E25)
@@ -18654,7 +21120,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B69AE"></a>
 ### `1B:69AE` · offset `$6E9AE`
 
-[`$4E49 LoadCellRecord`](calls/4E.md#s4E49)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E49 LoadCellRecord`](calls/4E.md#s4E49) | Research |
 
 - ◆ `1B:69AB` fallthrough · [`$4DDD LoadCurrentCell`](calls/4D.md#s4DDD)
 - ◆ `1B:6ADF` CALL · [`$4E10 BlinkCellToOff`](calls/4E.md#s4E10)
@@ -18667,7 +21135,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B69CE"></a>
 ### `1B:69CE` · offset `$6E9CE`
 
-[`$4DE6 PrepareCellCursor`](calls/4D.md#s4DE6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DE6 PrepareCellCursor`](calls/4D.md#s4DE6) | Research |
 
 - `1B:5804` CALL · [`$4CA8 startsmalledit`](calls/4C.md#s4CA8)
 - `1B:5811` CALL · [`$4CAB RouteEditorKey`](calls/4C.md#s4CAB), [`$4CBA RestoreEditorDisplay`](calls/4C.md#s4CBA), [`$4CDE RestoreEditorDisplay`](calls/4C.md#s4CDE), [`$4E2B errchkalphabox`](calls/4E.md#s4E2B)
@@ -18676,21 +21146,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B69EC"></a>
 ### `1B:69EC` · offset `$6E9EC`
 
-[`$4DE0 CellBoxManager`](calls/4D.md#s4DE0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DE0 CellBoxManager`](calls/4D.md#s4DE0) | Wilson |
 
 - ◆ `1B:6907` CALL · [`$4E1C RunCellSelectionLoop`](calls/4E.md#s4E1C)
 
 <a id="p1B69EF"></a>
 ### `1B:69EF` · offset `$6E9EF`
 
-[`$4DE3 startnewcell`](calls/4D.md#s4DE3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DE3 startnewcell`](calls/4D.md#s4DE3) | Wilson |
 
 - ◆ `1B:69EC` fallthrough · [`$4DE0 CellBoxManager`](calls/4D.md#s4DE0)
 
 <a id="p1B69F9"></a>
 ### `1B:69F9` · offset `$6E9F9`
 
-[`$4E25 ResolveCellNeighbor`](calls/4E.md#s4E25)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E25 ResolveCellNeighbor`](calls/4E.md#s4E25) | Research |
 
 - `1B:58D8` CALL · [`$4CAB RouteEditorKey`](calls/4C.md#s4CAB)
 - ◆ `1B:69F6` fallthrough · [`$4DE3 startnewcell`](calls/4D.md#s4DE3)
@@ -18698,7 +21174,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6A30"></a>
 ### `1B:6A30` · offset `$6EA30`
 
-[`$4E3A eraseallcells`](calls/4E.md#s4E3A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E3A eraseallcells`](calls/4E.md#s4E3A) | Wilson |
 
 - `1B:6A4A` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 - `1B:6A66` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
@@ -18706,14 +21184,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6A43"></a>
 ### `1B:6A43` · offset `$6EA43`
 
-[`$4E28 CellkHandle`](calls/4E.md#s4E28)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E28 CellkHandle`](calls/4E.md#s4E28) | Wilson |
 
 - ◆ `1B:693C` CALL · [`$4E1C RunCellSelectionLoop`](calls/4E.md#s4E1C), [`$4E22 TranslateCellAction`](calls/4E.md#s4E22)
 
 <a id="p1B6AD9"></a>
 ### `1B:6AD9` · offset `$6EAD9`
 
-[`$4E16 BlinkCurCellToOff`](calls/4E.md#s4E16)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E16 BlinkCurCellToOff`](calls/4E.md#s4E16) | Wilson |
 
 - ◆ `1B:6A74` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 - `1B:6AD7` JR · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
@@ -18721,7 +21203,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6ADC"></a>
 ### `1B:6ADC` · offset `$6EADC`
 
-[`$4E10 BlinkCellToOff`](calls/4E.md#s4E10)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E10 BlinkCellToOff`](calls/4E.md#s4E10) | Wilson |
 
 - `1B:6AC6` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 - ◆ `1B:6AD9` fallthrough · [`$4E16 BlinkCurCellToOff`](calls/4E.md#s4E16)
@@ -18729,14 +21213,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6AE2"></a>
 ### `1B:6AE2` · offset `$6EAE2`
 
-[`$4E13 BlinkCellToOffNoLookUp`](calls/4E.md#s4E13)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E13 BlinkCellToOffNoLookUp`](calls/4E.md#s4E13) | Wilson |
 
 - `1B:6ADF` fallthrough · [`$4E10 BlinkCellToOff`](calls/4E.md#s4E10)
 
 <a id="p1B6AE7"></a>
 ### `1B:6AE7` · offset `$6EAE7`
 
-[`$4DE9 CellCursorHandle`](calls/4D.md#s4DE9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DE9 CellCursorHandle`](calls/4D.md#s4DE9) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18744,7 +21232,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6B14"></a>
 ### `1B:6B14` · offset `$6EB14`
 
-[`$4E0D BlinkCurCellToOn`](calls/4E.md#s4E0D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E0D BlinkCurCellToOn`](calls/4E.md#s4E0D) | Wilson |
 
 - `1B:6AA5` JR · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 - `1B:6AD0` JR · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
@@ -18753,7 +21243,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6B17"></a>
 ### `1B:6B17` · offset `$6EB17`
 
-[`$4E07 BlinkCellToOn`](calls/4E.md#s4E07)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E07 BlinkCellToOn`](calls/4E.md#s4E07) | Wilson |
 
 - ◆ `1B:6B14` fallthrough · [`$4E0D BlinkCurCellToOn`](calls/4E.md#s4E0D)
 - `1B:6CC7` JP
@@ -18761,14 +21253,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6B1D"></a>
 ### `1B:6B1D` · offset `$6EB1D`
 
-[`$4E0A BlinkCellToOnNoLookUp`](calls/4E.md#s4E0A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E0A BlinkCellToOnNoLookUp`](calls/4E.md#s4E0A) | Wilson |
 
 - `1B:6B1A` fallthrough · [`$4E07 BlinkCellToOn`](calls/4E.md#s4E07)
 
 <a id="p1B6B21"></a>
 ### `1B:6B21` · offset `$6EB21`
 
-[`$4E04 BlinkCurCell`](calls/4E.md#s4E04)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E04 BlinkCurCell`](calls/4E.md#s4E04) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18776,14 +21272,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6B24"></a>
 ### `1B:6B24` · offset `$6EB24`
 
-[`$4DFE BlinkCell`](calls/4D.md#s4DFE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DFE BlinkCell`](calls/4D.md#s4DFE) | Wilson |
 
 - ◆ `1B:6B21` fallthrough · [`$4E04 BlinkCurCell`](calls/4E.md#s4E04)
 
 <a id="p1B6B2A"></a>
 ### `1B:6B2A` · offset `$6EB2A`
 
-[`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01) | Wilson |
 
 - ◆ `1B:6AE4` JR · [`$4E13 BlinkCellToOffNoLookUp`](calls/4E.md#s4E13)
 - ◆ `1B:6AF7` CALL · [`$4DE9 CellCursorHandle`](calls/4D.md#s4DE9)
@@ -18793,14 +21293,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6BAE"></a>
 ### `1B:6BAE` · offset `$6EBAE`
 
-[`$4D6E initcellbox`](calls/4D.md#s4D6E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D6E initcellbox`](calls/4D.md#s4D6E) | Wilson |
 
 - ◆ `1B:68F7` CALL · [`$4E43 initalphabox`](calls/4E.md#s4E43)
 
 <a id="p1B6BC5"></a>
 ### `1B:6BC5` · offset `$6EBC5`
 
-[`$4E37 DrawCellBox`](calls/4E.md#s4E37)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E37 DrawCellBox`](calls/4E.md#s4E37) | Research |
 
 - ◆ `1B:63FE` CALL · [`$4E2E RebuildCellBox`](calls/4E.md#s4E2E)
 - ◆ `1B:6BC1` fallthrough · [`$4D6E initcellbox`](calls/4D.md#s4D6E)
@@ -18808,7 +21312,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6BE6"></a>
 ### `1B:6BE6` · offset `$6EBE6`
 
-[`$4E34 DrawCellsDescending`](calls/4E.md#s4E34)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E34 DrawCellsDescending`](calls/4E.md#s4E34) | Research |
 
 - `1B:6A59` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 - ◆ `1B:6BE5` fallthrough · [`$4E37 DrawCellBox`](calls/4E.md#s4E37)
@@ -18816,7 +21322,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6BF6"></a>
 ### `1B:6BF6` · offset `$6EBF6`
 
-[`$4DFB covercurcell`](calls/4D.md#s4DFB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DFB covercurcell`](calls/4D.md#s4DFB) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18824,14 +21332,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6BF9"></a>
 ### `1B:6BF9` · offset `$6EBF9`
 
-[`$4D83 covercell`](calls/4D.md#s4D83)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D83 covercell`](calls/4D.md#s4D83) | Wilson |
 
 - ◆ `1B:6BF6` fallthrough · [`$4DFB covercurcell`](calls/4D.md#s4DFB)
 
 <a id="p1B6BFD"></a>
 ### `1B:6BFD` · offset `$6EBFD`
 
-[`$4E4F ClearBlnkCell`](calls/4E.md#s4E4F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E4F ClearBlnkCell`](calls/4E.md#s4E4F) | Wilson |
 
 - `1B:6B3F` CALL · [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
 - `1B:6B51` CALL · [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
@@ -18839,14 +21351,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6C02"></a>
 ### `1B:6C02` · offset `$6EC02`
 
-[`$4DF2 ClearCurCell`](calls/4D.md#s4DF2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DF2 ClearCurCell`](calls/4D.md#s4DF2) | Wilson |
 
 - `1B:6A77` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 
 <a id="p1B6C05"></a>
 ### `1B:6C05` · offset `$6EC05`
 
-[`$4D80 ClearCell`](calls/4D.md#s4D80)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D80 ClearCell`](calls/4D.md#s4D80) | Wilson |
 
 - ◆ `1B:6A36` CALL · [`$4E3A eraseallcells`](calls/4E.md#s4E3A)
 - ◆ `1B:6C00` JR · [`$4E4F ClearBlnkCell`](calls/4E.md#s4E4F)
@@ -18855,14 +21371,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6C0B"></a>
 ### `1B:6C0B` · offset `$6EC0B`
 
-[`$4E52 invertblnkcell`](calls/4E.md#s4E52)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E52 invertblnkcell`](calls/4E.md#s4E52) | Wilson |
 
 - `1B:6B58` CALL · [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
 
 <a id="p1B6C10"></a>
 ### `1B:6C10` · offset `$6EC10`
 
-[`$4DF8 invertcurcell`](calls/4D.md#s4DF8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DF8 invertcurcell`](calls/4D.md#s4DF8) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18870,7 +21390,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6C13"></a>
 ### `1B:6C13` · offset `$6EC13`
 
-[`$4D77 invertcell`](calls/4D.md#s4D77)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D77 invertcell`](calls/4D.md#s4D77) | Wilson |
 
 - ◆ `1B:6C0E` JR · [`$4E52 invertblnkcell`](calls/4E.md#s4E52)
 - ◆ `1B:6C10` fallthrough · [`$4DF8 invertcurcell`](calls/4D.md#s4DF8)
@@ -18879,7 +21401,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6C19"></a>
 ### `1B:6C19` · offset `$6EC19`
 
-[`$4E4C drawblnkcell`](calls/4E.md#s4E4C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E4C drawblnkcell`](calls/4E.md#s4E4C) | Wilson |
 
 - `1B:6B43` CALL · [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
 - `1B:6B54` CALL · [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
@@ -18887,7 +21411,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6C1E"></a>
 ### `1B:6C1E` · offset `$6EC1E`
 
-[`$4DF5 drawcurcell`](calls/4D.md#s4DF5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DF5 drawcurcell`](calls/4D.md#s4DF5) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18895,7 +21421,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6C21"></a>
 ### `1B:6C21` · offset `$6EC21`
 
-[`$4D71 drawcell`](calls/4D.md#s4D71)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D71 drawcell`](calls/4D.md#s4D71) | Wilson |
 
 - `1B:6A80` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 - `1B:6A89` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
@@ -18906,7 +21434,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6C25"></a>
 ### `1B:6C25` · offset `$6EC25`
 
-[`$4DEC DispatchCellDraw`](calls/4D.md#s4DEC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DEC DispatchCellDraw`](calls/4D.md#s4DEC) | Research |
 
 - ◆ `1B:6C09` JR · [`$4D80 ClearCell`](calls/4D.md#s4D80)
 - ◆ `1B:6C17` JR · [`$4D77 invertcell`](calls/4D.md#s4D77)
@@ -18915,14 +21445,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6C2B"></a>
 ### `1B:6C2B` · offset `$6EC2B`
 
-[`$4D74 DrawCellFromB`](calls/4D.md#s4D74)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D74 DrawCellFromB`](calls/4D.md#s4D74) | Research |
 
 - ◆ `1B:6C2A` fallthrough · [`$4DEC DispatchCellDraw`](calls/4D.md#s4DEC)
 
 <a id="p1B6C2C"></a>
 ### `1B:6C2C` · offset `$6EC2C`
 
-[`$4DA1 PreservePenAroundDraw`](calls/4D.md#s4DA1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DA1 PreservePenAroundDraw`](calls/4D.md#s4DA1) | Research |
 
 - ◆ `1B:6BFB` JR · [`$4D83 covercell`](calls/4D.md#s4D83)
 - ◆ `1B:6C2B` fallthrough · [`$4D74 DrawCellFromB`](calls/4D.md#s4D74)
@@ -18930,7 +21464,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6D2C"></a>
 ### `1B:6D2C` · offset `$6ED2C`
 
-[`$4D7A setcelloverride`](calls/4D.md#s4D7A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D7A setcelloverride`](calls/4D.md#s4D7A) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -18938,7 +21474,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6D37"></a>
 ### `1B:6D37` · offset `$6ED37`
 
-[`$4DEF InvokeCellOverride`](calls/4D.md#s4DEF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DEF InvokeCellOverride`](calls/4D.md#s4DEF) | Research |
 
 - `1B:69B7` CALL · [`$4E49 LoadCellRecord`](calls/4E.md#s4E49)
 - ◆ `1B:6B34` CALL · [`$4E01 BlinkCellNoLookUp`](calls/4E.md#s4E01)
@@ -18947,7 +21485,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6D4F"></a>
 ### `1B:6D4F` · offset `$6ED4F`
 
-[`$4C30 MemClear`](calls/4C.md#s4C30)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C30 MemClear`](calls/4C.md#s4C30) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 7 sites for $4C30, including PlySmlt2.8xk at `15:4099` (1×), easydata.8xk at `14:57D3` (1×), easydata.8xk at `14:4E94` (1×).
 
@@ -18957,7 +21497,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6D50"></a>
 ### `1B:6D50` · offset `$6ED50`
 
-[`$4C33 MemSet`](calls/4C.md#s4C33)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C33 MemSet`](calls/4C.md#s4C33) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4C33, including easydata.8xk at `14:5044` (1×).
 
@@ -18966,7 +21508,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6D88"></a>
 ### `1B:6D88` · offset `$6ED88`
 
-[`$4C66 DrawCirc2`](calls/4C.md#s4C66)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C66 DrawCirc2`](calls/4C.md#s4C66) | TI, TI SDK, Wilson |
 
 - `00:3553` FARCALL
 - `03:6E35` CALL via gate `00:3553`
@@ -18974,14 +21518,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B6FD0"></a>
 ### `1B:6FD0` · offset `$6EFD0`
 
-[`$4E40 LoadIndexedStringWindow`](calls/4E.md#s4E40)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E40 LoadIndexedStringWindow`](calls/4E.md#s4E40) | Research |
 
 - `1B:6AB2` CALL · [`$4E28 CellkHandle`](calls/4E.md#s4E28)
 
 <a id="p1B6FE1"></a>
 ### `1B:6FE1` · offset `$6EFE1`
 
-[`$4E46 LoadRelocatedRecord`](calls/4E.md#s4E46)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E46 LoadRelocatedRecord`](calls/4E.md#s4E46) | Research |
 
 - ◆ `1B:699C` CALL · [`$4E31 ReadTableHeaderOrRecord`](calls/4E.md#s4E31)
 - ◆ `1B:69CB` JP · [`$4E49 LoadCellRecord`](calls/4E.md#s4E49)
@@ -18989,7 +21537,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7035"></a>
 ### `1B:7035` · offset `$6F035`
 
-[`$4C36 ReloadAppEntryVecs`](calls/4C.md#s4C36)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C36 ReloadAppEntryVecs`](calls/4C.md#s4C36) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4C36, including Cramer's at `15:420D` (1×).
 
@@ -18999,7 +21549,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7042"></a>
 ### `1B:7042` · offset `$6F042`
 
-[`$4C57 ClearParserSourceType`](calls/4C.md#s4C57)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C57 ClearParserSourceType`](calls/4C.md#s4C57) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19007,7 +21559,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7046"></a>
 ### `1B:7046` · offset `$6F046`
 
-[`$4C5A SetProtectedProgramSourceType`](calls/4C.md#s4C5A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C5A SetProtectedProgramSourceType`](calls/4C.md#s4C5A) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19015,7 +21569,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B709B"></a>
 ### `1B:709B` · offset `$6F09B`
 
-[`$4C8A EnterKeyLoop`](calls/4C.md#s4C8A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C8A EnterKeyLoop`](calls/4C.md#s4C8A) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19023,7 +21579,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B709E"></a>
 ### `1B:709E` · offset `$6F09E`
 
-[`$4C9F EnterKeyLoop`](calls/4C.md#s4C9F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C9F EnterKeyLoop`](calls/4C.md#s4C9F) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19031,7 +21589,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B70EE"></a>
 ### `1B:70EE` · offset `$6F0EE`
 
-[`$4C54 MonReset`](calls/4C.md#s4C54)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C54 MonReset`](calls/4C.md#s4C54) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19039,7 +21599,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B70FC"></a>
 ### `1B:70FC` · offset `$6F0FC`
 
-[`$4C99 AppSetup`](calls/4C.md#s4C99)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C99 AppSetup`](calls/4C.md#s4C99) | WikiTI |
 
 - `00:311B` FARCALL
 - `18:76BD` CALL via gate `00:311B`
@@ -19049,7 +21611,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7186"></a>
 ### `1B:7186` · offset `$6F186`
 
-[`$4D56 InitializeMouseState`](calls/4D.md#s4D56)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D56 InitializeMouseState`](calls/4D.md#s4D56) | Research |
 
 - ◆ `1B:748E` CALL · [`$4E58 PositionMouseFromHL`](calls/4E.md#s4E58)
 - ◆ `1B:74CF` CALL · [`$4D47 AppStartMouse`](calls/4D.md#s4D47)
@@ -19057,7 +21621,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B719E"></a>
 ### `1B:719E` · offset `$6F19E`
 
-[`$4DA7 ShiftPairedRowsLeft`](calls/4D.md#s4DA7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DA7 ShiftPairedRowsLeft`](calls/4D.md#s4DA7) | Research |
 
 - ◆ `1B:71A7` DJNZ
 - `1B:72E4` CALL · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
@@ -19065,21 +21631,27 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B71AA"></a>
 ### `1B:71AA` · offset `$6F1AA`
 
-[`$4DAA ShiftSavedMouseBytesUp`](calls/4D.md#s4DAA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DAA ShiftSavedMouseBytesUp`](calls/4D.md#s4DAA) | Research |
 
 - `1B:72C6` CALL · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
 
 <a id="p1B71E7"></a>
 ### `1B:71E7` · offset `$6F1E7`
 
-[`$4DAD ShiftSavedDisplayBytes`](calls/4D.md#s4DAD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DAD ShiftSavedDisplayBytes`](calls/4D.md#s4DAD) | Research |
 
 - `1B:72CD` CALL · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
 
 <a id="p1B721B"></a>
 ### `1B:721B` · offset `$6F21B`
 
-[`$4DB0 AdvanceClippedPointer`](calls/4D.md#s4DB0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DB0 AdvanceClippedPointer`](calls/4D.md#s4DB0) | Research |
 
 - ◆ `1B:7230` CALL · [`$4DB3 WriteClippedDisplayByte`](calls/4D.md#s4DB3)
 - ◆ `1B:7253` CALL · [`$4DBC ReadClippedDisplayByte`](calls/4D.md#s4DBC)
@@ -19087,7 +21659,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7230"></a>
 ### `1B:7230` · offset `$6F230`
 
-[`$4DB3 WriteClippedDisplayByte`](calls/4D.md#s4DB3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DB3 WriteClippedDisplayByte`](calls/4D.md#s4DB3) | Research |
 
 - ◆ `1B:71B8` CALL · [`$4DAA ShiftSavedMouseBytesUp`](calls/4D.md#s4DAA)
 - ◆ `1B:71C0` CALL · [`$4DAA ShiftSavedMouseBytesUp`](calls/4D.md#s4DAA)
@@ -19095,7 +21669,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7234"></a>
 ### `1B:7234` · offset `$6F234`
 
-[`$4DB6 WriteDisplayByte`](calls/4D.md#s4DB6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DB6 WriteDisplayByte`](calls/4D.md#s4DB6) | Research |
 
 - ◆ `1B:71EE` CALL · [`$4DAD ShiftSavedDisplayBytes`](calls/4D.md#s4DAD)
 - ◆ `1B:71F6` CALL · [`$4DAD ShiftSavedDisplayBytes`](calls/4D.md#s4DAD)
@@ -19104,7 +21680,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7253"></a>
 ### `1B:7253` · offset `$6F253`
 
-[`$4DBC ReadClippedDisplayByte`](calls/4D.md#s4DBC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DBC ReadClippedDisplayByte`](calls/4D.md#s4DBC) | Research |
 
 - ◆ `1B:720B` CALL · [`$4DAD ShiftSavedDisplayBytes`](calls/4D.md#s4DAD)
 - ◆ `1B:7217` CALL · [`$4DAD ShiftSavedDisplayBytes`](calls/4D.md#s4DAD)
@@ -19112,7 +21690,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7256"></a>
 ### `1B:7256` · offset `$6F256`
 
-[`$4DB9 ReadDisplayByte`](calls/4D.md#s4DB9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DB9 ReadDisplayByte`](calls/4D.md#s4DB9) | Research |
 
 - ◆ `1B:71D7` CALL · [`$4DAA ShiftSavedMouseBytesUp`](calls/4D.md#s4DAA)
 - ◆ `1B:71E3` CALL · [`$4DAA ShiftSavedMouseBytesUp`](calls/4D.md#s4DAA)
@@ -19121,7 +21701,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7281"></a>
 ### `1B:7281` · offset `$6F281`
 
-[`$4DBF AdjustCoordinate`](calls/4D.md#s4DBF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DBF AdjustCoordinate`](calls/4D.md#s4DBF) | Research |
 
 - ◆ `1B:72F7` CALL · [`$4DA4 AdjustThenRestore`](calls/4D.md#s4DA4)
 - `1B:733B` CALL · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
@@ -19130,7 +21712,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7293"></a>
 ### `1B:7293` · offset `$6F293`
 
-[`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68) | Research |
 
 - ◆ `1B:74C9` CALL · [`$4E5B StepMouse`](calls/4E.md#s4E5B)
 - ◆ `1B:7630` CALL · [`$4D65 AppUpdateMouse`](calls/4D.md#s4D65), [`$4D8F WaitWithAlternateMask`](calls/4D.md#s4D8F)
@@ -19138,7 +21722,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B72F7"></a>
 ### `1B:72F7` · offset `$6F2F7`
 
-[`$4DA4 AdjustThenRestore`](calls/4D.md#s4DA4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DA4 AdjustThenRestore`](calls/4D.md#s4DA4) | Research |
 
 - `1B:72EC` JR · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
 - `1B:72F5` fallthrough · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
@@ -19149,7 +21735,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B72FA"></a>
 ### `1B:72FA` · offset `$6F2FA`
 
-[`$4DCE RestoreCoordinatePair`](calls/4D.md#s4DCE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DCE RestoreCoordinatePair`](calls/4D.md#s4DCE) | Research |
 
 - `1B:72F7` fallthrough · [`$4DA4 AdjustThenRestore`](calls/4D.md#s4DA4)
 - `1B:7341` JR · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
@@ -19158,7 +21746,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B73A5"></a>
 ### `1B:73A5` · offset `$6F3A5`
 
-[`$4D53 AppEraseMouse`](calls/4D.md#s4D53)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D53 AppEraseMouse`](calls/4D.md#s4D53) | WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19166,7 +21756,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B73AF"></a>
 ### `1B:73AF` · offset `$6F3AF`
 
-[`$4D50 PrepareEditorMasks`](calls/4D.md#s4D50)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D50 PrepareEditorMasks`](calls/4D.md#s4D50) | Research |
 
 - ◆ `1B:730E` CALL · [`$4DCE RestoreCoordinatePair`](calls/4D.md#s4DCE)
 - ◆ `1B:74D2` CALL · [`$4D4A PrepareThenWaitForKey`](calls/4D.md#s4D4A)
@@ -19174,7 +21766,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B73B7"></a>
 ### `1B:73B7` · offset `$6F3B7`
 
-[`$4DC2 ProcessMouseColumns`](calls/4D.md#s4DC2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DC2 ProcessMouseColumns`](calls/4D.md#s4DC2) | Research |
 
 - ◆ `1B:73AD` JR · [`$4D53 AppEraseMouse`](calls/4D.md#s4D53)
 - ◆ `1B:73B3` fallthrough · [`$4D50 PrepareEditorMasks`](calls/4D.md#s4D50)
@@ -19182,7 +21776,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B73F2"></a>
 ### `1B:73F2` · offset `$6F3F2`
 
-[`$4DC5 ApplyMouseColumnMask`](calls/4D.md#s4DC5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DC5 ApplyMouseColumnMask`](calls/4D.md#s4DC5) | Research |
 
 - ◆ `1B:72AA` CALL · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
 - ◆ `1B:72B7` CALL · [`$4D68 ProcessEditorMasks`](calls/4D.md#s4D68)
@@ -19192,7 +21788,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B748D"></a>
 ### `1B:748D` · offset `$6F48D`
 
-[`$4E58 PositionMouseFromHL`](calls/4E.md#s4E58)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E58 PositionMouseFromHL`](calls/4E.md#s4E58) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19200,7 +21798,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B74BC"></a>
 ### `1B:74BC` · offset `$6F4BC`
 
-[`$4E5B StepMouse`](calls/4E.md#s4E5B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E5B StepMouse`](calls/4E.md#s4E5B) | Research |
 
 - ◆ `1B:749D` CALL · [`$4E58 PositionMouseFromHL`](calls/4E.md#s4E58)
 - `1B:74B1` CALL · [`$4E58 PositionMouseFromHL`](calls/4E.md#s4E58)
@@ -19208,7 +21808,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B74CF"></a>
 ### `1B:74CF` · offset `$6F4CF`
 
-[`$4D47 AppStartMouse`](calls/4D.md#s4D47)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D47 AppStartMouse`](calls/4D.md#s4D47) | WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19216,14 +21818,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B74D2"></a>
 ### `1B:74D2` · offset `$6F4D2`
 
-[`$4D4A PrepareThenWaitForKey`](calls/4D.md#s4D4A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D4A PrepareThenWaitForKey`](calls/4D.md#s4D4A) | Research |
 
 - `1B:74CF` fallthrough · [`$4D47 AppStartMouse`](calls/4D.md#s4D47)
 
 <a id="p1B74D5"></a>
 ### `1B:74D5` · offset `$6F4D5`
 
-[`$4D4D WaitForEditorKey`](calls/4D.md#s4D4D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D4D WaitForEditorKey`](calls/4D.md#s4D4D) | Research |
 
 - `1B:74D2` fallthrough · [`$4D4A PrepareThenWaitForKey`](calls/4D.md#s4D4A)
 - ◆ `1B:74E7` JR
@@ -19239,14 +21845,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B74E9"></a>
 ### `1B:74E9` · offset `$6F4E9`
 
-[`$4E55 DispatchMouseKey`](calls/4E.md#s4E55)
+| Selector and name | Provenance |
+|---|---|
+| [`$4E55 DispatchMouseKey`](calls/4E.md#s4E55) | Research |
 
 - ◆ `1B:74BE` CALL · [`$4E5B StepMouse`](calls/4E.md#s4E5B)
 
 <a id="p1B762C"></a>
 ### `1B:762C` · offset `$6F62C`
 
-[`$4D65 AppUpdateMouse`](calls/4D.md#s4D65)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D65 AppUpdateMouse`](calls/4D.md#s4D65) | WikiTI, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19254,7 +21864,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7636"></a>
 ### `1B:7636` · offset `$6F636`
 
-[`$4D8F WaitWithAlternateMask`](calls/4D.md#s4D8F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4D8F WaitWithAlternateMask`](calls/4D.md#s4D8F) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19262,14 +21874,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B763C"></a>
 ### `1B:763C` · offset `$6F63C`
 
-[`$4C51 ExecuteApp`](calls/4C.md#s4C51)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C51 ExecuteApp`](calls/4C.md#s4C51) | WikiTI, Wilson |
 
 - `00:3AB7` FARCALL
 
 <a id="p1B7670"></a>
 ### `1B:7670` · offset `$6F670`
 
-[`$4C8D set2IY34`](calls/4C.md#s4C8D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C8D set2IY34`](calls/4C.md#s4C8D) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19277,7 +21893,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7675"></a>
 ### `1B:7675` · offset `$6F675`
 
-[`$4C84 DisableApd`](calls/4C.md#s4C84)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C84 DisableApd`](calls/4C.md#s4C84) | TI, TI SDK, Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19285,7 +21903,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B767A"></a>
 ### `1B:767A` · offset `$6F67A`
 
-[`$4C87 EnableApd`](calls/4C.md#s4C87)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C87 EnableApd`](calls/4C.md#s4C87) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4C87, including puzzpack.8xk at `15:408B` (1×).
 
@@ -19295,7 +21915,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B767F"></a>
 ### `1B:767F` · offset `$6F67F`
 
-[`$4C7E SetIgnoreKey`](calls/4C.md#s4C7E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C7E SetIgnoreKey`](calls/4C.md#s4C7E) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19303,7 +21925,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7684"></a>
 ### `1B:7684` · offset `$6F684`
 
-[`$4C81 SetSendThisKeyBack`](calls/4C.md#s4C81)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C81 SetSendThisKeyBack`](calls/4C.md#s4C81) | Wilson |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19311,7 +21935,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B768C"></a>
 ### `1B:768C` · offset `$6F68C`
 
-[`$4F51 GetHookByte`](calls/4F.md#s4F51)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F51 GetHookByte`](calls/4F.md#s4F51) | WikiTI, Wilson |
 
 - ◆ `1B:76AC` CALL · [`$4F57 cursorhook`](calls/4F.md#s4F57)
 - ◆ `1B:76BF` CALL · [`$5059 TryCatalog2Hook`](calls/50.md#s5059)
@@ -19340,7 +21966,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76A8"></a>
 ### `1B:76A8` · offset `$6F6A8`
 
-[`$4F57 cursorhook`](calls/4F.md#s4F57)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F57 cursorhook`](calls/4F.md#s4F57) | Wilson |
 
 - `00:3127` FARCALL
 - `05:79F7` CALL via gate `00:3127` · [`$45C1 hideCursor`](calls/45.md#s45C1)
@@ -19350,7 +21978,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76B5"></a>
 ### `1B:76B5` · offset `$6F6B5`
 
-[`$4F69 ClrCursorHook`](calls/4F.md#s4F69)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F69 ClrCursorHook`](calls/4F.md#s4F69) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4F69, including NoteFlio.8xk at `15:443A` (1×).
 
@@ -19360,7 +21990,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76BA"></a>
 ### `1B:76BA` · offset `$6F6BA`
 
-[`$5059 TryCatalog2Hook`](calls/50.md#s5059)
+| Selector and name | Provenance |
+|---|---|
+| [`$5059 TryCatalog2Hook`](calls/50.md#s5059) | Research |
 
 - `00:2F4D` FARCALL
 - `07:5DC4` CALL via gate `00:2F4D` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -19377,7 +22009,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76C6"></a>
 ### `1B:76C6` · offset `$6F6C6`
 
-[`$4F90 ClearCatalog2Hook`](calls/4F.md#s4F90)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F90 ClearCatalog2Hook`](calls/4F.md#s4F90) | Research |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4F90, including fra83f.8xk at `15:40F8` (1×), por83f.8xk at `15:40F9` (1×), spa83f.8xk at `15:40FA` (1×).
 
@@ -19386,7 +22020,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76CB"></a>
 ### `1B:76CB` · offset `$6F6CB`
 
-[`$4F81 TryLinkActivityHook`](calls/4F.md#s4F81)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F81 TryLinkActivityHook`](calls/4F.md#s4F81) | Research |
 
 - `00:0100` CALL via gate `00:3FB5`
 - `00:011C` CALL via gate `00:3FB5`
@@ -19395,14 +22031,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76D5"></a>
 ### `1B:76D5` · offset `$6F6D5`
 
-[`$4F87 ClearLinkActivityHook`](calls/4F.md#s4F87)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F87 ClearLinkActivityHook`](calls/4F.md#s4F87) | Research |
 
 - ◆ `1B:76D4` fallthrough · [`$4F81 TryLinkActivityHook`](calls/4F.md#s4F81)
 
 <a id="p1B76DA"></a>
 ### `1B:76DA` · offset `$6F6DA`
 
-[`$4F78 getkeyhook`](calls/4F.md#s4F78)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F78 getkeyhook`](calls/4F.md#s4F78) | Wilson |
 
 - `00:3073` FARCALL
 - `06:49CA` CALL via gate `00:3073` · [`$4972 GetKey`](calls/49.md#s4972)
@@ -19411,7 +22051,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76E7"></a>
 ### `1B:76E7` · offset `$6F6E7`
 
-[`$4F7E ClrGetKeyHook`](calls/4F.md#s4F7E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F7E ClrGetKeyHook`](calls/4F.md#s4F7E) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4F7E, including NoteFlio.8xk at `15:445E` (1×).
 
@@ -19420,7 +22062,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76EC"></a>
 ### `1B:76EC` · offset `$6F6EC`
 
-[`$4F5A TryLibraryHook`](calls/4F.md#s4F5A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F5A TryLibraryHook`](calls/4F.md#s4F5A) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19428,7 +22072,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76F6"></a>
 ### `1B:76F6` · offset `$6F6F6`
 
-[`$4F6C ClearLibraryHook`](calls/4F.md#s4F6C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F6C ClearLibraryHook`](calls/4F.md#s4F6C) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4F6C, including NoteFlio.8xk at `15:443D` (1×).
 
@@ -19437,7 +22083,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B76FB"></a>
 ### `1B:76FB` · offset `$6F6FB`
 
-[`$4F5D TryRawKeyHook`](calls/4F.md#s4F5D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F5D TryRawKeyHook`](calls/4F.md#s4F5D) | Research |
 
 - `00:047F` CALL via gate `00:3F4F` · [`$4021 MonForceKey`](calls/40.md#s4021)
 - `00:3F4F` FARCALL
@@ -19445,7 +22093,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7753"></a>
 ### `1B:7753` · offset `$6F753`
 
-[`$4F6F ClrRawKeyHook`](calls/4F.md#s4F6F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F6F ClrRawKeyHook`](calls/4F.md#s4F6F) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4F6F, including NoteFlio.8xk at `15:4461` (1×).
 
@@ -19454,7 +22104,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7762"></a>
 ### `1B:7762` · offset `$6F762`
 
-[`$4F9C ClearTokenHook`](calls/4F.md#s4F9C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F9C ClearTokenHook`](calls/4F.md#s4F9C) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4F9C, including fra83f.8xk at `15:40FB` (1×), por83f.8xk at `15:40FC` (1×), spa83f.8xk at `15:40FD` (1×).
 
@@ -19464,7 +22116,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7767"></a>
 ### `1B:7767` · offset `$6F767`
 
-[`$4006 LocalizeHook`](calls/40.md#s4006)
+| Selector and name | Provenance |
+|---|---|
+| [`$4006 LocalizeHook`](calls/40.md#s4006) | WikiTI |
 
 - `00:3C67` FARCALL
 - `01:63D8` CALL via gate `00:3C67` · [`$45B5 DispDone`](calls/45.md#s45B5)
@@ -19548,7 +22202,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7775"></a>
 ### `1B:7775` · offset `$6F775`
 
-[`$4F96 ClearLocalizeHook`](calls/4F.md#s4F96)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F96 ClearLocalizeHook`](calls/4F.md#s4F96) | Research |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4F96, including fra83f.8xk at `15:40FE` (1×), por83f.8xk at `15:40F6` (1×), spa83f.8xk at `15:4100` (1×).
 
@@ -19557,7 +22213,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B778D"></a>
 ### `1B:778D` · offset `$6F78D`
 
-[`$4FAE DisableHomescreenHook`](calls/4F.md#s4FAE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FAE DisableHomescreenHook`](calls/4F.md#s4FAE) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FAE, including NoteFlio.8xk at `15:4440` (1×).
 
@@ -19567,7 +22225,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B779F"></a>
 ### `1B:779F` · offset `$6F79F`
 
-[`$4FB4 ClearWindowHook`](calls/4F.md#s4FB4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FB4 ClearWindowHook`](calls/4F.md#s4FB4) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FB4, including NoteFlio.8xk at `15:4443` (1×).
 
@@ -19577,7 +22237,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B77AF"></a>
 ### `1B:77AF` · offset `$6F7AF`
 
-[`$4FBA ClearGraphHook`](calls/4F.md#s4FBA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FBA ClearGraphHook`](calls/4F.md#s4FBA) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FBA, including NoteFlio.8xk at `15:4431` (1×).
 
@@ -19586,7 +22248,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B77C1"></a>
 ### `1B:77C1` · offset `$6F7C1`
 
-[`$4FD2 ClearYEquHook`](calls/4F.md#s4FD2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FD2 ClearYEquHook`](calls/4F.md#s4FD2) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FD2, including NoteFlio.8xk at `15:4446` (1×).
 
@@ -19596,7 +22260,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B77C6"></a>
 ### `1B:77C6` · offset `$6F7C6`
 
-[`$4003 FontHook`](calls/40.md#s4003)
+| Selector and name | Provenance |
+|---|---|
+| [`$4003 FontHook`](calls/40.md#s4003) | WikiTI, Wilson |
 
 - `00:372D` FARCALL
 - `03:4D75` CALL via gate `00:372D` · [`$4783 Load_SFont`](calls/47.md#s4783)
@@ -19608,7 +22274,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B77D2"></a>
 ### `1B:77D2` · offset `$6F7D2`
 
-[`$4FE7 ClrFontHook`](calls/4F.md#s4FE7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FE7 ClrFontHook`](calls/4F.md#s4FE7) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FE7, including NoteFlio.8xk at `15:4464` (1×).
 
@@ -19617,7 +22285,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B77D7"></a>
 ### `1B:77D7` · offset `$6F7D7`
 
-[`$4FF9 RunTracerHook`](calls/4F.md#s4FF9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FF9 RunTracerHook`](calls/4F.md#s4FF9) | WikiTI |
 
 - `00:3391` FARCALL
 - `04:51D3` CALL via gate `00:3391` · [`$4810 GRDECODA`](calls/48.md#s4810)
@@ -19629,7 +22299,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B77E2"></a>
 ### `1B:77E2` · offset `$6F7E2`
 
-[`$4FF6 ClearTraceHook`](calls/4F.md#s4FF6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FF6 ClearTraceHook`](calls/4F.md#s4FF6) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FF6, including NoteFlio.8xk at `15:4452` (1×).
 
@@ -19638,7 +22310,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B77E7"></a>
 ### `1B:77E7` · offset `$6F7E7`
 
-[`$4FF0 RunGraphingHook`](calls/4F.md#s4FF0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FF0 RunGraphingHook`](calls/4F.md#s4FF0) | WikiTI |
 
 - `00:3313` FARCALL
 - `04:6796` CALL via gate `00:3313` · [`$488E Regraph`](calls/48.md#s488E)
@@ -19655,7 +22329,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B77F4"></a>
 ### `1B:77F4` · offset `$6F7F4`
 
-[`$4FED ClearRegraphHook`](calls/4F.md#s4FED)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FED ClearRegraphHook`](calls/4F.md#s4FED) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FED, including NoteFlio.8xk at `15:4449` (1×).
 
@@ -19664,7 +22340,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7806"></a>
 ### `1B:7806` · offset `$6F806`
 
-[`$5029 ClearParserHook`](calls/50.md#s5029)
+| Selector and name | Provenance |
+|---|---|
+| [`$5029 ClearParserHook`](calls/50.md#s5029) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $5029, including NoteFlio.8xk at `15:444C` (1×).
 
@@ -19674,7 +22352,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7818"></a>
 ### `1B:7818` · offset `$6F818`
 
-[`$502F ClearAppChangeHook`](calls/50.md#s502F)
+| Selector and name | Provenance |
+|---|---|
+| [`$502F ClearAppChangeHook`](calls/50.md#s502F) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $502F, including NoteFlio.8xk at `15:4434` (1×).
 
@@ -19684,7 +22364,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B782A"></a>
 ### `1B:782A` · offset `$6F82A`
 
-[`$5035 ClearGraphicsHook`](calls/50.md#s5035)
+| Selector and name | Provenance |
+|---|---|
+| [`$5035 ClearGraphicsHook`](calls/50.md#s5035) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $5035, including NoteFlio.8xk at `15:444F` (1×).
 
@@ -19693,7 +22375,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B782F"></a>
 ### `1B:782F` · offset `$6F82F`
 
-[`$505C RunCatalog1Hook`](calls/50.md#s505C)
+| Selector and name | Provenance |
+|---|---|
+| [`$505C RunCatalog1Hook`](calls/50.md#s505C) | WikiTI |
 
 - `00:2F47` FARCALL
 - `07:5DBB` CALL via gate `00:2F47` · [`$4A7D CatalogChk`](calls/4A.md#s4A7D)
@@ -19709,7 +22393,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7843"></a>
 ### `1B:7843` · offset `$6F843`
 
-[`$5047 ClearCatalog1Hook`](calls/50.md#s5047)
+| Selector and name | Provenance |
+|---|---|
+| [`$5047 ClearCatalog1Hook`](calls/50.md#s5047) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $5047, including NoteFlio.8xk at `15:4455` (1×).
 
@@ -19719,7 +22405,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7855"></a>
 ### `1B:7855` · offset `$6F855`
 
-[`$504D ClearHelpHook`](calls/50.md#s504D)
+| Selector and name | Provenance |
+|---|---|
+| [`$504D ClearHelpHook`](calls/50.md#s504D) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19727,7 +22415,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7865"></a>
 ### `1B:7865` · offset `$6F865`
 
-[`$506E ClearcxRedispHook`](calls/50.md#s506E)
+| Selector and name | Provenance |
+|---|---|
+| [`$506E ClearcxRedispHook`](calls/50.md#s506E) | Research |
 
 **[Application callers](applications.md#sitelist)** 1 site for $506E, including NoteFlio.8xk at `15:4458` (1×).
 
@@ -19737,7 +22427,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7877"></a>
 ### `1B:7877` · offset `$6F877`
 
-[`$5086 ClearMenuHook`](calls/50.md#s5086)
+| Selector and name | Provenance |
+|---|---|
+| [`$5086 ClearMenuHook`](calls/50.md#s5086) | Wilson |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $5086, including NoteFlio.8xk at `15:4437` (1×), NoteFlio.8xk at `15:445B` (1×).
 
@@ -19747,7 +22439,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7886"></a>
 ### `1B:7886` · offset `$6F886`
 
-[`$50D1 ResSilentLink`](calls/50.md#s50D1)
+| Selector and name | Provenance |
+|---|---|
+| [`$50D1 ResSilentLink`](calls/50.md#s50D1) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19755,7 +22449,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B788B"></a>
 ### `1B:788B` · offset `$6F88B`
 
-[`$4F63 EnableLibraryHook`](calls/4F.md#s4F63)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F63 EnableLibraryHook`](calls/4F.md#s4F63) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19763,7 +22459,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7896"></a>
 ### `1B:7896` · offset `$6F896`
 
-[`$4F8D EnableCatalog2Hook`](calls/4F.md#s4F8D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F8D EnableCatalog2Hook`](calls/4F.md#s4F8D) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19771,7 +22469,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78A1"></a>
 ### `1B:78A1` · offset `$6F8A1`
 
-[`$4F7B EnableGetCSCHook`](calls/4F.md#s4F7B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F7B EnableGetCSCHook`](calls/4F.md#s4F7B) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4F7B, including Omnicalc at `15:44D4` (2×), NoteFlio.8xk at `15:41B7` (1×).
 
@@ -19781,7 +22481,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78AC"></a>
 ### `1B:78AC` · offset `$6F8AC`
 
-[`$4F84 EnableLinkActivityHook`](calls/4F.md#s4F84)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F84 EnableLinkActivityHook`](calls/4F.md#s4F84) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19789,7 +22491,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78B7"></a>
 ### `1B:78B7` · offset `$6F8B7`
 
-[`$4F60 EnableCursorHook`](calls/4F.md#s4F60)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F60 EnableCursorHook`](calls/4F.md#s4F60) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4F60, including startup.8xk at `15:537F` (1×), studycrd.8xk at `15:6BB6` (1×).
 
@@ -19798,7 +22502,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78C2"></a>
 ### `1B:78C2` · offset `$6F8C2`
 
-[`$4F66 EnableRawKeyHook`](calls/4F.md#s4F66)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F66 EnableRawKeyHook`](calls/4F.md#s4F66) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 4 sites for $4F66, including Symbolic at `15:4190` (1×), Omnicalc at `15:44C4` (2×), Cramer's at `15:40FA` (1×).
 
@@ -19807,7 +22513,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78CD"></a>
 ### `1B:78CD` · offset `$6F8CD`
 
-[`$4F99 EnableTokenHook`](calls/4F.md#s4F99)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F99 EnableTokenHook`](calls/4F.md#s4F99) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4F99, including Symbolic at `15:4198` (1×).
 
@@ -19817,7 +22525,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78D8"></a>
 ### `1B:78D8` · offset `$6F8D8`
 
-[`$4F93 EnableLocalizeHook`](calls/4F.md#s4F93)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F93 EnableLocalizeHook`](calls/4F.md#s4F93) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4F93, including fra83f.8xk at `15:40AD` (1×), por83f.8xk at `15:40AB` (1×), spa83f.8xk at `15:40AF` (1×).
 
@@ -19827,7 +22537,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78E3"></a>
 ### `1B:78E3` · offset `$6F8E3`
 
-[`$4FAB EnableHomescreenHook`](calls/4F.md#s4FAB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FAB EnableHomescreenHook`](calls/4F.md#s4FAB) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4FAB, including Omnicalc at `15:44DC` (2×), Cramer's at `15:40F4` (1×).
 
@@ -19837,7 +22549,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78EE"></a>
 ### `1B:78EE` · offset `$6F8EE`
 
-[`$4FB1 EnableWindowHook`](calls/4F.md#s4FB1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FB1 EnableWindowHook`](calls/4F.md#s4FB1) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FB1, including Graph3 at `15:4140` (1×).
 
@@ -19847,7 +22561,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B78F9"></a>
 ### `1B:78F9` · offset `$6F8F9`
 
-[`$4FB7 EnableGraphHook`](calls/4F.md#s4FB7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FB7 EnableGraphHook`](calls/4F.md#s4FB7) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FB7, including Graph3 at `15:4146` (1×).
 
@@ -19857,7 +22573,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7904"></a>
 ### `1B:7904` · offset `$6F904`
 
-[`$4FCF EnableYEquHook`](calls/4F.md#s4FCF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FCF EnableYEquHook`](calls/4F.md#s4FCF) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4FCF, including Graph3 at `15:413A` (1×).
 
@@ -19867,7 +22585,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B790F"></a>
 ### `1B:790F` · offset `$6F90F`
 
-[`$4FE4 EnableFontHook`](calls/4F.md#s4FE4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FE4 EnableFontHook`](calls/4F.md#s4FE4) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $4FE4, including NoteFlio.8xk at `15:41BD` (1×), easydata.8xk at `12:483B` (1×).
 
@@ -19877,7 +22597,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B791A"></a>
 ### `1B:791A` · offset `$6F91A`
 
-[`$4FEA EnableRegraphHook`](calls/4F.md#s4FEA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FEA EnableRegraphHook`](calls/4F.md#s4FEA) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19885,7 +22607,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7925"></a>
 ### `1B:7925` · offset `$6F925`
 
-[`$4FF3 EnableTraceHook`](calls/4F.md#s4FF3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4FF3 EnableTraceHook`](calls/4F.md#s4FF3) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19893,7 +22617,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7930"></a>
 ### `1B:7930` · offset `$6F930`
 
-[`$5026 EnableParserHook`](calls/50.md#s5026)
+| Selector and name | Provenance |
+|---|---|
+| [`$5026 EnableParserHook`](calls/50.md#s5026) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $5026, including Symbolic at `15:41A0` (1×), Omnicalc at `15:44CC` (2×), Cramer's at `15:4100` (1×).
 
@@ -19903,7 +22629,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B793B"></a>
 ### `1B:793B` · offset `$6F93B`
 
-[`$502C EnableAppChangeHook`](calls/50.md#s502C)
+| Selector and name | Provenance |
+|---|---|
+| [`$502C EnableAppChangeHook`](calls/50.md#s502C) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 1 site for $502C, including Graph3 at `15:414C` (1×).
 
@@ -19913,7 +22641,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7946"></a>
 ### `1B:7946` · offset `$6F946`
 
-[`$5032 EnableGraphicsHook`](calls/50.md#s5032)
+| Selector and name | Provenance |
+|---|---|
+| [`$5032 EnableGraphicsHook`](calls/50.md#s5032) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19921,7 +22651,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7951"></a>
 ### `1B:7951` · offset `$6F951`
 
-[`$5044 EnableCatalog1Hook`](calls/50.md#s5044)
+| Selector and name | Provenance |
+|---|---|
+| [`$5044 EnableCatalog1Hook`](calls/50.md#s5044) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19929,7 +22661,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B795C"></a>
 ### `1B:795C` · offset `$6F95C`
 
-[`$504A EnableHelpHook`](calls/50.md#s504A)
+| Selector and name | Provenance |
+|---|---|
+| [`$504A EnableHelpHook`](calls/50.md#s504A) | WikiTI |
 
 **[Application callers](applications.md#sitelist)** 2 sites for $504A, including chihelp.8xk at `15:40A4` (1×), ctlghelp.8xk at `15:40B6` (1×).
 
@@ -19939,7 +22673,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7967"></a>
 ### `1B:7967` · offset `$6F967`
 
-[`$506B EnablecxRedispHook`](calls/50.md#s506B)
+| Selector and name | Provenance |
+|---|---|
+| [`$506B EnablecxRedispHook`](calls/50.md#s506B) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19947,7 +22683,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7972"></a>
 ### `1B:7972` · offset `$6F972`
 
-[`$5083 EnableMenuHook`](calls/50.md#s5083)
+| Selector and name | Provenance |
+|---|---|
+| [`$5083 EnableMenuHook`](calls/50.md#s5083) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19955,7 +22693,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B797D"></a>
 ### `1B:797D` · offset `$6F97D`
 
-[`$50CE EnableSilentLinkHook`](calls/50.md#s50CE)
+| Selector and name | Provenance |
+|---|---|
+| [`$50CE EnableSilentLinkHook`](calls/50.md#s50CE) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -19963,7 +22703,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7988"></a>
 ### `1B:7988` · offset `$6F988`
 
-[`$4F72 ResetHookBytes`](calls/4F.md#s4F72)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F72 ResetHookBytes`](calls/4F.md#s4F72) | WikiTI |
 
 - `00:2D25` FARCALL
 - `1C:7301` CALL via gate `00:2D25`
@@ -19971,7 +22713,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1B7997"></a>
 ### `1B:7997` · offset `$6F997`
 
-[`$4F75 AdjustAllHooks`](calls/4F.md#s4F75)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F75 AdjustAllHooks`](calls/4F.md#s4F75) | WikiTI |
 
 - `00:2D2B` FARCALL
 - `1C:742A` CALL via gate `00:2D2B`
@@ -19979,14 +22723,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4008"></a>
 ### `1C:4008` · offset `$70008`
 
-[`$4EC7 SendHeaderPacket`](calls/4E.md#s4EC7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EC7 SendHeaderPacket`](calls/4E.md#s4EC7) | WikiTI |
 
 - `1C:5A55` CALL · [`$4F15 SendVariable`](calls/4F.md#s4F15)
 
 <a id="p1C4068"></a>
 ### `1C:4068` · offset `$70068`
 
-[`$4A0E SendSkipExitPacket`](calls/4A.md#s4A0E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A0E SendSkipExitPacket`](calls/4A.md#s4A0E) | WikiTI |
 
 - `00:03F8` CALL via gate `00:3F31` · [`$401E Mon`](calls/40.md#s401E)
 - `00:3F31` FARCALL
@@ -20005,7 +22753,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C406B"></a>
 ### `1C:406B` · offset `$7006B`
 
-[`$4ECA CancelTransmission`](calls/4E.md#s4ECA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ECA CancelTransmission`](calls/4E.md#s4ECA) | WikiTI |
 
 - ◆ `1C:4068` fallthrough · [`$4A0E SendSkipExitPacket`](calls/4A.md#s4A0E)
 - `1C:4708` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20013,7 +22763,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4073"></a>
 ### `1C:4073` · offset `$70073`
 
-[`$4ECD SendScreenContents`](calls/4E.md#s4ECD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ECD SendScreenContents`](calls/4E.md#s4ECD) | WikiTI |
 
 - ◆ `1C:4FEC` CALL · [`$4A17 SendScreenshot`](calls/4A.md#s4A17)
 - `1C:53EB` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20021,7 +22773,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C40C5"></a>
 ### `1C:40C5` · offset `$700C5`
 
-[`$4ED0 SendRAMVarData`](calls/4E.md#s4ED0)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ED0 SendRAMVarData`](calls/4E.md#s4ED0) | WikiTI |
 
 - `1C:4CA3` CALL
 - `1C:4CAD` CALL
@@ -20033,7 +22787,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C40D1"></a>
 ### `1C:40D1` · offset `$700D1`
 
-[`$4ED3 SendRAMCmd`](calls/4E.md#s4ED3)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ED3 SendRAMCmd`](calls/4E.md#s4ED3) | WikiTI |
 
 - ◆ `1C:4050` JP · [`$4EC7 SendHeaderPacket`](calls/4E.md#s4EC7)
 - `1C:4066` JR
@@ -20046,7 +22802,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C40D3"></a>
 ### `1C:40D3` · offset `$700D3`
 
-[`$4F3F SendCmd`](calls/4F.md#s4F3F)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F3F SendCmd`](calls/4F.md#s4F3F) | WikiTI |
 
 - ◆ `1C:40CF` JR · [`$4ED0 SendRAMVarData`](calls/4E.md#s4ED0)
 - ◆ `1C:40D1` fallthrough · [`$4ED3 SendRAMCmd`](calls/4E.md#s4ED3)
@@ -20054,7 +22812,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4131"></a>
 ### `1C:4131` · offset `$70131`
 
-[`$4ED6 SendPacket`](calls/4E.md#s4ED6)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ED6 SendPacket`](calls/4E.md#s4ED6) | WikiTI |
 
 - `1C:52C5` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1C:5FBF` CALL
@@ -20062,7 +22822,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4135"></a>
 ### `1C:4135` · offset `$70135`
 
-[`$50A1 SendArcPacket`](calls/50.md#s50A1)
+| Selector and name | Provenance |
+|---|---|
+| [`$50A1 SendArcPacket`](calls/50.md#s50A1) | WikiTI |
 
 - ◆ `1C:40F2` JR · [`$4F3F SendCmd`](calls/4F.md#s4F3F)
 - `1C:40F9` JR · [`$4F3F SendCmd`](calls/4F.md#s4F3F)
@@ -20072,7 +22834,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4170"></a>
 ### `1C:4170` · offset `$70170`
 
-[`$4ED9 ReceiveAck`](calls/4E.md#s4ED9)
+| Selector and name | Provenance |
+|---|---|
+| [`$4ED9 ReceiveAck`](calls/4E.md#s4ED9) | WikiTI |
 
 - `00:2CBF` FARCALL
 - `1C:416D` fallthrough · [`$4ECD SendScreenContents`](calls/4E.md#s4ECD), [`$4F3F SendCmd`](calls/4F.md#s4F3F), [`$50A1 SendArcPacket`](calls/50.md#s50A1)
@@ -20083,7 +22847,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4193"></a>
 ### `1C:4193` · offset `$70193`
 
-[`$4EDC Send4BytePacket`](calls/4E.md#s4EDC)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EDC Send4BytePacket`](calls/4E.md#s4EDC) | WikiTI |
 
 - `00:2CC5` FARCALL
 - ◆ `1C:418F` JR · [`$4F15 SendVariable`](calls/4F.md#s4F15)
@@ -20096,7 +22862,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C41A4"></a>
 ### `1C:41A4` · offset `$701A4`
 
-[`$4EDF SendDataByte`](calls/4E.md#s4EDF)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EDF SendDataByte`](calls/4E.md#s4EDF) | WikiTI |
 
 - ◆ `1C:40B0` CALL · [`$4ECD SendScreenContents`](calls/4E.md#s4ECD)
 - `1C:4116` CALL · [`$4F3F SendCmd`](calls/4F.md#s4F3F)
@@ -20107,7 +22875,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C41BC"></a>
 ### `1C:41BC` · offset `$701BC`
 
-[`$4EE2 Send4Bytes`](calls/4E.md#s4EE2)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EE2 Send4Bytes`](calls/4E.md#s4EE2) | WikiTI |
 
 - ◆ `1C:4085` CALL · [`$4ECD SendScreenContents`](calls/4E.md#s4ECD)
 - `1C:410A` CALL · [`$4F3F SendCmd`](calls/4F.md#s4F3F)
@@ -20125,7 +22895,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4206"></a>
 ### `1C:4206` · offset `$70206`
 
-[`$4EE5 SendAByte`](calls/4E.md#s4EE5)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EE5 SendAByte`](calls/4E.md#s4EE5) | TI, TI SDK, WikiTI |
 
 - `00:3FA3` FARCALL
 - ◆ `1C:4169` CALL · [`$4ECD SendScreenContents`](calls/4E.md#s4ECD), [`$4F3F SendCmd`](calls/4F.md#s4F3F), [`$50A1 SendArcPacket`](calls/50.md#s50A1)
@@ -20141,7 +22913,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4207"></a>
 ### `1C:4207` · offset `$70207`
 
-[`$4EE8 SendCByte`](calls/4E.md#s4EE8)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EE8 SendCByte`](calls/4E.md#s4EE8) | WikiTI |
 
 - ◆ `1C:41AF` JR · [`$4EDF SendDataByte`](calls/4E.md#s4EDF)
 - ◆ `1C:4206` fallthrough · [`$4EE5 SendAByte`](calls/4E.md#s4EE5)
@@ -20149,7 +22923,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C424E"></a>
 ### `1C:424E` · offset `$7024E`
 
-[`$4EEB GetSmallPacket`](calls/4E.md#s4EEB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EEB GetSmallPacket`](calls/4E.md#s4EEB) | WikiTI |
 
 - `1C:4555` CALL · [`$4F06 ReceiveVar`](calls/4F.md#s4F06), [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09), [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
 - `1C:4593` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20169,7 +22945,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C425A"></a>
 ### `1C:425A` · offset `$7025A`
 
-[`$4EEE GetDataPacket`](calls/4E.md#s4EEE)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EEE GetDataPacket`](calls/4E.md#s4EEE) | WikiTI |
 
 - `1C:473B` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1C:4745` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20181,7 +22959,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4277"></a>
 ### `1C:4277` · offset `$70277`
 
-[`$4F8A ReceiveShortVariableData`](calls/4F.md#s4F8A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F8A ReceiveShortVariableData`](calls/4F.md#s4F8A) | Research |
 
 - `1C:4C43` CALL
 - `1C:4E49` CALL
@@ -20190,7 +22970,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C428B"></a>
 ### `1C:428B` · offset `$7028B`
 
-[`$5092 GetVariableData`](calls/50.md#s5092)
+| Selector and name | Provenance |
+|---|---|
+| [`$5092 GetVariableData`](calls/50.md#s5092) | WikiTI |
 
 - ◆ `1C:4275` JR · [`$4EEE GetDataPacket`](calls/4E.md#s4EEE)
 - ◆ `1C:4286` JR · [`$4EEB GetSmallPacket`](calls/4E.md#s4EEB), [`$4F8A ReceiveShortVariableData`](calls/4F.md#s4F8A)
@@ -20199,7 +22981,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C42F4"></a>
 ### `1C:42F4` · offset `$702F4`
 
-[`$4EF1 SendAck`](calls/4E.md#s4EF1)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EF1 SendAck`](calls/4E.md#s4EF1) | WikiTI |
 
 - `00:03FD` CALL via gate `00:3F37` · [`$401E Mon`](calls/40.md#s401E)
 - `00:3F37` FARCALL
@@ -20243,14 +23027,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4319"></a>
 ### `1C:4319` · offset `$70319`
 
-[`$4F24 SendReadyPacket`](calls/4F.md#s4F24)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F24 SendReadyPacket`](calls/4F.md#s4F24) | WikiTI |
 
 - `1C:4D2D` CALL
 
 <a id="p1C4331"></a>
 ### `1C:4331` · offset `$70331`
 
-[`$4EF4 Get4Bytes`](calls/4E.md#s4EF4)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EF4 Get4Bytes`](calls/4E.md#s4EF4) | WikiTI |
 
 - `00:2CCB` FARCALL
 - ◆ `1C:4173` CALL · [`$4ED9 ReceiveAck`](calls/4E.md#s4ED9)
@@ -20267,7 +23055,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4334"></a>
 ### `1C:4334` · offset `$70334`
 
-[`$4EF7 Get3Bytes`](calls/4E.md#s4EF7)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EF7 Get3Bytes`](calls/4E.md#s4EF7) | WikiTI |
 
 - `1C:4331` fallthrough · [`$4EF4 Get4Bytes`](calls/4E.md#s4EF4)
 - `1C:50D9` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20276,14 +23066,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4395"></a>
 ### `1C:4395` · offset `$70395`
 
-[`$4EFA Rec1stByte`](calls/4E.md#s4EFA)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EFA Rec1stByte`](calls/4E.md#s4EFA) | TI, TI SDK |
 
 - ◆ `1C:63AE` CALL · [`$4F18 Get4BytesCursor`](calls/4F.md#s4F18)
 
 <a id="p1C439C"></a>
 ### `1C:439C` · offset `$7039C`
 
-[`$4EFD Rec1stByteNC`](calls/4E.md#s4EFD)
+| Selector and name | Provenance |
+|---|---|
+| [`$4EFD Rec1stByteNC`](calls/4E.md#s4EFD) | TI, TI SDK |
 
 - ◆ `1C:4398` fallthrough · [`$4EFA Rec1stByte`](calls/4E.md#s4EFA)
 - ◆ `1C:63BC` CALL · [`$4F1B Get4BytesNC`](calls/4F.md#s4F1B)
@@ -20291,7 +23085,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C43C7"></a>
 ### `1C:43C7` · offset `$703C7`
 
-[`$4F00 ContinueGetByte`](calls/4F.md#s4F00)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F00 ContinueGetByte`](calls/4F.md#s4F00) | WikiTI |
 
 - `1C:5094` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1C:50B4` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20299,7 +23095,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C443A"></a>
 ### `1C:443A` · offset `$7043A`
 
-[`$4F03 RecAByteIO`](calls/4F.md#s4F03)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F03 RecAByteIO`](calls/4F.md#s4F03) | TI, TI SDK, Wilson |
 
 - `00:3F9D` FARCALL
 - ◆ `1C:42AE` CALL · [`$5092 GetVariableData`](calls/50.md#s5092)
@@ -20322,7 +23120,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C47AB"></a>
 ### `1C:47AB` · offset `$707AB`
 
-[`$4F06 ReceiveVar`](calls/4F.md#s4F06)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F06 ReceiveVar`](calls/4F.md#s4F06) | WikiTI |
 
 - `1C:4788` JR · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A), [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09), [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
 - `1C:47A8` fallthrough · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A), [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09), [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
@@ -20332,7 +23132,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4855"></a>
 ### `1C:4855` · offset `$70855`
 
-[`$5080 DisplayVarInfo`](calls/50.md#s5080)
+| Selector and name | Provenance |
+|---|---|
+| [`$5080 DisplayVarInfo`](calls/50.md#s5080) | WikiTI |
 
 - `00:2D43` FARJUMP
 - `19:6B63` JP via gate `00:2D43` · [`$50C8 UngroupVar`](calls/50.md#s50C8)
@@ -20343,7 +23145,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4953"></a>
 ### `1C:4953` · offset `$70953`
 
-[`$4F09 ReceiveVarData2`](calls/4F.md#s4F09)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09) | WikiTI |
 
 - `1C:4837` JP · [`$4F06 ReceiveVar`](calls/4F.md#s4F06)
 - `1C:4843` JP · [`$4F06 ReceiveVar`](calls/4F.md#s4F06)
@@ -20352,7 +23156,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C49A3"></a>
 ### `1C:49A3` · offset `$709A3`
 
-[`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C) | WikiTI |
 
 - ◆ `1C:481D` JP · [`$4F06 ReceiveVar`](calls/4F.md#s4F06)
 - `1C:49A0` fallthrough · [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09)
@@ -20361,7 +23167,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4EC9"></a>
 ### `1C:4EC9` · offset `$70EC9`
 
-[`$4A11 GetVarCmd`](calls/4A.md#s4A11)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A11 GetVarCmd`](calls/4A.md#s4A11) | WikiTI |
 
 - `00:2E03` FARCALL
 - `1B:5121` CALL via gate `00:2E03` · [`$4C75 AppGetCbl`](calls/4C.md#s4C75), [`$4C78 AppGetCalc`](calls/4C.md#s4C78)
@@ -20369,7 +23177,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4F9D"></a>
 ### `1C:4F9D` · offset `$70F9D`
 
-[`$4A14 SendVarCmd`](calls/4A.md#s4A14)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A14 SendVarCmd`](calls/4A.md#s4A14) | TI, TI SDK, WikiTI, Wilson |
 
 **[Application callers](applications.md#sitelist)** 3 sites for $4A14, including datamin1.8xk at `15:5337` (1×), datamin2.8xk at `15:5337` (1×), easydata.8xk at `14:60DD` (1×).
 
@@ -20379,7 +23189,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C4FC3"></a>
 ### `1C:4FC3` · offset `$70FC3`
 
-[`$4A17 SendScreenshot`](calls/4A.md#s4A17)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A17 SendScreenshot`](calls/4A.md#s4A17) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -20387,7 +23199,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C500B"></a>
 ### `1C:500B` · offset `$7100B`
 
-[`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A1A keyscnlnk`](calls/4A.md#s4A1A) | WikiTI, Wilson |
 
 - `00:307F` FARCALL
 - `06:4A8B` CALL via gate `00:307F` · [`$4972 GetKey`](calls/49.md#s4972)
@@ -20395,7 +23209,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C5A2B"></a>
 ### `1C:5A2B` · offset `$71A2B`
 
-[`$4F15 SendVariable`](calls/4F.md#s4F15)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F15 SendVariable`](calls/4F.md#s4F15) | WikiTI |
 
 - ◆ `1C:4FBE` CALL · [`$4A14 SendVarCmd`](calls/4A.md#s4A14)
 - `1C:54C1` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20403,7 +23219,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C5A9F"></a>
 ### `1C:5A9F` · offset `$71A9F`
 
-[`$4A1D DeselectAllVars`](calls/4A.md#s4A1D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4A1D DeselectAllVars`](calls/4A.md#s4A1D) | WikiTI |
 
 - `00:2DF1` FARCALL
 - `18:759E` CALL via gate `00:2DF1`
@@ -20417,7 +23235,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C6307"></a>
 ### `1C:6307` · offset `$72307`
 
-[`$507D SaveLinkDisplayState`](calls/50.md#s507D)
+| Selector and name | Provenance |
+|---|---|
+| [`$507D SaveLinkDisplayState`](calls/50.md#s507D) | Research |
 
 - ◆ `1C:6304` fallthrough · [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09), [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
 - `1C:7193` CALL
@@ -20425,7 +23245,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C63AB"></a>
 ### `1C:63AB` · offset `$723AB`
 
-[`$4F18 Get4BytesCursor`](calls/4F.md#s4F18)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F18 Get4BytesCursor`](calls/4F.md#s4F18) | WikiTI |
 
 - ◆ `1C:4322` CALL · [`$4F24 SendReadyPacket`](calls/4F.md#s4F24)
 - `1C:452D` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20444,7 +23266,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C63B8"></a>
 ### `1C:63B8` · offset `$723B8`
 
-[`$4F1B Get4BytesNC`](calls/4F.md#s4F1B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F1B Get4BytesNC`](calls/4F.md#s4F1B) | WikiTI |
 
 - `1C:493B` CALL
 - `1C:4C33` CALL
@@ -20463,14 +23287,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C63F7"></a>
 ### `1C:63F7` · offset `$723F7`
 
-[`$4F1E CompactReceivedElements`](calls/4F.md#s4F1E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F1E CompactReceivedElements`](calls/4F.md#s4F1E) | Research |
 
 - `1C:4F6A` CALL · [`$4A11 GetVarCmd`](calls/4A.md#s4A11)
 
 <a id="p1C6413"></a>
 ### `1C:6413` · offset `$72413`
 
-[`$4F27 RepackTenBytes`](calls/4F.md#s4F27)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F27 RepackTenBytes`](calls/4F.md#s4F27) | Research |
 
 - `1C:4F98` CALL · [`$4A11 GetVarCmd`](calls/4A.md#s4A11)
 - ◆ `1C:6407` CALL · [`$4F1E CompactReceivedElements`](calls/4F.md#s4F1E)
@@ -20478,28 +23306,36 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C644B"></a>
 ### `1C:644B` · offset `$7244B`
 
-[`$4F21 SendDirectoryContents`](calls/4F.md#s4F21)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F21 SendDirectoryContents`](calls/4F.md#s4F21) | WikiTI |
 
 - `1C:5497` JP · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 
 <a id="p1C66A1"></a>
 ### `1C:66A1` · offset `$726A1`
 
-[`$4F2A ConditionalLinkTransfer`](calls/4F.md#s4F2A)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F2A ConditionalLinkTransfer`](calls/4F.md#s4F2A) | Research |
 
 - `1C:5EE9` CALL
 
 <a id="p1C66D6"></a>
 ### `1C:66D6` · offset `$726D6`
 
-[`$4F2D TransferFieldSequence`](calls/4F.md#s4F2D)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F2D TransferFieldSequence`](calls/4F.md#s4F2D) | Research |
 
 - `1C:5F0A` CALL
 
 <a id="p1C6861"></a>
 ### `1C:6861` · offset `$72861`
 
-[`$4F30 SendApplication`](calls/4F.md#s4F30)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F30 SendApplication`](calls/4F.md#s4F30) | WikiTI |
 
 - `1C:5252` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1C:5F1F` CALL
@@ -20507,7 +23343,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C6968"></a>
 ### `1C:6968` · offset `$72968`
 
-[`$4F3C FlashWriteDisable`](calls/4F.md#s4F3C)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F3C FlashWriteDisable`](calls/4F.md#s4F3C) | WikiTI, Wilson |
 
 - `1C:4053` CALL
 - `1C:4AA2` CALL · [`$4F06 ReceiveVar`](calls/4F.md#s4F06), [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09), [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
@@ -20530,35 +23368,45 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C697E"></a>
 ### `1C:697E` · offset `$7297E`
 
-[`$4F33 SendOSHeader`](calls/4F.md#s4F33)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F33 SendOSHeader`](calls/4F.md#s4F33) | WikiTI |
 
 - ◆ `1C:6A9F` CALL · [`$4F39 SendOS`](calls/4F.md#s4F39)
 
 <a id="p1C6989"></a>
 ### `1C:6989` · offset `$72989`
 
-[`$4F42 StageOSPacket`](calls/4F.md#s4F42)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F42 StageOSPacket`](calls/4F.md#s4F42) | Research |
 
 - `1C:6AB7` CALL · [`$4F39 SendOS`](calls/4F.md#s4F39)
 
 <a id="p1C69F0"></a>
 ### `1C:69F0` · offset `$729F0`
 
-[`$4F36 SendOSPage`](calls/4F.md#s4F36)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F36 SendOSPage`](calls/4F.md#s4F36) | WikiTI |
 
 - `1C:6AB1` CALL · [`$4F39 SendOS`](calls/4F.md#s4F39)
 
 <a id="p1C6A9F"></a>
 ### `1C:6A9F` · offset `$72A9F`
 
-[`$4F39 SendOS`](calls/4F.md#s4F39)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F39 SendOS`](calls/4F.md#s4F39) | WikiTI |
 
 - `1C:601E` CALL
 
 <a id="p1C6B5F"></a>
 ### `1C:6B5F` · offset `$72B5F`
 
-[`$4F4E CheckLinkLines`](calls/4F.md#s4F4E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F4E CheckLinkLines`](calls/4F.md#s4F4E) | WikiTI |
 
 - ◆ `1C:501D` CALL · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - ◆ `1C:6B8C` CALL · [`$4F4B RejectCommand`](calls/4F.md#s4F4B)
@@ -20566,7 +23414,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C6B88"></a>
 ### `1C:6B88` · offset `$72B88`
 
-[`$4F4B RejectCommand`](calls/4F.md#s4F4B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F4B RejectCommand`](calls/4F.md#s4F4B) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -20574,7 +23424,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C6BF6"></a>
 ### `1C:6BF6` · offset `$72BF6`
 
-[`$4F48 SendGetKeyPress`](calls/4F.md#s4F48)
+| Selector and name | Provenance |
+|---|---|
+| [`$4F48 SendGetKeyPress`](calls/4F.md#s4F48) | WikiTI |
 
 - `00:3085` FARCALL
 - `06:4AB6` CALL via gate `00:3085` · [`$4972 GetKey`](calls/49.md#s4972)
@@ -20582,14 +23434,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C6E15"></a>
 ### `1C:6E15` · offset `$72E15`
 
-[`$501A LoadDEIndPaged`](calls/50.md#s501A)
+| Selector and name | Provenance |
+|---|---|
+| [`$501A LoadDEIndPaged`](calls/50.md#s501A) | TI, TI SDK, Wilson |
 
 - ◆ `1C:6E2C` CALL
 
 <a id="p1C707F"></a>
 ### `1C:707F` · offset `$7307F`
 
-[`$50E9 KeyboardGetKey`](calls/50.md#s50E9)
+| Selector and name | Provenance |
+|---|---|
+| [`$50E9 KeyboardGetKey`](calls/50.md#s50E9) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -20597,14 +23453,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1C7212"></a>
 ### `1C:7212` · offset `$73212`
 
-[`$50B0 IsFragmented`](calls/50.md#s50B0)
+| Selector and name | Provenance |
+|---|---|
+| [`$50B0 IsFragmented`](calls/50.md#s50B0) | WikiTI |
 
 - ◆ `1C:71FD` CALL
 
 <a id="p1D4022"></a>
 ### `1D:4022` · offset `$74022`
 
-[`$4DCB DeleteApp`](calls/4D.md#s4DCB)
+| Selector and name | Provenance |
+|---|---|
+| [`$4DCB DeleteApp`](calls/4D.md#s4DCB) | WikiTI, Wilson |
 
 - `00:2EAB` FARCALL
 - `1C:48F8` CALL via gate `00:2EAB`
@@ -20614,7 +23474,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D49D0"></a>
 ### `1D:49D0` · offset `$749D0`
 
-[`$5098 CopyFlashPage`](calls/50.md#s5098)
+| Selector and name | Provenance |
+|---|---|
+| [`$5098 CopyFlashPage`](calls/50.md#s5098) | WikiTI |
 
 - `00:2CA7` FARCALL
 - `1C:6DE1` CALL via gate `00:2CA7`
@@ -20628,7 +23490,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D4A37"></a>
 ### `1D:4A37` · offset `$74A37`
 
-[`$509B FindAppNumPages`](calls/50.md#s509B)
+| Selector and name | Provenance |
+|---|---|
+| [`$509B FindAppNumPages`](calls/50.md#s509B) | TI, TI SDK, Wilson |
 
 - `00:2E39` FARCALL
 - `07:779B` CALL via gate `00:2E39`
@@ -20649,7 +23513,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D5240"></a>
 ### `1D:5240` · offset `$75240`
 
-[`$5095 FindSwapSector`](calls/50.md#s5095)
+| Selector and name | Provenance |
+|---|---|
+| [`$5095 FindSwapSector`](calls/50.md#s5095) | WikiTI |
 
 - `00:2C11` FARCALL
 - `1C:534F` CALL via gate `00:2C11` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20668,7 +23534,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D610F"></a>
 ### `1D:610F` · offset `$7610F`
 
-[`$4C48 FindAppUp`](calls/4C.md#s4C48)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C48 FindAppUp`](calls/4C.md#s4C48) | TI, TI SDK, Wilson |
 
 **[Application callers](applications.md#sitelist)** 1 site for $4C48, including startup.8xk at `15:4101` (2×).
 
@@ -20682,7 +23550,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D6113"></a>
 ### `1D:6113` · offset `$76113`
 
-[`$4C4B FindAppDn`](calls/4C.md#s4C4B)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C4B FindAppDn`](calls/4C.md#s4C4B) | TI, TI SDK, Wilson |
 
 - `00:2E33` FARCALL
 - `07:750E` CALL via gate `00:2E33` · [`$4F12 SrchVLstDn`](calls/4F.md#s4F12)
@@ -20691,7 +23561,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D61C0"></a>
 ### `1D:61C0` · offset `$761C0`
 
-[`$4C4E FindApp`](calls/4C.md#s4C4E)
+| Selector and name | Provenance |
+|---|---|
+| [`$4C4E FindApp`](calls/4C.md#s4C4E) | TI, TI SDK, Wilson |
 
 - `00:2EA5` FARCALL
 - `07:7797` CALL via gate `00:2EA5`
@@ -20702,7 +23574,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D65DC"></a>
 ### `1D:65DC` · offset `$765DC`
 
-[`$5014 ArcChk`](calls/50.md#s5014)
+| Selector and name | Provenance |
+|---|---|
+| [`$5014 ArcChk`](calls/50.md#s5014) | WikiTI, Wilson |
 
 - `00:2ECF` FARCALL
 - `07:6635` CALL via gate `00:2ECF`
@@ -20712,7 +23586,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D6B61"></a>
 ### `1D:6B61` · offset `$76B61`
 
-[`$5017 FlashToRam`](calls/50.md#s5017)
+| Selector and name | Provenance |
+|---|---|
+| [`$5017 FlashToRam`](calls/50.md#s5017) | TI, TI SDK, Wilson |
 
 - `00:2FB3` FARCALL
 - `19:6D22` CALL via gate `00:2FB3` · [`$50C8 UngroupVar`](calls/50.md#s50C8)
@@ -20730,7 +23606,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D76C6"></a>
 ### `1D:76C6` · offset `$776C6`
 
-[`$50CB PrepareFlashOperation`](calls/50.md#s50CB)
+| Selector and name | Provenance |
+|---|---|
+| [`$50CB PrepareFlashOperation`](calls/50.md#s50CB) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -20738,14 +23616,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1D79A4"></a>
 ### `1D:79A4` · offset `$779A4`
 
-[`$50E3 LinkStatus`](calls/50.md#s50E3)
+| Selector and name | Provenance |
+|---|---|
+| [`$50E3 LinkStatus`](calls/50.md#s50E3) | WikiTI |
 
 - `1D:79C0` CALL
 
 <a id="p1D7C9C"></a>
 ### `1D:7C9C` · offset `$77C9C`
 
-[`$50E6 BranchOnVariableRequest`](calls/50.md#s50E6)
+| Selector and name | Provenance |
+|---|---|
+| [`$50E6 BranchOnVariableRequest`](calls/50.md#s50E6) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -20753,7 +23635,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F435B"></a>
 ### `1F:435B` · offset `$7C35B`
 
-[`$807E GetCalcSerial`](calls/80.md#s807E)
+| Selector and name | Provenance |
+|---|---|
+| [`$807E GetCalcSerial`](calls/80.md#s807E) | WikiTI |
 
 - `1D:562F` BCALL `807E`
 - `1D:56AF` BCALL `807E`
@@ -20763,7 +23647,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4419"></a>
 ### `1F:4419` · offset `$7C419`
 
-[`$808A DispBootVer`](calls/80.md#s808A)
+| Selector and name | Provenance |
+|---|---|
+| [`$808A DispBootVer`](calls/80.md#s808A) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -20771,7 +23657,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4670"></a>
 ### `1F:4670` · offset `$7C670`
 
-[`$80B7 GetBootVer`](calls/80.md#s80B7)
+| Selector and name | Provenance |
+|---|---|
+| [`$80B7 GetBootVer`](calls/80.md#s80B7) | WikiTI |
 
 - `07:766F` BCALL `80B7` · [`$50DD GetSysInfo`](calls/50.md#s50DD)
 - `1C:514D` BCALL `80B7` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20779,7 +23667,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4675"></a>
 ### `1F:4675` · offset `$7C675`
 
-[`$80BA GetHWVer`](calls/80.md#s80BA)
+| Selector and name | Provenance |
+|---|---|
+| [`$80BA GetHWVer`](calls/80.md#s80BA) | WikiTI |
 
 - `07:7675` BCALL `80BA` · [`$50DD GetSysInfo`](calls/50.md#s50DD)
 - `1C:5160` BCALL `80BA` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -20787,7 +23677,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4678"></a>
 ### `1F:4678` · offset `$7C678`
 
-[`$80CF SetFlashLowerBound`](calls/80.md#s80CF)
+| Selector and name | Provenance |
+|---|---|
+| [`$80CF SetFlashLowerBound`](calls/80.md#s80CF) | WikiTI, Wilson |
 
 - `1C:779E` BCALL `80CF`
 - `1C:7C3C` BCALL `80CF`
@@ -20800,7 +23692,13 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F47BE"></a>
 ### `1F:47BE` · offset `$7C7BE`
 
-[`$8033 WowWhatAnIncrediblyUsefulBCall`](calls/80.md#s8033), [`$8036 ImmediateReturn`](calls/80.md#s8036), [`$8039 ImmediateReturn`](calls/80.md#s8039), [`$803C ImmediateReturn`](calls/80.md#s803C), [`$803F ImmediateReturn`](calls/80.md#s803F)
+| Selector and name | Provenance |
+|---|---|
+| [`$8033 WowWhatAnIncrediblyUsefulBCall`](calls/80.md#s8033) | WikiTI |
+| [`$8036 ImmediateReturn`](calls/80.md#s8036) | Research |
+| [`$8039 ImmediateReturn`](calls/80.md#s8039) | Research |
+| [`$803C ImmediateReturn`](calls/80.md#s803C) | Research |
+| [`$803F ImmediateReturn`](calls/80.md#s803F) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -20808,7 +23706,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F47BF"></a>
 ### `1F:47BF` · offset `$7C7BF`
 
-[`$8051 LoadAIndPaged`](calls/80.md#s8051)
+| Selector and name | Provenance |
+|---|---|
+| [`$8051 LoadAIndPaged`](calls/80.md#s8051) | WikiTI, Wilson |
 
 - `1C:6641` BCALL `8051`
 - `1C:66BC` BCALL `8051` · [`$4F2A ConditionalLinkTransfer`](calls/4F.md#s4F2A)
@@ -20922,7 +23822,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F47D7"></a>
 ### `1F:47D7` · offset `$7C7D7`
 
-[`$8054 FlashToRAM2`](calls/80.md#s8054)
+| Selector and name | Provenance |
+|---|---|
+| [`$8054 FlashToRAM2`](calls/80.md#s8054) | WikiTI |
 
 - `1C:6657` BCALL `8054`
 - `1C:668A` BCALL `8054`
@@ -20968,7 +23870,7 @@ No incoming transfer resolved in the static ROM walk.
 - `1F:49D1` CALL
 - `1F:49EA` CALL
 - `1F:4A0D` CALL
-- `1F:4AAD` CALL · [`$8096 ReadOSHeaderField8010`](calls/80.md#s8096)
+- `1F:4AAD` CALL · [`$8096 FindAppKeyHeader`](calls/80.md#s8096)
 - `1F:4AF9` CALL · [`$8063 CheckHeaderKey`](calls/80.md#s8063)
 - `1F:4E8D` CALL · [`$8069 InspectField0300`](calls/80.md#s8069)
 - `1F:505E` CALL
@@ -20985,14 +23887,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F486C"></a>
 ### `1F:486C` · offset `$7C86C`
 
-[`$804E InspectBootFields`](calls/80.md#s804E)
+| Selector and name | Provenance |
+|---|---|
+| [`$804E InspectBootFields`](calls/80.md#s804E) | Research |
 
 - `1C:5887` BCALL `804E` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 
 <a id="p1F4A8C"></a>
 ### `1F:4A8C` · offset `$7CA8C`
 
-[`$8096 ReadOSHeaderField8010`](calls/80.md#s8096)
+| Selector and name | Provenance |
+|---|---|
+| [`$8096 FindAppKeyHeader`](calls/80.md#s8096) | Research |
 
 - `1C:5ECB` BCALL `8096`
 - `1D:632D` BCALL `8096`
@@ -21002,7 +23908,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4ABC"></a>
 ### `1F:4ABC` · offset `$7CABC`
 
-[`$8063 CheckHeaderKey`](calls/80.md#s8063)
+| Selector and name | Provenance |
+|---|---|
+| [`$8063 CheckHeaderKey`](calls/80.md#s8063) | WikiTI |
 
 - `1D:7315` BCALL `8063`
 - `1D:763F` BCALL `8063`
@@ -21011,7 +23919,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4B63"></a>
 ### `1F:4B63` · offset `$7CB63`
 
-[`$8084 EraseFlashPage`](calls/80.md#s8084)
+| Selector and name | Provenance |
+|---|---|
+| [`$8084 EraseFlashPage`](calls/80.md#s8084) | WikiTI, Wilson |
 
 - `1C:6DEC` BCALL `8084`
 - `1C:6E06` BCALL `8084`
@@ -21042,7 +23952,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4B6F"></a>
 ### `1F:4B6F` · offset `$7CB6F`
 
-[`$8024 EraseFlash`](calls/80.md#s8024)
+| Selector and name | Provenance |
+|---|---|
+| [`$8024 EraseFlash`](calls/80.md#s8024) | WikiTI, Wilson |
 
 - `1D:4575` BCALL `8024`
 - ◆ `1F:4B6C` JR · [`$8084 EraseFlashPage`](calls/80.md#s8084)
@@ -21055,7 +23967,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4BCF"></a>
 ### `1F:4BCF` · offset `$7CBCF`
 
-[`$80C9 WriteFlash`](calls/80.md#s80C9)
+| Selector and name | Provenance |
+|---|---|
+| [`$80C9 WriteFlash`](calls/80.md#s80C9) | WikiTI, Wilson |
 
 - `1C:6531` BCALL `80C9`
 - `1C:6D9D` BCALL `80C9`
@@ -21066,7 +23980,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4BD6"></a>
 ### `1F:4BD6` · offset `$7CBD6`
 
-[`$80C6 WriteAByteSafe`](calls/80.md#s80C6)
+| Selector and name | Provenance |
+|---|---|
+| [`$80C6 WriteAByteSafe`](calls/80.md#s80C6) | WikiTI |
 
 - `1C:4A9F` BCALL `80C6` · [`$4F06 ReceiveVar`](calls/4F.md#s4F06), [`$4F09 ReceiveVarData2`](calls/4F.md#s4F09), [`$4F0C ReceiveVarData`](calls/4F.md#s4F0C)
 - `1D:406C` BCALL `80C6`
@@ -21078,7 +23994,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4BDB"></a>
 ### `1F:4BDB` · offset `$7CBDB`
 
-[`$8021 WriteAByte`](calls/80.md#s8021)
+| Selector and name | Provenance |
+|---|---|
+| [`$8021 WriteAByte`](calls/80.md#s8021) | WikiTI, Wilson |
 
 - `1C:770C` BCALL `8021`
 - `1C:799A` BCALL `8021`
@@ -21122,7 +24040,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4BE2"></a>
 ### `1F:4BE2` · offset `$7CBE2`
 
-[`$8087 WriteFlashUnsafe`](calls/80.md#s8087)
+| Selector and name | Provenance |
+|---|---|
+| [`$8087 WriteFlashUnsafe`](calls/80.md#s8087) | WikiTI, Wilson |
 
 - `1C:6D4D` BCALL `8087`
 - `1D:42FD` BCALL `8087`
@@ -21154,7 +24074,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4C70"></a>
 ### `1F:4C70` · offset `$7CC70`
 
-[`$8057 GetCertificateStart`](calls/80.md#s8057)
+| Selector and name | Provenance |
+|---|---|
+| [`$8057 GetCertificateStart`](calls/80.md#s8057) | WikiTI, Wilson |
 
 - `1C:5781` BCALL `8057`
 - `1C:66D6` BCALL `8057` · [`$4F2D TransferFieldSequence`](calls/4F.md#s4F2D)
@@ -21190,7 +24112,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4C7F"></a>
 ### `1F:4C7F` · offset `$7CC7F`
 
-[`$802D GetCertificateEnd`](calls/80.md#s802D)
+| Selector and name | Provenance |
+|---|---|
+| [`$802D GetCertificateEnd`](calls/80.md#s802D) | WikiTI, Wilson |
 
 - `1D:4312` BCALL `802D`
 - `1D:432F` BCALL `802D`
@@ -21205,14 +24129,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4C88"></a>
 ### `1F:4C88` · offset `$7CC88`
 
-[`$8078 FindNextCertificateField`](calls/80.md#s8078)
+| Selector and name | Provenance |
+|---|---|
+| [`$8078 FindNextCertificateField`](calls/80.md#s8078) | WikiTI |
 
 - `1F:4F2A` CALL · [`$8066 FindNestedField0310`](calls/80.md#s8066)
 
 <a id="p1F4C90"></a>
 ### `1F:4C90` · offset `$7CC90`
 
-[`$8027 FindFirstCertificateField`](calls/80.md#s8027)
+| Selector and name | Provenance |
+|---|---|
+| [`$8027 FindFirstCertificateField`](calls/80.md#s8027) | WikiTI |
 
 - `1C:57EC` BCALL `8027` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1C:5967` BCALL `8027`
@@ -21253,7 +24181,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4CDE"></a>
 ### `1F:4CDE` · offset `$7CCDE`
 
-[`$802A ZeroToCertificate`](calls/80.md#s802A)
+| Selector and name | Provenance |
+|---|---|
+| [`$802A ZeroToCertificate`](calls/80.md#s802A) | WikiTI, Wilson |
 
 - `1D:4526` BCALL `802A`
 - `1D:45B2` BCALL `802A`
@@ -21268,7 +24198,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4CE7"></a>
 ### `1F:4CE7` · offset `$7CCE7`
 
-[`$805A GetFieldSize`](calls/80.md#s805A)
+| Selector and name | Provenance |
+|---|---|
+| [`$805A GetFieldSize`](calls/80.md#s805A) | WikiTI, Wilson |
 
 - `1C:667F` BCALL `805A`
 - `1C:66E2` BCALL `805A` · [`$4F2D TransferFieldSequence`](calls/4F.md#s4F2D)
@@ -21318,7 +24250,7 @@ No incoming transfer resolved in the static ROM walk.
 - `1F:491C` CALL · [`$804E InspectBootFields`](calls/80.md#s804E)
 - `1F:4984` CALL · [`$804E InspectBootFields`](calls/80.md#s804E)
 - `1F:49E2` CALL
-- `1F:4A9E` CALL · [`$8096 ReadOSHeaderField8010`](calls/80.md#s8096)
+- `1F:4A9E` CALL · [`$8096 FindAppKeyHeader`](calls/80.md#s8096)
 - `1F:4AD3` CALL · [`$8063 CheckHeaderKey`](calls/80.md#s8063)
 - ◆ `1F:4CBF` CALL · [`$8027 FindFirstCertificateField`](calls/80.md#s8027), [`$8078 FindNextCertificateField`](calls/80.md#s8078)
 - ◆ `1F:4D3A` CALL · [`$805D FindSubField`](calls/80.md#s805D)
@@ -21348,7 +24280,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4D32"></a>
 ### `1F:4D32` · offset `$7CD32`
 
-[`$805D FindSubField`](calls/80.md#s805D)
+| Selector and name | Provenance |
+|---|---|
+| [`$805D FindSubField`](calls/80.md#s805D) | WikiTI |
 
 - `1D:4432` BCALL `805D`
 - `1D:4870` BCALL `805D`
@@ -21371,7 +24305,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4D76"></a>
 ### `1F:4D76` · offset `$7CD76`
 
-[`$8060 EraseCertificateSector`](calls/80.md#s8060)
+| Selector and name | Provenance |
+|---|---|
+| [`$8060 EraseCertificateSector`](calls/80.md#s8060) | WikiTI, Wilson |
 
 - `1C:7E24` BCALL `8060`
 - `1D:4102` BCALL `8060`
@@ -21386,7 +24322,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4D95"></a>
 ### `1F:4D95` · offset `$7CD95`
 
-[`$80B4 ScanTaggedFields`](calls/80.md#s80B4)
+| Selector and name | Provenance |
+|---|---|
+| [`$80B4 ScanTaggedFields`](calls/80.md#s80B4) | Research |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -21394,7 +24332,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4DC1"></a>
 ### `1F:4DC1` · offset `$7CDC1`
 
-[`$8030 FindGroupedField`](calls/80.md#s8030)
+| Selector and name | Provenance |
+|---|---|
+| [`$8030 FindGroupedField`](calls/80.md#s8030) | WikiTI |
 
 - `1D:43B2` BCALL `8030`
 - `1D:445C` BCALL `8030`
@@ -21426,7 +24366,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4E37"></a>
 ### `1F:4E37` · offset `$7CE37`
 
-[`$8069 InspectField0300`](calls/80.md#s8069)
+| Selector and name | Provenance |
+|---|---|
+| [`$8069 InspectField0300`](calls/80.md#s8069) | Research |
 
 - `1D:482B` BCALL `8069`
 - `1D:485B` BCALL `8069`
@@ -21437,7 +24379,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4EDD"></a>
 ### `1F:4EDD` · offset `$7CEDD`
 
-[`$8066 FindNestedField0310`](calls/80.md#s8066)
+| Selector and name | Provenance |
+|---|---|
+| [`$8066 FindNestedField0310`](calls/80.md#s8066) | Research |
 
 - `1D:4634` BCALL `8066`
 - `1D:46CF` BCALL `8066`
@@ -21454,14 +24398,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F4F66"></a>
 ### `1F:4F66` · offset `$7CF66`
 
-[`$80AB FindAppHeaderSubField`](calls/80.md#s80AB)
+| Selector and name | Provenance |
+|---|---|
+| [`$80AB FindAppHeaderSubField`](calls/80.md#s80AB) | WikiTI |
 
 - `1D:4A40` BCALL `80AB` · [`$509B FindAppNumPages`](calls/50.md#s509B)
 
 <a id="p1F4F74"></a>
 ### `1F:4F74` · offset `$7CF74`
 
-[`$8075 FindOSHeaderSubField`](calls/80.md#s8075)
+| Selector and name | Provenance |
+|---|---|
+| [`$8075 FindOSHeaderSubField`](calls/80.md#s8075) | WikiTI |
 
 - `00:19EE` BCALL `8075` · [`$5011 FillBasePageTable`](calls/50.md#s5011)
 - `1C:6677` BCALL `8075`
@@ -21489,14 +24437,16 @@ No incoming transfer resolved in the static ROM walk.
 - `1D:701E` BCALL `8075`
 - `1D:7467` BCALL `8075`
 - `1D:7BBF` BCALL `8075`
-- ◆ `1F:4A95` CALL · [`$8096 ReadOSHeaderField8010`](calls/80.md#s8096)
+- ◆ `1F:4A95` CALL · [`$8096 FindAppKeyHeader`](calls/80.md#s8096)
 - `1F:4ACA` CALL · [`$8063 CheckHeaderKey`](calls/80.md#s8063)
 - `1F:5822` CALL
 
 <a id="p1F516B"></a>
 ### `1F:516B` · offset `$7D16B`
 
-[`$8099 MarkOSValid`](calls/80.md#s8099)
+| Selector and name | Provenance |
+|---|---|
+| [`$8099 MarkOSValid`](calls/80.md#s8099) | WikiTI |
 
 - `1D:464A` BCALL `8099`
 - `1F:5CD8` CALL · [`$8072 ReceiveOS`](calls/80.md#s8072)
@@ -21504,14 +24454,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F5183"></a>
 ### `1F:5183` · offset `$7D183`
 
-[`$8093 MarkOSInvalid`](calls/80.md#s8093)
+| Selector and name | Provenance |
+|---|---|
+| [`$8093 MarkOSInvalid`](calls/80.md#s8093) | WikiTI |
 
 - `1F:5810` CALL
 
 <a id="p1F5240"></a>
 ### `1F:5240` · offset `$7D240`
 
-[`$809C CheckOSValidated`](calls/80.md#s809C)
+| Selector and name | Provenance |
+|---|---|
+| [`$809C CheckOSValidated`](calls/80.md#s809C) | WikiTI, Wilson |
 
 - ◆ `1F:433A` CALL
 - `1F:5876` CALL
@@ -21521,7 +24475,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F524D"></a>
 ### `1F:524D` · offset `$7D24D`
 
-[`$80A8 IsAppFreeware`](calls/80.md#s80A8)
+| Selector and name | Provenance |
+|---|---|
+| [`$80A8 IsAppFreeware`](calls/80.md#s80A8) | WikiTI |
 
 - `1C:5ED9` BCALL `80A8`
 - `1D:466C` BCALL `80A8`
@@ -21535,36 +24491,46 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F52E1"></a>
 ### `1F:52E1` · offset `$7D2E1`
 
-[`$809F SetupAppPubKey`](calls/80.md#s809F)
+| Selector and name | Provenance |
+|---|---|
+| [`$809F SetupAppPubKey`](calls/80.md#s809F) | WikiTI, Wilson |
 
 - `1D:4413` BCALL `809F`
 
 <a id="p1F531B"></a>
 ### `1F:531B` · offset `$7D31B`
 
-[`$80AE ProcessBootFieldRange`](calls/80.md#s80AE)
+| Selector and name | Provenance |
+|---|---|
+| [`$80AE ProcessBootFieldRange`](calls/80.md#s80AE) | Research |
 
-- `1D:5C2D` BCALL `80AE`
+- `1D:5C2D` BCALL `80AE` · [About via 01:6543 → 00:3C73 → 1D:5C08](live.md#about)
 - `1F:49BE` CALL · [`$804E InspectBootFields`](calls/80.md#s804E)
 
 <a id="p1F53AC"></a>
 ### `1F:53AC` · offset `$7D3AC`
 
-[`$80CC SetupDateStampPubKey`](calls/80.md#s80CC)
+| Selector and name | Provenance |
+|---|---|
+| [`$80CC SetupDateStampPubKey`](calls/80.md#s80CC) | WikiTI |
 
 - `1D:43BF` BCALL `80CC`
 
 <a id="p1F55AE"></a>
 ### `1F:55AE` · offset `$7D5AE`
 
-[`$80D2 LowBatteryBoot`](calls/80.md#s80D2)
+| Selector and name | Provenance |
+|---|---|
+| [`$80D2 LowBatteryBoot`](calls/80.md#s80D2) | WikiTI |
 
 - `1F:5B4B` JP · [`$8072 ReceiveOS`](calls/80.md#s8072)
 
 <a id="p1F59FE"></a>
 ### `1F:59FE` · offset `$7D9FE`
 
-[`$807B GetByteOrBoot`](calls/80.md#s807B)
+| Selector and name | Provenance |
+|---|---|
+| [`$807B GetByteOrBoot`](calls/80.md#s807B) | WikiTI |
 
 - `1C:6570` BCALL `807B`
 - `1C:6574` BCALL `807B`
@@ -21575,7 +24541,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F5A89"></a>
 ### `1F:5A89` · offset `$7DA89`
 
-[`$80BD XorA`](calls/80.md#s80BD)
+| Selector and name | Provenance |
+|---|---|
+| [`$80BD XorA`](calls/80.md#s80BD) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 
@@ -21583,7 +24551,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F5B48"></a>
 ### `1F:5B48` · offset `$7DB48`
 
-[`$8072 ReceiveOS`](calls/80.md#s8072)
+| Selector and name | Provenance |
+|---|---|
+| [`$8072 ReceiveOS`](calls/80.md#s8072) | WikiTI |
 
 - `1C:58AE` BCALL `8072` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1F:5ABC` JP · [`$8081 ReceiveOSContinuation`](calls/80.md#s8081)
@@ -21591,7 +24561,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F5D05"></a>
 ### `1F:5D05` · offset `$7DD05`
 
-[`$8081 ReceiveOSContinuation`](calls/80.md#s8081)
+| Selector and name | Provenance |
+|---|---|
+| [`$8081 ReceiveOSContinuation`](calls/80.md#s8081) | Research |
 
 - `1C:596D` BCALL `8081`
 - `1F:5B22` CALL · [`$8072 ReceiveOS`](calls/80.md#s8072)
@@ -21599,14 +24571,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F5FFA"></a>
 ### `1F:5FFA` · offset `$7DFFA`
 
-[`$80C3 ProdNrPart1`](calls/80.md#s80C3)
+| Selector and name | Provenance |
+|---|---|
+| [`$80C3 ProdNrPart1`](calls/80.md#s80C3) | WikiTI |
 
 - `1D:5FD1` BCALL `80C3`
 
 <a id="p1F642A"></a>
 ### `1F:642A` · offset `$7E42A`
 
-[`$808D MD5Init`](calls/80.md#s808D)
+| Selector and name | Provenance |
+|---|---|
+| [`$808D MD5Init`](calls/80.md#s808D) | WikiTI, Wilson |
 
 - `1C:566F` BCALL `808D` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1C:58AB` BCALL `808D` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
@@ -21619,7 +24595,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F6444"></a>
 ### `1F:6444` · offset `$7E444`
 
-[`$8090 MD5Update`](calls/80.md#s8090)
+| Selector and name | Provenance |
+|---|---|
+| [`$8090 MD5Update`](calls/80.md#s8090) | WikiTI, Wilson |
 
 - `1D:436F` BCALL `8090`
 - `1D:5E44` BCALL `8090`
@@ -21631,7 +24609,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F64A1"></a>
 ### `1F:64A1` · offset `$7E4A1`
 
-[`$8018 MD5Final`](calls/80.md#s8018)
+| Selector and name | Provenance |
+|---|---|
+| [`$8018 MD5Final`](calls/80.md#s8018) | WikiTI, Wilson |
 
 - `1C:56EB` BCALL `8018` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1D:437A` BCALL `8018`
@@ -21643,7 +24623,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F664B"></a>
 ### `1F:664B` · offset `$7E64B`
 
-[`$801B RSAValidate`](calls/80.md#s801B)
+| Selector and name | Provenance |
+|---|---|
+| [`$801B RSAValidate`](calls/80.md#s801B) | WikiTI, Wilson |
 
 - `1D:43DE` BCALL `801B`
 - `1F:492A` CALL · [`$804E InspectBootFields`](calls/80.md#s804E)
@@ -21655,7 +24637,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F6654"></a>
 ### `1F:6654` · offset `$7E654`
 
-[`$80C0 bignumpowermod17`](calls/80.md#s80C0)
+| Selector and name | Provenance |
+|---|---|
+| [`$80C0 bignumpowermod17`](calls/80.md#s80C0) | WikiTI, Wilson |
 
 - `1D:594F` BCALL `80C0`
 - ◆ `1F:6652` fallthrough · [`$801B RSAValidate`](calls/80.md#s801B)
@@ -21663,14 +24647,18 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F68E0"></a>
 ### `1F:68E0` · offset `$7E8E0`
 
-[`$8042 Mult8By8`](calls/80.md#s8042)
+| Selector and name | Provenance |
+|---|---|
+| [`$8042 Mult8By8`](calls/80.md#s8042) | WikiTI, Wilson |
 
 - ◆ `1F:66D4` CALL
 
 <a id="p1F68E2"></a>
 ### `1F:68E2` · offset `$7E8E2`
 
-[`$8045 Mult16By8`](calls/80.md#s8045)
+| Selector and name | Provenance |
+|---|---|
+| [`$8045 Mult16By8`](calls/80.md#s8045) | WikiTI, Wilson |
 
 - `1C:5287` BCALL `8045` · [`$4A1A keyscnlnk`](calls/4A.md#s4A1A)
 - `1C:5FB3` BCALL `8045`
@@ -21685,7 +24673,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F68F5"></a>
 ### `1F:68F5` · offset `$7E8F5`
 
-[`$80B1 Div32By16`](calls/80.md#s80B1)
+| Selector and name | Provenance |
+|---|---|
+| [`$80B1 Div32By16`](calls/80.md#s80B1) | WikiTI, Wilson |
 
 - `01:56F4` BCALL `80B1`
 - `1D:59DF` BCALL `80B1`
@@ -21694,7 +24684,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F69CD"></a>
 ### `1F:69CD` · offset `$7E9CD`
 
-[`$8048 Div16By8`](calls/80.md#s8048)
+| Selector and name | Provenance |
+|---|---|
+| [`$8048 Div16By8`](calls/80.md#s8048) | WikiTI, Wilson |
 
 - ◆ `1F:5FE3` CALL
 - ◆ `1F:6760` CALL
@@ -21702,7 +24694,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F69CF"></a>
 ### `1F:69CF` · offset `$7E9CF`
 
-[`$804B Divide16By16`](calls/80.md#s804B)
+| Selector and name | Provenance |
+|---|---|
+| [`$804B Divide16By16`](calls/80.md#s804B) | WikiTI |
 
 - `1D:59F1` BCALL `804B`
 - `1D:5A14` BCALL `804B`
@@ -21718,7 +24712,9 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F6A1C"></a>
 ### `1F:6A1C` · offset `$7EA1C`
 
-[`$801E BigNumCompare`](calls/80.md#s801E)
+| Selector and name | Provenance |
+|---|---|
+| [`$801E BigNumCompare`](calls/80.md#s801E) | WikiTI |
 
 - `1D:43E7` BCALL `801E`
 - `1D:4425` BCALL `801E`
@@ -21727,21 +24723,28 @@ No incoming transfer resolved in the static ROM walk.
 <a id="p1F6A75"></a>
 ### `1F:6A75` · offset `$7EA75`
 
-[`$80A2 SigModR`](calls/80.md#s80A2)
+| Selector and name | Provenance |
+|---|---|
+| [`$80A2 SigModR`](calls/80.md#s80A2) | WikiTI, Wilson |
 
 - `1D:4419` BCALL `80A2`
 
 <a id="p1F6A8F"></a>
 ### `1F:6A8F` · offset `$7EA8F`
 
-[`$80A5 TransformHash`](calls/80.md#s80A5)
+| Selector and name | Provenance |
+|---|---|
+| [`$80A5 TransformHash`](calls/80.md#s80A5) | WikiTI, Wilson |
 
 - `1D:441C` BCALL `80A5`
 
 <a id="p1F7509"></a>
 ### `1F:7509` · offset `$7F509`
 
-[`$806C Load_LFontV2`](calls/80.md#s806C), [`$806F Load_LFontV`](calls/80.md#s806F)
+| Selector and name | Provenance |
+|---|---|
+| [`$806C Load_LFontV2`](calls/80.md#s806C) | WikiTI |
+| [`$806F Load_LFontV`](calls/80.md#s806F) | WikiTI |
 
 No incoming transfer resolved in the static ROM walk.
 

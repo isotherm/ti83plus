@@ -1,0 +1,188 @@
+# Plain-language purposes for the research notes. Keep the supporting observations in findings.json.
+40D8 Compute the angle of a vector in radians from both components, so the result distinguishes opposite quadrants. Set D to zero for the tested atan2(OP1, OP2) convention.
+40E7 Compute the angle of a vector in the calculator’s current angle mode. Set D to zero for the tested atan2(OP1, OP2) convention.
+4243 Constant data for π/2, a quarter turn in radians. Use constant index 1 with GetConOP1 or GetConOP2.
+4246 Constant data for π/4, half a right angle. Use constant index 2 with GetConOP1 or GetConOP2.
+4249 Packed decimal digits of 2π, one full turn. These seven bytes contain only the mantissa.
+424C Likely the packed decimal digits of π. The seven bytes have no sign or exponent and cannot be used as a complete TI Real.
+45E2 Test a menu or CATALOG key before treating it as a letter or digit. The complete set of accepted characters is still uncertain.
+45E8 Save the current application, cursor and graph-style flags so a menu can temporarily change the way the screen behaves.
+470E Copy the nine-byte value in OP1 into expression stack slot ES4, the fifth slot from the top. Leave the stack pointer unchanged.
+4741 Evaluate an equation at the argument on the Floating Point Stack. The equation name determines whether the independent variable is X, T or θ.
+4756 Let the editor handle a common key while preserving the caller’s accumulator and flags.
+47E6 Process a pair of adjacent values on the Floating Point Stack. The second operation depends on the result for the first value.
+47E9 Check whether the nine-byte value at HL needs processing. An existing mark skips the work. The numerical operation is still unidentified.
+48BB Draw the tangent to the selected equation at the point given by X and OP1. The equation supplies the slope.
+48D6 Finish editing the temporary equation named @ and evaluate the expression the user entered.
+4A05 Convert an extended key code from the $FC group to the token the editor should insert. Supply the extension byte in A.
+4A08 Convert an extended key code from the $FE group to a token. Supply the extension byte in A.
+4A86 Evaluate a definite integral on the graph screen. In the tested function graph, the lower limit comes from the stack and the upper limit is the current X.
+4A89 Require two TI Real operands at the top of the Floating Point Stack before continuing a calculation.
+4AF8 Find the extent of an expression in the token stream. One mode also copies the expression into a temporary string.
+4AFB Check that a parsed program name ends where TI-BASIC allows the statement to end. Invalid trailing tokens can cause a syntax error.
+4AFE Resolve a name or Ans in a TI-BASIC expression and continue evaluation. A program name can transfer control to the named program.
+4B01 Start evaluating a formula with fresh parser flags. Use this entry when the previous expression’s state should be discarded.
+4B04 Continue evaluating the named equation using the current parser state. The tested Y₁ expression returned its value in OP1.
+4B07 Evaluate the calculator’s scratch program named #. The name in OP1 does not select the program on this path.
+4B8E Start a graph solver search with the current X as the guess and the graph window as the search interval.
+4B91 Search for a root of the equation named in OP1 using two bounds supplied on the Floating Point Stack.
+4B9D Select a statistics calculation from a table using a byte offset. TI-BASIC uses this entry for normalpdf( and tpdf(.
+4BFA Prepare a tangent line for the current graph point. In Function mode TI-OS recalls Y and uses the selected equation to obtain the slope.
+4C12 Require OP1 to lie between OP2 and OP3, including the endpoints. An out-of-range argument raises ErrArgument. The check overwrites OP2.
+4C51 Launch an installed Flash application by name. Successful execution continues in the application.
+4C57 Clear the type byte of the parser’s source descriptor while keeping the remaining source information.
+4C5A Mark the parser’s current input as a protected program so TI-OS can distinguish it from an editable program.
+4C5D Test whether A occurs in a table of 18 dialog codes. Z means the table contains the code.
+4C8A Return control to the OS key loop using the monitor’s saved stack. Execution will not resume after this BCALL.
+4C9F Return control to the OS key loop using the monitor’s saved stack. This entry reaches the same code as $4C8A.
+4CAB Route a key from the small-font editor to the cell selector when the editor is operating inside a cell box.
+4CB7 Restore the saved horizontal position of the small-font pen so drawing can resume in the original column.
+4CBA Restore the small-font editor’s saved screen from appBackUpScreen while preserving the split-screen setting.
+4CC0 Resume the editor through a saved stack frame. The caller must already have saved an editor context.
+4CC3 Save the editor’s screen and pen position before another operation takes over the display.
+4CC6 Enter the small-font editor and set the flag used by its editing loop.
+4CC9 Initialize the editor with mode zero. The related entry at $4CF6 accepts the caller’s mode in A.
+4CCC Draw the tokens to the right of the insertion point using the small font.
+4CCF Fill the unused part of the current line with blanks to remove characters left behind by an edit.
+4CD2 Redraw text before the insertion point while keeping the editor’s pen position and scroll setting.
+4CD5 Measure a token for the small-font editor so it can decide whether the token fits on the line.
+4CD8 Move the insertion point to the reported error position by stepping over complete tokens.
+4CDE Restore the editor’s saved display from appBackUpScreen. This is the same operation as $4CBA.
+4CE4 Resume a saved editor context using its original stack frame. This shares the return path at $4CC0.
+4CE7 Save the editor’s screen and pen position. This shares the entry at $4CC3.
+4CEA Start editing an equation in the small font, beginning on line zero.
+4CF0 Locate the token immediately before the insertion point, allowing for a two-byte token at the end of the text.
+4CF3 Prepare the editor cursor’s character and width. An empty field uses a one-pixel blank.
+4CF6 Initialize the small-font editor with the mode supplied in A. Use $4CC9 for the zero-mode entry.
+4CF9 Draw a small-font token while working backward from the insertion point.
+4CFC Move toward the beginning of the edit buffer while tracking where the text falls on screen.
+4CFF Move toward the end of the edit buffer while tracking changes in the pen’s row and column.
+4D02 Reposition the cursor and redraw text after moving left in the small-font editor.
+4D05 Redraw the text following the insertion point, then restore the saved line and pen position.
+4D08 Expand a token to its displayed spelling and draw the resulting characters in the small font.
+4D0B Recalculate the display around an insertion, including the width of the preceding token.
+4D0E Process a length-prefixed run of characters at HL. A zero length means there is nothing to draw.
+4D11 Handle one display character in the small-font editor. A newline advances the line directly. Other characters need a width check.
+4D14 Move the small-font pen to the start of the next editor line.
+4D17 Prepare the line number and saved positions needed to scroll a small-font editing window.
+4D1A Move back one editor line. With automatic scrolling off, moving back from line zero wraps the line index to $FF.
+4D1D Scroll the small-font editing window while keeping the run indicator out of the area being moved.
+4D20 Redraw the remaining text from the insertion point to the bottom of the editing window.
+4D23 Finish the unused lines below the edited text, up to the configured line limit.
+4D2C Decide whether the editor needs to restore its saved screen. Carry set on entry selects the restore path.
+4D3B Clear the current edit buffer and queue replacement text for the small-font editor.
+4D3E Start a dialog with a caller-selected index in A. StartDialog selects index zero.
+4D4A Prepare the cursor masks before waiting for an editor key.
+4D4D Wait for a nonzero key code, allowing the CPU to halt between interrupts.
+4D50 Prepare the display masks used while the editor waits for input.
+4D56 Set up the on-screen pointer near the middle of the LCD and save its initial drawing state.
+4D59 Multiply the low seven bits of A by 12 and return the byte offset in HL.
+4D68 Update the on-screen pointer by combining its shape masks with the saved display underneath it.
+4D6B Restore the text cursor and saved display flags so normal text output can resume.
+4D74 Draw the cell whose index is in B. The usual drawing entry takes the index in A.
+4D8F Wait for an editor key using the alternate cursor mask.
+4D92 Advance one step of a styled graph line. The current graph style and step count determine the vertical adjustment.
+4D9E Replace only the pixels selected by the mask at HL. Keep the other pixels from the original display byte.
+4DA1 Draw the selected item without moving the caller’s small-font pen.
+4DA4 Adjust the pointer position using the current direction flags before restoring the saved coordinates.
+4DA7 Shift each pair of display bytes one pixel to the left, carrying a bit from one byte into the other.
+4DAA Shift the saved background under the on-screen pointer as it moves vertically. The bottom edge limits the rows written.
+4DAD Move saved background bytes in the opposite direction from $4DAA and refill the exposed part when the mode allows it.
+4DB0 Advance HL by the number of pointer rows that still fit at the bottom of the LCD, up to three bytes.
+4DB3 Select the visible byte of the pointer image and write it to the LCD.
+4DB6 Write the byte in A at an LCD position relative to the saved drawing coordinates.
+4DB9 Read a byte of the LCD at the current drawing offset and save it at HL.
+4DBC Adjust the destination for the bottom edge of the LCD before reading the display byte.
+4DBF Move the saved coordinate one step according to the direction flags. Opposite requests cancel.
+4DC2 Select which columns of the on-screen pointer need to be drawn or erased.
+4DC5 Combine one column of the pointer mask with the background saved for that column.
+4DCE Restore the previous pointer coordinates and clear the movement flags.
+4DDD Load the active cell’s record so the editor can use its position, appearance and navigation information.
+4DE6 Set up the blinking cursor for the current cell if that cell’s flags allow it.
+4DEC Give the application a chance to draw a cell. If the override declines, use the standard TI-OS drawing code.
+4DEF Invoke the registered cell override when enabled. With no override, return Z so the standard action can proceed.
+4E19 Locate the bitmap byte and bit for the active cell. A contains the entire byte and C selects this cell’s bit.
+4E1C Run the cell selection loop until the user chooses an item or leaves the box.
+4E22 Translate a cell selection into a normal or extended key code for the editor.
+4E25 Look up the action for a key in the current cell record. Keys 1 through 4 select individual bytes and key 5 returns a word in DE.
+4E2E Redraw a cell box using its saved corner coordinates.
+4E31 Read the table header for index one or locate a cell record for another index.
+4E34 Draw the requested number of cells from the highest index down.
+4E37 Save the corners of a cell box, clear its interior and draw its border if requested.
+4E40 Locate a numbered string in a table of zero-terminated strings. The first string is number one.
+4E46 Copy a cell record into the editor’s work area and adjust its relative coordinates for the current box.
+4E49 Load the cell selected by A into the work area, consulting the application override when enabled.
+4E55 Interpret a key while the on-screen pointer is active and remember the previous pointer position.
+4E58 Move the on-screen pointer from the center of the display toward the coordinates in H and L.
+4E5B Process one pointer movement and update the affected display columns.
+4E5E Read a TI-BASIC string variable from the keyboard. Input Str1 uses this path for text.
+4E61 Read an expression from the keyboard for a TI-BASIC variable. Input X and Prompt X both use this path.
+4E64 Leave a result on screen and wait for a key before continuing.
+4E9A Return x² + y² in OP1 for x in OP1 and y in OP2. This is the squared magnitude of a complex number.
+4EAF Continue a complex power calculation using an existing stack frame. An ordinary call would supply the wrong stack contents.
+4F1E Convert received ten-byte number records to the calculator’s nine-byte storage format.
+4F27 Convert one incoming ten-byte record at HL to nine bytes, adjusting the exponent and omitting the extra byte.
+4F2A Check whether to start a calculator-to-calculator transfer. One branch returns before sending anything.
+4F2D Send certificate fields to a linked calculator. The SDK image verifies the packet exchange but cannot establish the length of a populated certificate.
+4F42 Assemble a block of OS data in RAM before SendOS transmits it.
+4F5A Check the Library hook and prepare to call it if its entry marker is valid.
+4F5D Check the RawKey hook before handing a low-level key event to an application.
+4F6C Stop calling the Library hook. Its saved address remains in RAM.
+4F81 Check the LinkActivity hook before passing a link event to an application.
+4F87 Stop calling the LinkActivity hook. Its saved address remains in RAM.
+4F8A Prepare to receive a short variable record into the link buffer. TI-OS rejects lengths of 15 bytes or more on this path.
+4F90 Stop calling the second CATALOG hook. Its saved address remains in RAM.
+4F96 Stop calling the localization hook. Its saved address remains in RAM.
+4F9F Compare two flag bytes while ignoring bit 2 of the first. The meaning of that bit in this context remains uncertain.
+4FA2 Test whether the selected statistical plot has type 2. A returns the type number and Z reports a match.
+4FA5 Display the value of an unsigned byte as decimal digits.
+4FB4 Stop calling the WINDOW hook. Its saved address remains in RAM.
+4FBA Stop calling the graph hook. Its saved address remains in RAM.
+4FBD Finish editing a WINDOW value and close the field.
+4FC0 Format a graph window setting for display, allowing the localization hook to change its presentation.
+4FC3 Open the WINDOW editor so the user can view or change the graphing range.
+4FD2 Stop calling the Y= editor hook. Its saved address remains in RAM.
+4FD8 Move a variable between RAM and the archive using the mode selected by this entry. The variable’s current location determines the direction.
+4FDB Move a variable from RAM to the Flash archive, preserving its value and freeing the RAM it occupied.
+4FDE Restore an archived variable to RAM and mark the old Flash record inactive.
+4FED Stop calling the regraph hook. Its saved address remains in RAM.
+4FF6 Stop calling the TRACE hook. Its saved address remains in RAM.
+4FFC Estimate the derivative of the expression on the Floating Point Stack with respect to the variable named in OP1. Return the slope in OP1.
+4FFF Compute the derivatives of the Cartesian coordinates of a polar curve with respect to θ.
+5035 Stop calling the graphics hook. Its saved address remains in RAM.
+5038 Plot a point without invoking the graphics hook again. A hook can use this path to draw the point itself.
+503E Calculate a graph quantity using the window settings and values on the Floating Point Stack. The full argument list is still unknown.
+5047 Stop calling the first CATALOG hook. Its saved address remains in RAM.
+504D Stop calling the Help hook. Its saved address remains in RAM.
+5053 Check whether A selects an available entry. If the index is outside the table, return with carry clear.
+5056 Read a word from the current CATALOG position after giving the hooks a chance to redirect the lookup.
+5059 Check the second CATALOG hook before calling its application code.
+505F Redraw the menu selection using the cursor’s row relative to the top of the menu.
+5062 Choose the starting row for a menu according to its identifier.
+5068 Check the current graph and display flags to decide whether a redraw is needed.
+506E Stop calling the context redisplay hook. Its saved address remains in RAM.
+5077 Apply a one-argument operation to OP1 after checking its data type. This entry starts inside UnOPExec.
+507A Prepare two operands for a binary operation, taking one from the stack and checking both types. This entry starts inside BinOPExec.
+507D Save the text screen before TI-OS displays an incoming variable transfer.
+508C Read the byte at IX plus BC into A, leaving IX unchanged.
+50A7 Return immediately on OS 1.16. This entry has no observed effect on the caller’s data.
+50AD Continue formatting a number using the stack frame created by FormBase.
+50B6 Delay the battery check while repeatedly reading and writing the first byte of RAM.
+50B9 Toggle the variable named in OP1 between RAM and the Flash archive.
+50C2 Restore the display, cursor and edit position after a prompt.
+50CB Receive numbered link blocks into a 256-byte buffer. C controls the initial retry count. The successful request format is still unknown.
+50D7 Select the TI-BASIC command handler for a parsed token. Disp and the first stage of Z-Test use this entry.
+50DA Dispatch the next stage of a TI-BASIC command. For Z-Test this passes the argument count to the statistics code.
+50E6 Check the state of a link request or look up the requested variable, depending on A.
+8036 Return immediately on boot 1.00. No operation has been identified for this slot.
+8039 Return immediately on boot 1.00. No operation has been identified for this slot.
+803C Return immediately on boot 1.00. No operation has been identified for this slot.
+803F Return immediately on boot 1.00. No operation has been identified for this slot.
+804E Inspect certificate fields during link processing and return a status. The meaning of the status with a populated certificate is still unknown.
+8066 Look for a nested certificate field of type $0310 and skip further processing when it is absent.
+8069 Inspect the certificate’s $0300 field and use the nested lookup at $8066.
+8081 Handle an incoming certificate request. In the live test TI-OS replied Clear to Send. An isolated call with Flash locked took the shutdown path.
+8096 Find a certificate key header matching the application on Flash page A. Both searches returned NZ on the SDK image.
+80AE Process a group of certificate fields. The About screen can reach this code after checking the calculator serial number and another field.
+80B4 Walk the fields in a paged record until the requested type is found. Z indicates a match and HL points to its header.
+80C3 Read a two-byte value from the boot page into DE, high byte first. The purpose of this value is still unknown.

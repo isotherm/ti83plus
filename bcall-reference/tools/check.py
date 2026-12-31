@@ -31,6 +31,7 @@ assert not bad, bad[:15]
 anchors = set()
 docs = {p.resolve():p.read_text() for p in [*Path('.').glob('*.md'),*Path('calls').glob('*.md')]}
 anchors_by_file={p:set(re.findall(r'<a id="([^"]+)">',s)) for p,s in docs.items()}
+anchors_by_file.update({p.resolve():set(re.findall(r'<a id="([^"]+)">',p.read_text())) for p in Path('ti84plus').glob('*.md')})
 relations=json.loads(Path('relations.json').read_text())
 assert relations.keys()==rows.keys()
 known_targets={x['target'] for x in rows.values()}
@@ -100,9 +101,107 @@ for path,text in docs.items():
         assert t.is_file(),t
         if anchor:
             assert anchor in anchors_by_file[t], dest
+# Check the extra app trials from the published evidence without the private packages.
+baseline_apps=json.loads(Path('app-sites.json').read_text())['selectors']
+routes=json.loads(Path('app-routes.json').read_text())
+follow=routes['selectors']
+assert set(follow)=={k for k,v in baseline_apps.items() if v['sites'] and not v['samples'] and not v.get('controlled')}
+assert len(follow)==251 and len(set(routes['trials']))==394
+assert sum(bool(v['runs']) for v in follow.values())==83
+assert sum(len(v['runs']) for v in follow.values())==3805
+assert sum(bool(r[-1]) for v in follow.values() for r in v['runs'])==3788
+for k,v in follow.items():
+    assert sorted(t[1:4] for t in v['sites'])==sorted(t[:3] for t in baseline_apps[k]['sites'])
+    assert (v['class']=='Executed')==bool(v['runs'])
+    assert 'route'+k in anchors_by_file[Path('app-routes.md').resolve()]
+    for tag,site,step,target,form,x,y in v['runs']:
+        app,model,route=tag.split('-')
+        assert tag in routes['trials'] and route in routes['keys']
+        if model=='3':assert rows[k]['target']==target
+        page={'3':21,'4':41}[model]-int(site[:2],16)
+        assert [app,page,site[2:],form] in baseline_apps[k]['sites']
+        if y:assert form=='RST' and x[-1]==y[-1]
+print('251 follow-up selectors and 3,805 app dispatches checked')
+branch=json.loads(Path('app-branches.json').read_text())
+unseen=branch['selectors']
+assert set(unseen)=={k for k,v in follow.items() if not v['runs']}
+assert len(unseen)==168 and len(branch['trials'])==389 and len(branch['edges'])==202
+assert sum(t['entered'] for t in branch['trials'].values())==382
+assert sum(bool(v['paths']) for v in unseen.values())==103
+assert {k for k,v in unseen.items() if 'fixture' in v}=={'805A','80AB'}
+assert {k for k,v in unseen.items() if v['classification']=='Indexed displacement'}=={'4D26','4CDB'}
+assert sum(bool(v['runs']) for v in unseen.values())==19
+for k,v in unseen.items():
+    assert 'gate'+k in anchors_by_file[Path('app-branches.md').resolve()]
+    for key in v['paths']:
+        g=branch['edges'][key]
+        assert g['examples'] and all(0<=hits<=count for hits,count in g['models'].values())
+        assert any(t[1]==g['app'] and t[4][:2]==[g['from'],g['to']] for t in follow[k]['sites'])
+        for example in g['examples']:
+            assert len(example)==len(branch['branch_fields']) and example[0] in branch['trials']
+    for tag,site,step,target,x,e,y,details in v['runs']:
+        a,model,r=tag.split('-')
+        trial=branch['trials'][tag]
+        assert trial['entered'] and r in branch['keys']
+        assert [a,int(trial['first_page'],16)-int(site[:2],16),site[3:],'RST'] in baseline_apps[k]['sites']
+        if model=='3':assert rows[k]['target']==target
+        else:assert 'p'+target.replace(':','') in anchors_by_file[Path('ti84plus/rom.md').resolve()]
+        assert len(x)==len(e)==7
+        if y:assert x[-1]==y[-1] and len(y)==7
+        else:assert k=='4C51' and details['next_selector'] in ('4BD0','42F1')
+for m,distinct,total,returned in [('3',14,61,61),('4',16,56,46)]:
+    found=[(k,r) for k,v in unseen.items() for r in v['runs'] if r[0][13]==m]
+    assert (len({k for k,r in found}),len(found),sum(bool(r[6]) for k,r in found))==(distinct,total,returned)
+print('168 branch results, 202 first edges and 117 TI entries checked')
+study_solver=json.loads(Path('app-solver.json').read_text())
+solver_rows=study_solver['selectors']
+solver_tests=study_solver['trials']
+natural={tag:v for tag,v in solver_tests.items() if tag.endswith('-0')}
+assert len(solver_tests)==290 and len(natural)==152
+assert set(solver_rows)<={k for k,v in unseen.items() if not v['runs']}
+assert {k for k,v in solver_rows.items() if v['class']=='link peer'}=={'4EF1','4A1A'}
+assert len(solver_rows)==27 and sum(bool(v.get('primary')) for v in solver_rows.values())==22
+assert sum(len(v.get('sites',{})) for v in solver_rows.values())==42
+assert all(1 not in variants for v in solver_rows.values() for variants in v.get('sites',{}).values())
+assert {v['class'] for v in solver_rows.values()}=={'link peer','solver control'}
+for model,bank in [('3','14'),('4','28')]:
+    runs=[v for t,v in natural.items() if t[0]==model]
+    assert sum(len(v['entries']) for v in runs)==142
+    assert [sum(v['gates'].get(pc,0) for v in runs) for pc in ('49C5','5037','511D')]==[229,134,70]
+    assert sum(len(v['writes']) for v in runs)==141
+    for r in runs:
+        for event in r['writes']:
+            assert event[0]=='W' and event[2] in (bank+'4754',bank+'4159')
+            assert event[4] in ('00','01')
+        assert [e[2] for e in r['entries']]==['4047','4013']*(len(r['entries'])//2)
+assert sum(len(v['runs']) for v in solver_rows.values() if v['class']=='solver control')==1526
+assert sum(len(v['runs']) for v in solver_rows.values() if v['class']=='link peer')==7
+for k,v in solver_rows.items():
+    assert 'solver'+k in anchors_by_file[Path('app-solver.md').resolve()]
+    for tag,site,target,step,x,e,y,proof in v['runs']:
+        if v['class']=='solver control':
+            assert tag in solver_tests and tag not in natural
+            assert any(w[0]=='X' for w in solver_tests[tag]['writes'])
+            model=tag[0]
+            package=study_solver['app'][:12]
+            page=1
+            if k=='4261':assert tag.endswith('-25') and any(w[0]=='D' for w in solver_tests[tag]['writes'])
+            if '4681'<=k<='473B':assert proof[1]==proof[2] and len(proof[1])==18
+        else:
+            peer=study_solver['peer'][tag]
+            package,model,page=peer['app'],peer['model'],0
+            assert proof=='73560000'*(2 if k=='4EF1' else 1)
+        assert [package,page,site[3:],'RST'] in baseline_apps[k]['sites']
+        assert len(x)==len(e)==len(y)==7 and x[-1]==y[-1]
+        if model=='3':assert rows[k]['target']==target
+        else:assert 'p'+target.replace(':','') in anchors_by_file[Path('ti84plus/rom.md').resolve()]
+print('Solver writes, 22 selectors at 42 sites, 1,526 controlled returns and seven link returns checked')
 assert anchors == rows.keys() | sources.keys()
 print(f'{len(anchors)} records, all internal links and {len(samples)} path fingerprints checked')
-from purpose import descriptions
+from purpose import descriptions, contexts, research, prose
+from labels import primary
+assert contexts.keys() <= rows.keys()
+assert research.keys() == findings.keys()
 assert descriptions.keys()<=rows.keys()
 purposes={}
 for file in Path('calls').glob('*.md'):
@@ -110,6 +209,9 @@ for file in Path('calls').glob('*.md'):
         k=section[:4]
         desc,=re.findall(r'^\*\*Purpose\*\* (.+)$',section,re.M)
         assert desc.strip() and k not in purposes,k
+        assert section.count('**Programming context**')==1,k
+        assert section.count('**ROM evidence**')==int(k in findings),k
+        assert '\n'+prose(k,primary(k)[0],findings)+'\n\n' in section,k
         purposes[k]=desc
 assert purposes.keys()==rows.keys()
 disc=json.loads(Path('ti-applications.json').read_text())['apps']
@@ -170,23 +272,128 @@ assert [continuations[k]['scans'] for k in ('09','0F','00')]==[1,1,100]
 print('Error frame and power-off outcomes checked')
 assert continuations['50CB']==dict(a='23',errNo='23',sp='FF00')
 assert continuations['8072']['halt_pc']=='00:0AA8'
-assert quick.count('[Link error](live.md#disconnected)')==2
+assert quick.count('[Link error](live.md#limits)')==1
 print('Disconnected link error paths checked')
 archive_calls=json.loads(Path('archive-calls.json').read_text())
 assert len(archive_calls)==6
 assert [sum(r['selector']==k for group in archive_calls.values() for r in group) for k in ('8021','8087')]==[12,9]
 assert quick.count('[Archive return](live.md#archive)')==2
-assert '8 selectors have only intermediate checks.' in Path('review.md').read_text()
+assert 'Six contracts remain open' in Path('review.md').read_text()
 print('Archive byte and block returns checked')
 # Reconcile the public index with the supplementary evidence. Baseline
 # coverage.json deliberately remains a record of the isolated cases only.
-results={line[4:8]:line.split(' | ')[3] for line in quick.splitlines() if line.startswith('| [$')}
+results={line[4:8]:line.split(' | ')[4] for line in quick.splitlines() if line.startswith('| [$')}
 assert results.keys()==rows.keys()
-assert {k for k,v in results.items() if v=='Checkpoint'}==set('4F2D 802A 804E 8081 8093 8099 80A5 80AE'.split())
-assert {k for k,v in results.items() if v.startswith('[Link error]')}=={'50CB','8072'}
+assert {k for k,v in results.items() if v=='Checkpoint'}=={'802A'}
+assert {k for k,v in results.items() if v.startswith('[Link error]')}=={'50CB'}
 assert results['8024']=='[GarbageCollect](live.md#collect)'
-normal={'Return','[UI return](live.md#monitor)','[Full send](applications.md#sends)',
+normal={'Return','[Debugger return](live.md#limits)','[TI transfer return](live.md#update)','[UI return](live.md#monitor)','[Full send](applications.md#sends)',
         '[Replay return](live.md#parser)','[Archive return](live.md#archive)',results['8024']}
 count=sum(v in normal for v in results.values())
-assert count==1443 and f'normal-return total to **{count:,}**' in Path('README.md').read_text()
-print('All 1507 outcome labels reconciled, including 1443 checked returns')
+assert count==1449 and f'normal-return total to **{count:,}**' in Path('README.md').read_text()
+print('All 1507 outcome labels reconciled, including 1449 checked returns')
+from labels import aliases
+names=Path('names.md').read_text()
+seeds={line.split()[2]:line.split()[3] for line in Path('.cache/flow/seeds').read_text().splitlines()}
+assert len(findings)==187 and len(seeds)==len(rows)
+detail={}
+for path in Path('calls').glob('*.md'):
+    for record in path.read_text().split('<a id="s')[1:]:
+        detail[record[:4]]=record
+quick_lines=quick.splitlines()
+for line in quick_lines:
+    if line.startswith('| [$'):
+        k=line[4:8]
+        plain=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',purposes[k]).replace('|','&#124;')
+        assert line.endswith(' | '+plain+' |'),k
+print('Checked programming context and quick-reference wording for all 1,507 entries')
+for k in rows:
+    label,origin=primary(k)
+    assert f'## ${k} · `{label}`' in detail[k],k
+    assert f'| `{label}` | {origin} |' in next(line for line in quick_lines if line.startswith(f'| [${k}]')),k
+    assert seeds[k]==re.sub(r'\W','_',label),k
+    for alias,origins in aliases(k).items():
+        assert alias and not alias.startswith('_') and f'| `{alias}` |' in detail[k],k
+        assert f'| `{alias}` | [${k}](calls/{k[:2]}.md#s{k}) | {", ".join(origins)} |' in names,k
+    if k in findings:assert not findings[k]['name'].startswith('_') and 'Research' in aliases(k)[findings[k]['name']]
+    if k in unlabeled:assert origin=='Research'
+    if 'ti' in sources.get(k,{}):assert label==sources[k]['ti'][0].lstrip('_') and 'TI' in aliases(k)[label]
+print('187 inferred names, 1507 primary spellings, sources and Ghidra seeds checked')
+update=json.loads(Path('update.json').read_text())
+assert update['matched_replay'] and update['version']=='1.19' and update['answer']==5
+assert update['os']['visits']['8072']==898 and update['areaform']['blocks']==128
+assert set(update['os']['returns'])=={'8093','8099'} and set(update['areaform']['returns'])=={'80A5'}
+assert hashlib.sha256(Path('.cache/update-8072.sav').read_bytes()).hexdigest()==update['snapshot_sha256']
+assert results['8072']=='[OS installed](live.md#update)'
+print('OS receive, replay and AreaForm transfer outcomes checked')
+# Compare source spelling before the SDK cross-reference normalizes names.
+ti_names=[name for row in sources.values() for name in row.get('ti',[])]
+wiki_names=list(json.loads(Path('wikiti.json').read_text()).values())
+wilson_names=[name for row in sources.values() for name in row.get('wilson',[])]
+assert len(ti_names)==537 and all(n.startswith('_') for n in ti_names)
+assert len(wiki_names)==454 and not any(n.startswith('_') for n in wiki_names)
+assert len(wilson_names)==1193 and {n for n in wilson_names if not n.startswith('_')}=={'CUMSUM','INITNSEQ','keyscnlnk','cxRedisp'}
+import subprocess
+sdk_text=subprocess.check_output(['pdftotext','-layout','.cache/sdk.pdf','-'],text=True)
+sdk_labels=[n for i,page in enumerate(sdk_text.split('\f'),1) if i>=8 and 'Category:' in page
+            for n in re.findall(r'\w+',' '.join(page.split('Category:',1)[0].strip().splitlines()[1:]))]
+assert len(sdk_labels)==533 and not any(n.startswith('_') for n in sdk_labels)
+print('Original TI include, SDK, WikiTI and Wilson underscore conventions checked')
+extended=json.loads(Path('outcomes.json').read_text())
+assert extended['image']==dict(sha256='9ea2b4ea59af356007bb1eded2784112d85132b6f55b00c9db77d0f5542a3123',
+                               loader_identical=True,page='1E',erased_bytes=16380,page_size=16384,
+                               areaform_page_identical=True)
+assert extended['50CB']['home']==dict(pc='9D8D',sp='FFE5',af='2320',errNo='23',
+                                     intermediate='9F',target=rows['50CB']['target'],flash_unchanged=True)
+assert extended['50CB']['counter']==dict(inputs=256,zero=50,one=0,three=2,first_saturated=51,maximum=50)
+native8081=extended['native8081']
+assert native8081['caller']==extended['dispatch8081']['bcall'] and native8081['target']==rows['8081']['target']
+assert native8081['flash_readable'] and native8081['flash_unchanged'] and not native8081['payload_sent']
+assert (native8081['first_read'],native8081['protected_reads'],native8081['replay_steps'],
+        native8081['reply'])==('00',0,149162,'7356000073090700')
+assert extended['4F2D']['request_control']==dict(command='A2',type='27',reply='ACK VAR',var_length=0,entered=False)
+assert extended['dispatch8081']==dict(direct='1F:5B22',bcall='1C:596D',command='C9',field='8681',
+                                     comparison='25',os_command='06',os_type='23',app_type='24')
+assert (extended['4F2D']['command'],extended['4F2D']['type'])==('06','25')
+assert extended['4F2D']['transmitted']==68510 and extended['4F2D']['data_frames']==283
+assert extended['50CB']['receive_calls']==17 and extended['50CB']['status']=='23'
+assert [(x['key'],x['scans']) for x in extended['8081']]==[('0',100),('9',1),('F',1)]
+assert extended['reset']['visits']==[] and extended['reset']['cleared_bytes']==16384
+for k in ['804E','80AE']:
+    entry,=extended[k]
+    assert entry['flash_unchanged'] and entry['protected_reads'] and entry['sp']=='FF00'
+for k in ['4F2D','50CB','802A','804E','8081','80AE']:
+    name,origin=primary(k)
+    assert f'| [${k}](calls/{k[:2]}.md#s{k}) | `{name}` | {origin} |' in Path('live.md').read_text()
+print('Six open contracts matched provenance and extended debugger evidence')
+callers=json.loads(Path('callers.json').read_text())
+assert callers['4F2D']['apps']==sorted(streams['4F30']) and not callers['4F2D']['entered']
+assert callers['4F2D']['destination']=='1C:5F0D' and callers['4F2D']['installed_separately']=='AreaForm'
+assert callers['804E']==dict(command='06',type='25',reply=['ACK','CTS'],last_branch='1C:57EF',
+                              payload_sent=False,entered=False)
+nested=callers['80AE']
+assert nested['outer_input']=='isolated' and nested['caller']=='1F:49BE' and nested['target']==rows['80AE']['target']
+assert nested['returned_to']=='1F:49C1' and nested['return_af']==extended['80AE'][0]['af']
+assert nested['flash_locked'] and nested['flash_unchanged'] and nested['steps']==40142025
+assert nested['warnings_inside']==nested['warnings_replay']==extended['80AE'][0]['protected_reads']
+assert nested['warnings_before']+nested['warnings_inside']==extended['804E'][0]['protected_reads']
+print('Paired LINK send decisions, VAR prefix and nested boot replay checked')
+assert native8081['initially_locked'] and native8081['access_changes']==1
+assert callers['about']==dict(ui='2nd MEM > About',serial='807E',af='0100',branch='01:6515',
+                             taken='01:654E',skipped_call='01:6543',gate='00:3C73',
+                             routine='1D:5C08',lookup='8027',field='0410',site='1D:5C2D',entered=False)
+audit=json.loads(Path('disc-audit.json').read_text())
+assert audit['iso_sha256']==json.loads(Path('ti-applications.json').read_text())['iso_sha256']
+assert audit['community']==sorted(community) and len(audit['files'])==71
+free={k for k,v in audit['files'].items() if v['identifier']=='0104'}
+assert all(v['freeware_z']==(k in free) for k,v in audit['files'].items())
+assert len(free)==60 and set(disc)<=free and set(audit['extra_peer_skips'])==free-set(disc)
+assert sum('83plus' in v['catalogs'] for v in audit['files'].values())==46
+assert all(v['identifier']=='010A' and '83plus' not in v['catalogs'] for k,v in audit['files'].items() if k not in free)
+print('About caller, Flash transition and 71 disc files checked, including 28 additional LINK tests')
+assert callers['8096']==dict(header='15:4006',appID='838D',copied_bytes=4,
+                            standard='NZ',custom='NZ',returned='NZ',compared_candidate=False)
+assert callers['about_after_install']==dict(app='AreaForm',af='0100',before_hl='6001',
+                                            after_hl='604C',taken='01:654E',entered=False)
+assert primary('8096')==('FindAppKeyHeader','Research')
+print('Application ID copy, both certificate searches and post-install About checked')

@@ -129,12 +129,45 @@ static void sample(unsigned id, unsigned seed) {
 #include "stream.h"
 
 #include "battery.h"
+#include "outcomes.h"
 #include "errorframes.h"
 int main(int argc, char **argv) {
     calc = tilem_calc_new(TILEM_CALC_TI83P);
     FILE *f = argc >= 2 ? fopen(argv[1], "rb") : NULL;
     if (!f || fread(calc->mem, 1, 524288, f) != 524288 || fgetc(f) != EOF) return 2;
     fclose(f);
+    if (argc==3 && !strcmp(argv[2],"--nested-boot")) return nested_boot();
+    if (argc==3 && !strcmp(argv[2],"--link-counter")) {
+        for (unsigned c=0;c<256;c++) {
+            setup(0x50cb);
+            R(bc)=c;
+            reach(0x7a91,10000);
+            if (offset_of(R(pc))!=0x77a91 || RAM(0x8437)!=c ||
+                R(ix)<0x800a || RAM(R(ix)-9)) return 113;
+            printf("%u %u\n",c,RAM(R(ix)-10));
+        }
+        tilem_calc_free(calc);
+        return 0;
+    }
+    if (argc==3 && !strcmp(argv[2],"--check-load")) {
+        TilemCalc *loaded=tilem_calc_new(TILEM_CALC_TI83P);
+        FILE *in=fopen(argv[1],"rb");
+        if (!loaded || !in || tilem_calc_load_state(loaded,in,NULL) ||
+            fclose(in) || memcmp(loaded->mem,calc->mem,524288)) return 110;
+        tilem_calc_free(loaded);
+        tilem_calc_free(calc);
+        puts("identical");
+        return 0;
+    }
+    if (argc==4 && !strcmp(argv[2],"--app-peers")) {live_mode=14;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--install-peers")) {live_mode=15;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--var-prefix")) {live_mode=16;return session(argv[3]);}
+    if (argc==3 && !strcmp(argv[2],"--about-coverage")) {live_mode=19;return session(NULL);}
+    if (argc==4 && !strcmp(argv[2],"--installed-about")) {live_mode=18;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--about")) {live_mode=17;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--native-rts")) {live_mode=12;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--request-prefix")) {live_mode=13;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--home-timeout")) {live_mode=11;return session(argv[3]);}
     if (argc==5 && !strcmp(argv[2],"--stream")) return stream(strtol(argv[3],NULL,16),strtol(argv[4],NULL,16));
     if (argc==4 && !strcmp(argv[2],"--blocks")) return entry_blocks(argv[3]);
     if (argc==4 && !strcmp(argv[2],"--indirect")) {
@@ -156,8 +189,17 @@ int main(int argc, char **argv) {
     }
     if (argc==4 && !strcmp(argv[2],"--workflows")) {live_mode=2;return session(argv[3]);}
     if (argc==4 && !strcmp(argv[2],"--programs")) {live_mode=3;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--update-replay")) {live_mode=5;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--receive-area")) {live_mode=6;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--silent-os")) {live_mode=8;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--silent-area")) {live_mode=9;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--app-reset")) {live_mode=10;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--compare-header")) {live_mode=7;return session(argv[3]);}
+    if (argc==4 && !strcmp(argv[2],"--update")) {live_mode=4;return session(argv[3]);}
     if (argc==4 && !strcmp(argv[2],"--battery")) return battery(strtoul(argv[3],NULL,16),0);
     if (argc==3 && !strcmp(argv[2],"--receive-error")) return battery(TILEM_KEY_ENTER,1);
+    if (argc==3 && !strcmp(argv[2],"--count-transfer")) return count_transfer();
+    if (argc==5 && !strcmp(argv[2],"--stock-check")) return stock_outcome(strtoul(argv[3],NULL,16),strtoul(argv[4],NULL,16));
     if (argc==3 && !strcmp(argv[2],"--link-error")) return link_error();
     if (argc==4 && !strcmp(argv[2],"--errorframes")) return errorframes(atoi(argv[3]));
     if (argc==4 && !strcmp(argv[2],"--frozen")) return frozen_parser(argv[3]);
@@ -288,6 +330,12 @@ void *tilem_try_malloc0(size_t n) { return calloc(1, n); }
 void *tilem_realloc(void *p, size_t n) { return realloc(p, n); }
 void tilem_free(void *p) { free(p); }
 void tilem_message(TilemCalc *c, const char *msg, ...) {}
-void tilem_warning(TilemCalc *c, const char *msg, ...) { fprintf(stderr, "%s\n", msg); }
+void tilem_warning(TilemCalc *c, const char *msg, ...) {
+    if(!strcmp(msg,"Reading from read-protected sector")){
+        if(c==nested_copy)copy_reads++;
+        else main_reads++;
+    }
+    fprintf(stderr,"%s\n",msg);
+}
 void tilem_internal(TilemCalc *c, const char *msg, ...) { fputs(msg, stderr); abort(); }
 void *tilem_malloc_atomic(size_t n) { return malloc(n); }

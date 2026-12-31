@@ -1,7 +1,7 @@
 """Join source candidates, static paths, and two kinds of live evidence."""
 import json
 import contracts
-from purpose import explain
+from purpose import prose
 import appdocs
 appdocs.index()
 
@@ -118,39 +118,56 @@ for id in ['4000']+[f'{a:04X}' for a in range(0x4495,0x44d8,3)]:
 def link(id):
     return f'calls/{id[:2]}.md#s{id}' if id in rows else 'outside.md#s'+id
 
+from labels import aliases,primary
+
 def candidates(id):
-    r = sources.get(id,{})
-    items = []
-    if 'ti' in r:
-        items.append('TI '+', '.join('`'+n+'`' for n in r['ti']))
-    if 'sdk' in r:
-        items.append(f'[SDK p. {r["sdk"]}](https://archive.org/download/83psdk/83psysroutines.pdf#page={r["sdk"]}) · {r["topic"]}')
-    wiki = id if 'wiki' in r else r.get('also')
-    if wiki:
-        name = r.get('wiki','see $'+wiki)
-        items.append(f'[WikiTI `{name}`](https://wikiti.brandonw.net/index.php/83Plus:BCALLs:{wiki})')
-    if 'wilson' in r:
-        items.append('Wilson '+', '.join('`'+n+'`' for n in r['wilson']))
-    return ' · '.join(items) or 'No source label'
+    r=sources.get(id,{})
+    lines=['| Name | Provenance |','|---|---|']
+    for label,origins in aliases(id).items():
+        linked=[]
+        for src in origins:
+            if src=='TI SDK':
+                linked.append(f'[TI SDK p. {r["sdk"]}](https://archive.org/download/83psdk/83psysroutines.pdf#page={r["sdk"]})')
+            elif src=='WikiTI':
+                linked.append(f'[WikiTI](https://wikiti.brandonw.net/index.php/83Plus:BCALLs:{id})')
+            else:linked.append(src)
+        lines.append(f'| `{label}` | {", ".join(linked)} |')
+    if len(lines)==2:lines=[]
+    if 'also' in r:
+        wiki=r['also']
+        lines.append(f'\nAlso discussed at [WikiTI ${wiki}](https://wikiti.brandonw.net/index.php/83Plus:BCALLs:{wiki}).')
+    return '\n'.join(lines)
 
 def name(id):
-    if id in semantics and not any(t in sources.get(id,{}) for t in ('ti','wiki','wilson')):
-        return semantics[id]["name"]
-    r = sources.get(id,{})
-    return (r.get('ti') or [r.get('wiki')] if 'ti' in r or 'wiki' in r else r.get('wilson',['Unnamed']))[0]
+    return primary(id)[0]
+
+limits={
+    '8096':'In all 65 [LINK tests](../live.md#appkey) the app header lookup succeeded and both certificate searches returned NZ. The isolated page 0 and 1 tests below use different inputs.',
+    '4F2D':'The receiver counted 283 data frames of 232 bytes and verified every checksum through the end command. TilEm reported protected reads, so this is a framing test only. All 65 [paired app tests](../live.md#disc) skipped this call because [$8096 found no matching key header](../live.md#appkey). TI-OS never reached the freeware check.',
+    '50CB':'With C=3 the routine tried to read another byte after the entire AreaForm request header. It eventually returned $23. LINK reception accepted the same header.',
+    '802A':'Neither the official transfers nor resetting the Apps archive reached this entry. The isolated test stops before the write.',
+    '804E':'After 40,142,919 steps the routine returned AF=$FF90 and preserved BC, DE and HL. Six protected reads preceded the direct call to $80AE, which accounted for the other 16,396. The [VAR request](../live.md#callers) stopped before reaching this entry.',
+    '8081':'The [native replay](../live.md#rts) entered from 1C:596D with Flash readable. The first read returned $00. The isolated test below started with Flash locked and returned $FF on that read. The OS 1.19 transfer took a different branch.',
+    '80AE':'After 40,078,375 steps the routine returned AF=$1F08 and restored SP. The [direct call from $804E](../live.md#callers) also returned AF=$1F08. Its replay reproduced all 16,396 protected reads with Flash locked. The [About screen](../live.md#about) skipped the other caller after GetCalcSerial returned NZ.'}
+update=json.loads(Path('update.json').read_text())
+update_notes={
+    '8072':'The boot receiver ran once for each of 898 OS blocks. Restoring its first entry in another emulator reproduced the complete exchange. After power-on the calculator reported OS 1.19 and evaluated 2+3.',
+    '8093':'TI-OS called this entry during the first block of the OS 1.19 update. It returned to 1F:5813. An independent emulator copy matched through the return.',
+    '8099':'After the end packet, this returned to 1F:5CDB before the final acknowledgment. The updated calculator booted successfully.',
+    '80A5':'The AreaForm installation reached this entry once and returned to 00:2B9E. The entire installed app page matched TI’s CD copy. The OS transfer did not visit this entry.'}
+assert update['matched_replay'] and update['os']['visits']['8072']==898
+assert set(update_notes)=={k for group in ('os','areaform') for k,n in update[group]['visits'].items() if n}
 
 Path('calls').mkdir(exist_ok=True)
 for prefix in sorted({i[:2] for i in rows}):
     with Path(f'calls/{prefix}.md').open('w') as out:
         print(f'# BCALLs · ${prefix}xx\n\n[Reference and evidence key](../README.md) · [Name index](../names.md) · [Terminology](../terminology.md) · [Applications](../applications.md)\n', file=out)
-        print('OS 1.16, boot 1.00. Names are source claims. Descriptive names for unlabeled entries are inferred. See [methods](../methods.md).\n',file=out)
+        print('OS 1.16, boot 1.00. Names omit leading underscores. Research identifies project names. See [provenance](../README.md#provenance). See [methods](../methods.md).\n',file=out)
         for id,r in rows.items():
             if id[:2]!=prefix:
                 continue
             print(f'<a id="s{id}"></a>\n## ${id} · `{name(id)}`\n\n{candidates(id)}\n',file=out)
-            desc=semantics[id]['summary'] if id in semantics else explain(id,name(id))
-            assert desc,id
-            print('**Purpose** '+desc+'\n',file=out)
+            print(prose(id,name(id),semantics)+'\n',file=out)
             if id=='4AFE':
                 print('**[Live parser replay](../live.md#parser)** All 12 captured entries returned through the BCALL dispatcher with matching results. For example, prgmABC built the name in OP1, ran 3+2 and displayed 5.\n',file=out)
             if id in ('44DD','44E0','4495','4498'):
@@ -159,8 +176,12 @@ for prefix in sorted({i[:2] for i in rows}):
                 print('**[GarbageCollect](../live.md#collect)** Confirming the command removed a deleted variable record on user page $0C. Declining preserved it. Both paths returned to the home screen.\n',file=out)
             if id in ('8021','8087','4FD8','4FDB','4FDE','50B9'):
                 print('**[Archive round trip](../live.md#archive)** Six TI-OS archive operations checked 12 byte writes and 9 block writes through the return to 00:2B9E. The final record and RAM copy of Q=7 were checked separately.\n',file=out)
+            if id in limits:
+                print('**[Debugger test](../live.md#limits)** '+limits[id]+'\n',file=out)
+            if id in update_notes:
+                print('**[Official TI transfer](../live.md#update)** '+update_notes[id]+'\n',file=out)
             if id in ('50CB','8072'):
-                print('**[Disconnected link](../live.md#disconnected)** '+('Returned with A and errNo both $23 and the original SP restored.' if id=='50CB' else 'Displayed the receive error. ENTER led to power-off at 00:0AA8.')+' Successful reception remains untested.\n',file=out)
+                print('**[Disconnected link](../live.md#disconnected)** '+('TilEm and MAME both returned with A and errNo at $23 and the original SP restored. See the [emulator comparison](../live.md#emulators).' if id=='50CB' else 'Displayed the receive error. ENTER led to power-off at 00:0AA8.')+'\n',file=out)
             if id=='80D2':
                 print('**[Power-off test](../live.md#battery)** ENTER, CLEAR and a 100-scan timeout all reached HALT at 00:0AA8 with SP=$FFC5.\n',file=out)
             if id in ('4E5E','4E61'):
@@ -209,16 +230,11 @@ with Path('outside.md').open('w') as out:
         print(f'<a id="s{id}"></a>\n### ${id} · {why}\n\n{candidates(id)}\n',file=out)
 with Path('names.md').open('w') as out:
     print('# BCALL name index\n\n[Reference](README.md) · Source labels are unverified unless the linked record provides supporting evidence.\n',file=out)
-    aliases = defaultdict(list)
-    for id,r in sources.items():
-        for src in ('ti','wiki','wilson'):
-            if src in r:
-                for label in ([r[src]] if src=='wiki' else r[src]):
-                    aliases[label.lstrip('_').casefold(),id].append((label,src))
-    for id,record in semantics.items():
-        aliases[record['name'].casefold(),id].append((record['name'],'analysis'))
-    for (_,id),group in sorted(aliases.items()):
-        print(f'- [`{group[0][0]}` · ${id}]({link(id)})'+(' · outside table' if id not in rows else ''),file=out)
+    print('| Name | Selector | Provenance |\n|---|---|---|',file=out)
+    entries=[(label,id,origins) for id in sources.keys()|rows.keys() for label,origins in aliases(id).items()]
+    for label,id,origins in sorted(entries,key=lambda x:(x[0].casefold(),x[1],x[0])):
+        extra=' · outside table' if id not in rows else ''
+        print(f'| `{label}` | [${id}]({link(id)}){extra} | {", ".join(origins)} |',file=out)
 print('Samples',Counter(v for pair in outcomes.values() for v in pair))
 print('Tests',sum(tested.values()),len(tested),'walk limitations',sum(bool(r['limits']) for r in rows.values()))
 print('local PCs sampled',sum(r['seen'] for r in rows.values()),'/',sum(r['local'] for r in rows.values()))
@@ -253,11 +269,16 @@ assert archive_calls=={'8021','8087'} and archive_calls<=waypoints
 gc=json.loads(Path('programs.json').read_text())
 assert gc['collect']['archive']=='erased' and gc['cancel']['archive']=='unchanged'
 archive_calls.add('8024')
-returns=normal|full_sends|archive_calls|{k for k,v in ui.items() if v['returned']}|{'4AFE'}
+official_returns=set(update['os']['returns'])|set(update['areaform']['returns'])
+assert official_returns=={'8093','8099','80A5'}
+extra=json.loads(Path('outcomes.json').read_text())
+debug_returns={'4F2D','804E','80AE'}
+assert debug_returns<=waypoints and extra['4F2D']['data_frames']==283
+returns=normal|debug_returns|official_returns|full_sends|archive_calls|{k for k,v in ui.items() if v['returned']}|{'4AFE'}
 assert program_notes.keys()<=waypoints-full_sends-ui.keys()
 summary=f"""**Behavior review is ongoing.** {sum(tested.values()):,} assertions-based test cases cover {len(tested):,} code selectors, including the eight immediate returns. Four slots address numeric data. In this baseline suite, {len(normal):,} have a checked normal return, {len(handlers)} have a checked error unwind but no normal return, and {len(waypoints)} have only intermediate or nonreturning transfer checks. Of the {len(unnamed)} unlabeled slots, {len(unnamed & tested.keys())} have dedicated cases and {len(unnamed & DATA)} are data. Even tested routines can have unresolved paths and side effects.
 
-The [archive operations](live.md#archive), [full link transfers](applications.md#sends), [parser replays](live.md#parser) and [keypad tests](live.md#monitor) bring the normal-return total to **{len(returns):,}**. In addition, four [TI-BASIC dispatchers](live.md#programs) have checked native continuations. Another {sum(not v['returned'] for v in ui.values())} tests reached a working monitor, 27 entries explicitly dispatch errors and [$4C51 launched installed applications](applications.md). Three more tests verify [nested error frames](live.md#frames), [directory transfer](calls/4F.md#s4F21) and [low-battery shutdown](live.md#battery). Two [disconnected link tests](live.md#disconnected) verify failure paths only. The remaining {len(waypoints-full_sends-ui.keys()-program_notes.keys()-archive_calls-{'44DD','4F21','80D2','50CB','8072'})} selectors have intermediate checks only. See the [review queue](review.md) for limitations.
+The [debugger runs](live.md#limits), [official TI returns](live.md#update), [archive operations](live.md#archive), [full link transfers](applications.md#sends), [parser replays](live.md#parser) and [keypad tests](live.md#monitor) bring the normal-return total to **{len(returns):,}**. In addition, four [TI-BASIC dispatchers](live.md#programs) have checked native continuations. Another {sum(not v['returned'] for v in ui.values())} tests reached a working monitor, 27 entries explicitly dispatch errors and [$4C51 launched installed applications](applications.md). Three more tests verify [nested error frames](live.md#frames), [directory transfer](calls/4F.md#s4F21) and [low-battery shutdown](live.md#battery). The [official TI transfers](live.md#update) verified OS reception, two native boot returns and one application validation return. [Six contracts remain open](live.md#limits). Three returns involved protected reads. [$8081 replayed through Clear to Send](live.md#rts), $50CB has only failure outcomes and $802A has only an intermediate check. See the [review queue](review.md) for limitations.
 
 The outcome tests also contain {sum(f["count"] for group in nested.values() for f in group):,} matched internal calls and returns at {len(nested)} physical destinations. See the [remaining work](review.md) by ROM neighborhood and source coverage.
 

@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 import subprocess,json,re
 import sys
+from app_image import install
 from apps import base,cache,check,community,dispatches
 community()
 
@@ -13,35 +14,12 @@ root=cache/'ti-iso'
 subprocess.run(['7z','x','-y','-o'+str(root),iso,'-ir!*.8xk','en/83plus/*'],check=True,stdout=subprocess.DEVNULL)
 catalog=''.join(f.read_text('latin1') for f in (root/'en/83plus').glob('*.html')).lower()
 names=set(re.findall(r'href="[^"]*software/([^"/]+\.8xk)"',catalog))
-def install(data,path):
-    assert data[:8]==b'**TIFL**'
-    copy=bytearray(base)
-    lines=data[78:].splitlines()
-    assert lines[-1]==b':00000001FF'
-    page=-1
-    for line in lines[:-1]:
-        row=bytes.fromhex(line[1:].decode())
-        assert line.startswith(b':') and sum(row)%256==0 and len(row)==5+row[0]
-        if row[3]==2:
-            page+=1
-            assert row[:4]==bytes.fromhex('02000002') and int.from_bytes(row[4:6],'big')==page<10
-            start=(21-page)*16384
-            assert copy[start:start+16384]==bytes([255])*16384
-            continue
-        assert page>=0 and row[3]==0
-        a=int.from_bytes(row[1:3],'big')-16384
-        assert 0<=a<=16384-row[0]
-        copy[start+a:start+a+row[0]]=row[4:-1]
-    path.write_bytes(copy)
-    length=copy[0x54011]-0x40
-    assert 1<=length<=8
-    return bytes(copy[0x54012:0x54012+length]).ljust(8,b'\0'),page+1
 records={}
 for f in sorted((root/'software').glob('*.8xk')):
     if f.name.lower() not in names:continue
     path=cache/('ti-'+f.stem+'.rom')
     data=f.read_bytes()
-    name,n=install(data,path)
+    name,n=install(base,data,path)
     regs,m=check(path,'4C4E',name)
     pages=check(path,'509B',name)[0][1]&255
     free=int.from_bytes(check(path,'5014',name)[1][0x39f:0x3a3],'big')

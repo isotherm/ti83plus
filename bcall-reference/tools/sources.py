@@ -48,5 +48,6 @@ for page, text in enumerate(pdf.split('\f'), 1):
         row = sources[names[key]]
         assert 'sdk' not in row
         row['sdk'] = page
+        row['sdk_name'] = name
         row['topic'] = body.strip().splitlines()[0].strip()
 Path('sources.json').write_text(json.dumps(sources, indent=2, sort_keys=True) + '\n')

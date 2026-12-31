@@ -38,7 +38,7 @@ with (flow/'ram').open('w') as f:
         m=re.match(r'(\w+)\s+equ\s+0?([8-F][0-9A-F]{3})h\b',line,re.I)
         if m:
             print(m[2].upper(),m[1],file=f)
-findings = json.loads(Path('findings.json').read_text())
+from labels import primary
 written = set()
 with (flow/'seeds').open('w') as f:
     for id,row in routes.items():
@@ -48,8 +48,7 @@ with (flow/'seeds').open('w') as f:
         if bank not in written:
             written.add(bank)
             image.write_bytes(rom[:16384]+(rom[page*16384:(page+1)*16384] if page else b''))
-        source = sources.get(id,{})
-        name = source.get('ti', [source.get('wiki', source.get('wilson',[findings.get(id,{}).get('name','unknown')])[0])])[0]
+        name,origin = primary(id)
         print(bank,pc,id,re.sub(r'\W','_',name),file=f)
 os.environ['JAVA_TOOL_OPTIONS'] = '-Duser.home='+str(root/'home')+' -Djava.awt.headless=true'
 project = 'TI83Plus116'

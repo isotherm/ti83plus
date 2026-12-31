@@ -1,10 +1,11 @@
 """Short functional descriptions. Source names are only used to select tested families."""
 from pathlib import Path
 import re
+from bisect import bisect_right
 
-def entries():
+def entries(path='tools/purpose.txt'):
     result={}
-    for line in Path('tools/purpose.txt').read_text().splitlines():
+    for line in Path(path).read_text().splitlines():
         if not line or line.startswith('#'):continue
         k,phrase=line.split(' ',1)
         assert k not in result and phrase.strip(),k
@@ -12,6 +13,13 @@ def entries():
     return result
 
 descriptions=entries()
+research=entries('tools/research-purpose.txt')
+contexts=entries('tools/context.txt')
+starts=list(contexts)
+assert starts==sorted(starts) and starts[0]=='4000'
+slot_pattern=re.compile(r'Cpy(O\dTo|To\d)(FPS|ES)(T|\d+)',re.I)
+ordinals='top second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split()
+
 def explain(k,label):
     if k in descriptions:return descriptions[k]
     label=label.lstrip('_')
@@ -30,15 +38,16 @@ def explain(k,label):
     if m:
         if m[1]=='Push':return f'Push the real value in OP{m[3]} onto the Floating Point Stack. Its nine bytes become the new top entry.'
         return f'Take the top real value off the Floating Point Stack and put it in OP{m[3]}.'
-    m=re.fullmatch(r'Cpy(O\dTo|To\d)(FPS|ES)(T|\d+)',label,re.I)
+    m=slot_pattern.fullmatch(label)
     if m:
         direction,stack,depth=m.groups()
         op='OP'+re.search(r'\d',direction)[0]
         index=int(depth.upper().replace('T','0'))
-        base='the Floating Point Stack pointer' if stack.upper()=='FPS' else 'the expression stack pointer at $9302'
-        slot=f'the nine-byte slot {9*(1+index)} bytes below {base}'
-        src,dst=(op,slot) if direction.upper().startswith('O') else (slot,op)
-        return f'Copy nine bytes from {src} to {dst}. The stack pointer stays in place.'
+        name='Floating Point Stack' if stack.upper()=='FPS' else 'expression stack'
+        slot=f'the top entry on the {name}' if not index else f'the {ordinals[index]} entry from the top of the {name}'
+        if direction.upper().startswith('O'):
+            return f'Replace {slot} with the nine bytes in {op}. The stack pointer stays in place.'
+        return f'Copy {slot} into {op} without popping it.'
     if 0x4495<=int(k,16)<=0x44d4:
         reason={
             '4495':'a numeric overflow', '4498':'division by zero', '449B':'a singular matrix',
@@ -57,8 +66,29 @@ def explain(k,label):
     if m:
         which=re.sub('([a-z])([A-Z])',r'\1 \2',m[2])
         which={'4F7B':'GetCSC','4F7E':'GetCSC','4FCF':'Y= editor','4FAB':'home screen',
-               '4FAE':'home screen','4F93':'localization','4F66':'raw key','4F6F':'raw key'}.get(k,which)
+               '4FAE':'home screen','4F93':'localization','506B':'context redisplay','5044':'CATALOG 1','4F8D':'CATALOG 2',
+               '502C':'application change','4FB1':'WINDOW','4FF3':'TRACE','4F66':'raw key','4F6F':'raw key'}.get(k,which)
         if m[1].lower() in ('enable','set'):
             return f'Register the {which} hook. A supplies the Flash page and HL points to the $83 marker before the callback.'
         return f'Disable the {which} hook so the OS stops calling it when the event occurs.'
     return None
+
+def programming_context(k,label):
+    m=slot_pattern.fullmatch(label)
+    if m:
+        direction,stack,depth=m.groups()
+        index=int(depth.upper().replace('T','0'))
+        pointer='$9824' if stack.upper()=='FPS' else '$9302'
+        slot=(stack+depth).upper()
+        use=('Update an existing operand without pushing another value.' if direction.upper().startswith('O')
+             else 'Read a saved operand while keeping the stack intact.')
+        return f'{slot} begins {9*(index+1)} bytes below the pointer stored at {pointer}. {use}'
+    return contexts[starts[bisect_right(starts,k)-1]]
+
+def prose(k,label,findings):
+    summary=research[k] if k in findings else explain(k,label)
+    assert summary,k
+    parts=['**Purpose** '+summary,'**Programming context** '+programming_context(k,label)]
+    if k in findings:
+        parts.append('**ROM evidence** '+findings[k]['summary'])
+    return '\n\n'.join(parts)

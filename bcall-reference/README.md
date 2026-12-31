@@ -1,11 +1,17 @@
 # TI-83 Plus BCALL reference
 
+**Looking for the monochrome TI-84 Plus?** Its [OS 2.53MP reference](ti84plus/README.md) has a separate [quick reference for 288 additions](ti84plus/quick.md), [shared-selector comparison](ti84plus/shared.md) and [physical ROM index](ti84plus/rom.md). All counts and addresses below refer to the TI-83 Plus.
+
+[Solver flags and remote keys](app-solver.md) · [Branch trials for 168 selectors](app-branches.md) · [Follow-up on 251 selectors](app-routes.md) · [235-app study of undocumented BCALLs on both models](app-callers.md) · [Call sites and register samples](app-sites.json)
+
 **Baseline · TI-83 Plus OS 1.16, boot 1.00**  
 [ROM entries and callers](rom.md) · [RAM cross-reference](ram.md) · [How to interpret the traces](methods.md)
 
 [Quick reference for all 1,507 slots](quick-reference.md) · [Terminology and examples](terminology.md) · [37 installed application tests](applications.md) · [Observed application callers](applications.md#sitelist)
 
-[Parser snapshots and replay](live.md#parser) · [Interactive keypad tests](live.md#monitor) · [TI-BASIC dispatchers](live.md#programs)
+Every entry starts with **Purpose** and **Programming context**. The first summarizes the operation. The second explains when it matters, often by comparing nearby routines or working through an example. For instance, [Intgr](calls/40.md#s405D) and [Trunc](calls/40.md#s4060) disagree on negative fractions. [Why use a BCALL?](terminology.md#bcalls) explains the difference between an application entry point and an internal step in a longer OS operation.
+
+[Official TI update and replay](live.md#update) · [Parser snapshots and replay](live.md#parser) · [Interactive keypad tests](live.md#monitor) · [TI-BASIC dispatchers](live.md#programs)
 
 [Look up a name](names.md) · [Worked analyses](analysis.md) · [Unmatched source addresses](outside.md) · [Reproduce the tests](reproduce.md)
 
@@ -32,7 +38,7 @@ This reference covers every aligned slot in the two identified firmware tables, 
 
 **Behavior review is ongoing.** 4,543 behavior tests cover 1,503 code selectors, including the eight immediate returns. Four slots address numeric data. In this baseline suite, 1,426 have a checked normal return, 29 have a checked error unwind but no normal return, and 48 have only intermediate or nonreturning transfer checks. Of the 170 unlabeled slots, 168 have dedicated cases and 2 are data. Even tested routines can have unresolved paths and side effects.
 
-The [archive operations](live.md#archive), [full link transfers](applications.md#sends), [parser replays](live.md#parser) and [keypad tests](live.md#monitor) bring the normal-return total to **1,443**. In addition, four [TI-BASIC dispatchers](live.md#programs) have checked native continuations. Another 15 tests reached a working monitor, 27 entries explicitly dispatch errors and [$4C51 launched installed applications](applications.md). Three more tests verify [nested error frames](live.md#frames), [directory transfer](calls/4F.md#s4F21) and [low-battery shutdown](live.md#battery). Two [disconnected link tests](live.md#disconnected) verify failure paths only. The remaining 8 selectors have intermediate checks only. See the [review queue](review.md) for limitations.
+The [debugger runs](live.md#limits), [official TI returns](live.md#update), [archive operations](live.md#archive), [full link transfers](applications.md#sends), [parser replays](live.md#parser) and [keypad tests](live.md#monitor) bring the normal-return total to **1,449**. In addition, four [TI-BASIC dispatchers](live.md#programs) have checked native continuations. Another 15 tests reached a working monitor, 27 entries explicitly dispatch errors and [$4C51 launched installed applications](applications.md). Three more tests verify [nested error frames](live.md#frames), [directory transfer](calls/4F.md#s4F21) and [low-battery shutdown](live.md#battery). The [official TI transfers](live.md#update) verified OS reception, two native boot returns and one application validation return. [Six contracts remain open](live.md#limits). Three returns involved protected reads. [$8081 replayed through Clear to Send](live.md#rts), $50CB has only failure outcomes and $802A has only an intermediate check. See the [review queue](review.md) for limitations.
 
 The outcome tests also contain 721,469 matched internal calls and returns at 597 physical destinations. See the [remaining work](review.md) by ROM neighborhood and source coverage.
 
@@ -61,13 +67,28 @@ Of 3,006 paired runs, 1,709 agreed on tracked effects and paths, 8 returned with
 
 ## Reading the records
 
-A BCALL uses `RST $28` followed by a little-endian selector. For example, `EF 0A 45` selects PutS. The ROM jumps from `00:0028` to `00:2AA1`. It advances the saved return address past the word, selects the table, reads the target word and bank byte, then transfers control through the RET at `00:2B1C`. The normal return trampoline at `00:2B9E` restores the caller’s bank. The application-relative branch of the dispatcher is outside this OS and boot inventory.
+<a id="provenance"></a>
+### Name provenance
 
-**Dispatch** gives the physical Flash page and CPU address. The offset refers to the table record in the flat 512 KiB image. The table pages are $1B and $1F. In this model the bank helper at $2509 masks the page to five bits. A zero bank byte preserves the caller’s switched page for fixed-page code. The contiguous records end immediately before executable code at `1B:50EC` and `1F:40D5`. The dispatcher does not enforce those boundaries.
+The reference omits leading underscores and preserves internal underscores. The [source records](sources.json) keep the original assembly symbols and SDK headings.
 
-**Entry** shows up to eight instructions, ending at the first control transfer. **Observed PCs** counts instruction addresses seen in TilEm within the local Ghidra walk. Direct jumps can include shared tails. Calls are recorded without expanding their callees. Seven walks reached the 1,024-instruction cap. Indirect jumps, bank changes and nonreturning calls need manual review. This ratio cannot prove branch coverage.
+| Provenance | Meaning |
+|---|---|
+| TI | TI’s assembly include |
+| TI SDK | A heading in TI’s System Routines reference |
+| WikiTI | The community BCALL name index |
+| Wilson | Brandon Wilson’s independent include |
+| Research | A name assigned by this project from the available evidence |
 
-**Samples** are two short runs with synthetic RAM and different register seeds. A run ends on normal return, after 512 steps, on a stack change outside the fixture, or on reaching RAM or the reset vector. The access list uses R/W for RAM reads/writes below $F000 and I/O for input/output ports, excluding bank port 6. It includes callee activity. The Markdown shows at most twelve unique accesses. See [coverage data](coverage.json) for the remaining addresses. Sample fingerprints detect changes in the emulator path. The **Example checked** and **Tested** lines describe assertions from the behavior suite. A purpose description can also include an interpretation based on the implementation and related routines. [Application traces](applications.md) and [complete link sends](applications.md#sends) use separate fixtures.
+The quick reference lists every source using the displayed spelling. Different capitalization or a different name gets its own row in the [name index](names.md) and the selector’s detailed record. For example, TI’s include gives `LdHLind` at [$4009](calls/40.md#s4009), while the SDK gives `LdHLInd`. The reference uses TI’s include first, followed by the SDK, WikiTI, Wilson and Research. The 187 research names cover 170 otherwise unnamed entries and 17 additional aliases. Provenance identifies the origin of a name. The test results describe what the firmware did.
+
+### How to read the evidence
+
+**Implementation** gives the physical Flash page, CPU address and file offset for this ROM. **Dispatch** gives the table entry. A native CALL or JP can reach the same implementation without executing a BCALL.
+
+**Example input** and **Example checks** describe an individual test. **Changed on return** combines observed register changes across the checked cases. Unchanged registers can still change on other paths. The [test methods](methods.md) explain the RAM read and write markers, native frames and entry checks.
+
+**Samples** use two synthetic starting states and stop after at most 512 instructions. A sample can stop on a return, a stack change, a jump outside ROM or an emulator stop. **Baseline exits** count the separate per-call tests. The quick reference also includes [longer tests](live.md) that reach outcomes beyond the baseline checkpoints.
 
 ## Source policy
 
