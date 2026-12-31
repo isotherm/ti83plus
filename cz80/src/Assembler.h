@@ -54,7 +54,7 @@ struct TableEntry
 	} modop;
 	BYTE tclass;		// instruction set class (not implemented)
 	WORD shift;			// shift first arg left (not implemented)
-	WORD or;			// or mask for first arg
+	WORD orMask;			// or mask for first arg
 };
 
 /////////////////////////////////////////////////////////////////////////////
@@ -143,7 +143,7 @@ protected:
 	virtual void Preprocess( CString filename, CMacroMap* pMacroMap = NULL);
 	virtual void AssembleFirst();
 	virtual void AssembleMain( CFile& binout);
-	void CheckLabel( char* &tok );
+	CString CheckLabel(const char *tok) const;
 	void AddError( int errcode, int absLine, const char *sArg = NULL);
 	void AddError( int errcode, CString filename, int line, const char *sArg = NULL);
 	WORD EvalExpr( char *expr, CString filename, int line, BOOL bByte = FALSE);

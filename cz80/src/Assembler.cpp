@@ -13,12 +13,7 @@
 // GNU General Public License for more details.
 //
 
-#include "stdafx.h"
-#include "Asmide.h"
-#include "Assembler.h"
-#include "AsmOutputStream.h"
-#include "IntermediateFile.h"
-#include <iostream.h>
+#include "native.hpp"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -113,6 +108,8 @@ CAssembler::CAssembler(UINT nFlags, LPCSTR szDefines)
 
 CAssembler::~CAssembler()
 {
+	delete m_pOutput;
+	delete m_pLabelDisp;
 	if (m_pLabelMap)
 		delete m_pLabelMap;
 	if (m_pInterSrc)
@@ -137,13 +134,11 @@ void CAssembler::SetOutput(CAsmOutputStream *pOutput)
 BOOL CAssembler::LoadTabFile( CString filename)
 {
 	CStdioFile fl;
-	LPCSTR lpszDir = SetDirDefault();
 	if (!fl.Open( filename, CFile::modeRead | CFile::typeText))
 	{
 		cout << "Cannot open table file: " << (LPCSTR)filename << endl;
 		exit(1);
 	}
-	SetCurrentDirectory(lpszDir);
 
 	char lbuff[ MAX_TAB_LINE ];
 	do {
@@ -157,17 +152,14 @@ BOOL CAssembler::LoadTabFile( CString filename)
 	}
 #ifdef _DEBUG
 	lbuff[25] = '\0';
-	TRACE1("Opened table: '%s'\n", lbuff+1);
 #endif
 
-	CWaitCursor wait;
 	while (fl.ReadString( lbuff, MAX_TAB_LINE-1) != NULL) {
 		if (isalpha(lbuff[0])) {
 			if (!AddTabEntry( lbuff))
 				return FALSE;
 		}
 	}
-	TRACE2("Read %d table entries from %s\n", m_Table.GetCount(), filename);
 	return TRUE;
 }
 
@@ -176,13 +168,13 @@ BOOL CAssembler::AddTabEntry( char *EntryLine)
 	int nToks;
 	char rule[8];
 	UINT tclass;
-	TableEntry entry;
+	TableEntry entry{};
 
 	if (EntryLine == NULL)
 		return( FALSE);
 	strupr( EntryLine);
-	nToks = sscanf( EntryLine, "%7s %15s %lx %hi %s %hu %hx %hx",
-		entry.instr, entry.arg, &entry.opcode, &entry.nbytes, rule, &tclass, &entry.shift, &entry.or);
+	nToks = sscanf( EntryLine, "%7s %15s %x %hi %7s %u %hx %hx",
+		entry.instr, entry.arg, &entry.opcode, &entry.nbytes, rule, &tclass, &entry.shift, &entry.orMask);
 
 	if (nToks < 6)
 	{
@@ -196,7 +188,7 @@ BOOL CAssembler::AddTabEntry( char *EntryLine)
 	}
 
 	if (nToks < 7) entry.shift = 0;
-	if (nToks < 8) entry.or = 0;
+	if (nToks < 8) entry.orMask = 0;
 	if (!strcmp(entry.arg, "\"\""))
 		entry.arg[0] = '\0';
 
@@ -363,10 +355,10 @@ void CAssembler::Preprocess( CString filename, CMacroMap *pMacroMap)
 
 		// add predefined macros
 		pMacroMap->SetAt("__ASMIDE_VER", CMacroDef( STR_ASMIDE_VER));
-		pMacroMap->SetAt("__FILE__", CMacroDef("\"" + src.GetFileName() + "\""));
-		pMacroMap->SetAt("__DATE__", CMacroDef( CTime::GetCurrentTime().Format("\"%x\"")));
-		pMacroMap->SetAt("__DATELONG__", CMacroDef( CTime::GetCurrentTime().Format("\"%#x\"")));
-		pMacroMap->SetAt("__TIME__", CMacroDef( CTime::GetCurrentTime().Format("\"%X\"")));
+		pMacroMap->SetAt("__FILE__", CMacroDef(("\"" + src.GetFileName() + "\"").c_str()));
+		pMacroMap->SetAt("__DATE__", CMacroDef( formatTime("\"%x\"")));
+		pMacroMap->SetAt("__DATELONG__", CMacroDef( formatTime("\"%A, %B %d, %Y\"")));
+		pMacroMap->SetAt("__TIME__", CMacroDef( formatTime("\"%X\"")));
 
 		if (m_pszDefines != NULL) {
 			LPCSTR pDef = m_pszDefines;
@@ -386,8 +378,7 @@ void CAssembler::Preprocess( CString filename, CMacroMap *pMacroMap)
 
 	int fMap = m_pInterSrc->AddFileName( src.GetFilePath());
 
-	try {
-	 while (src.ReadString( linestor, MAX_LINE_LENGTH-1) != NULL) {
+	while (src.ReadString( linestor, MAX_LINE_LENGTH-1) != NULL) {
 		line++;
 		if (m_pOutput->CheckCancel())
 			m_Status = asmCanceled;
@@ -670,16 +661,13 @@ void CAssembler::Preprocess( CString filename, CMacroMap *pMacroMap)
 				// check current directory
 				if (!CFile::GetStatus( fn, fstat)) {
 					// check include path
-					LPCSTR lpszDir = SetDirDefault();
-					fn = GetOptions()->m_asmIncludePath + "\\" + fn;
+					fn = includePath + "/" + fn;
 					if (!CFile::GetStatus( fn, fstat)) {
 						// not found
-						SetCurrentDirectory(lpszDir);
 						AddError( ERR_FILE_NOEXIST, src.GetFilePath(), line, arg);
 						continue;
 					}
 					fn = fstat.m_szFullName;
-					SetCurrentDirectory(lpszDir);
 				}
 				// check if already included
 				if (m_pInterSrc->IsFileDefined( fstat.m_szFullName)) {
@@ -726,15 +714,6 @@ void CAssembler::Preprocess( CString filename, CMacroMap *pMacroMap)
 			m_pInterSrc->WriteString( linestor);
 			m_pInterSrc->AddLine( fMap, line);
 		}
-	} }
-
-	catch (CFileException *e) {
-		m_Status = asmFileException;
-		e->ReportError();
-	}
-	catch (CMemoryException *e) {
-		m_Status = asmMemException;
-		e->ReportError();
 	}
 
 	if (nDepth)
@@ -759,7 +738,7 @@ void CAssembler::AssembleFirst()
 {
 	char lbuff[ MAX_LINE_LENGTH ];
 	char *tok;			// pointer to token (instruction)
-	char *tokdisp = 0;	// pointer to case-sensitive token
+	CString tokdisp;	// pointer to case-sensitive token
 	char *arg, *arg2;	// pointer to argument
 	int  line = -1;		// current line
 	LabelDef lbl, lblnew;
@@ -768,12 +747,10 @@ void CAssembler::AssembleFirst()
 	if (m_pLabelMap != NULL)
 		return;
 	m_pLabelMap = new CLabelMap;
-	m_pLabelMap->InitHashTable(SYMTABLE_HASHSIZE);
 
 	if (m_pLabelDisp != NULL)
 		return;
 	m_pLabelDisp = new CLabelMap;
-	m_pLabelDisp->InitHashTable(SYMTABLE_HASHSIZE);
 
 	m_pOutput->PrintInfo("First pass...\n");
 	m_pInterSrc->SeekToBegin();
@@ -783,8 +760,7 @@ void CAssembler::AssembleFirst()
 	clock_t clkStart = clock();
 #endif
 
-	try {
-	 while (m_pInterSrc->ReadString(lbuff, MAX_LINE_LENGTH-1) != NULL) {
+	while (m_pInterSrc->ReadString(lbuff, MAX_LINE_LENGTH-1) != NULL) {
 		line++;
 
 		if (m_pOutput->CheckCancel())
@@ -801,11 +777,10 @@ void CAssembler::AssembleFirst()
 			if (tok[strlen(tok) - 1] == ':')
 				tok[strlen(tok) - 1] = '\0';
 
-			CheckLabel(tok);
+			CString expanded = CheckLabel(tok);
+			tok = expanded.data();
 
-			if(tokdisp) delete[] tokdisp;
-			tokdisp = new char[strlen(tok) + 1];
-			strcpy(tokdisp, tok);
+			tokdisp = tok;
 
 			if (m_nFlags & chkNoCase)
 				strupr(tok);
@@ -834,7 +809,7 @@ void CAssembler::AssembleFirst()
 			else {	// add current position label
 				// check for instruction with same name
 				POSITION pos = m_Table.GetHeadPosition();
-				while (pos != NULL) {
+				while (pos != 0) {
 					tablinst = m_Table.GetNext( pos);
 					if (!_stricmp( tok, tablinst.instr)) {
 						AddError( WRN_LABEL_INST, line, tok);
@@ -979,7 +954,7 @@ void CAssembler::AssembleFirst()
 				// check current directory
 				if (!CFile::GetStatus( fn, fstat)) {
 					// check include path
-					fn = GetOptions()->m_asmIncludePath + "\\" + fn;
+					fn = includePath + "/" + fn;
 					if (!CFile::GetStatus( fn, fstat)) {
 						// not found
 						AddError( ERR_FILE_NOEXIST, line, arg);
@@ -1050,7 +1025,7 @@ void CAssembler::AssembleFirst()
 			arg = strtok( NULL, szLineSep);
 			POSITION nextpos = m_Table.GetHeadPosition();
 			POSITION curpos;
-			while (nextpos != NULL && valid != 1) {
+			while (nextpos != 0 && valid != 1) {
 				curpos = nextpos;
 				tablinst = m_Table.GetNext(nextpos);
 				if (!_stricmp( tok, tablinst.instr)) {
@@ -1111,20 +1086,10 @@ void CAssembler::AssembleFirst()
 				m_pInterSrc->SetLineSecondPass( line);
 			}
 		}
-	} }
-
-	catch (CFileException *e) {
-		m_Status = asmFileException;
-		e->ReportError();
-	}
-	catch (CMemoryException *e) {
-		m_Status = asmMemException;
-		e->ReportError();
 	}
 
 #ifdef _DEBUG
 	float duration = (float)(clock() - clkStart) / CLOCKS_PER_SEC;
-	TRACE2("First pass: %f seconds, %d lines per second\n", duration, (int)(m_pInterSrc->GetNumLines() / duration));
 #endif
 
 	if (m_nCodeSize + m_nDataSize == 0)
@@ -1159,8 +1124,7 @@ void CAssembler::AssembleMain( CFile& binout)
 	clock_t clkStart = clock();
 #endif
 
-	try {
-	 while (m_pInterSrc->ReadString(lbuff, MAX_LINE_LENGTH-1) != NULL) {
+	while (m_pInterSrc->ReadString(lbuff, MAX_LINE_LENGTH-1) != NULL) {
 		line++;
 
 		if (m_Status > asmErrors)
@@ -1174,7 +1138,6 @@ void CAssembler::AssembleMain( CFile& binout)
 
 		if (__iscsymf(lbuff[0]) || lbuff[0] == m_cLocalLabelChar) {	// label
 			tok = strtok( NULL, szTokSep);
-			CheckLabel(tok);
 
 			ASSERT(!tok || _stricmp(tok, ".EQU") || _stricmp(tok, "EQU") || strcmp(tok, "="));
 		}
@@ -1313,7 +1276,7 @@ void CAssembler::AssembleMain( CFile& binout)
 				// check current directory
 				if (!CFile::GetStatus( fn, fstat)) {
 					// check include path
-					fn = GetOptions()->m_asmIncludePath + "\\" + fn;
+					fn = includePath + "/" + fn;
 					ASSERT(CFile::GetStatus( fn, fstat));
 				}
 
@@ -1353,7 +1316,7 @@ void CAssembler::AssembleMain( CFile& binout)
 			argval = 0;
 
 			// recall instruction from first pass
-			ASSERT( m_pInterSrc->GetLineInstruction(line) != NULL);
+			ASSERT( m_pInterSrc->GetLineInstruction(line) != 0);
 			TableEntry tablinst = m_Table.GetAt( m_pInterSrc->GetLineInstruction(line));
 			ASSERT( !_stricmp( tok, tablinst.instr));
 
@@ -1398,7 +1361,7 @@ void CAssembler::AssembleMain( CFile& binout)
 						// check for apparent illegal indirection
 						while (isspace(expr[strlen(expr)-1]))
 							expr[strlen(expr)-1] = '\0';
-						if ((GetOptions()->m_asmErrorChk & chkIndirect))
+						if ((m_nFlags & chkIndirect))
 						{
 							int depth = 0, outsideparens = 0;
 							bool parens = false, inquotes = false;
@@ -1467,10 +1430,10 @@ void CAssembler::AssembleMain( CFile& binout)
 			}
 
 			// carry out post-manipulations
-			argval |= tablinst.or;
+			argval |= tablinst.orMask;
 			if (argbit) {
 				if (argbit > 7)
-					AddError( ERR_INVALID_BIT, line, (char *)argbit);
+					AddError( ERR_INVALID_BIT, line, (char *)uintptr_t(argbit));
 				argbit *= 8;
 				if (tablinst.nbytes <= 2)
 					tablinst.opcode += (argbit << 8);
@@ -1486,20 +1449,10 @@ void CAssembler::AssembleMain( CFile& binout)
 				binout.Write( &argval, tablinst.argbytes);
 			m_Loc += tablinst.nbytes;	// advance PC
 		}
-	} }
-
-	catch (CFileException *e) {
-		m_Status = asmFileException;
-		e->ReportError();
-	}
-	catch (CMemoryException *e) {
-		m_Status = asmMemException;
-		e->ReportError();
 	}
 
 #ifdef _DEBUG
 	float duration = (float)(clock() - clkStart) / CLOCKS_PER_SEC;
-	TRACE2("Second pass: %f seconds, %d lines per second\n", duration, (int)(m_pInterSrc->GetNumLines() / duration));
 #endif
 }
 
@@ -1526,7 +1479,7 @@ enum OPERATOR {
 
 WORD CAssembler::EvalExpr( char *expr, CString filename, int line, BOOL bByte)
 {
-	ASSERT(!strchr(expr, ';'));
+	ASSERT(!expr || !strchr(expr, ';'));
 	if (expr == NULL)
 	{
 		AddError( ERR_MISSING_EXP, filename, line);
@@ -1540,7 +1493,7 @@ WORD CAssembler::EvalExpr( char *expr, CString filename, int line, BOOL bByte)
 	m_nLine = line;
 	m_bValidExpr = true;
 
-	while(isspace(m_cExpr[strlen(m_cExpr) - 1]))
+	while(*m_cExpr && isspace(m_cExpr[strlen(m_cExpr) - 1]))
 		m_cExpr[strlen(m_cExpr) - 1] = '\0';
 
 	int result = EvalBoolean();
@@ -1819,7 +1772,6 @@ int CAssembler::EvalProduct()
 
 int CAssembler::EvalNumber()
 {
-	char labeldisp[MAX_EXPR_LENGTH];
 	int result = 0;
 
 	OPERATOR nOperator = opNone;
@@ -1927,16 +1879,13 @@ int CAssembler::EvalNumber()
 		// label
 		else if (__iscsymf(*m_cExpr) || *m_cExpr == m_cLocalLabelChar)
 		{
-			char *label = new char[MAX_EXPR_LENGTH];
-
-			for(int i = 0; (__iscsym(*m_cExpr) || *m_cExpr == m_cLocalLabelChar); i++)
-				label[i] = *m_cExpr++;
-			
-			label[i] = '\0';
-
-			CheckLabel(label);
-
-			strcpy(labeldisp, label);
+			const char *start = m_cExpr;
+			while (__iscsym(*m_cExpr) || *m_cExpr == m_cLocalLabelChar)
+				m_cExpr++;
+			std::string name(start, size_t(m_cExpr - start));
+			CString expanded = CheckLabel(name.c_str());
+			char *label = expanded.data();
+			CString labeldisp = label;
 
 			if (m_nFlags & chkNoCase)
 				strupr(label);
@@ -1983,13 +1932,15 @@ int CAssembler::EvalNumber()
 
 char CAssembler::GetLastHexChar()
 {
-	for(int i = 0; isxdigit(m_cExpr[i]); i++);
+	int i = 0;
+	for(; isxdigit(m_cExpr[i]); i++);
 	return tolower(m_cExpr[i]);
 }
 
 char CAssembler::GetLastBinChar()
 {
-	for(int i = 0; m_cExpr[i] == '0' || m_cExpr[i] == '1'; i++);
+	int i = 0;
+	for(; m_cExpr[i] == '0' || m_cExpr[i] == '1'; i++);
 	return tolower(m_cExpr[i]);
 }
 
@@ -2155,7 +2106,7 @@ void CAssembler::AddError(int errcode, CString filename, int line, const char *s
 		err.m_Message = "Relative jump too long";
 		break;
 	case ERR_INVALID_BIT:
-		err.m_Message.Format("Illegal bit value '%d'", (WORD) sArg);
+		err.m_Message.Format("Illegal bit value '%d'", int(uintptr_t(sArg)));
 		break;
 	case ERR_OVERFLOW:
 		err.m_Message = "Value overflows word";
@@ -2171,7 +2122,6 @@ void CAssembler::AddError(int errcode, CString filename, int line, const char *s
 
 	default:
 		err.m_Message = "[Unknown error code]";
-		TRACE1("Unknown error code %d!\n", errcode);
 		break;
 	}
 
@@ -2208,24 +2158,14 @@ void CAssembler::Finish() const
 	else if (m_Status == asmMemException)
 		m_pOutput->PrintInfo("Out of memory, aborting...\n");
 
-//	if (m_Status == asmOK)
-//		MessageBeep( MB_ICONASTERISK);
-	if (m_Status == asmWarnings)
-		MessageBeep( MB_ICONEXCLAMATION);
-	else if (m_Status != asmOK)
-		MessageBeep( MB_ICONSTOP);
 }
 
 /////////////////////////////////////////////////////////////////////////////
 // CheckLabel: handle local labels
 
-void CAssembler::CheckLabel(char* &tok)
+CString CAssembler::CheckLabel(const char *tok) const
 {
-	if(tok[0] != m_cLocalLabelChar)
-		return;
-
-	char *newtok = new char[strlen((LPCSTR)m_strModule) + strlen(tok) + 1];
-	strcpy(newtok, (LPCSTR)m_strModule);
-	strcat(newtok, tok);
-	tok = newtok;
+	if (tok[0] == m_cLocalLabelChar)
+		return m_strModule + tok;
+	return tok;
 }
