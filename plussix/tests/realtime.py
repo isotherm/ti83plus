@@ -1,11 +1,15 @@
 """Record one continuous Home session at the emulated 6 MHz clock."""
-import subprocess
+import subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 import emu
 from home_demo import groups, chapters, notes, labels, font, paragraph
 
-rows=sum(groups,[])
+advanced='--advanced' in sys.argv
+if advanced:
+    from advanced_demo import rows,notes,chapters
+else:
+    rows=sum(groups,[])
 labels.update({'1':'↓','f':'CLEAR'})
 states=[]
 checks=[]
@@ -14,16 +18,19 @@ def hold(i,key,count,down=False):
 
 for i,(_,title,keys,expected) in enumerate(rows):
     for key in keys.split():
+        if key=='0':
+            hold(i,prev,55)
+            continue
         if key=='9': hold(i,prev,18)
         hold(i,key,4,True)
         hold(i,key,91 if key=='9' else 21 if key in ('2f','3','4','36') else 10)
         prev=key
-    checks.append((len(states)-1,title,expected))
+    if expected: checks.append((len(states)-1,title,expected))
     if title=='Solve for X':
         for key in '4 4 1 f'.split():
             hold(i,key,4,True)
             hold(i,key,31)
-hold(i,'9',50)
+hold(i,prev,355 if advanced else 50)
 
 emu.load_package('PlusSix')
 data=subprocess.check_output(['build/realtime'],input=emu.rom+bytes(
@@ -33,12 +40,18 @@ def lcd(n):
     return data[n*896:n*896+768]
 # The last column pulses during solve. Compare it with the settled
 # screen, and check that browsing and CLEAR restore the same math.
-end=checks[6][0]
+end=checks[4 if advanced else 6][0]
 def indicator(n):
     return bytes(b&1 for b in lcd(n)[11:96:12])
 assert any(indicator(n)!=indicator(end) for n in range(end-94,end))
-assert lcd(end)[:672]!=lcd(end+30)[:672]
-assert lcd(end)[:672]==lcd(end+140)[:672]
+if advanced:
+    from advanced import configure, g
+    configure('p')
+    reference=g.run('demo-native-rose','37 1 1 1 3 3 9 36 37 f 35 1c 26 1a 28 15 31 0 0 0',None)[0][-1]
+    assert lcd(len(states)-1)==reference and all(lcd(n)==reference for n in range(len(states)-50,len(states)))
+else:
+    assert lcd(end)[:672]!=lcd(end+30)[:672]
+    assert lcd(end)[:672]==lcd(end+140)[:672]
 for n,title,expected in checks:
     text=data[n*896+768:n*896+896].replace(b' ',b'').rstrip(b'\xe0')
     print(n,title,text[-32:])
@@ -60,14 +73,17 @@ def panel(i,key,down):
     d.text((540,87),f'EXAMPLE   {i+1:02} / {len(rows)}',font=font(15,'Heavy'),fill=mint,anchor='lt')
     paragraph(d,(540,122),title,font(23,'Heavy'),white)
     hint=notes[i][0]
-    if i==6 and key in ('4','1','f'): hint='Browse the previous entries.'
+    if i==len(rows)-1 and advanced and key=='28': key_label='θ'
+    else: key_label=labels[key]
+    if not advanced and i==6 and key in ('4','1','f'): hint='Browse the previous entries.'
     paragraph(d,(540,197),hint,font(19),quiet)
     d.text((540,304),'KEY DOWN' if down else 'LAST KEY',font=font(14,'Heavy'),fill=quiet,anchor='lt')
     d.rounded_rectangle((540,329,674,384),radius=9,fill=mint if down else '#35555e')
-    d.text((607,355),labels[key],font=font(23,'Heavy'),anchor='mm',fill='#10272e' if down else white)
+    d.text((607,355),key_label,font=font(23,'Heavy'),anchor='mm',fill='#10272e' if down else white)
     for j in range(len(rows)):
-        x=26+j*65
-        d.rounded_rectangle((x,432,x+59,437),radius=2,fill=mint if j<=i else '#325057')
+        stride=715//len(rows)
+        x=26+j*stride
+        d.rounded_rectangle((x,432,x+stride-6,437),radius=2,fill=mint if j<=i else '#325057')
     return base
 
 palette=Image.new('P',(1,1))
@@ -86,7 +102,7 @@ for n,state in enumerate(states):
     delays.append(20)
     last=state
 
-dest=Path('docs/images/home58.gif')
+dest=Path('docs/images')/('advanced6.gif' if advanced else 'home58.gif')
 frames[0].save(dest,save_all=True,append_images=frames[1:],duration=delays,loop=0,disposal=1,optimize=False)
 with Image.open(dest) as gif:
     n=0

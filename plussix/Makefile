@@ -73,7 +73,7 @@ build/language.rel: src/prepare.h src/names.h src/journal.h src/glyphs.h src/exp
 build/language.rel: ZFLAGS += --max-allocs-per-node 1500
 build/surds.rel: src/partials.h src/analysis.h src/curve.h src/compile.h
 build/surds.rel: ZFLAGS += --max-allocs-per-node 2000
-build/advanced.rel: src/polynomial.h src/checked.h src/coeff.h src/systems.h src/extra_integrals.h src/equation_slot.h
+build/advanced.rel: src/polynomial.h src/checked.h src/coeff.h src/systems.h src/operands.h src/extra_integrals.h src/equation_slot.h
 build/advanced.rel: ZFLAGS += --max-allocs-per-node 1200
 build/advanced.bin build/desk.bin build/poly.bin build/surds.bin build/language.bin build/calculus.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
@@ -211,3 +211,12 @@ home-demo: all
 .PHONY: realtime-demo
 realtime-demo: all build/realtime
 	python3 tests/realtime.py
+
+.PHONY: test-advanced advanced-demo
+test-advanced: all mp build/mp-runner
+	python3 tests/check_kernels.py
+	python3 tests/check_advanced.py
+	PLUS_REPLAY=1 python3 tests/advanced.py
+
+advanced-demo: all build/realtime build/mp-runner
+	python3 tests/realtime.py --advanced
