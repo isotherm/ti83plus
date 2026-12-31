@@ -25,7 +25,7 @@ static int span(U *s,U n,int x,U y) {
     U i,up=0,roots=0,depth=0,level[3],roof[3];
     for(i=0;i<n;i++) {
         U c=s[i];
-        if(y && REQUEST==6 && x>=96) break;
+        if(y && !measuring && REQUEST==6 && x>=96) break;
         const char *name=word(c);
         if(c==0xbb && i+1<n) name=callName(s[++i]);
         /* A single level of exponents fits Home. Keep parentheses
@@ -85,24 +85,28 @@ static int span(U *s,U n,int x,U y) {
     while(y && roots) { --roots; bar(start[roots],roof[roots],x-start[roots]); }
     return x-origin;
 }
-/* Additional ascent over the five rows of a plain numeral. */
-static U lift(U *s,U n) {
-    U up=0;
-    while(n--) {
-        U c=*s++;
-        if(c==0xbb && n) { ++s; --n; continue; }
-        if(c==0xbc) return 6;
-        if(c==13 || c==0xbf || c==0xf0) up=2;
-    }
-    return up;
+/* Measure denominator ascent in its own coordinate system so the
+ * tallest exponent or radical clears the bar, even in later terms. */
+static int denominator(U *s,U n,U *rise) {
+    U m=measuring,lo=firstRow,hi=pastRow;
+    int width;
+    measuring=1; firstRow=16;
+    width=span(s,n,0,16);
+    *rise=16-firstRow;
+    firstRow=lo; pastRow=hi; measuring=m;
+    return width;
 }
 /* A top-level sum is a sequence of terms. Each term can carry its own
  * fraction. Parentheses and function arguments protect internal signs. */
 static int formula(U *s,U n,int x,U y) {
     /* One baseline for the whole sum, even across a fraction. */
-    U i=0,a,b,depth,line=y;
+    U i=0,a,b,depth,line=y,rise;
     int top,bottom,w,origin=x;
     while(i<n) {
+        if(s[i]==0x6a || s[i]==0x2b) {
+            x+=letterAt(character(s[i++]),x,line);
+            continue;
+        }
         a=i; depth=b=0;
         do {
             U t=s[i];
@@ -111,7 +115,7 @@ static int formula(U *s,U n,int x,U y) {
             if(t==17 && depth) --depth;
             if(!depth && t==0x83) { if(b) return span(s,n,origin,y); b=i; }
             ++i;
-        } while(i<n && (depth || (s[i]!=0x70 && s[i]!=0x71)));
+        } while(i<n && (depth || (s[i]!=0x70 && s[i]!=0x71 && s[i]!=0x6a && s[i]!=0x2b)));
         if(!b || b+1==i) {
             w=span(s+a,i-a,x,line);
 
@@ -121,14 +125,14 @@ static int formula(U *s,U n,int x,U y) {
                 x+=span(s+a,1,x,line); ++a;
             }
             top=span(s+a,b-a,0,0);
-            bottom=span(s+b+1,i-b-1,0,0);
+            bottom=denominator(s+b+1,i-b-1,&rise);
             w=(top>bottom?top:bottom)+2;
 
             if(y) {
                 span(s+a,b-a,x+(w-top)/2,y-4);
                 bar(x,y+3,w);
                 span(s+b+1,i-b-1,x+(w-bottom)/2,
-                     y+4+lift(s+b+1,i-b-1));
+                     y+4+rise);
             }
             x+=w;
         }

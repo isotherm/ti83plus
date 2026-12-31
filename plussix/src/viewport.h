@@ -1,3 +1,12 @@
+/* The layout pass runs the same glyph and rule placements as painting.
+ * The answer workspace is unused while Home has the edit gap open. */
+#define measuring desk->answer[0]
+#define firstRow desk->answer[1]
+#define pastRow desk->answer[2]
+static void extent(U first,U past) {
+    if(first<firstRow) firstRow=first;
+    if(past>pastRow) pastRow=past;
+}
 /* Use the OS small font without writing to plotSScreen. A clipped glyph
  * can straddle either edge, even in a numerator or under a radical. */
 static U font(U c) __naked {
@@ -24,6 +33,7 @@ static U letterAt(U c,int x,U y) {
     U w,i,shift;
     int row;
     if(!y) return pixels(c);
+    if(measuring) { extent(y,y+7); return pixels(c); }
     x-=desk->xoff;
     if(x<=-8 || x>=96) return pixels(c);
     w=font(c);
@@ -45,11 +55,13 @@ static U powerAt(U c,int x,U y) {
 }
 static void bar(int x,U y,int length) {
     int end;
+    if(measuring) { extent(y,y+2); return; }
     x-=desk->xoff;
     end=x+length;
     if(x<0) x=0;
     while(x<end && x<96) dot(x++,desk->yoff+y);
 }
 static void stem(int x,U top,U bottom) {
+    if(measuring) { extent(top,bottom+1); return; }
     while(top<=bottom) dot(x-desk->xoff,desk->yoff+top++);
 }

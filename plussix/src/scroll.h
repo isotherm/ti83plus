@@ -65,42 +65,6 @@ rows_ready:
         ret
     __endasm;
 }
-static U stacked(U *s,U n) {
-    U i,d=0;
-    for(i=0;i<n;i++) {
-        U t=s[i];
-        if(t==0xbb && i+1<n) { if(!lowerLetter(s[++i])) ++d; }
-        else if(t==16 || t==0xbc || (t!=0x72 && word(t))) ++d;
-        else if(t==17 && d) --d;
-        else if(!d && t==0x83) return 1;
-    }
-    return 0;
-}
-static U shape(Record *r,U result,U *axis) {
-    U *s=result?VALUE(r):r->t,n=result?r->out:r->in;
-    U up=lift(s,n),lo,hi,end;
-    if(!result) {
-        if(derivativeInput(r)) { *axis=7; return 15; }
-        if(limits(r,&lo,&hi,&end)) { *axis=10; return 21; }
-        if(r->kind==INTEGRAL) { *axis=up>2?up+3:5; return *axis+5; }
-    }
-    if(stacked(s,n)) {
-        U bottom=0,top=0,i;
-        for(i=0;i<n;i++) if(s[i]==0x83) {
-            top=lift(s,i);
-            bottom=lift(s+i+1,n-i-1);
-            break;
-        }
-        *axis=7+top;
-        return *axis+8+bottom;
-    }
-    *axis=3+up;
-    return 7+up;
-}
-static U pairHeight(Record *r) {
-    U a,h=shape(r,0,&a);
-    return h+shape(r,1,&a);
-}
 static int integral(Record *r,U y) {
     U i,lo,hi,end,*s=r->t,v='X';
     int x=7;
@@ -132,64 +96,103 @@ static int derivative(Record *r,U y) {
     x+=span(r->t+2,r->in-5,x,y);
     return x+letterAt(')',x,y);
 }
-static int viewLine(Record *r,int top,U selected,U result) {
-    U *s=result?VALUE(r):r->t,n=result?r->out:r->in,axis;
-    U h=shape(r,result,&axis),y=16+axis-3;
-    int w,i,end=top+h,saved=desk->xoff;
-    if(end<=0 || top>=56) return end;
-    if(!selected) desk->xoff=0;
-    desk->yoff=top-16;
+/* The function buffer is idle in the editor. Reuse it for measurements
+ * of the visible pairs. Pointers stay valid until the editor changes. */
+typedef struct { int width; U rise,h; } LineBox;
+typedef struct { Record *record; LineBox line[2]; } PairBox;
+#define boxes ((PairBox*)desk->book.fn.t)
+#define nextBox desk->answer[3]
+typedef char fits_boxes[sizeof(PairBox)*6<=CAP?1:-1];
+
+static int layout(Record *r,U result,U y,int x) {
+    U *s=result?VALUE(r):r->t,n=result?r->out:r->in,lo,hi,end;
     if(result && r->kind==MESSAGE && !n) {
         const char *p="Unevaluated";
-        w=0;
-        while(*p) w+=pixels(*p++);
-        p="Unevaluated";
-        i=95-w;
-        while(*p) i+=letterAt(*p++,i,y);
+        int start=x;
+        while(*p) x+=letterAt(*p++,x,y);
+        return x-start;
     }
-    else if(!result && derivativeInput(r)) w=derivative(r,y);
-    else if(!result && isCall(r) && (r->kind==INTEGRAL || (h==21 && (s[1]==0x6d || s[1]==0xe3)))) w=integral(r,y);
-    else {
-        w=result?formula(s,n,0,0):0;
-        w=formula(s,n,result && w<94?95-w:1,y);
+    if(!result && derivativeInput(r)) return derivative(r,y);
+    if(!result && isCall(r) && (r->kind==INTEGRAL || limits(r,&lo,&hi,&end)))
+        return integral(r,y);
+    /* Literal digits all occupy four pixels. Avoid walking a long
+     * integer through the expression parser on every history append. */
+    if(n>=16) {
+        U i;
+        for(i=0;i<n && s[i]>='0' && s[i]<='9';i++);
+        if(i==n) {
+            if(!measuring) {
+                for(i=0;i<n && x-desk->xoff<96;i++,x+=4)
+                    if(x-desk->xoff>=-4) letterAt(s[i],x,y);
+            }
+            return 4*n;
+        }
     }
-    if(selected) {
-        desk->wide=w>94?w-94:0;
-        if(top<0) top=0;
-        if(end>56) end=56;
-        for(i=top*12;i<end*12;i++) desk->frame[i]^=255;
-    }
-    desk->xoff=saved;
-    return top+h;
+    return formula(s,n,x,y);
 }
+static PairBox *measure(Record *r) {
+    U i;
+    PairBox *b=boxes;
+    for(i=0;i<6;i++,b++) if(b->record==r) return b;
+    b=&boxes[nextBox];
+    if(++nextBox==6) nextBox=0;
+    b->record=r;
+    measuring=1;
+    for(i=0;i<2;i++) {
+        LineBox *l=b->line+i;
+        firstRow=16; pastRow=23;
+        l->width=layout(r,i,16,0);
+        l->rise=16-firstRow;
+        l->h=pastRow-firstRow;
+    }
+    measuring=0;
+    return b;
+}
+static U pairHeight(PairBox *b) {
+    return b->line[0].h+b->line[1].h;
+}
+static void paintPair(PairBox *b,int top,U focus) {
+    U i;
+    for(i=0;i<2;i++) {
+        LineBox *l=b->line+i;
+        int end=top+l->h,w=l->width;
+        if(top>=0 && end<=56) {
+            U selected=focus && i==desk->argument;
+            int saved=desk->xoff;
+            if(!selected) desk->xoff=0;
+            desk->yoff=top-16;
+            layout(b->record,i,16+l->rise,i && w<94?95-w:1);
+            desk->xoff=saved;
+            if(selected) {
+                int k;
+                desk->wide=w>94?w-94:0;
+                for(k=top*12;k<end*12;k++) desk->frame[k]^=255;
+            }
+        }
+        top=end;
+    }
+}
+/* Bottom-align the current pair. Fit earlier pairs as units. If only
+ * the result fits, keep the whole result and omit its input. */
 static void viewport(Journal *j,Record *sel) {
-    U age=desk->age;
-    int top=56-pairHeight(sel)+desk->fine;
-    Record *r=sel;
-    if(!desk->argument && top<0) top=0;
-    zero(desk->frame,672);
-    while(top>0 && age<j->count) {
-        r=record(j,++age);
-        if(!r) return;
-        top-=pairHeight(r);
+    U age=desk->age,append=REQUEST==6 && *(volatile U*)0x9b8b==0x63;
+    PairBox *b=measure(sel);
+    int h=pairHeight(b),top=56-h;
+    if(append && top>0) {
+        lcdRows(desk->frame,h);
+        zero(desk->frame+12*top,12*h);
+    } else zero(desk->frame,672);
+    if(top<0 && !desk->argument) top=0;
+    paintPair(b,top,REQUEST==3);
+    while(top>=7 && age<j->count) {
+        Record *r=record(j,++age);
+        if(!r) break;
+        b=measure(r);
+        if(b->line[1].h>top) break;
+        top-=pairHeight(b);
+        if(!append) paintPair(b,top,0);
+        if(top<0) { top+=b->line[0].h; break; }
     }
-    while(top<56 && r) {
-        U selected=REQUEST==3 && age==desk->age;
-        top=viewLine(r,top,selected && !desk->argument,0);
-        top=viewLine(r,top,selected && desk->argument,1);
-        if(!--age) break;
-        r=record(j,age);
-    }
-    lcdRows(desk->frame,0);
-}
-
-static void appendView(Record *r) {
-    U h=pairHeight(r);
-    int top=56-h;
-    if(top>0) lcdRows(desk->frame,h);
-    else top=0;
-    zero(desk->frame+12*top,672-12*top);
-    top=viewLine(r,top,0,0);
-    viewLine(r,top,0,1);
+    if(append && top>0) zero(desk->frame,12*top);
     lcdRows(desk->frame,0);
 }

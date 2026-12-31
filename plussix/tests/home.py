@@ -103,7 +103,7 @@ picture('bar-home',s[7])
 s=session('root-native','36 2d 1c 15 9 4 f 36 11 9')
 assert compact(s[4]).endswith(b'2\x10(2)') and s[4].lcd==s[6].lcd
 assert compact(s[-1]).endswith(b'Ans2\x10(2)')
-assert row(s[4],35)==0xfc<<84 and row(s[4],48)==0x7e  # both roofs
+assert row(s[4],40)==0xfc<<84 and row(s[4],48)==0x7e  # both roofs
 picture('root-home',s[4])
 s=session('series','2f 3 3 1b 26 28 15 25 28 25 1b 15 9 0 4 f')
 assert compact(s[13]).endswith(b'X-X^3/6+X^5/120')

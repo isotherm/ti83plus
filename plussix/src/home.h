@@ -123,25 +123,9 @@ static U browse(Journal *j) {
             replaceLine();
             return 1;
         }
-        if(k==0x80 || k==0x81) {
-            desk->pan=1;
-            if(k==0x80 && age<j->count) {
-                desk->fine+=4;
-                if(desk->fine>=pairHeight(r)) {
-                    desk->fine-=pairHeight(r);
-                    ++age;
-                }
-            } else if(k==0x81) {
-                if(desk->fine<4 && age>1) {
-                    Record *next=record(j,--age);
-                    if(!next) return 1;
-                    desk->fine+=pairHeight(next);
-                }
-                if(desk->fine>=4) desk->fine-=4;
-                else desk->fine=0;
-            }
-            continue;
-        }
+        /* Ordinary navigation always lands on a whole line. */
+        if(k==0x80) k=3;
+        if(k==0x81) k=4;
         if(k==1 && desk->xoff<desk->wide) {
             desk->xoff+=8;
             continue;
@@ -177,8 +161,7 @@ static U home(void) {
         if(j && (r=record(j,1))) {
             desk->age=1;
             desk->frame=PTR(0x96f6)+32;
-            if(*(volatile U*)0x9b8b==0x63) appendView(r);
-            else viewport(j,r);
+            viewport(j,r);
         }
         return 0;
     }

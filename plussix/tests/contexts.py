@@ -81,13 +81,15 @@ assert s[30].lcd==s[-1].lcd and s[30].text==s[-1].text
 assert all(x[5:9:2]==c[30][5:9:2] for x in c[31:])
 assert c[-1][9]==c[30][9]
 picture('cas-pan',s[36])
-s,c=session('fine','28 2d 9 '*3+'4 32 a a b b f')
-for a,b in [(10,11),(11,12)]:
-    assert s[a].lcd[:52*12]==s[b].lcd[4*12:56*12]
-    assert s[a].lcd!=s[b].lcd
+s,c=session('whole','28 2d 9 '*3+'4 32 a a b b f')
+# TRACE selects the result. Each +/- moves exactly one complete pair.
+for i,submitted in [(10,8),(11,5),(12,2),(13,5),(14,8)]:
+    actual=s[i].lcd[:56*12]
+    plain=actual[:47*12]+bytes(v^255 for v in actual[47*12:])
+    assert plain==s[submitted].lcd[:56*12],i
 assert s[10].lcd==s[14].lcd and s[8].lcd==s[-1].lcd
 picture('cas-scroll',s[11])
-print('Shadow repair, context keys, horizontal and vertical pixel shifts passed')
+print('Shadow repair, context keys, horizontal panning and whole-pair navigation passed')
 
 s,e,_=run('contexts-busy',home+third+launch+'23 9 '+third,'foreignKeys')
 owners=[r[1:] for r in e if r[0]=='owner']

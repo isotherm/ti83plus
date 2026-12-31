@@ -15,21 +15,37 @@ def case(name,seq):
     assert s[-1].sp=='ffe5' and s[-1].active and s[-1].stacks[0]==s[-1].stacks[1],name
     return s,[x for x in e if x[0]=='scroll']
 
-# Keep partial older formulas at the top. Each pair has independent
-# pixel height, with no alignment to multiples of eight.
-for cmd,name,h in [(integ,'integral',27),(deriv,'derivative',22),
-                   (power,'power',18),('22 9 ','integer',14),('22 d 12 9 ','fraction',30)]:
+# Keep complete lines. An older result may fit without its input.
+# Use independently specified heights and the first cold LCD render.
+for cmd,name,h,answer in [(integ,'integral',27,17),(deriv,'derivative',22,7),
+                   (power,'power',18,9),('22 9 ','integer',14,7),('22 d 12 9 ','fraction',30,15)]:
     s,e=case(name,cmd*4)
     hits=[x for x in s if x.key=='09']
     assert len(hits)==4 and all(x[3]=='0' for x in e if x[1]=='05')
     first=rows(hits[0],56-h)
     assert any(first) and not any(rows(hits[0],0,56-h))
-    for older,newer in zip(hits,hits[1:]):
-        assert rows(newer)==rows(older,h)+first,name
+    for i,newer in enumerate(hits,1):
+        count=min(i,56//h)
+        live=first*count
+        if count<i and 56-count*h>=answer:
+            live=first[-answer*12:]+live
+        assert rows(newer)==live.rjust(672,b'\0'),name
     picture(name,hits[-1])
 s,e=case('mixed',integ+deriv+'22 d 12 9 ')
 assert rows(s[19],0,34)==rows(s[9],22)
-assert rows(s[23],0,26)==rows(s[19],30)
+assert rows(s[23],0,4)==bytes(48)
+assert rows(s[23],4,26)==rows(s[19],34)
+# A pass through the browser and a native context change must agree
+# with incremental LCD reuse. Position a tall later numerator, then a
+# nested radical, at the upper boundary of the retained history.
+for name,expr in [('mixed-powers','22 d 12 a 28 2d d 1a 9 '),
+                  ('nested','36 2d 12 a 1a 36 2d 1a 15 15 9 '),
+                  ('solution','2f 3 12 28 2d b 1a 15 9 '),
+                  ('radical-den','22 d 36 2d 1a 15 9 ')]:
+    s,e=case(name,expr+power+'4 f 37 0 36 37 0')
+    assert rows(s[-8])==rows(s[-1]),name
+    assert rows(s[-8])==rows(s[-6]),name
+    assert rows(s[-8],0,38)==rows(s[len(expr.split())-1],18),name
 picture('mixed',s[-1])
 
 s,e=case('wide',integ+digits*3+'2 '*9+'38 1b 9 0')
