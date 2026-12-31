@@ -107,6 +107,7 @@ static U browse(Journal *j) {
         if(k>=0x2c && k<=0x49) return k;
         if(k==9 || (k==4 && age==1)) return 1;
         if(k==5) {
+            if(result && r->kind==MESSAGE) continue;
             U *src=result?VALUE(r):r->t;
             desk->edit.n=result?r->out:r->in;
             for(i=0;i<desk->edit.n;i++) {

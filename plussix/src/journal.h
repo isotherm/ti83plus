@@ -8,6 +8,7 @@
 #define FORMAL 1
 #define INTEGRAL 5
 #define TAYLOR 6
+#define SOLUTION 7
 #define ISFORMAL(k) ((k)==FORMAL || (k)==INTEGRAL || (k)==TAYLOR)
 #define NUMBER 2
 #define APPROX 3

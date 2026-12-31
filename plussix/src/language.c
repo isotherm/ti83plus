@@ -129,6 +129,9 @@ static U toLine(void) {
     for(i=desk->command==5?5:0;i<desk->length;i++) {
         U c=desk->answer[i];
         if(c=='-') c=neg?0xb0:0x71;
+        else if((desk->command==2 || desk->command==27) && (c=='=' || c==',')) {
+            c=c=='='?0x6a:0x2b;
+        }
         else if(c=='+') c=0x70;
         else if(c=='*') c=0x82;
         else if(c=='/') c=0x83;
@@ -149,7 +152,7 @@ static U toLine(void) {
         else if(c==0xc4) c=0xac;
         else if((c<'A'||c>'Z') && (c<'0'||c>'9')) return 0;
         desk->equation[n++]=c;
-        neg=c==16 || c==0xf0 || c==0x83 || c==0x82;
+        neg=c==0x2b || c==0x6a || c==16 || c==0xf0 || c==0x83 || c==0x82;
     }
     desk->edit.n=n;
     for(i=0;i<n;i++) desk->edit.t[i]=desk->equation[i];
@@ -239,7 +242,7 @@ static U action(Journal *j) {
         }
     }
     if(ok && desk->length) {
-        if(toLine()) kind=scalar();
+        if(toLine()) kind=desk->edit.n>1 && desk->edit.t[1]==0x6a?SOLUTION:scalar();
     } else {
         static const char msg[]="Unevaluated";
         desk->length=sizeof(msg)-1; desk->split=0;
@@ -272,7 +275,7 @@ static U action(Journal *j) {
         if(!r) kind=MESSAGE;
         if(r) {
             for(i=0;i<desk->edit.n;i++) VALUE(r)[i]=desk->edit.t[i];
-            if(kind==FORMAL) {
+            if(kind==FORMAL || kind==SOLUTION) {
                 j->fingerprint[0]=255;
 #ifdef NATIVE_MP
                 j->fingerprint[1]=printMode();
@@ -281,6 +284,32 @@ static U action(Journal *j) {
             if(kind==NUMBER) for(i=0;i<9;i++) j->fingerprint[i]=desk->equation[i];
         }
     }
+#ifndef NATIVE_MP
+    else {
+        /* Read-only feedback belongs beside its input. Unevaluated
+         * needs only its tag. Preserve other notices as TI tokens. */
+        U n=0;
+        if(ok) for(i=0;i<desk->length;i++) {
+            U c=desk->answer[i];
+            if(n>=MAXLINE-1) { n=0; break; }
+            if(c>='a' && c<='z') {
+                desk->edit.t[n++]=0xbb;
+                c+=0xb0-'a'+(c>='l');
+            } else if(c=='=') c=0x6a;
+            else if(c==',') c=0x2b;
+            else if(c=='+') c=0x70;
+            else if(c=='(') c=16;
+            else if(c==')') c=17;
+            else if(c=='[') c=6;
+            else if(c==']') c=7;
+            else if(c==' ') c=0x29;
+            else c=token(c);
+            desk->edit.t[n++]=c;
+        }
+        r=append(j,MESSAGE,j->original,n,desk->length+2);
+        if(r) for(i=0;i<n;i++) VALUE(r)[i]=desk->edit.t[i];
+    }
+#endif
     /* Event 0 consumes this transient reply and releases the tail. */
     j->prepared=desk->command; /* operation label until event 0 */
     j->handled=kind;

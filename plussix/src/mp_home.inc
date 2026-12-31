@@ -284,6 +284,16 @@ mpAscii:cp '/'
         jr nz,mpPut
         ld a,$83
 mpDivide:
+        ; The short writer uses the display comma even for a token list.
+        cp $2b
+        jr nz,mpDivideToken
+        ld a,b
+        or a
+        ld a,$2b
+        jr nz,mpPut
+        inc a
+        jr mpPut
+mpDivideToken:
         cp $83
         jr nz,mpPut
         bit 5,(iy+$44)
@@ -300,7 +310,7 @@ mpPut:  ld (de),a
         inc hl
         inc de
         dec c
-        jr nz,mpEncode
+        jp nz,mpEncode
         ret
 
 ; TI's long writer consumes raw tokens from a mode-dependent buffer.

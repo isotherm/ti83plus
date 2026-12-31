@@ -139,7 +139,15 @@ static int viewLine(Record *r,int top,U selected,U result) {
     if(end<=0 || top>=56) return end;
     if(!selected) desk->xoff=0;
     desk->yoff=top-16;
-    if(!result && derivativeInput(r)) w=derivative(r,y);
+    if(result && r->kind==MESSAGE && !n) {
+        const char *p="Unevaluated";
+        w=0;
+        while(*p) w+=pixels(*p++);
+        p="Unevaluated";
+        i=95-w;
+        while(*p) i+=letterAt(*p++,i,y);
+    }
+    else if(!result && derivativeInput(r)) w=derivative(r,y);
     else if(!result && isCall(r) && (r->kind==INTEGRAL || (h==21 && (s[1]==0x6d || s[1]==0xe3)))) w=integral(r,y);
     else {
         w=result?formula(s,n,0,0):0;

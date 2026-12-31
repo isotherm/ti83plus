@@ -122,15 +122,16 @@ U prepareLine(void) {
                 if(i<n && p[i]>='0' && p[i]<='9') age=age*10+p[i++]-'0';
                 if(i>=n || p[i]!=17) goto fail;
                 r=record(j,age);
-                if(!r || !r->out) goto fail;
+                if(!r || !r->out || r->kind==MESSAGE) goto fail;
             } else {
                 r=j->fingerprint[0]==254?0:record(j,1);
-                if(!r || !ISFORMAL(r->kind)) {
+                while(r && r->kind==MESSAGE) r=record(j,++age);
+                if(!r || (!ISFORMAL(r->kind) && r->kind!=SOLUTION)) {
                     real=readReal(c);
                     if(!r || !real || r->kind==APPROX || !same(real,j->fingerprint)) r=0;
                 }
             }
-            if(r && ISFORMAL(r->kind)) {
+            if(r && (ISFORMAL(r->kind) || r->kind==SOLUTION)) {
                 if(!cmd && !pos && !j->destination && i+1==n) {
                     for(k=0;k<r->out;k++) t[k]=VALUE(r)[k];
                     END(j)[0]=j->prepared=r->out;
@@ -138,6 +139,7 @@ U prepareLine(void) {
                     j->handled=28;
                     return 1;
                 }
+                if(r->kind==SOLUTION) goto fail;
                 formal=1;
             }
         } else {

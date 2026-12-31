@@ -38,6 +38,7 @@ test: all build/Probe.8xk
 	python3 tests/test.py
 	python3 tests/desk.py
 	python3 tests/home.py
+	python3 tests/results.py
 	python3 tests/scroll.py
 	python3 tests/contexts.py
 	python3 tests/entry.py
@@ -84,6 +85,7 @@ test-119: all build/Probe.8xk
 	PLUS_OS=119 python3 tests/test.py
 	PLUS_OS=119 python3 tests/desk.py
 	PLUS_OS=119 python3 tests/home.py
+	python3 tests/results.py
 	PLUS_OS=119 python3 tests/scroll.py
 	PLUS_OS=119 python3 tests/contexts.py
 	PLUS_OS=119 python3 tests/entry.py
