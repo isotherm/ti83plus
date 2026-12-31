@@ -91,6 +91,10 @@ static U numeric(void) {
     unsigned size=desk->command?360:1692;
     for(i=0;i<desk->edit.n;i++) {
         U t=desk->edit.t[i];
+        if((desk->command>=13 && desk->command<=16) || desk->command>=24) {
+            U mode=*(volatile U*)0x89f2;
+            if((t==0x5b && (mode&32)) || (t=='T' && (mode&64))) desk->edit.t[i]='X';
+        }
         if(t=='X' || t=='Y' || t==0xbc) size=360;
     }
     desk->size=0;

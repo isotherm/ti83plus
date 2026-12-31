@@ -115,7 +115,9 @@ static U dispatch(Arena *w) {
     return count==4 && gaussian(v,op);
 }
 #ifdef __SDCC
+#include "equation_slot.h"
 U entry(void *scratch) {
+    if(!scratch) return graphSlot();
     desk->length=desk->status=desk->split=0;
     if(dispatch(scratch) && !desk->status) return 1;
     desk->length=0;

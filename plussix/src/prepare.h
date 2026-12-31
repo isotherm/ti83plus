@@ -67,7 +67,7 @@ U prepareLine(void) {
     }
     for(i=0;i<n;i++) {
         if(cmd==30 && nameAt(p+i,n-i,&k)) { i+=k-1; continue; }
-        if(!supported(p[i]) && !(cmd==30 && p[i]==0x6a)) return cmd?1:0;
+        if(!supported(p[i]) && !(cmd==30 && (p[i]==0x6a || p[i]==0x5b))) return cmd?1:0;
         if(p[i]==0xbc && !cmd && MODE!=2) root=need=1;
         /* A purely formal line is already a usable token stream.
          * Defer F, bindings and all stores to the expansion pass. */
