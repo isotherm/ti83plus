@@ -85,7 +85,7 @@ test-119: all build/Probe.8xk
 	PLUS_OS=119 python3 tests/test.py
 	PLUS_OS=119 python3 tests/desk.py
 	PLUS_OS=119 python3 tests/home.py
-	python3 tests/results.py
+	PLUS_OS=119 python3 tests/results.py
 	PLUS_OS=119 python3 tests/scroll.py
 	PLUS_OS=119 python3 tests/contexts.py
 	PLUS_OS=119 python3 tests/entry.py
@@ -170,8 +170,10 @@ test-mp: all mp build/mp-runner
 	python3 tests/mp.py
 
 build/mp-runner: tests/mp_runner.c
+build/realtime: tests/realtime.c
+build/mp-runner build/realtime: tests/tilem_shims.h
 	mkdir -p build
-	$(CC) -O2 -I../bcall-reference/.cache/tilem-2.0/emu $< ../bcall-reference/.cache/tilem-2.0/emu/libtilemcore.a -lm -o $@
+	$(CC) -O2 -I../bcall-reference/.cache/tilem-2.0/emu $(filter %.c,$^) ../bcall-reference/.cache/tilem-2.0/emu/libtilemcore.a -lm -o $@
 
 .PHONY: run-mp
 run-mp: mp build/mp-runner
@@ -202,3 +204,7 @@ calc-demo: test-calc
 .PHONY: home-demo
 home-demo: all
 	python3 tests/home_demo.py
+
+.PHONY: realtime-demo
+realtime-demo: all build/realtime
+	python3 tests/realtime.py
