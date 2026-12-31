@@ -52,6 +52,7 @@ static void radical(Z x) {
     if(imag) out('i');
     if(x!=1) { out(0x10); out('('); num(x); out(')'); }
 }
+static U tailRoots(Poly *p);
 static U solve(Poly *p) {
     Z a=p->c[2],b=p->c[1],c=p->c[0],d,s=0,square=0;
     if(deg(p)>2 || !deg(p)) return 0;
@@ -60,24 +61,17 @@ static U solve(Poly *p) {
     d=plus(times(b,b),-times(times(4,a),c));
     while(square<absz(d)) { square+=2*s+1; ++s; }
     if(d>0 && square!=d) return 0; /* Reduce real roots in the surd bank. */
-    if(d<0 && square==-d) {
-        Z q=times(2,a);
-        if(!q) return 0;
-        if(b) ratio(-b,q);
-        text("+/-");
-        if(s!=absz(q)) ratio(s,absz(q));
-        out('i'); return 1;
-    }
-    if(square==d) {
-        ratio(plus(-b,s),times(2,a));
-        if(s) { out(','); ratio(plus(-b,-s),times(2,a)); }
-    } else {
-        out('('); num(-b); text("+/-"); radical(d); text(")/("); num(times(2,a)); out(')');
-    }
+    if(d<0) return tailRoots(p);
+    ratio(plus(-b,s),times(2,a));
+    if(s) { out(','); ratio(plus(-b,-s),times(2,a)); }
     return 1;
 }
 #include "calculus.h"
 #include "advanced.h"
+#include "higher.h"
+#ifndef __SDCC
+#include "advanced.c"
+#endif
 /* Extract content and bounded integer roots by synthetic division. */
 static U factor(Arena *w,Poly *p) {
     Z g=0,x;
@@ -100,6 +94,10 @@ static U factor(Arena *w,Poly *p) {
             *p=w->tmp; --d; --x;
         }
     }
+    if(d==4 && splitFour(w,p)) {
+        out('('); printPoly(&w->q); text(")("); printPoly(&w->r); out(')');
+        return 1;
+    }
     if(d==2 && !desk->length) {
         Z disc=plus(times(p->c[1],p->c[1]),-times(times(4,p->c[0]),p->c[2]));
         if(!desk->status && disc>0) return 0;
@@ -117,7 +115,9 @@ static U command(Arena *w) {
     U *s=desk->edit.t,n=desk->edit.n,k=0,op=desk->command;
     Poly *p=&w->p;
     if(!n || n>CAP) return 0;
-    if(op>=18 && op<=23) return advanced(w,s,n,op);
+#ifndef __SDCC
+    if(op>=18 && op<=23) return dispatch(w);
+#endif
     if(op==24 || op==25) {
         U j;
         if(!parse(w,p,s,n)) return 0;
@@ -203,7 +203,7 @@ static U command(Arena *w) {
     switch(op) {
     case 0: printPoly(p); return 1;
     case 1: return factor(w,p);
-    case 2: return solve(p);
+    case 2: return deg(p)>2 ? higher(w,p) : solve(p);
     case 5: desk->book.fn=desk->edit; text("F(X)="); printPoly(p); return 1;
     case 6:
         if(deg(p) || !desk->book.fn.n || !parse(w,&w->q,desk->book.fn.t,desk->book.fn.n)) return 0;

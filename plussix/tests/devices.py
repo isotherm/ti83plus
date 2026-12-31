@@ -82,10 +82,10 @@ def session(model,os,mode,case):
     vector=top*65536+emu.sym['hook']
     hook=(top-1)*PAGE+emu.sym['hook']+1
     if app:
-        dest=slice((top-5)*PAGE,(top+1)*PAGE)
-        assert rom[dest]==b'\xff'*(6*PAGE)
-        payload=emu.rom[16*PAGE:22*PAGE]
-        assert all(payload[i*PAGE:(i+1)*PAGE]!=b'\xff'*PAGE for i in range(6))
+        dest=slice((top+1-emu.pages)*PAGE,(top+1)*PAGE)
+        assert rom[dest]==b'\xff'*(emu.pages*PAGE)
+        payload=emu.rom[(22-emu.pages)*PAGE:22*PAGE]
+        assert all(payload[i*PAGE:(i+1)*PAGE]!=b'\xff'*PAGE for i in range(emu.pages))
         rom[dest]=payload
     folder=OUT/f"{model}-{os}-{mode}-{case}"
     folder.mkdir(parents=True,exist_ok=True)

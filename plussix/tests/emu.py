@@ -18,7 +18,7 @@ if os.getenv('PLUS_OS')=='119':
     base=os119(base,cache)
 sym={}
 def load_package(name):
-    global rom, sym
+    global rom, sym, pages
     rom = bytearray(base)
     app = Path(f'build/{name}.8xk').read_bytes()
     assert app[:8] == b'**TIFL**' and app[16:24] == b'\x07PlusSix'
@@ -41,6 +41,8 @@ def load_package(name):
         assert rom[offset:offset+data[0]]==bytes([255])*data[0]
         rom[offset:offset+data[0]] = data[4:-1]
         pos += data[0]
+    pages=page+1
+    assert rom[0x54000+27]==pages
     sym.clear()
     for line in Path(f'build/{name}.sym').read_text().splitlines():
         label, _, address = line.split()

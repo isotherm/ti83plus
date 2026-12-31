@@ -104,8 +104,10 @@ typedef struct { Record *record; LineBox line[2]; } PairBox;
 #define nextBox desk->answer[3]
 typedef char fits_boxes[sizeof(PairBox)*6<=CAP?1:-1];
 
+#include "matrix_view.h"
 static int layout(Record *r,U result,U y,int x) {
     U *s=result?VALUE(r):r->t,n=result?r->out:r->in,lo,hi,end;
+    if(result && n>3 && s[0]==6 && s[1]==6) return matrixView(s,n,x,y);
     if(result && r->kind==MESSAGE && !n) {
         const char *p="Unevaluated";
         int start=x;

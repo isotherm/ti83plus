@@ -68,7 +68,7 @@ static int observe(TilemCalc *c,dword addr,void *data) {
     }
     if(phase) {
         unsigned used=(word_at(c,0x9824)-word_at(c,0x9822))&65535;
-        if(page<=top && page+6>top && used>peak) peak=used;
+        if(page<=top && page+7>top && used>peak) peak=used;
         if(R(sp)<stack && stack-R(sp)>deep) deep=stack-R(sp);
         if(phase==2 && R(sp)>leave) {
             printf("cost %u %u %u %u %u\n",step,c->z80.clock-start,speed,deep,peak);

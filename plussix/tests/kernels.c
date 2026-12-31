@@ -75,8 +75,8 @@ int main(int argc,char **argv) {
         unsigned pc=atoi(argv[2]),offset=pc==0x4000?0:0x400;
         if(!bank || !fread(calc->mem+20*16384+offset,1,16384-offset,bank))return 1;
         fclose(bank);
-        if(strstr(argv[1],"/calculus.bin")) {
-            /* Page 20 is calculus in this isolated fixture. The real
+        if(strstr(argv[1],"/calculus.bin") || strstr(argv[1],"/advanced.bin")) {
+            /* Page 20 holds the selected caller in this fixture. The real
              * trampoline must page in the algebra bank at 20+5-2. */
             calculus=1;
             FILE *f=fopen("build/PlusSix.sym","r");

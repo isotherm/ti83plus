@@ -7,7 +7,7 @@ build/contexts.bin: src/contexts.asm src/graph_ui.inc src/field.inc src/basic.in
 	mkdir -p build
 	pasmo --bin $< $@ build/contexts.sym
 
-build/PlusSix.bin: src/plussix.asm src/graph.inc src/scroll.asm tools/append.py build/contexts.bin src/entry.inc src/field.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin build/core.bin
+build/PlusSix.bin: src/plussix.asm src/graph.inc src/scroll.asm tools/append.py build/contexts.bin src/entry.inc src/field.inc src/menu.inc src/gate.inc build/surds.bin build/language.bin build/calculus.bin build/poly.bin build/desk.bin build/advanced.bin build/core.bin
 	mkdir -p build
 	pasmo --bin $< $@ build/PlusSix.sym
 	python3 tools/append.py $@
@@ -28,6 +28,7 @@ build/Probe.8xk: build/Probe.bin
 .DELETE_ON_ERROR:
 test: all build/Probe.8xk
 	python3 tests/check_kernels.py
+	python3 tests/check_advanced.py
 	python3 tests/check_math.py --linked
 	python3 research/bcd/bench.py --release
 	python3 tests/check_poly.py --linked
@@ -63,16 +64,18 @@ build/%.rel: src/%.c src/desk.h
 
 build/calculus.rel: src/curve.h src/links.h src/linked_functions.h src/polynomial.h src/calculus.h src/checked.h src/methods.h src/quotients.h src/endpoints.h
 build/calculus.rel: ZFLAGS += --max-allocs-per-node 1600
-build/poly.rel: src/trace.h src/graph_expr.h src/polynomial.h src/calculus.h src/advanced.h
+build/poly.rel: src/trace.h src/graph_expr.h src/polynomial.h src/calculus.h src/advanced.h src/higher.h
 # Bound SDCC register allocation time on the Home submission parser.
 build/desk.rel: ZFLAGS += --max-allocs-per-node 1500
-build/desk.rel: src/glyphs.h src/names.h src/graph.h src/typeset.h src/viewport.h src/scroll.h src/journal.h src/home.h
+build/desk.rel: src/glyphs.h src/names.h src/graph.h src/typeset.h src/viewport.h src/scroll.h src/matrix_view.h src/journal.h src/home.h
 build/poly.rel build/surds.rel build/calculus.rel: src/checked.h src/coeff.h
 build/language.rel: src/prepare.h src/names.h src/journal.h src/glyphs.h src/export.h src/calls.h
 build/language.rel: ZFLAGS += --max-allocs-per-node 1500
 build/surds.rel: src/partials.h src/analysis.h src/curve.h src/compile.h
 build/surds.rel: ZFLAGS += --max-allocs-per-node 2000
-build/desk.bin build/poly.bin build/surds.bin build/language.bin build/calculus.bin: build/%.bin: build/%.rel tools/bank.py
+build/advanced.rel: src/polynomial.h src/checked.h src/coeff.h src/systems.h src/extra_integrals.h
+build/advanced.rel: ZFLAGS += --max-allocs-per-node 1200
+build/advanced.bin build/desk.bin build/poly.bin build/surds.bin build/language.bin build/calculus.bin: build/%.bin: build/%.rel tools/bank.py
 	sdcc $(ZFLAGS) --no-std-crt0 --code-loc 0x4003 -o build/$*.ihx $<
 	python3 tools/bank.py $*
 
@@ -157,7 +160,7 @@ build/mp-language.bin: src/language.c src/mp_input.h src/journal.c src/desk.h sr
 build/mp-contexts.bin: src/contexts.asm src/graph_ui.inc src/basic.inc src/gate.inc build/core.bin
 	pasmo --bin --equ NATIVE_MP=1 $< $@ build/mp-contexts.sym
 
-build/PlusSixMP.bin: src/plussix.asm src/graph.inc src/mp_home.inc src/menu.inc src/gate.inc tools/append.py build/mp-contexts.bin build/surds.bin build/mp-language.bin build/calculus.bin build/poly.bin build/core.bin
+build/PlusSixMP.bin: src/plussix.asm src/graph.inc src/mp_home.inc src/menu.inc src/gate.inc tools/append.py build/mp-contexts.bin build/surds.bin build/mp-language.bin build/calculus.bin build/poly.bin build/advanced.bin build/core.bin
 	pasmo --bin --equ NATIVE_MP=1 $< $@ build/PlusSixMP.sym
 	python3 tools/append.py $@ build/mp-language.bin
 

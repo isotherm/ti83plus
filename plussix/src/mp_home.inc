@@ -191,6 +191,19 @@ mpReady:pop bc
         ld (curRow),a
         ret
 mpStructured:
+        ; $2C is imaginary i as a token but a comma to the short
+        ; display writer. Preserve it via TI's token input buffer.
+        ld a,(ix+15)
+        cp $ff
+        jr nz,mpCheckLength
+        push bc
+        push hl
+        ld a,$2c
+        cpir
+        pop hl
+        pop bc
+        jp z,mpLong
+mpCheckLength:
         ld a,c
         cp 29
         jp nc,mpLong

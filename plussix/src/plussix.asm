@@ -11,7 +11,7 @@ gateArg equ $9896
 contextBank equ 2
 gateArg equ $9890
         endif
-        db $80,$81,contextBank+4,$80,$90
+        db $80,$81,contextBank+5,$80,$90
         db 3,$26,9,4,4,$6f,$1b,$80
         db 2,$0d,$40
         defs 64,0

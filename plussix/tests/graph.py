@@ -23,7 +23,7 @@ def run(name,keys,package='current'):
         emu.load_package(('base5/' if package=='base' else '')+app)
         hook=emu.sym['hook']+1
         end=len(rom)//PAGE-22 if model!='p' else 22
-        pages=5 if mp else 6
+        pages=emu.pages
         assert rom[(end-pages)*PAGE:end*PAGE]==b'\xff'*(pages*PAGE)
         rom[(end-pages)*PAGE:end*PAGE]=emu.rom[(22-pages)*PAGE:22*PAGE]
         init+='27 1 9 9 f '

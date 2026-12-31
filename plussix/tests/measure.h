@@ -25,7 +25,7 @@ static void observe(unsigned pc,unsigned page,unsigned elapsed,unsigned sp,unsig
         gate_clocks+=elapsed;
         gate_calls+=pc==0x9872;
     }
-    if(page>=16 && page<=21 && pc>=0x4000 && pc<0x7ffe) {
+    if(page>=15 && page<=21 && pc>=0x4000 && pc<0x7ffe) {
         byte *p=calc->mem+page*16384+pc-0x4000;
         if(*p==0xef && ((p[1]==0xf7 && p[2]==0x42)||(p[1]==0x57 && p[2]==0x43))) ++vat_ops;
     }

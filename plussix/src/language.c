@@ -27,6 +27,14 @@ static U extended(void *scratch) __naked {
         jp 0x9872
     __endasm;
 }
+static U advancedBank(void *scratch) __naked {
+    scratch;
+    __asm
+        ex de,hl
+        ld a,#6
+        jp 0x9872
+    __endasm;
+}
 static U *reserve(unsigned size) __naked {
     size;
     __asm
@@ -95,12 +103,14 @@ static U numeric(void) {
         desk->length=w[14]; desk->split=w[15];
         for (i=0;i<desk->length;i++) desk->answer[i]=w[16+i];
     }
-    if(!ok) ok=(desk->command>=7 && desk->command<=12)?differentiate(w):symbolic(w);
+    if(desk->command>=18 && desk->command<=23) ok=advancedBank(w);
+    else if(!ok) ok=(desk->command>=7 && desk->command<=12)?differentiate(w):symbolic(w);
     if(!ok && desk->command==14) {
         desk->command=7;
         ok=differentiate(w);
         desk->command=14;
     }
+    if(!ok && desk->command==8) ok=advancedBank(w);
     release(size);
     if(!ok && (desk->command<=8 || desk->command==12)) {
         w=reserve(1692);
@@ -129,9 +139,13 @@ static U toLine(void) {
     for(i=desk->command==5?5:0;i<desk->length;i++) {
         U c=desk->answer[i];
         if(c=='-') c=neg?0xb0:0x71;
-        else if((desk->command==2 || desk->command==27) && (c=='=' || c==',')) {
+        else if((desk->command==2 || desk->command==27 || (desk->command>=18 && desk->command<=23)) && (c=='=' || c==',')) {
             c=c=='='?0x6a:0x2b;
         }
+        else if(c==' ' && desk->command==20) continue;
+        else if(c=='[') c=6;
+        else if(c==']') c=7;
+        else if(c=='i') c=0x2c;
         else if(c=='+') c=0x70;
         else if(c=='*') c=0x82;
         else if(c=='/') c=0x83;
@@ -152,7 +166,7 @@ static U toLine(void) {
         else if(c==0xc4) c=0xac;
         else if((c<'A'||c>'Z') && (c<'0'||c>'9')) return 0;
         desk->equation[n++]=c;
-        neg=c==0x2b || c==0x6a || c==16 || c==0xf0 || c==0x83 || c==0x82;
+        neg=c==6 || c==0x2b || c==0x6a || c==16 || c==0xf0 || c==0x83 || c==0x82;
     }
     desk->edit.n=n;
     for(i=0;i<n;i++) desk->edit.t[i]=desk->equation[i];
